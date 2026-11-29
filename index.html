@@ -627,6 +627,7 @@ const BOOST_MAX_MS = 4 * 3600 * 1000;   // stack up to 4 hours
 const DAILY_MIN = [10, 20, 30, 45, 60, 90, 120];
 const DAILY_FLOOR = [50, 100, 200, 400, 800, 1600, 3200];
 // Piggy bank: fills with 20% of base income per second (at least the floor), for up to 6 hours, then waits to be collected.
+const RUSH_MULT = 3, RUSH_MS = 20e3, RUSH_MAX_MS = 60e3;   // office surprise: pizza
 const PIGGY_RATE = 0.2, PIGGY_CAP_SEC = 5 * 60, PIGGY_FLOOR_RATE = 0.025;   // full after 5 minutes (a reason to come back to the screen often)
 const MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400, 500];
 const START_CASH = 10;                  // enough for the first Intern, so the first action is a hire
@@ -762,6 +763,7 @@ const TERMS = {
     compete:['🏆','Weekly competition','Everyone competes on one global leaderboard. A week runs from Sunday 00:00 to Saturday night, Israel time. Then the winner is announced and a new week starts.'],
     points:['🎯','Points per sale','Every company you sell earns points by its sale value: $1M = 10, $10M = 20, $1B = 40. Every 10 times more value adds 10 points.'],
     speed:['⚡','Speed bonus','A company built in under an hour earns up to 50% more points. The faster you built it, the bigger the bonus.'],
+    surprise:['🎁','Office surprises','Every minute or two something happens in the office: an investor 💼 brings money, pizza 🍕 makes your income 3 times higher for 20 seconds, a bug 🐛 pays you when you tap it 3 times, and a rare huge client ⭐ brings a lot of money. Tap it within 10 seconds. Nothing is lost if you miss one.'],
     weekScore:['📊','Weekly score','Your weekly score is the sum of points from all the companies you sold this week. The leaderboard also shows how many you sold, your biggest sale and your fastest company.'],
   },
   he: {
@@ -780,6 +782,7 @@ const TERMS = {
     compete:['🏆','תחרות שבועית','כל השחקנים מתחרים בלוח תוצאות עולמי אחד. שבוע מתחיל ביום ראשון בחצות ונגמר במוצאי שבת, לפי שעון ישראל. אז מוכרז המנצח ומתחיל שבוע חדש.'],
     points:['🎯','נקודות על מכירה','כל חברה שמכרת מזכה בנקודות לפי סכום המכירה: מכירה ב-$1M שווה 10 נקודות, ב-$10M שווה 20, וב-$1B שווה 40. כל הכפלה פי 10 בשווי מוסיפה 10 נקודות.'],
     speed:['⚡','בונוס מהירות','חברה שנבנתה בפחות משעה מקבלת עד 50% נקודות נוספות. ככל שבנית אותה מהר יותר, הבונוס גדול יותר.'],
+    surprise:['🎁','הפתעות במשרד','כל דקה או שתיים קורה משהו במשרד: משקיע 💼 מביא כסף, פיצה 🍕 מגדילה את ההכנסה פי 3 ל-20 שניות, באג 🐛 משלם לך כשלוחצים עליו 3 פעמים, ולקוח ענק ⭐ נדיר מביא הרבה כסף. צריך ללחוץ תוך 10 שניות. אם פספסת, לא הפסדת כלום.'],
     weekScore:['📊','ציון שבועי','הציון השבועי הוא סכום הנקודות מכל החברות שמכרת השבוע. בלוח רואים גם כמה חברות מכרת, את המכירה הגדולה ואת החברה הכי מהירה.'],
   },
 };
@@ -791,11 +794,11 @@ TERMS.he.iphone = ['🍎','אייפון','ב-Safari לחץ על "שתף" ובח�
 TERMS.he.offlinePlay = ['✈️','עובד בלי אינטרנט','אחרי ההתקנה המשחק נפתח ממסך הבית ועובד גם בלי אינטרנט. ההתקדמות נשמרת בטלפון.'];
 const TERM_GROUPS = {
   install: ['android','iphone','offlinePlay'],
-  all: ['tap','hire','cash','income','cost','bonus','value','stage','double','offline','sell','xp','compete'],
+  all: ['tap','hire','cash','income','cost','bonus','value','stage','double','surprise','offline','sell','xp','compete'],
   compete: ['compete','points','speed','weekScore'],
   numbers: ['cash','income','value','stage'],
   value: ['value','stage','sell','xp'],
-  income: ['income','double','offline'],
+  income: ['income','double','surprise','offline'],
   team: ['hire','cost','bonus'],
   xp: ['sell','xp'],
 };
@@ -818,9 +821,11 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.1', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.2', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
+    surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for 20 seconds', surBug:'Bug fixed! {m}',
+    surClient:'A huge client! {m}', tipSurprise:'Something is happening in the office! Tap it quickly before it is gone',
     adNoConsent:'Ads are off because of your privacy choices. You can change them under "Privacy".',
     privacyBtn:'Privacy', policyLink:'Privacy policy',
     installBtn:'Install', shareBtn:'Share', installTitle:'Install on your phone',
@@ -900,9 +905,11 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.1', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.2', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
+    surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-20 שניות', surBug:'תיקנת את הבאג! {m}',
+    surClient:'לקוח ענק! {m}', tipSurprise:'משהו קורה במשרד! לחץ עליו מהר לפני שהוא נעלם',
     adNoConsent:'הפרסומות כבויות לפי בחירות הפרטיות שלך. אפשר לשנות אותן ב"פרטיות".',
     privacyBtn:'פרטיות', policyLink:'מדיניות פרטיות',
     installBtn:'התקנה', shareBtn:'שיתוף', installTitle:'התקנה בטלפון',
@@ -997,7 +1004,7 @@ function xpFor(total) { return Math.floor(Math.cbrt(Math.max(0, total) / XP_DIVI
 function fresh() {
   const now = Date.now();
   return { v:1, cash:START_CASH, runEarned:0, totalEarned:0, owned:GENS.map(() => 0), rep:0, exits:0,
-    boostUntil:0, lastSeen:now, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
+    boostUntil:0, rushUntil:0, lastSeen:now, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
     adsWatched:0, stageIdx:0, playSec:0, lang:detectLang(), seenIntro:false, tips:{},
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
@@ -1021,6 +1028,7 @@ function load() {
     if (!isFinite(merged.daily.streak) || merged.daily.streak < 0) merged.daily.streak = 0;
     ['lastSeen', 'createdAt', 'runStartedAt'].forEach(k => { if (!isFinite(merged[k]) || merged[k] <= 0) merged[k] = Date.now(); });
     if (!isFinite(merged.boostUntil)) merged.boostUntil = 0;
+    if (!isFinite(merged.rushUntil) || merged.rushUntil > Date.now() + RUSH_MAX_MS) merged.rushUntil = 0;
     { const po = merged.pendingOffline; if (!po || typeof po !== 'object' || !isFinite(po.amt) || !isFinite(po.sec)) merged.pendingOffline = { amt: 0, sec: 0 }; }
     if (merged.season && typeof merged.season !== 'object') merged.season = null;
     { const p = merged.piggy; if (!p || typeof p !== 'object' || ![p.amt, p.sec, p.t].every(isFinite)) merged.piggy = { amt: 0, sec: 0, t: Date.now() }; }
@@ -1145,9 +1153,10 @@ const prevMilestone = n => { let p = 0; for (const m of MILESTONES) if (m <= n) 
 const repMultFor = r => 1 + REP_BONUS * Math.min(r, REP_BONUS_CAP) + REP_BONUS_HI * Math.max(0, r - REP_BONUS_CAP);
 const repMult = () => repMultFor(S.rep);
 const boostActive = () => Date.now() < S.boostUntil;
+const rushActive = () => Date.now() < S.rushUntil;             // pizza surprise: income 3 times higher for a few seconds
 const genIncome = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i])) * repMult();
 const baseIncome = () => GENS.reduce((sum, _, i) => sum + genIncome(i), 0);
-const income = () => baseIncome() * (boostActive() ? 2 : 1);
+const income = () => baseIncome() * (boostActive() ? 2 : 1) * (rushActive() ? RUSH_MULT : 1);
 const valuation = () => baseIncome() * VAL_MULT;
 // Experience comes from everything ever earned; a sale gives only what was added since the last sale.
 const xpTotal = () => xpFor(S.totalEarned);
@@ -1598,7 +1607,7 @@ $('exitConfirm').addEventListener('click', () => {
   track('exit', { gain: g, valuation: Math.round(val), run_sec: Math.round(mins * 60), exit_no: S.exits + 1, points: pts, counted });
   if (counted) recordSale(val, mins, pts);
   S.rep += g; S.exits++;
-  S.cash = START_CASH; S.runEarned = 0; S.owned = GENS.map(() => 0); S.stageIdx = 0; S.runStartedAt = Date.now();
+  S.rushUntil = 0; S.cash = START_CASH; S.runEarned = 0; S.owned = GENS.map(() => 0); S.stageIdx = 0; S.runStartedAt = Date.now();
   S.runTainted = false;
   const best = val > S.bestSale;
   S.bestSale = Math.max(S.bestSale, val);
@@ -2135,6 +2144,12 @@ const Scene = (() => {
   let walkers = [], floats = [], parts = [], rings = [], drops = {}, focusI = -1, focusT = -99;
   let lastCoin = 0, coinI = 0, tapUntil = -99, tapT = -99, frames = 0, boxes = [];
   let onScreen = true, raf = null, lastDraw = 0, now = 0;
+  // Office surprises: one at a time, only while the office is on screen and no window is open.
+  // kind: weight (chance), sec = reward in seconds of income, taps needed, ttl = seconds before it leaves.
+  const SUR = { investor: { w: 45, sec: 30, icon: '💼', shirt: '#22264A', tie: 1 }, pizza: { w: 30, icon: '🍕', shirt: '#E8402A', cap: '#E8402A' },
+    bug: { w: 20, sec: 45, taps: 3, icon: '🐛' }, client: { w: 5, sec: 180, ttl: 8, icon: '⭐', shirt: '#FFB800', crown: 1 } };
+  let sur = null, surNext = -1, surN = 0;
+  const surGap = () => 70 + Math.random() * 90;                        // 70-160 seconds between surprises
 
   /* ---------- helpers ---------- */
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -2503,6 +2518,90 @@ const Scene = (() => {
     g.globalAlpha = 1;
   }
 
+
+  /* ---------- office surprises ---------- */
+  function surSpot() {                                                    // a free spot in an aisle, on screen
+    for (let q = 0; q < 16; q++) {
+      const u = .8 + Math.random() * 8.4, v = Math.random() < .5 ? 2.8 : 5.8, [x, y] = P(u, v);
+      if (x > 40 && x < W - 40 && y > 70 && y < H - 10) return [u, v];
+    }
+    const a = (W / 2 - OX) / (TW / 2), b2 = (H * .62 - OY) / (TH / 2);      // fallback: the floor point at the middle of the screen
+    return [(a + b2) / 2, (b2 - a) / 2];
+  }
+  function surSpawn(kind, ttl) {
+    if (!kind) { let r = Math.random() * 100; kind = Object.keys(SUR).find(k => (r -= SUR[k].w) < 0) || 'investor'; }
+    const o = SUR[kind], [u, v] = surSpot();
+    sur = { kind, u, v, t0: now, ttl: ttl || o.ttl || 10, taps: o.taps || 1, hit: 0, shake: -9 };
+    surN++; track('surprise_shown', { kind });
+    if (S.tips && !S.tips.surprise) tip('surprise', 'tipSurprise');
+  }
+  function surTick() {
+    const anyModal = !!document.querySelector('.modal.show');
+    if (!S.owned.some(n => n > 0) || !S.seenIntro) { sur = null; surNext = now + 25; return; }
+    if (sur && now - sur.t0 > sur.ttl) { track('surprise_missed', { kind: sur.kind }); sur = null; surNext = now + surGap(); }
+    if (surNext < 0 || now - surNext > 600) surNext = now + 25;           // the first one comes soon; after a long break, start over
+    if (!sur && !anyModal && now >= surNext) surSpawn();
+  }
+  function surCollect() {
+    const o = SUR[sur.kind], [x, y] = P(sur.u, sur.v, 24 * TH / 18);
+    track('surprise_collected', { kind: sur.kind });
+    if (sur.kind === 'pizza') {
+      const n = Date.now(); S.rushUntil = Math.min(Math.max(S.rushUntil, n) + RUSH_MS, n + RUSH_MAX_MS);
+      toast(t('surPizza'));
+    } else {
+      const amt = Math.max(income() * o.sec, 25 * tapValue());
+      earn(amt);
+      floats.push({ x, y: y - 10, t0: now, txt: '+' + plain(money(amt)) });
+      toast(t({ investor: 'surInvestor', bug: 'surBug', client: 'surClient' }[sur.kind], { m: plain(money(amt)) }));
+    }
+    burst(x, y, sur.kind === 'client' ? 40 : 22, true);
+    sur = null; surNext = now + surGap(); save(); render(true);
+  }
+  function surTap(x, y) {                                                 // true when the tap hit the surprise
+    if (!sur) return false;
+    const b = surBox();
+    if (!(x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3])) return false;
+    sur.hit++; sur.shake = now;
+    if (sur.hit >= sur.taps) surCollect();
+    else { const [bx, by] = P(sur.u, sur.v); burst(bx, by - 6, 6); }
+    return true;
+  }
+  function surBox() {                                                     // generous tap area: the bubble and the body under it
+    const z = UZ(), [x, y] = P(sur.u, sur.v), top = y - (sur.kind === 'bug' ? 34 : 52) * TH / 18 - 22 * z;
+    return [x - 26 * z, top - 4, x + 26 * z, y + 10];
+  }
+  function drawSurprise() {
+    if (!sur) return;
+    const o = SUR[sur.kind], z = UZ(), k = TH / 18, age = now - sur.t0, left = Math.max(0, 1 - age / sur.ttl);
+    const walkIn = sur.kind !== 'bug' && !reduce ? Math.min(1, age / 1.1) : 1;
+    const [du0, dv0] = door(), u = du0 + (sur.u - du0) * walkIn, v = dv0 + (sur.v - dv0) * walkIn;
+    const shake = Math.max(0, .25 - (now - sur.shake)) * 4, sx = Math.sin(now * 60) * shake * 3;
+    const [fx, fy] = P(u, v), glow = .5 + Math.sin(now * 6) * .5;
+    g.fillStyle = `rgba(255,200,40,${.25 + glow * .25})`; g.beginPath(); g.ellipse(fx, fy, TW * .7, TH * .7, 0, 0, 7); g.fill();
+    let top;
+    if (sur.kind === 'bug') {
+      const wig = reduce ? 0 : Math.sin(now * 9) * 2;
+      g.font = `${26 * z}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('🐛', fx + wig + sx, fy - 12 * k); top = fy - 28 * k;
+    } else {
+      floorShadow(u, v, .8, .7);
+      g.save(); g.translate(sx, 0);
+      top = person(u, v, { shirt: o.shirt, stand: 1, tie: o.tie, cap: o.cap, crown: o.crown, speed: walkIn < 1 ? 14 : 5, skin: SKIN[surN % 8], hair: HAIR[(surN * 3) % 8] }, now, 7 + surN);
+      g.restore();
+    }
+    // the bubble with the icon and a ring that runs out
+    const r = 16 * z, bx = fx + sx, by = top - r - 3 + (reduce ? 0 : Math.sin(now * 5) * 1.5);
+    circ(bx, by, r + 2.5 * z, '#FFFFFF', INK, 1.4);
+    g.strokeStyle = left > .3 ? '#1FB868' : '#FF4D4D'; g.lineWidth = 3 * z; g.lineCap = 'round';
+    g.beginPath(); g.arc(bx, by, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); g.stroke(); g.lineCap = 'butt';
+    g.font = `${18 * z}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(o.icon, bx, by + 1);
+    if (sur.taps > 1) {                                                   // taps left for the bug
+      const n = sur.taps - sur.hit; circ(bx + r, by - r, 7 * z, '#FF4D4D', INK, 1);
+      g.font = `900 ${9 * z}px Rubik,system-ui,sans-serif`; g.fillStyle = '#fff'; g.fillText(String(n), bx + r, by - r + .5);
+    }
+  }
+
   /* ---------- changes in the company ---------- */
   const rang = {};
   const door = () => [.3, 6.9];
@@ -2568,6 +2667,7 @@ const Scene = (() => {
     }
     let ceoTop = 0;
     list.sort((a, b2) => a.d - b2.d).forEach(it => it.f());
+    surTick();
     boxes = [];
     const spots = [];                                                     // bubble positions, nudged up so they never overlap
     GENS.forEach((q, i) => { if ((shown[i] || (i === next && i < vis)) && !(!shown[i] && walkers.some(w => w.i === i))) { const [x, y] = zoneTopXY(i); spots.push({ i, x, y }); } });
@@ -2599,6 +2699,13 @@ const Scene = (() => {
       g.font = `900 ${12 * z}px Rubik,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = INK;
       g.strokeText('×2', px + pw / 2, 20.5 * z); g.fillStyle = '#fff'; g.fillText('×2', px + pw / 2, 20.5 * z);
       g.restore();
+    }
+    drawSurprise();                                                      // on top of the team badges, so it is always seen
+    if (rushActive()) {                                                  // pizza: x3 pill with the seconds left
+      const z = UZ(), pw = 64 * z, px = he() ? (boostActive() ? 54 * z : 10) : W - pw - (boostActive() ? 54 * z : 10);
+      rr(px, 10 * z, pw, 20 * z, 10 * z, lin(g, 0, 10 * z, 0, 30 * z, [[0, '#FF8A3D'], [1, '#E8402A']]), INK, 1.5);
+      g.font = `900 ${11 * z}px Rubik,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = INK;
+      const txt = '🍕 ×3 ' + Math.ceil((S.rushUntil - Date.now()) / 1000); g.strokeText(txt, px + pw / 2, 20.5 * z); g.fillStyle = '#fff'; g.fillText(txt, px + pw / 2, 20.5 * z);
     }
     floats.forEach(f => {
       const p = (tm - f.t0) / 1.4;
@@ -2637,6 +2744,7 @@ const Scene = (() => {
     return -1;
   }
   function tapAt(x, y) {
+    if (surTap(x, y)) return;
     const f = boxes.find(b => b.i === FOUNDER);
     let i = -1;
     for (let q = boxes.length - 1; q >= 0 && i < 0; q--) { const b = boxes[q];                // a badge first (exact, on top)
@@ -2676,7 +2784,11 @@ const Scene = (() => {
   $('fullClose').addEventListener('click', () => setFull(false));
   window.addEventListener('resize', () => { if (document.body.classList.contains('fullmode')) { W = 0; resize(); } });
   kick();
-  return { kick, focus, full: on => setFull(on), isFull: () => document.body.classList.contains('fullmode'), sel: () => sel, select: i => { sel = i; }, draw: () => draw(performance.now() / 1000),
+  return { kick, focus, full: on => setFull(on),
+    spawn: (kind, ttl) => { surSpawn(kind, ttl); kick(); },
+    surprise: () => { if (!sur) return null; const b = surBox(); return { kind: sur.kind, x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, left: sur.taps - sur.hit, next: surNext - now }; },
+    noSurprise: () => { sur = null; surNext = now + 1e6; },
+    soon: () => { sur = null; surNext = now; kick(); }, isFull: () => document.body.classList.contains('fullmode'), sel: () => sel, select: i => { sel = i; }, draw: () => draw(performance.now() / 1000),
     hit: id => { const i = id === 'founder' ? FOUNDER : GENS.findIndex(q => q.id === id), b = boxes.find(q => q.i === i);
       if (!b) return null; if (i === FOUNDER) { const cp = P(CEO[0] + 1.4, CEO[1] + .75); return { x: cp[0], y: cp[1] - 8 }; } return { x: (b.x0 + b.x1) / 2, y: b.y0 + 4 }; },
     state: () => { const gb = boxes.find(b => b.i !== FOUNDER && !shown[b.i]);
