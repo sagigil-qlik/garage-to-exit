@@ -302,6 +302,14 @@
   .lbme div{background:var(--card2);border-radius:12px;padding:7px 10px;display:flex;flex-direction:column}
   .lbme span{color:var(--muted);font-size:11px;font-weight:600}
   .lbme b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+  .lbsales{margin:0 0 10px;background:var(--card2);border-radius:12px;padding:2px 10px}
+  .lbsales summary{cursor:pointer;font-weight:800;font-size:13px;padding:8px 0;color:var(--accent-d)}
+  .lbsales .none{color:var(--muted);font-size:12px;padding:0 0 8px}
+  .lbsale{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #E6E0FA;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .lbsale .d{color:var(--muted);font-weight:700}
+  .lbsale b{font-weight:900}
+  .lbsale .m{color:var(--muted);font-weight:700}
+  .lbsale .p{font-weight:900;color:var(--accent-d)}
   .lblist{display:flex;flex-direction:column;gap:6px}
   .lbrow{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:7px 10px;box-shadow:0 2px 0 #ECE5FB,0 0 0 1.5px #F1ECFF inset}
   .lbrow.me{background:var(--green-l);box-shadow:inset 0 0 0 2px var(--green)}
@@ -651,6 +659,7 @@
   <div class="lbsub"><span id="lbEnds"></span> · <button class="linkbtn" id="lbHow" data-i18n="lbHow"></button></div>
   <div id="lbWinner" class="lbwin"></div>
   <div id="lbMine"></div>
+  <details class="lbsales" id="lbSales"><summary id="lbSalesT"></summary><div id="lbSalesList"></div></details>
   <div class="lbsub"><span id="lbNick"></span> · <button class="linkbtn" id="lbNickBtn" data-i18n="lbNickChange"></button></div>
   <div id="lbStatus" class="lbstatus"></div>
   <div id="lbList" class="lblist"></div>
@@ -925,7 +934,7 @@ const STR = {
     boostMax:'Active · {t} left (4 hour maximum)',
     cashLbl:'Cash', incomeLine:'Income: {v} per second', doubleBadge:'doubled',
     holdAria:'Pause the game', holdTitle:'The game is paused', holdText:'Money, income and the company clock are stopped. Time away from the game is not counted either. Your double income waits for you too.',
-    holdGo:'Continue playing', holdNewTitle:'Your new company is waiting', holdNewText:'The company clock starts when you tap Start, so only the time you really play is counted.', holdNewGo:'Start a new company', holdReset:'Restart this company from the garage', cfNo:'Cancel',
+    holdGo:'Continue playing', holdNewTitle:'Your new company is waiting', holdNewText:'The company clock starts when you tap Start, so only the time you really play is counted.', holdNewGo:'Start a new company', holdReset:'Restart this company from the garage', cfNo:'Cancel', lbSalesList:'Your sales this week ({n})', lbSalesNone:'Each sale will be listed here from your next sale', lbSalePts:'{p} pts',
     cfRestartTitle:'Restart the company?', cfRestartText:'The company goes back to the garage with no workers. The experience you earned is not lost: you get it on your next sale.', cfRestartYes:'Yes, start over',
     cfXpTitle:'Reset experience points?', cfXpText:'Experience points, the income bonus, upgrades and the current company go back to zero: you start again in the garage. Stickers, missions and the competition stay. This cannot be undone.', cfXpYes:'Yes, reset', toastXpReset:'Experience points were reset',
     holdResetDone:'The company starts over. The experience you earned waits for your next sale',
@@ -937,7 +946,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.5.2', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.5.3', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1025,7 +1034,7 @@ const STR = {
     boostMax:'פעילה · נשארו {t} (מקסימום 4 שעות)',
     cashLbl:'כסף בקופה', incomeLine:'הכנסה: {v} לשנייה', doubleBadge:'כפולה',
     holdAria:'עצור את המשחק', holdTitle:'המשחק בהפסקה', holdText:'הכסף, ההכנסה ושעון החברה עצורים. גם הזמן שלא תהיה במשחק לא נספר. גם ההכנסה הכפולה מחכה לך.',
-    holdGo:'המשך לשחק', holdNewTitle:'החברה החדשה מחכה לך', holdNewText:'שעון החברה יתחיל לרוץ כשתלחץ על "התחל", כך שנספר רק הזמן שאתה באמת משחק.', holdNewGo:'התחל חברה חדשה', holdReset:'התחל את החברה מחדש מהמוסך', cfNo:'ביטול',
+    holdGo:'המשך לשחק', holdNewTitle:'החברה החדשה מחכה לך', holdNewText:'שעון החברה יתחיל לרוץ כשתלחץ על "התחל", כך שנספר רק הזמן שאתה באמת משחק.', holdNewGo:'התחל חברה חדשה', holdReset:'התחל את החברה מחדש מהמוסך', cfNo:'ביטול', lbSalesList:'המכירות שלך השבוע ({n})', lbSalesNone:'מהמכירה הבאה, כל מכירה תופיע כאן בפירוט', lbSalePts:'{p} נק׳',
     cfRestartTitle:'להתחיל את החברה מחדש?', cfRestartText:'החברה תחזור למוסך בלי עובדים. נקודות הניסיון שצברת לא הולכות לאיבוד: תקבל אותן במכירה הבאה.', cfRestartYes:'כן, התחל מחדש',
     cfXpTitle:'לאפס את נקודות הניסיון?', cfXpText:'נקודות הניסיון, הבונוס להכנסה, השדרוגים והחברה הנוכחית יחזרו לאפס: מתחילים שוב מהמוסך. המדבקות, המשימות והתחרות נשארים. אי אפשר לבטל את זה.', cfXpYes:'כן, אפס', toastXpReset:'נקודות הניסיון אופסו',
     holdResetDone:'החברה מתחילה מחדש. נקודות הניסיון שצברת מחכות למכירה הבאה',
@@ -1037,7 +1046,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.5.2', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.5.3', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -2173,13 +2182,15 @@ function currentSeason() {
   const si = seasonInfo();
   if (!S.season || S.season.id !== si.id) {
     if (S.season && S.season.sales > 0) S.prevSeason = { ...S.season };
-    S.season = { id: si.id, score: 0, sales: 0, best: 0, fastestMin: 0, pending: false };
+    S.season = { id: si.id, score: 0, sales: 0, best: 0, fastestMin: 0, pending: false, list: [] };
   }
+  if (!Array.isArray(S.season.list)) S.season.list = [];             // seasons saved before the sales list existed
   return S.season;
 }
 function recordSale(val, mins, pts) {
   const s = currentSeason();
   s.score += pts; s.sales += 1;
+  s.list.push({ at: Date.now(), v: val, m: Math.max(.1, mins), p: pts }); if (s.list.length > 40) s.list.shift();   // each sale of the week
   s.best = Math.max(s.best, val);
   mins = Math.max(.1, mins);
   s.fastestMin = s.fastestMin ? Math.min(s.fastestMin, mins) : mins;
@@ -2248,6 +2259,22 @@ $('nickSave').addEventListener('click', async () => {
 $('nickCancel').addEventListener('click', () => { $('nickModal').classList.remove('show'); if (reviewPending) maybeAskReview(); });
 
 // Leaderboard screen
+// This week's sales one by one: when, company value, minutes to build it, competition points (best one crowned).
+function renderSales(s) {
+  const box = $('lbSalesList'), list = s.list.slice().reverse(), best = Math.max(0, ...list.map(x => x.p));
+  $('lbSales').hidden = !s.sales;
+  $('lbSalesT').textContent = t('lbSalesList', { n: iso(s.sales) });
+  box.innerHTML = '';
+  if (!list.length) { const d = document.createElement('div'); d.className = 'none'; d.textContent = t('lbSalesNone'); box.appendChild(d); return; }
+  const loc = S.lang === 'he' ? 'he-IL' : 'en-US';
+  list.forEach(x => {
+    const r = document.createElement('div'); r.className = 'lbsale';
+    const cells = [['d', new Date(x.at).toLocaleString(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit' })],
+      ['b', (x.p === best && best > 0 ? '👑 ' : '') + money(x.v)], ['m', lbMins(x.m)], ['p', t('lbSalePts', { p: iso('+' + lbNum(x.p)) })]];
+    cells.forEach(([c, txt]) => { const e = document.createElement(c === 'b' ? 'b' : 'span'); if (c !== 'b') e.className = c; e.textContent = txt; r.appendChild(e); });
+    box.appendChild(r);
+  });
+}
 async function renderLB() {
   const si = seasonInfo(), s = currentSeason();
   $('lbEnds').textContent = t('lbEnds', { t: dh(si.endsAt - Date.now()) });
@@ -2258,6 +2285,7 @@ async function renderLB() {
   stats.forEach(([a, b]) => { const c = document.createElement('div'); c.innerHTML = '<span></span><b></b>';
     c.firstChild.textContent = a; c.lastChild.textContent = b; mine.appendChild(c); });
   $('lbMine').appendChild(mine);
+  renderSales(s);
   $('lbNick').textContent = S.nick ? t('lbNickIs', { n: S.nick }) : t('lbNickNone');
   $('lbNickBtn').textContent = t(S.nick ? 'lbNickChange' : 'lbNickChoose');
   const list = $('lbList'), status = $('lbStatus');
@@ -3406,7 +3434,7 @@ window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 // Tiny debug handle for automated tests.
 window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
-  salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
+  renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
   repMult, tapValue, progress, missionsToday, claimMission, openChest, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene };
 })();
