@@ -30,7 +30,8 @@ self.addEventListener('fetch', e => {
   if (new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     // Network first for the page (to pick up new versions), cache when offline.
-    e.respondWith(fetch(req).then(res => {
+    // 'no-cache' asks the server every time instead of using the browser's 10-minute copy, so a normal refresh shows a new version.
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put('./index.html', copy));
       return res;
