@@ -178,6 +178,31 @@
   .toast svg.ic{font-size:28px}
   .toast.tip{background:#FFF4D1;color:#5C3D00;box-shadow:0 4px 0 #F3DE9E,0 12px 28px rgba(120,90,0,.15)}
   @keyframes tin{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+  .toast.out{animation:tout .45s ease-in forwards}
+  @keyframes tout{to{opacity:0;transform:translateY(-14px) scale(.92)}}
+  /* Good news: a celebration (gold card that pops in, a shine passes over it, the icon jumps, sparkles fly out) */
+  #partyFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}
+  .toast.party{position:relative;overflow:hidden;font-size:15px;font-weight:800;padding:12px 16px;background:linear-gradient(135deg,#FFFDF2,#FFEDB5);
+    box-shadow:0 0 0 2.5px #FFC93C,0 5px 0 #E8A800,0 14px 32px rgba(255,170,0,.35);animation:partyIn .6s cubic-bezier(.2,1.6,.4,1) both}
+  .toast.party.big{font-size:16px;background:linear-gradient(135deg,#FFF6D6,#FFD86B);box-shadow:0 0 0 3px #FFB800,0 6px 0 #D98E00,0 16px 40px rgba(255,150,0,.45)}
+  .toast.party.out{animation:tout .45s ease-in forwards}
+  .toast.party .ic,.toast.party .emo{flex:none;font-size:36px;line-height:1;animation:partyIcon .9s ease-out .15s both}
+  .toast.party.big .ic,.toast.party.big .emo{font-size:44px}
+  .toast.party::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:shine 1.2s ease-out .4s;pointer-events:none}
+  @keyframes partyIn{0%{opacity:0;transform:translateY(-26px) scale(.55)}60%{opacity:1;transform:translateY(4px) scale(1.07)}100%{opacity:1;transform:none}}
+  @keyframes partyIcon{0%{transform:scale(.3) rotate(-30deg)}50%{transform:scale(1.35) rotate(12deg)}75%{transform:scale(.95) rotate(-6deg)}100%{transform:none}}
+  @keyframes shine{to{left:130%}}
+  /* Office surprise banner: on top of the office (also in the full-screen view), tap it to collect */
+  .surbar{position:absolute;top:40px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:linear-gradient(135deg,#FFF6D6,#FFD86B);color:#4A2600;border:0;border-radius:14px;padding:7px 14px 6px;font:800 14px Rubik,system-ui,sans-serif;
+    box-shadow:0 0 0 2.5px #FFB800,0 4px 0 #D98E00,0 8px 20px rgba(0,0,0,.25);z-index:2;white-space:nowrap;cursor:pointer;
+    animation:surIn .5s cubic-bezier(.2,1.6,.4,1),surPulse 1.1s ease-in-out .5s infinite}
+  .surbar[hidden]{display:none}
+  .surbar i{display:block;height:4px;width:100%;border-radius:2px;background:linear-gradient(90deg,#1FB868 var(--l,100%),rgba(0,0,0,.14) 0)}
+  .surbar.late i{background:linear-gradient(90deg,#FF4D4D var(--l,100%),rgba(0,0,0,.14) 0)}
+  .office.full .surbar{top:64px}
+  @keyframes surIn{from{opacity:0;transform:translate(-50%,-14px) scale(.7)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes surPulse{0%,100%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-50%,0) scale(1.06)}}
 
   /* Modals */
   .modal{position:fixed;inset:0;background:rgba(30,35,64,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:40;padding:18px}
@@ -301,11 +326,15 @@
   .fullhud button{width:36px;height:36px;border-radius:50%;background:#fff;color:#1A1446;font-size:18px;font-weight:900}
   .office.full .fullhint.show{display:flex;flex-direction:column;align-items:center;gap:8px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,16,70,.8);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;z-index:3;pointer-events:none}
   .fullhint svg{font-size:40px}
-  .teambar{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px 10px}
-  .teambar .ico svg{width:44px;height:44px;display:block}
+  .teambar{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px}
+  .teambar .ico svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 0 rgba(30,20,110,.12))}
   .teambar .tbt{min-width:0}
-  .teambar b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .teambar small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--muted);font-size:12px;font-weight:600;line-height:1.3;overflow:hidden}
+  .teambar .name{font-weight:800;font-size:16px;line-height:1.25}
+  .teambar .own{display:inline-block;background:var(--accent-l);color:var(--accent-t);font-weight:800;font-size:12px;border-radius:999px;padding:0 8px;margin-inline-start:4px;vertical-align:1px}
+  .teambar .own:empty{display:none}
+  .teambar .desc{color:var(--muted);font-size:12px;margin-top:1px}
+  .teambar .stat{font-size:12px;margin-top:3px;color:var(--text);font-weight:600}
+  .teambar .bl{font-size:11px;color:#9A6400;font-weight:600;margin-top:3px}
   .gen.flash{animation:genFlash 1.1s ease-out}
   @keyframes genFlash{0%{box-shadow:0 0 0 4px var(--flash),var(--shadow);transform:scale(1.025)}60%{box-shadow:0 0 0 3px var(--flash),var(--shadow);transform:none}100%{box-shadow:var(--shadow)}}
 
@@ -421,12 +450,13 @@
 
   <div class="office" id="office">
     <canvas id="scene" class="scene" role="img" data-i18n-aria="sceneAria"></canvas>
+    <button class="surbar" id="surBar" hidden><span id="surBarT"></span><i></i></button>
     <button class="fullbtn" id="fullBtn" data-i18n-aria="fullOpen"><svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="fullhud"><b id="fhCash"></b><span id="fhInc"></span><button id="fullClose" data-i18n-aria="fullClose">✕</button></div>
     <div class="fullhint" id="fullHint"><svg viewBox="0 0 24 24" class="ic"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12a9 9 0 0 1 4-7.5M21 12a9 9 0 0 1-4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="fullHint"></span></div>
     <div class="teambar" id="teamBar">
       <div class="ico" id="tbIco"></div>
-      <div class="tbt"><b><span id="tbName"></span> <button class="ib" data-info="team" data-i18n-aria="infoAria">i</button></b><small id="tbInfo"></small></div>
+      <div class="tbt"><div class="name"><span id="tbName"></span> <span class="own" id="tbOwn"></span> <button class="ib" data-info="team" data-i18n-aria="infoAria">i</button></div><div class="desc" id="tbDesc"></div><div class="stat" id="tbInfo"></div><div class="mbar"><div id="tbBar"></div></div><div class="bl" id="tbBl"></div></div>
       <button class="buy" id="tbBuy"><span class="bn"></span><span class="bc"></span></button>
     </div>
   </div>
@@ -461,7 +491,7 @@
   </footer>
 </div>
 
-<div id="toasts"></div>
+<div id="toasts"></div><canvas id="partyFx"></canvas>
 <div id="tipbox"></div>
 
 <!-- Offline earnings -->
@@ -834,11 +864,12 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.3', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.4.0', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for 20 seconds', surBug:'Bug fixed! {m}',
-    surClient:'A huge client! {m}', tipSurprise:'Something is happening in the office! Tap it quickly before it is gone',
+    surClient:'A huge client! {m}', surComeinvestor:'💼 An investor is here! Tap the investor', surComepizza:'🍕 Pizza is here! Tap it',
+    surComebug:'🐛 A bug in the office! Tap it {n} times', surComebug1:'🐛 One more tap on the bug!', surComeclient:'⭐ A huge client is here! Tap quickly', tipSurprise:'Something is happening in the office! Tap it quickly before it is gone',
     adNoConsent:'Ads are off because of your privacy choices. You can change them under "Privacy".',
     privacyBtn:'Privacy', policyLink:'Privacy policy',
     installBtn:'Install', shareBtn:'Share', installTitle:'Install on your phone',
@@ -920,11 +951,12 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.3', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.4.0', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-20 שניות', surBug:'תיקנת את הבאג! {m}',
-    surClient:'לקוח ענק! {m}', tipSurprise:'משהו קורה במשרד! לחץ עליו מהר לפני שהוא נעלם',
+    surClient:'לקוח ענק! {m}', surComeinvestor:'💼 משקיע נכנס למשרד! לחץ עליו', surComepizza:'🍕 הגיעה פיצה! לחץ עליה',
+    surComebug:'🐛 באג במשרד! לחץ עליו {n} פעמים', surComebug1:'🐛 עוד לחיצה אחת על הבאג!', surComeclient:'⭐ לקוח ענק במשרד! לחץ עליו מהר', tipSurprise:'משהו קורה במשרד! לחץ עליו מהר לפני שהוא נעלם',
     adNoConsent:'הפרסומות כבויות לפי בחירות הפרטיות שלך. אפשר לשנות אותן ב"פרטיות".',
     privacyBtn:'פרטיות', policyLink:'מדיניות פרטיות',
     installBtn:'התקנה', shareBtn:'שיתוף', installTitle:'התקנה בטלפון',
@@ -1140,11 +1172,25 @@ const FX = {
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
   },
+  // A bell: the note, its octave and a soft echo, so it rings instead of beeping.
+  bell(c, f, at, dur, vol) {
+    this.tone(c, f, at, dur, vol); this.tone(c, f * 2, at, dur * .7, vol * .3); this.tone(c, f * 3, at, dur * .4, vol * .1, 'triangle');
+    this.tone(c, f, at + .16, dur * .8, vol * .22);
+  },
   play(name) {
     const c = this.audio(); if (!c) return;
     try {
+      const SPARK = [[3136, .32, .22, .018], [2637, .38, .22, .018], [3520, .44, .3, .018], [4186, .52, .3, .014]];
+      const bells = { chime: [[1047, 0, .55, .06], [1319, .07, .55, .06], [1568, .14, .6, .06], [2093, .22, .9, .055]],
+        fanfare: [[523, 0, .3, .06], [659, .11, .3, .06], [784, .22, .3, .06], [1047, .36, 1.3, .075], [1319, .36, 1.3, .04], [1568, .36, 1.3, .035]],
+        ding: [[1319, 0, .6, .08], [1047, .2, .9, .08]] }[name];          // ding: a surprise came into the office (door bell)
+      if (bells) {
+        bells.forEach(([f, at, d, v]) => this.bell(c, f, at, d, v));
+        if (name !== 'ding') (name === 'fanfare' ? SPARK.concat(SPARK.map(([f, at, d, v]) => [f * 1.26, at + .35, d, v])) : SPARK).forEach(([f, at, d, v]) => this.tone(c, f, at, d, v));
+        return;
+      }
       const notes = { tap: [[1320, 0, .05, .025, 'triangle']], buy: [[660, 0, .08, .06], [990, .06, .1, .06]],
-        cant: [[190, 0, .12, .035, 'square']],
+        cant: [[190, 0, .12, .035, 'square']], bugAlert: [[880, 0, .09, .035, 'square'], [880, .15, .09, .035, 'square'], [880, .3, .09, .035, 'square']],
         milestone: [[784, 0, .12, .07], [988, .08, .12, .07], [1319, .16, .2, .07]],
         stage: [[523, 0, .14, .08], [659, .1, .14, .08], [784, .2, .14, .08], [1047, .3, .35, .09]],
         exit: [[392, 0, .16, .09], [523, .12, .16, .09], [659, .24, .16, .09], [784, .36, .16, .09], [1047, .5, .6, .1],
@@ -1274,9 +1320,9 @@ function buy(i, btn) {
   if (before === 0) track('first_purchase', { gen: GENS[i].id, run_sec: Math.round((Date.now() - S.runStartedAt) / 1000) });
   track('buy', { gen: GENS[i].id, n, owned: S.owned[i] });
   const gained = milestoneCount(S.owned[i]) - milestoneCount(before);
-  if (gained > 0) { FX.play('milestone'); FX.buzz('medium'); } else if (btn) { FX.play('buy'); FX.buzz('light'); }
+  if (gained === 0 && btn) { FX.play('buy'); FX.buzz('light'); }
   if (gained > 0) {
-    toast(t('toastMilestone', { name: genName(i), m: prevMilestone(S.owned[i]), k: Math.pow(2, gained) }), null, 2600, ['g-' + GENS[i].id]);
+    party(t('toastMilestone', { name: genName(i), m: prevMilestone(S.owned[i]), k: Math.pow(2, gained) }), ['g-' + GENS[i].id]);
     track('milestone', { gen: GENS[i].id, owned: S.owned[i] });
   }
   if (S.exits === 0) tip('firstHire', 'tipFirstHire');
@@ -1290,8 +1336,7 @@ function checkStage() {
     for (let j = S.stageIdx + 1; j <= k; j++) {
       track('stage_reached', { stage: STAGES[j].id, run_sec: Math.round((Date.now() - S.runStartedAt) / 1000), exits: S.exits });
     }
-    toast(t('toastStage', { name: stageName(k) }), null, 2600, ['s-' + STAGES[k].id]);
-    FX.play('stage'); FX.buzz('medium');
+    party(t('toastStage', { name: stageName(k) }), ['s-' + STAGES[k].id], true);
     S.stageIdx = k;
     if (k >= 1) tip('preSeed', 'tipPreSeed');
   }
@@ -1395,9 +1440,14 @@ function render(force) {
     const i = Scene.sel(), id = GENS[i].id, n = buyCount(i), cost = costN(i, n), tb = $('tbBuy');
     if ($('tbIco').dataset.id !== id) { $('tbIco').innerHTML = svgIcon('g-' + id); $('tbIco').dataset.id = id; tb.setAttribute('aria-label', t('hireAria', { name: genName(i) })); }
     $('tbName').textContent = genName(i);
+    const nm = nextMilestone(S.owned[i]), pm = prevMilestone(S.owned[i]);   // the same lines as the team's card in the list
+    $('tbOwn').textContent = S.owned[i] ? t('owned', { n: S.owned[i] }) : '';
+    $('tbDesc').textContent = genDesc(i);
     $('tbInfo').textContent = S.owned[i]
-      ? t('owned', { n: S.owned[i] }) + ' · ' + t('cardRate', { v: money(genIncome(i) * b2, true) }) + ' · ' + t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })
-      : genDesc(i) + ' ' + t('cardRateEach', { v: money(GENS[i].inc * repMult() * b2, true) });
+      ? t('cardRate', { v: money(genIncome(i) * b2, true) }) + ' · ' + t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })
+      : t('cardRateEach', { v: money(GENS[i].inc * repMult() * b2, true) });
+    $('tbBar').style.width = nm ? ((S.owned[i] - pm) / (nm - pm) * 100) + '%' : '100%';
+    $('tbBl').textContent = nm ? t('cardBonus', { n: nm - S.owned[i] }) : t('cardAll');
     tb.querySelector('.bn').textContent = t('hireN', { n }); tb.querySelector('.bc').textContent = money(cost);
     const cant = cost > S.cash;
     tb.classList.toggle('cant', cant); tb.style.setProperty('--p', cant ? Math.max(0, Math.min(100, S.cash / cost * 100)).toFixed(1) + '%' : '0%');
@@ -1520,7 +1570,47 @@ function toast(text, cls, ms = 2600, icon) {
   const box = $('toasts');
   box.appendChild(el);
   while (box.children.length > 2) box.firstChild.remove();
+  setTimeout(() => el.classList.add('out'), Math.max(0, ms - 450));
   setTimeout(() => el.remove(), ms);
+  return el;
+}
+// Good news as a celebration: a gold card that stays longer, a happy bell sound and sparkles.
+// icon: [svg id, color] or an emoji. big: stages and huge clients (longer, more sparkles, a fanfare).
+function party(text, icon, big) {
+  const emo = typeof icon === 'string';
+  const el = toast(text, 'party' + (big ? ' big' : ''), big ? 5500 : 4200, emo ? null : icon);
+  if (emo) { const e = document.createElement('span'); e.className = 'emo'; e.textContent = icon; el.prepend(e); }
+  FX.play(big ? 'fanfare' : 'chime'); FX.buzz(big ? 'heavy' : 'medium');
+  requestAnimationFrame(() => sparkle(el, big));
+  return el;
+}
+// Confetti and little stars that burst out of a celebration card.
+const sparks = [];
+function sparkle(el, big) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el.getBoundingClientRect(); if (!r.width) return;            // not on screen (for example the full-screen office)
+  const cols = ['#FFD452', '#FF9A1F', '#6C4DFF', '#1FB868', '#F23A86', '#2F8BFF'], n = big ? 90 : 40, first = !sparks.length;
+  for (let k = 0; k < n; k++) {
+    const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * (big ? 9 : 6);
+    sparks.push({ x: r.left + r.width * (.15 + Math.random() * .7), y: r.top + r.height / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3,
+      s: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .35, c: rnd(cols), star: Math.random() < .35, t0: performance.now(), life: 1300 + Math.random() * 900 });
+  }
+  if (first) requestAnimationFrame(sparkFrame);
+}
+function sparkFrame(now) {
+  const cv = $('partyFx'), x = cv.getContext('2d');
+  if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
+  x.clearRect(0, 0, cv.width, cv.height);
+  for (let k = sparks.length - 1; k >= 0; k--) {
+    const p = sparks[k], age = (now - p.t0) / p.life;
+    if (age >= 1) { sparks.splice(k, 1); continue; }
+    p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    x.save(); x.globalAlpha = Math.min(1, (1 - age) * 1.6); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.c;
+    if (p.star) { x.beginPath(); for (let j = 0; j < 10; j++) { const rr = j % 2 ? p.s * .45 : p.s * 1.1, aa = j * Math.PI / 5; x.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } x.fill(); }
+    else x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
+    x.restore();
+  }
+  if (sparks.length) requestAnimationFrame(sparkFrame); else x.clearRect(0, 0, cv.width, cv.height);
 }
 const tipQueue = [];
 function nextTip() {
@@ -1557,7 +1647,7 @@ $('boostBtn').addEventListener('click', async () => {
   if (!ok) return;
   const now = Date.now();
   S.boostUntil = Math.min(Math.max(S.boostUntil, now) + BOOST_STEP_MS, now + BOOST_MAX_MS);
-  toast(t('toastBoost'), null, 2600, ['i-play', '#1FB868']);
+  party(t('toastBoost'), ['i-play', '#1FB868']);
   save(); render();
 });
 
@@ -1975,7 +2065,7 @@ function collectOffline(mult) {
   const po = S.pendingOffline;
   if (po.amt > 0) {
     earn(po.amt * mult);
-    toast(t('toastCollected', { v: money(po.amt * mult) }), null, 2600, ['i-coin']);
+    party(t('toastCollected', { v: money(po.amt * mult) }), ['i-coin']);
     track('offline_collected', { mult });
   }
   S.pendingOffline = { amt: 0, sec: 0 };
@@ -2033,8 +2123,7 @@ function claimDaily(mult) {
   if (d.idx === 6) { const now = Date.now(); S.boostUntil = Math.min(Math.max(S.boostUntil, now) + BOOST_STEP_MS, now + BOOST_MAX_MS); }
   S.daily = { last: todayKey(), streak: d.streak };
   $('dailyModal').classList.remove('show');
-  toast(t('toastDaily', { v: money(d.amount * mult) }), null, 2600, ['i-gift']);
-  FX.play('milestone'); FX.buzz('medium');
+  party(t('toastDaily', { v: money(d.amount * mult) }), ['i-gift']);
   track('daily_claimed', { streak: d.streak, mult });
   save(); render();
   askNotifications();
@@ -2085,8 +2174,7 @@ function collectPiggy(mult) {
   const v = S.piggy.amt * mult;
   if (v > 0) {
     earn(v);
-    toast(t('toastPiggy', { v: money(v) }), null, 2600, ['i-piggy']);
-    FX.play('milestone'); FX.buzz('medium');
+    party(t('toastPiggy', { v: money(v) }), ['i-piggy']);
   }
   track('piggy_collected', { mult, full: piggyFull(), sec: Math.round(S.piggy.sec) });
   resetPiggy();
@@ -2592,6 +2680,7 @@ const Scene = (() => {
     const o = SUR[kind], [u, v] = surSpot();
     sur = { kind, u, v, t0: now, ttl: ttl || o.ttl || 10, taps: o.taps || 1, hit: 0, shake: -9 };
     surN++; track('surprise_shown', { kind });
+    FX.play(kind === 'bug' ? 'bugAlert' : 'ding'); FX.buzz('light');      // heard even when the player looks elsewhere
     if (S.tips && !S.tips.surprise) tip('surprise', 'tipSurprise');
   }
   function surTick() {
@@ -2606,12 +2695,12 @@ const Scene = (() => {
     track('surprise_collected', { kind: sur.kind });
     if (sur.kind === 'pizza') {
       const n = Date.now(); S.rushUntil = Math.min(Math.max(S.rushUntil, n) + RUSH_MS, n + RUSH_MAX_MS);
-      toast(t('surPizza'));
+      party(t('surPizza'), '🍕');
     } else {
       const amt = Math.max(income() * o.sec, 25 * tapValue());
       earn(amt);
       floats.push({ x, y: y - 10, t0: now, txt: '+' + plain(money(amt)) });
-      toast(t({ investor: 'surInvestor', bug: 'surBug', client: 'surClient' }[sur.kind], { m: plain(money(amt)) }));
+      party(t({ investor: 'surInvestor', bug: 'surBug', client: 'surClient' }[sur.kind], { m: plain(money(amt)) }), o.icon, sur.kind === 'client');
     }
     burst(x, y, sur.kind === 'client' ? 40 : 22, true);
     sur = null; surNext = now + surGap(); save(); render(true);
@@ -2620,14 +2709,29 @@ const Scene = (() => {
     if (!sur) return false;
     const b = surBox();
     if (!(x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3])) return false;
+    surPoke(); return true;
+  }
+  function surPoke() {
+    if (!sur) return;
     sur.hit++; sur.shake = now;
     if (sur.hit >= sur.taps) surCollect();
-    else { const [bx, by] = P(sur.u, sur.v); burst(bx, by - 6, 6); }
-    return true;
+    else { const [bx, by] = P(sur.u, sur.v); burst(bx, by - 6, 6); FX.play('tap'); }
   }
+  // The banner on top of the office: what came in, what to do, and how long is left.
+  function surBanner() {
+    const b = $('surBar');
+    if (!sur) { if (!b.hidden) { b.hidden = true; b.dataset.k = ''; } return; }
+    const n = sur.taps - sur.hit, key = sur.kind + n + S.lang, left = Math.max(0, 1 - (now - sur.t0) / sur.ttl);
+    if (b.dataset.k !== key) {
+      b.dataset.k = key; b.hidden = false;
+      $('surBarT').textContent = sur.kind === 'bug' ? t(n === 1 ? 'surComebug1' : 'surComebug', { n }) : t('surCome' + sur.kind);
+    }
+    b.style.setProperty('--l', (left * 100).toFixed(1) + '%'); b.classList.toggle('late', left < .3);
+  }
+  $('surBar').addEventListener('click', e => { e.stopPropagation(); surPoke(); surBanner(); });
   function surBox() {                                                     // generous tap area: the bubble and the body under it
-    const z = UZ(), [x, y] = P(sur.u, sur.v), top = y - (sur.kind === 'bug' ? 34 : 52) * TH / 18 - 22 * z;
-    return [x - 26 * z, top - 4, x + 26 * z, y + 10];
+    const z = UZ(), [x, y] = P(sur.u, sur.v), top = y - (sur.kind === 'bug' ? 34 : 52) * TH / 18 - 30 * z;
+    return [x - 30 * z, top - 4, x + 30 * z, y + 10];
   }
   function drawSurprise() {
     if (!sur) return;
@@ -2649,11 +2753,12 @@ const Scene = (() => {
       g.restore();
     }
     // the bubble with the icon and a ring that runs out
-    const r = 16 * z, bx = fx + sx, by = top - r - 3 + (reduce ? 0 : Math.sin(now * 5) * 1.5);
+    const r = 20 * z, bx = fx + sx, by = top - r - 3 + (reduce ? 0 : Math.sin(now * 5) * 1.5);
+    if (!reduce) { const w = (now * 1.2) % 1; g.strokeStyle = `rgba(255,184,0,${1 - w})`; g.lineWidth = 3 * z; g.beginPath(); g.arc(bx, by, r + 3 * z + w * 16 * z, 0, 7); g.stroke(); }
     circ(bx, by, r + 2.5 * z, '#FFFFFF', INK, 1.4);
     g.strokeStyle = left > .3 ? '#1FB868' : '#FF4D4D'; g.lineWidth = 3 * z; g.lineCap = 'round';
     g.beginPath(); g.arc(bx, by, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); g.stroke(); g.lineCap = 'butt';
-    g.font = `${18 * z}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${23 * z}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(o.icon, bx, by + 1);
     if (sur.taps > 1) {                                                   // taps left for the bug
       const n = sur.taps - sur.hit; circ(bx + r, by - r, 7 * z, '#FF4D4D', INK, 1);
@@ -2749,9 +2854,11 @@ const Scene = (() => {
     });
     const [cu, cv2] = [CEO[0] + 1.4, CEO[1] + .75], cp = P(cu, cv2);
     boxes.push({ i: FOUNDER, x0: cp[0] - TW * .9, y0: ceoTop - 4, x1: cp[0] + TW * .9, y1: cp[1] + TH * .8, top: ceoTop });
+    // ×2 / pizza pills: at the start of the line; in the full-screen office the money panel sits there, so they move to the other side
+    const pillLeft = () => document.body.classList.contains('fullmode') ? !he() : he();
     if (boostActive()) {
       g.fillStyle = 'rgba(255,190,80,.08)'; g.fillRect(0, 0, W, H);
-      const z = UZ(), pw = 38 * z, px = he() ? 10 : W - pw - 10, pulse = 1 + Math.sin(tm * 4) * .04;
+      const z = UZ(), pw = 38 * z, px = pillLeft() ? 10 : W - pw - 10, pulse = 1 + Math.sin(tm * 4) * .04;
       g.save(); g.translate(px + pw / 2, 20 * z); g.scale(pulse, pulse); g.translate(-px - pw / 2, -20 * z);
       rr(px, 10 * z, pw, 20 * z, 10 * z, lin(g, 0, 10 * z, 0, 30 * z, [[0, '#4BE38E'], [1, '#14A35A']]), INK, 1.5);
       g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.roundRect(px + 4 * z, 12 * z, pw - 8 * z, 6 * z, 3 * z); g.fill();
@@ -2760,8 +2867,9 @@ const Scene = (() => {
       g.restore();
     }
     drawSurprise();                                                      // on top of the team badges, so it is always seen
+    surBanner();
     if (rushActive()) {                                                  // pizza: x3 pill with the seconds left
-      const z = UZ(), pw = 64 * z, px = he() ? (boostActive() ? 54 * z : 10) : W - pw - (boostActive() ? 54 * z : 10);
+      const z = UZ(), pw = 64 * z, px = pillLeft() ? (boostActive() ? 54 * z : 10) : W - pw - (boostActive() ? 54 * z : 10);
       rr(px, 10 * z, pw, 20 * z, 10 * z, lin(g, 0, 10 * z, 0, 30 * z, [[0, '#FF8A3D'], [1, '#E8402A']]), INK, 1.5);
       g.font = `900 ${11 * z}px Rubik,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = INK;
       const txt = '🍕 ×3 ' + Math.ceil((S.rushUntil - Date.now()) / 1000); g.strokeText(txt, px + pw / 2, 20.5 * z); g.fillStyle = '#fff'; g.fillText(txt, px + pw / 2, 20.5 * z);
@@ -2886,7 +2994,7 @@ const isWeb = /^https?:$/.test(location.protocol) && !NATIVE;   // the app is se
 let installPrompt = null;
 $('installBtn').hidden = !isWeb || isStandalone();
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('installBtn').hidden = isStandalone(); });
-window.addEventListener('appinstalled', () => { installPrompt = null; $('installBtn').hidden = true; toast(t('toastInstalled'), null, 2600, ['i-download', '#1FB868']); track('app_installed'); });
+window.addEventListener('appinstalled', () => { installPrompt = null; $('installBtn').hidden = true; party(t('toastInstalled'), ['i-download', '#1FB868']); track('app_installed'); });
 $('installBtn').addEventListener('click', async () => {
   track('install_clicked', { native: !!installPrompt });
   if (installPrompt) {
