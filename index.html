@@ -532,6 +532,14 @@
   .sect svg.ic{filter:drop-shadow(0 2px 0 rgba(76,52,214,.2))}
   .hub .hi,.mis .mi,.mgr .mi,.stk .se,.toast .emo,#cele .badge,.warp .wi,.evbar .ei,#coachE{font-family:"Noto Color Emoji","Rubik",sans-serif}
   body.celeOn #toasts{z-index:57}
+  .worldbar{background:linear-gradient(135deg,#0E8F8A,#2A3BB8);box-shadow:0 4px 0 #1B2680}
+  .worldbar .ei,.wcard .mi{font-family:"Noto Color Emoji","Rubik",sans-serif}
+  .wcard.here{box-shadow:0 0 0 2.5px var(--accent) inset}
+  .wcard .wlock{font-size:12px;color:var(--muted);font-weight:700;max-width:120px;text-align:center}
+  /* the Cyber world: a dark teal header, team icons in other colors */
+  body.w-cyber .top{background:linear-gradient(150deg,#1C2A66 0%,#18245A 45%,#0B7A78 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #0F1A4A,0 14px 30px rgba(10,60,90,.35)}
+  body.w-cyber .gen .ico svg,body.w-cyber #tbIco svg{filter:hue-rotate(150deg) saturate(1.15) drop-shadow(0 3px 0 rgba(30,20,110,.16))}
+  body.w-cyber{background:radial-gradient(900px 460px at 50% -150px,#A9E8E2 0%,rgba(169,232,226,0) 62%),radial-gradient(700px 420px at 100% 105%,#CADDFF 0%,rgba(202,221,255,0) 60%),linear-gradient(180deg,#E3F3F2 0%,#E1EBFF 100%) fixed}
   .hub .nahub{background:linear-gradient(180deg,#FFE27A,#FFB22E);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #C96A00,0 8px 18px rgba(200,110,0,.2)}
   .hub .nahub b{color:#4A2600;font-size:12px;line-height:1.15}
   .hub .nahub small{color:#7A4A00}
@@ -652,6 +660,7 @@
   <button id="piggyBtn" class="piggy" hidden><span class="pi"><svg class="ic"><use href="#i-piggy"/></svg></span><span class="pm"><span class="pt"><span data-i18n="piggyTitle"></span><b id="piggyAmt"></b></span><span class="pbar"><i id="piggyFill"></i></span><small id="piggyStatus"></small></span></button>
   <button id="warpBtn" class="warp" hidden><span class="wi">⏩</span><span><b data-i18n="warpTitle"></b><small id="warpText"></small></span></button>
   <div id="hint" class="hint"></div>
+  <button class="evbar worldbar" id="worldBar" hidden><span class="ei" id="worldBarI"></span><span><b id="worldBarT"></b><small id="worldBarS"></small></span><i class="dot"></i></button>
   <button class="evbar" id="evBar" hidden><span class="ei" id="evBarI"></span><span><b id="evBarT"></b><small id="evBarS"></small></span><i class="dot"></i></button>
   <div class="hub" id="hub" hidden>
     <button id="gearBtn"><span class="hi">🛋️</span><b data-i18n="hubGear"></b><small id="gearSub"></small><i class="dot"></i></button>
@@ -718,6 +727,14 @@
 </div></div>
 
 <!-- Piggy bank -->
+<div class="modal" id="worldModal"><div class="sheet">
+  <h2><span class="seti">🌍</span><span data-i18n="worldTitle"></span></h2>
+  <p data-i18n="worldText"></p>
+  <div id="worldList"></div>
+  <div class="dailynote" id="worldBonus"></div>
+  <button class="b-pri setclose" id="worldClose" data-i18n="setClose"></button>
+</div></div>
+
 <div class="modal" id="setModal"><div class="sheet setsheet">
   <h2><span class="seti">⚙️</span><span data-i18n="setTitle"></span></h2>
   <div class="setrow"><span data-i18n="setLang"></span><button class="small" id="langBtn"></button></div>
@@ -1016,6 +1033,33 @@ const GEN_TXT = {
   },
 };
 
+// Worlds: the same company stages and numbers, a new business with its own team, look and experience points.
+const WORLDS = [{ id: 'soft', icon: '💻' }, { id: 'cyber', icon: '🛡️' }];
+const WORLD_UNLOCK = 20;          // sales in the first world that open the second
+const WORLD_BONUS = 0.02;         // every sale in the cyber world: +2% income in every world
+const GEN_TXT_CY = {
+  en: {
+    intern:['Security Intern','Checks passwords all day.'],
+    junior:['White-Hat Hacker','Breaks into your system, for you.'],
+    senior:['Vulnerability Researcher','Finds the bug before the bad guys.'],
+    cloud:['Cloud Firewall','Stops attacks around the clock.'],
+    sales:['Cyber Sales Team','Sells peace of mind to banks.'],
+    mkt:['Cyber Conference','Everyone comes to hear about the latest attack.'],
+    ai:['Threat-Detection AI','Spots hackers before they start.'],
+    global:['Global SOC Centers','Protecting customers in every time zone.'],
+  },
+  he: {
+    intern:['מתמחה אבטחה','בודק סיסמאות כל היום.'],
+    junior:['האקר כובע לבן','פורץ לך למערכת, בשבילך.'],
+    senior:['חוקרת חולשות','מוצאת את הבאג לפני הרעים.'],
+    cloud:['חומת אש בענן','עוצרת מתקפות מסביב לשעון.'],
+    sales:['צוות מכירות סייבר','מוכרים שקט נפשי לבנקים.'],
+    mkt:['כנס סייבר','כולם באים לשמוע על המתקפה האחרונה.'],
+    ai:['AI לזיהוי איומים','מזהה האקרים לפני שהם מתחילים.'],
+    global:['מרכזי SOC בעולם','מגינים על לקוחות בכל אזורי הזמן.'],
+  },
+};
+
 const STAGE_TXT = {
   en: { garage:'Garage', preseed:'First Investor', seed:'First Funding Round', a:'Growing Company', b:'Expanding Company',
         unicorn:'Billion-Dollar Company', d:'Tech Giant', ipo:'Stock Market (IPO)',
@@ -1072,7 +1116,8 @@ const TERMS = {
     double:['📺','Double income','Watch a short ad (up to 30 seconds) and all your income is doubled for 30 minutes. Each extra ad adds another 30 minutes, up to 4 hours. It is optional: the game works without ads.'],
     offline:['🌙','Earnings while away','When you are not playing, your team keeps earning for up to 8 hours. When you come back you can collect, or watch an ad to get 2 times more.'],
     sell:['🏁','Selling the company','You can sell the company as soon as you have a new experience point to collect, usually already at the "First Funding Round" stage. You start a new company from zero and get experience points, competition points and a manager card. The office equipment stays with the sold company. Best time: when the button pulses. After the sale you can watch a short ad for up to 10 more upgrade points.'],
-    xp:['🎓','Experience points','Points that are never lost. Up to 100 points, each one adds 10% to all your income, forever (10 points = double income); after 100, each point adds 2%. You collect them when you sell a company, based on all the money you have ever earned; each new point needs more money than the one before.'],
+    xp:['🎓','Experience points','Points that are never lost. Up to 100 points, each one adds 10% to all your income, forever (10 points = double income); after 100, each point adds a little less than the one before. You collect them when you sell a company, based on all the money you have ever earned; each new point needs more money than the one before.'],
+    worlds:['🌍','Worlds','After 20 sales a second world opens: a Cyber Company that starts from the garage with its own team and experience points. Switch between worlds whenever you like. Every sale in the Cyber world adds 2% income in every world.'],
     compete:['🏆','Weekly competition','Everyone competes on one global leaderboard. A week runs from Sunday 00:00 to Saturday night, Israel time. Then the winner is announced and a new week starts.'],
     points:['🎯','Points per sale','Every company you sell earns points by its sale value: $1M = 10, $10M = 20, $1B = 40. Every 10 times more value adds 10 points.'],
     speed:['⚡','Speed bonus','A company built in under an hour earns up to 50% more points. The faster you built it, the bigger the bonus.'],
@@ -1099,7 +1144,8 @@ const TERMS = {
     double:['📺','הכנסה כפולה','צפה בפרסומת קצרה (עד 30 שניות) וכל ההכנסה שלך תוכפל ל-30 דקות. כל פרסומת נוספת מוסיפה עוד 30 דקות, עד 4 שעות. זה לא חובה: המשחק עובד גם בלי פרסומות.'],
     offline:['🌙','רווח בזמן שלא היית','כשאתה לא במשחק, הצוות ממשיך להרוויח עד 8 שעות. כשתחזור תוכל לאסוף, או לצפות בפרסומת ולקבל פי 2.'],
     sell:['🏁','מכירת החברה','אפשר למכור את החברה ברגע שיש לך נקודת ניסיון חדשה לאסוף, בדרך כלל כבר בשלב "גיוס ראשון". מתחילים חברה חדשה מאפס, ומקבלים נקודות ניסיון, נקודות לתחרות וקלף מנהל. הציוד למשרד נשאר עם החברה שנמכרה. הזמן הכי טוב: כשהכפתור מהבהב. אחרי המכירה אפשר לצפות בפרסומת קצרה ולקבל עד 10 נקודות שדרוג נוספות.'],
-    xp:['🎓','נקודות ניסיון','נקודות שלא נמחקות לעולם. עד 100 נקודות, כל נקודה מוסיפה 10% לכל ההכנסה, לתמיד (10 נקודות = הכנסה כפולה). אחרי 100, כל נקודה מוסיפה 2%. מקבלים אותן כשמוכרים חברה, לפי כל הכסף שהרווחת אי פעם. כל נקודה חדשה דורשת יותר כסף מהקודמת.'],
+    xp:['🎓','נקודות ניסיון','נקודות שלא נמחקות לעולם. עד 100 נקודות, כל נקודה מוסיפה 10% לכל ההכנסה, לתמיד (10 נקודות = הכנסה כפולה). אחרי 100, כל נקודה מוסיפה קצת פחות מהקודמת. מקבלים אותן כשמוכרים חברה, לפי כל הכסף שהרווחת אי פעם. כל נקודה חדשה דורשת יותר כסף מהקודמת.'],
+    worlds:['🌍','עולמות','אחרי 20 מכירות נפתח עולם שני: חברת סייבר שמתחילה מהמוסך, עם צוות ונקודות ניסיון משלה. אפשר לעבור בין העולמות מתי שרוצים. כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל העולמות.'],
     compete:['🏆','תחרות שבועית','כל השחקנים מתחרים בלוח תוצאות עולמי אחד. שבוע מתחיל ביום ראשון בחצות ונגמר במוצאי שבת, לפי שעון ישראל. אז מוכרז המנצח ומתחיל שבוע חדש.'],
     points:['🎯','נקודות על מכירה','כל חברה שמכרת מזכה בנקודות לפי סכום המכירה: מכירה ב-$1M שווה 10 נקודות, ב-$10M שווה 20, וב-$1B שווה 40. כל הכפלה פי 10 בשווי מוסיפה 10 נקודות.'],
     speed:['⚡','בונוס מהירות','חברה שנבנתה בפחות משעה מקבלת עד 50% נקודות נוספות. ככל שבנית אותה מהר יותר, הבונוס גדול יותר.'],
@@ -1123,7 +1169,7 @@ TERMS.he.iphone = ['🍎','אייפון','ב-Safari לחץ על "שתף" ובח�
 TERMS.he.offlinePlay = ['✈️','עובד בלי אינטרנט','אחרי ההתקנה המשחק נפתח ממסך הבית ועובד גם בלי אינטרנט. ההתקדמות נשמרת בטלפון.'];
 const TERM_GROUPS = {
   install: ['android','iphone','offlinePlay'],
-  all: ['tap','hire','cash','income','cost','bonus','gear','mgr','mgrCards','value','stage','double','warp','surprise','offline','missions','album','upgrades','event','sell','xp','compete'],
+  all: ['tap','hire','cash','income','cost','bonus','gear','mgr','mgrCards','value','stage','double','warp','surprise','offline','missions','album','upgrades','event','sell','xp','worlds','compete'],
   gear: ['gear','bonus','cost'],
   mgr: ['mgr','mgrCards'],
   event: ['event','mgrCards'],
@@ -1171,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.7.4', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.0', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1248,6 +1294,14 @@ const STR = {
     coach2:'Great! Now tap "Write code" 3 times to earn more money.',
     coach3:'Your team earns money every second, even when you are not playing. The goal: grow into a billion-dollar company and sell it!',
     coachSkip:'Skip',
+    world_soft:'Software Startup', world_cyber:'Cyber Company', worldTitle:'Worlds',
+    worldText:'Each world is a new business that starts from the garage, with its own team and its own experience points. Switch whenever you like: every world waits for you where you left it.',
+    worldHere:'You are here', worldGo:'Go here', worldLocked:'Opens after {n} sales in the first world ({h}/{n})',
+    worldStats:'Experience points: {x} · Sales: {n}', worldBonusLine:'Bonus for all worlds: every sale in the Cyber world adds 2% income everywhere. Now: {p}',
+    worldBarT:'World: {name}', worldBarS:'Tap to switch worlds', worldBarNew:'New world open: {name}!',
+    worldNew:'A new world!', worldNewText:'Cyber Company is open. A new team, a new look, and every sale there adds income to all worlds.',
+    worldMoved:'Welcome to {name}!',
+    bal2Gift:'Game balance update: the experience bonus now grows more gently at high levels. As a thank-you: a manager card of each kind!',
     noAdsBtn:'🚫 No ads', noAdsHub:'No ads', noAdsHubSub:'forever', naLink:'🚫 Or: no ads, forever',
     setAria:'Settings', setTitle:'Settings', setLang:'Language', setSound:'Sound and vibration', setShare:'Share the game', setRestore:'Restore purchase', setClose:'Close', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
     noAds1:'All the prizes stay: double income, time jump, double bonus and the rest', noAds2:'No videos at all, never', noAds3:'Stays with you on a new phone too (same Google account)',
@@ -1302,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.7.4', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.0', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1379,6 +1433,14 @@ const STR = {
     coach2:'מעולה! עכשיו לחץ 3 פעמים על "כתוב קוד" כדי להרוויח עוד כסף.',
     coach3:'הצוות מכניס לך כסף בכל שנייה, גם כשאתה לא משחק. המטרה: להפוך לחברת מיליארד ולמכור אותה!',
     coachSkip:'דלג',
+    world_soft:'סטארטאפ תוכנה', world_cyber:'חברת סייבר', worldTitle:'עולמות',
+    worldText:'כל עולם הוא עסק חדש שמתחיל מהמוסך, עם צוות משלו ונקודות ניסיון משלו. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
+    worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
+    worldStats:'נקודות ניסיון: {x} · מכירות: {n}', worldBonusLine:'בונוס לכל העולמות: כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל מקום. עכשיו: {p}',
+    worldBarT:'עולם: {name}', worldBarS:'לחץ כדי לעבור בין עולמות', worldBarNew:'נפתח עולם חדש: {name}!',
+    worldNew:'עולם חדש!', worldNewText:'חברת הסייבר נפתחה. צוות חדש, מראה חדש, וכל מכירה שם מוסיפה הכנסה לכל העולמות.',
+    worldMoved:'ברוך הבא ל{name}!',
+    bal2Gift:'עדכון איזון: בונוס הניסיון גדל עכשיו בעדינות ברמות גבוהות. כתודה: קלף מנהל מכל סוג!',
     noAdsBtn:'🚫 בלי פרסומות', noAdsHub:'בלי פרסומות', noAdsHubSub:'לתמיד', naLink:'🚫 או: בלי פרסומות לתמיד',
     setAria:'הגדרות', setTitle:'הגדרות', setLang:'שפה', setSound:'צליל ורטט', setShare:'שתף את המשחק', setRestore:'שחזור רכישה', setClose:'סגור', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
     noAds1:'כל הפרסים נשארים: הכנסה כפולה, קפיצה בזמן, בונוס כפול ועוד', noAds2:'אף סרטון, אף פעם', noAds3:'נשאר איתך גם בטלפון חדש (אותו חשבון Google)',
@@ -1435,7 +1497,7 @@ function fresh() {
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
     piggy:{ amt:0, sec:0, t:now }, stats:{}, missions:null, ach:{}, achNew:0, up:{}, xpSpent:0, xpGift:0,
-    gear:{}, mgr:{}, event:null, warp:null, adDay:null, noAds:false };
+    gear:{}, mgr:{}, event:null, warp:null, adDay:null, noAds:false, world:'soft', worldSave:{}, worldOpen:false, bal2:true };
 }
 function load() {
   try {
@@ -1464,6 +1526,11 @@ function load() {
     { const w = merged.warp; if (w && (typeof w !== 'object' || typeof w.day !== 'string' || !isFinite(w.n))) merged.warp = null; }
     { const a = merged.adDay; if (a && (typeof a !== 'object' || typeof a.day !== 'string')) merged.adDay = null; }
     merged.noAds = merged.noAds === true;
+    if (!WORLDS.some(w => w.id === merged.world)) merged.world = 'soft';
+    if (!merged.worldSave || typeof merged.worldSave !== 'object') merged.worldSave = {};
+    Object.keys(merged.worldSave).forEach(k => { const w = merged.worldSave[k]; if (!w || typeof w !== 'object' || !Array.isArray(w.owned) || !isFinite(w.cash)) delete merged.worldSave[k]; });
+    merged.worldOpen = merged.worldOpen === true;
+    if (s.bal2 === undefined) merged.bal2 = false;   // a save from before 1.8.0: gets the one-time gift (see balanceGift)
     if (s.ach === undefined) merged.ach = null; else if (!merged.ach || typeof merged.ach !== 'object') merged.ach = {};
     if (merged.missions && (typeof merged.missions !== 'object' || !Array.isArray(merged.missions.list))) merged.missions = null;
     ['xpSpent', 'xpGift', 'achNew'].forEach(k => { if (!isFinite(merged[k]) || merged[k] < 0) merged[k] = 0; });
@@ -1494,8 +1561,9 @@ function t(key, p) {
   return p ? s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m)) : s;
 }
 const pick = obj => obj[S.lang] || obj.en;
-const genName = i => pick(GEN_TXT)[GENS[i].id][0];
-const genDesc = i => pick(GEN_TXT)[GENS[i].id][1];
+const genTxt = () => pick(S.world === 'cyber' ? GEN_TXT_CY : GEN_TXT);
+const genName = i => genTxt()[GENS[i].id][0];
+const genDesc = i => genTxt()[GENS[i].id][1];
 const stageName = k => pick(STAGE_TXT)[STAGES[k].id];
 const stageDesc = k => pick(STAGE_DESC)[STAGES[k].id];
 
@@ -1642,8 +1710,11 @@ const FX = {
 const milestoneCount = n => MILESTONES.reduce((c, m) => c + (n >= m ? 1 : 0), 0);
 const nextMilestone = n => MILESTONES.find(m => m > n);
 const prevMilestone = n => { let p = 0; for (const m of MILESTONES) if (m <= n) p = m; return p; };
-const repMultFor = r => 1 + REP_BONUS * Math.min(r, REP_BONUS_CAP) + REP_BONUS_HI * Math.max(0, r - REP_BONUS_CAP);
-const repMult = () => repMultFor(S.rep);
+// Up to 100 points: 10% each. Above: 2% each until it would pass a square-root curve, then the curve (each point adds a bit
+// less than the one before). Same as before up to 259 points; 3,180 points = income ×25 instead of ×72 (1.8.0).
+const REP_SOFT = 0.252;
+const repMultFor = r => { const x = Math.max(0, r - REP_BONUS_CAP); return 1 + REP_BONUS * Math.min(r, REP_BONUS_CAP) + Math.min(REP_BONUS_HI * x, REP_SOFT * Math.sqrt(x)); };
+const repMult = () => repMultFor(S.rep) * worldMult();
 const boostActive = () => Date.now() < S.boostUntil;
 const rushActive = () => Date.now() < S.rushUntil;             // pizza surprise: income 3 times higher for a few seconds
 const gearMult = i => GEAR.reduce((m, x) => m * (S.gear[x.id] && (x.g === i || x.g === -1) ? x.m : 1), 1);
@@ -1846,6 +1917,7 @@ function buildCards() {
 
 function render(force) {
   if (force || visibleGens() !== shownCount) buildCards();
+  if (typeof renderWorld === 'function' && (force || !$('worldBar').hidden !== !!S.worldOpen)) renderWorld();
   renderHold();
   const inc = income(), val = valuation(), b2 = boostActive() ? 2 : 1;
   $('cash').textContent = money(shownCash());
@@ -2591,6 +2663,73 @@ function coachEnd() {
   finishIntro(); nextTip(); render(true);
 }
 
+// Worlds. The run and its experience belong to a world; managers, stickers, missions, events and the competition are shared.
+const WORLD_KEYS = ['cash', 'runEarned', 'totalEarned', 'owned', 'stageIdx', 'rep', 'exits', 'runStartedAt', 'bestSale', 'gear', 'piggy', 'up', 'xpSpent', 'xpGift', 'runTainted', 'hold', 'holdAt', 'holdNew'];
+const worldName = id => t('world_' + id);
+const worldIcon = id => WORLDS.find(w => w.id === id).icon;
+function worldOf(id) { return id === S.world ? S : (S.worldSave && S.worldSave[id]) || null; }
+const worldExits = id => { const w = worldOf(id); return w ? (w.exits || 0) : 0; };
+function worldMult() { return 1 + WORLD_BONUS * worldExits('cyber'); }
+function freshWorld() {
+  const now = Date.now();
+  return { cash: START_CASH + START_BONUS[0], runEarned: 0, totalEarned: 0, owned: GENS.map(() => 0), stageIdx: 0, rep: 0, exits: 0, runStartedAt: now, bestSale: 0,
+    gear: {}, piggy: { amt: 0, sec: 0, t: now }, up: {}, xpSpent: 0, xpGift: 0, runTainted: false, hold: false, holdAt: 0, holdNew: false };
+}
+function applyWorld() { document.body.classList.toggle('w-cyber', S.world === 'cyber'); }
+function switchWorld(id) {
+  if (id === S.world || !WORLDS.some(w => w.id === id) || (id === 'cyber' && !S.worldOpen)) return false;
+  updatePiggy();
+  const mine = {}; WORLD_KEYS.forEach(k => { mine[k] = JSON.parse(JSON.stringify(S[k])); });
+  S.worldSave[S.world] = mine;
+  const next = S.worldSave[id] || freshWorld();
+  WORLD_KEYS.forEach(k => { S[k] = next[k]; });
+  delete S.worldSave[id];
+  const from = S.world; S.world = id;
+  S.piggy.t = Date.now(); S.rushUntil = 0;
+  MGRS.forEach(m => { if (S.mgr[m.id]) S.mgr[m.id].until = 0; });   // running abilities stay in the world they were used in
+  track('world_switch', { from, to: id });
+  applyWorld(); save(); render(true); renderWorld();
+  party(t('worldMoved', { name: worldName(id) }), worldIcon(id), true);
+  return true;
+}
+function worldCheck() {   // the second world opens after enough sales in the first one
+  if (S.worldOpen || worldExits('soft') < WORLD_UNLOCK) return false;
+  S.worldOpen = true; save(); renderWorld();
+  track('world_unlocked', { id: 'cyber' });
+  if (!celebrate({ icon: '🛡️', title: t('worldNew'), name: worldName('cyber'), text: t('worldNewText'), kind: 'world' })) party(t('worldBarNew', { name: worldName('cyber') }), '🛡️', true);
+  return true;
+}
+function renderWorld() {
+  const b = $('worldBar');
+  b.hidden = !S.worldOpen || !S.seenIntro; if (b.hidden) return;
+  setTxt($('worldBarI'), worldIcon(S.world));
+  setTxt($('worldBarT'), t('worldBarT', { name: worldName(S.world) }));
+  setTxt($('worldBarS'), t('worldBarS'));
+  b.classList.toggle('has', !worldOf('cyber'));                       // a dot until the player first visits the new world
+  if ($('worldModal').classList.contains('show')) renderWorlds();
+}
+function renderWorlds() {
+  $('worldList').innerHTML = WORLDS.map(w => {
+    const st = worldOf(w.id), here = w.id === S.world, open = w.id === 'soft' || S.worldOpen;
+    const stats = st ? t('worldStats', { x: iso(fmt(st.rep || 0)), n: iso(st.exits || 0) }) : '';
+    const right = here ? `<span class="ok">✓</span>` : open ? `<button class="b-gold claim" data-world="${w.id}">${esc(t('worldGo'))}</button>`
+      : `<span class="wlock">${esc(t('worldLocked', { n: WORLD_UNLOCK, h: Math.min(worldExits('soft'), WORLD_UNLOCK) }))}</span>`;
+    return `<div class="mis wcard${here ? ' here' : ''}"><div class="mi">${w.icon}</div><div><b>${esc(worldName(w.id))}</b><small>${esc(here ? t('worldHere') + (stats ? ' · ' + stats : '') : stats)}</small></div>${right}</div>`;
+  }).join('');
+  $('worldBonus').textContent = t('worldBonusLine', { p: iso('+' + Math.round((worldMult() - 1) * 100) + '%') });
+}
+$('worldBar').addEventListener('click', () => { renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened'); });
+$('worldClose').addEventListener('click', () => $('worldModal').classList.remove('show'));
+$('worldList').addEventListener('click', e => { const b = e.target.closest('button[data-world]'); if (!b) return; $('worldModal').classList.remove('show'); switchWorld(b.dataset.world); });
+// 1.8.0 balance: players who were already past the point where the bonus changes get a manager card of each kind, once.
+function balanceGift() {
+  if (S.bal2) return false;
+  S.bal2 = true;
+  const had = Math.max(S.rep, ...Object.values(S.worldSave || {}).map(w => w.rep || 0)) > 259;
+  if (had) { MGRS.forEach(m => giveCard(m.id, 'balance', true)); party(t('bal2Gift'), '🎁', true); track('balance_gift'); }
+  save(); return had;
+}
+
 // Time jump
 function warpLeft() { return !S.warp || S.warp.day !== todayKey() ? WARP_PER_DAY : Math.max(0, WARP_PER_DAY - S.warp.n); }
 function renderWarp() {
@@ -2696,7 +2835,7 @@ $('exitBtn').addEventListener('click', () => {
   const kv = $('exitKv');
   kv.innerHTML = '';
   const rows = [[t('kvValuation'), money(val)], [t('kvRepGain'), iso('+' + fmt(g))],
-   [t('kvBonusNow'), iso('×' + fmt(repMult(), true))], [t('kvBonusAfter'), iso('×' + fmt(repMultFor(S.rep + g), true))]];
+   [t('kvBonusNow'), iso('×' + fmt(repMult(), true))], [t('kvBonusAfter'), iso('×' + fmt(repMultFor(S.rep + g) * worldMult(), true))]];
   if (g >= 1) rows.push([t('kvCompete'), S.runTainted ? t('kvPractice') : iso('+' + salePoints(val, mins))]);
   if (g >= 1 && pAmt > 0) rows.push([t('kvPiggy'), iso('+' + money(pAmt))]);
   rows
@@ -2766,6 +2905,7 @@ function showSold(d) {
 }
 function closeSold() {
   $('soldModal').classList.remove('show');
+  setTimeout(worldCheck, 400);
   const d = lastSold;
   if (d && d.counted && !S.nick) { reviewPending = true; setTimeout(() => openNick('first_sale'), 250); return; }
   maybeAskReview();
@@ -3337,6 +3477,9 @@ const Scene = (() => {
   const SHORT = {
     he: { intern: 'מתמחים', junior: 'מפתחים מתחילים', senior: 'מפתחים בכירים', cloud: 'חדר שרתים', sales: 'מכירות', mkt: 'שיווק', ai: 'מעבדת AI', global: 'סניפים בעולם' },
     en: { intern: 'Interns', junior: 'Junior Devs', senior: 'Senior Devs', cloud: 'Server Room', sales: 'Sales', mkt: 'Marketing', ai: 'AI Lab', global: 'Global' } };
+  const SHORT_CY = {
+    he: { intern: 'מתמחי אבטחה', junior: 'האקרים', senior: 'חוקרי חולשות', cloud: 'חומת אש', sales: 'מכירות', mkt: 'כנסים', ai: 'AI איומים', global: 'SOC בעולם' },
+    en: { intern: 'Sec Interns', junior: 'Hackers', senior: 'Researchers', cloud: 'Firewall', sales: 'Sales', mkt: 'Events', ai: 'Threat AI', global: 'Global SOC' } };
   const SKIN = ['#F2C6A0', '#D9A27A', '#A8714E', '#F6D3B5', '#C68B5E', '#EBC09A', '#8D5A3B', '#F0C8A8'];
   const HAIR = ['#3B2A20', '#1E1E28', '#7A4A22', '#C98A3A', '#2B2B3A', '#5A3A2A', '#151515', '#8B5A2B'];
   // Floor grid: u runs to the lower right, v to the lower left; walls stand on u=0 (left) and v=0 (right).
@@ -3418,9 +3561,16 @@ const Scene = (() => {
     { floor: '#D3D9E6', line: 'rgba(70,80,130,.16)', wall: '#EEF2FA', wallTop: '#FFFFFF', glass: ['#6FB6FF', '#CFE6FF'] }, // open space
     { floor: '#6B4632', line: 'rgba(30,10,0,.25)', wall: '#2A2F5E', wallTop: '#8B93C9', glass: ['#3B2A8C', '#FF9A6B'] },  // tower at dusk
   ];
+  const PLACE_CY = [
+    { floor: '#4A5070', line: 'rgba(80,255,200,.12)', wall: '#3A4064', wallTop: '#6A74A8', glass: null },
+    { floor: '#3A4366', line: 'rgba(80,255,200,.14)', wall: '#2E3558', wallTop: '#7C88C8', glass: ['#1B2A6B', '#38E1B0'] },
+    { floor: '#2F3758', line: 'rgba(80,255,200,.16)', wall: '#272E50', wallTop: '#6E7AC8', glass: ['#122063', '#3BF0C0'] },
+    { floor: '#232A48', line: 'rgba(255,80,220,.18)', wall: '#1B2140', wallTop: '#5E6AB8', glass: ['#0C1450', '#FF4FD8'] },
+  ];
+  const PL = () => S.world === 'cyber' ? PLACE_CY : PLACE;
   function windowOn(c, side, a, b2, z1, z2, e) {     // a window on the left (u=0) or right (v=0) wall between a and b2
     const q = side === 'L' ? (t, z) => P(0, t, z) : (t, z) => P(t, 0, z);
-    const pl = PLACE[e];
+    const pl = PL()[e];
     const pts = [q(a, z1), q(b2, z1), q(b2, z2), q(a, z2)];
     const [x1, y1] = q(a, z2), [x2, y2] = q(b2, z1);
     poly(c, pts, lin(c, 0, Math.min(y1, y2) - 4, 0, Math.max(y1, y2), [[0, pl.glass[0]], [1, pl.glass[1]]]), INK, 1.1);
@@ -3435,15 +3585,16 @@ const Scene = (() => {
     c.strokeStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.moveTo(...q(a + (b2 - a) * .15, z2 - 2)); c.lineTo(...q(a + (b2 - a) * .35, z1 + 2)); c.stroke();
   }
   function place(e) {
-    if (bg[e]) return bg[e];
+    const key = S.world + e;
+    if (bg[key]) return bg[key];
     const sw = W, sox = OX; W = BW; OX = OXW;                             // draw on the full-width world canvas
-    try { return (bg[e] = placeDraw(e)); } finally { W = sw; OX = sox; }
+    try { return (bg[key] = placeDraw(e)); } finally { W = sw; OX = sox; }
   }
   function placeDraw(e) {
     const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
     const b = c.getContext('2d'); b.scale(dpr, dpr); b.direction = 'ltr';
-    const pl = PLACE[e], R = rng(17 + e);
-    b.fillStyle = rad(b, W / 2, H * .45, 10, Math.max(W, H) * .8, [[0, '#4D8DFF'], [.55, '#1F4FC9'], [1, '#0B2160']]); b.fillRect(0, 0, W, H);
+    const pl = PL()[e], R = rng(17 + e);
+    b.fillStyle = rad(b, W / 2, H * .45, 10, Math.max(W, H) * .8, S.world === 'cyber' ? [[0, '#2FB8B0'], [.55, '#173A8C'], [1, '#08113A']] : [[0, '#4D8DFF'], [.55, '#1F4FC9'], [1, '#0B2160']]); b.fillRect(0, 0, W, H);
     for (let k = 0; k < 18; k++) { b.fillStyle = `rgba(255,255,255,${.04 + R() * .08})`; b.beginPath(); b.arc(R() * W, R() * H, 1 + R() * 2, 0, 7); b.fill(); }
     const [cx, cy] = P(GU / 2, GV / 2);                                   // soft shadow under the floating floor
     b.fillStyle = rad(b, cx, cy + TH * 2.5, 4, W * .5, [[0, 'rgba(5,10,50,.55)'], [1, 'rgba(5,10,50,0)']]);
@@ -3691,7 +3842,7 @@ const Scene = (() => {
 
   /* ---------- bubble: zone name + head count ---------- */
   function bubble(i, x, y, n, pop, ghost) {
-    const id = GENS[i].id, z = UZ() * (1 + .3 * pop), name = (SHORT[S.lang] || SHORT.en)[id];
+    const id = GENS[i].id, z = UZ() * (1 + .3 * pop), name = ((S.world === 'cyber' ? SHORT_CY : SHORT)[S.lang] || SHORT.en)[id];
     g.font = `800 ${8.2 * z}px Rubik,system-ui,sans-serif`; g.textBaseline = 'middle';
     const tw = g.measureText(name).width, num = ghost ? '?' : fmt(n);
     g.font = `900 ${9 * z}px Rubik,system-ui,sans-serif`;
@@ -4163,7 +4314,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['noAdsModal', 'setModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['noAdsModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -4201,6 +4352,9 @@ track('session_start', { returning: !!saved, exits: S.exits, lang: S.lang, stand
 applyLang();
 if (!S.seenIntro) coachStart();
 if (saved) processOffline();
+applyWorld();
+if (S.seenIntro) setTimeout(() => { balanceGift(); worldCheck(); renderWorld(); }, 3200);
+else S.bal2 = true;
 if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { party(t('mgrOld', { n }), '🧑‍💼', true); tip('mgr', 'tipMgr'); }, 2500); } }
 startLoop();
 currentSeason();
@@ -4220,7 +4374,7 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   party, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, tapValue, progress, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene };
 })();
 </script>
