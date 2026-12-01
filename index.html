@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6C4DFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,7 +41,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--bg)}
-  html,body{color:var(--text);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",Arial,sans-serif;
+  html,body{color:var(--text);font-family:"Rubik","Noto Color Emoji",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",Arial,sans-serif;
     -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   body{min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;
     background:radial-gradient(1200px 500px at 50% -120px,#FFE2C2 0%,rgba(255,226,194,0) 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed}
@@ -184,6 +184,37 @@
   .toast.out{animation:tout .45s ease-in forwards}
   @keyframes tout{to{opacity:0;transform:translateY(-14px) scale(.92)}}
   /* Good news: a celebration (gold card that pops in, a shine passes over it, the icon jumps, sparkles fly out) */
+  /* Coins that fly to the money counter, and the counter bumps when they land */
+  .coinfly{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;z-index:63;pointer-events:none;will-change:transform}
+  .coinfly svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1.5px rgba(120,70,0,.4))}
+  .cash.bump,#fhCash.bump{animation:cashBump .28s ease-out}
+  @keyframes cashBump{0%{transform:scale(1)}35%{transform:scale(1.13);color:#FFE36B}100%{transform:scale(1)}}
+  .cash{transform-origin:var(--o,right) center;display:inline-block}
+  [dir="ltr"] .cash{--o:left}
+  /* Big celebration (new stage, chest): light rays, a badge, a ribbon, tap to continue */
+  #cele{position:fixed;inset:0;z-index:58;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,rgba(124,92,255,.78),rgba(18,14,58,.92) 70%)}
+  #cele.show{display:flex;animation:celeIn .25s ease-out}
+  #cele .rays{position:absolute;left:50%;top:40%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;pointer-events:none;
+    background:repeating-conic-gradient(rgba(255,228,130,.30) 0 9deg,rgba(255,228,130,0) 9deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);animation:raySpin 16s linear infinite}
+  #cele .glow{position:absolute;left:50%;top:40%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.85),rgba(255,200,60,0) 70%);pointer-events:none}
+  #cele .badge{position:relative;width:150px;height:150px;display:grid;place-items:center;font-size:104px;line-height:1;animation:badgeIn .75s cubic-bezier(.2,1.6,.4,1) both}
+  #cele .badge svg.ic{width:150px;height:150px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.22)) drop-shadow(0 0 24px rgba(255,220,120,.6))}
+  #cele .ribbon{position:relative;margin-top:16px;padding:10px 34px;border-radius:14px;font-weight:900;font-size:27px;letter-spacing:.3px;color:#4A2600;
+    background:linear-gradient(180deg,#FFE27A,#FFB22E 55%,#FF9A1F);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #C96A00,0 16px 34px rgba(0,0,0,.4);animation:ribbonIn .55s .2s cubic-bezier(.2,1.6,.4,1) both}
+  #cele .name{position:relative;margin-top:14px;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:fadeUp .45s .45s both}
+  #cele .text{position:relative;margin-top:6px;font-size:15px;font-weight:600;opacity:.9;max-width:320px;line-height:1.45;animation:fadeUp .45s .55s both}
+  #cele .text:empty{display:none}
+  #cele .go{position:relative;margin-top:24px;min-width:190px;padding:13px 26px;border-radius:16px;font-weight:900;font-size:18px;animation:fadeUp .45s .8s both}
+  @keyframes celeIn{from{opacity:0}to{opacity:1}}
+  @keyframes raySpin{to{transform:rotate(360deg)}}
+  @keyframes badgeIn{0%{transform:scale(.15) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes ribbonIn{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes fadeUp{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+  #app.quake{animation:quake .38s}
+  @keyframes quake{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
+  @media (prefers-reduced-motion:reduce){#cele .rays{animation:none}#app.quake{animation:none}#cele .badge,#cele .ribbon{animation-duration:.01s}}
   #partyFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}
   .toast.party{position:relative;overflow:hidden;font-size:15px;font-weight:800;padding:12px 16px;background:linear-gradient(135deg,#FFFDF2,#FFEDB5);
     box-shadow:0 0 0 2.5px #FFC93C,0 5px 0 #E8A800,0 14px 32px rgba(255,170,0,.35);animation:partyIn .6s cubic-bezier(.2,1.6,.4,1) both}
@@ -474,6 +505,43 @@
   .b-wa svg.ic{font-size:20px}
   #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== 1.7 look: a deeper lilac page, cards with an edge and a lit top, gold money, quieter info buttons ===== */
+  :root{--bg:#ECE6FF;--bg2:#E1EBFF;--shadow:inset 0 2px 0 #fff,0 0 0 1.5px #E3DAFB,0 4px 0 #D2C6F3,0 10px 22px rgba(70,50,160,.12)}
+  body{background:radial-gradient(900px 460px at 50% -150px,#C7B8FF 0%,rgba(199,184,255,0) 62%),radial-gradient(700px 420px at 100% 105%,#CADDFF 0%,rgba(202,221,255,0) 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed}
+  .gen,.hub button,.mgrbox,.piggy,.warp{background:linear-gradient(180deg,#FFFFFF 0%,#FAF7FF 100%)}
+  .gen:not(.locked){box-shadow:var(--shadow)}
+  .boost{box-shadow:inset 0 2px 0 #fff,0 4px 0 #9DE6BF,0 10px 22px rgba(20,120,70,.12)}
+  .warp{border:0;box-shadow:inset 0 2px 0 #fff,0 0 0 2px #B9CCFF,0 4px 0 #9DB8FF,0 10px 22px rgba(40,80,200,.12)}
+  .gen .ico svg{filter:drop-shadow(0 3px 0 rgba(30,20,110,.16))}
+  .top{padding:9px 14px 11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 0 #3F26C2,0 14px 30px rgba(76,52,214,.32)}
+  .lbl{margin-top:4px}
+  .cashrow{display:flex;align-items:center;gap:8px;margin-top:1px}
+  .cashrow .coinic{font-size:30px;flex:none;filter:drop-shadow(0 2px 0 rgba(40,20,140,.4))}
+  .cash{font-size:36px;color:#FFD84A;background:linear-gradient(180deg,#FFF7C9 0%,#FFDB4D 52%,#FFB01A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:none;filter:drop-shadow(0 3px 0 rgba(40,20,140,.45))}
+  .income{margin-top:4px;border:0;font:inherit;font-weight:700;font-size:14px;color:#E6FFF4;cursor:pointer}
+  .income::after{content:'›';opacity:.6;font-weight:900;margin-inline-start:2px}
+  [dir="rtl"] .income::after{content:'‹'}
+  .vbtn{display:block;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#fff;text-align:start;cursor:pointer}
+  .vbtn::after{content:' ›';opacity:.6;font-weight:900}
+  [dir="rtl"] .vbtn::after{content:' ‹'}
+  .ib{width:20px;height:20px;line-height:20px;font-size:11px;background:#EFEAFF;color:#8C7BD9}
+  .top .ib{background:rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+  .sect{font-size:19px}
+  .sect svg.ic{filter:drop-shadow(0 2px 0 rgba(76,52,214,.2))}
+  .hub .hi,.mis .mi,.mgr .mi,.stk .se,.toast .emo,#cele .badge,.warp .wi,.evbar .ei,#coachE{font-family:"Noto Color Emoji","Rubik",sans-serif}
+  body.celeOn #toasts{z-index:57}
+  .small.noads{background:linear-gradient(180deg,#FFD452,#FF9A1F);color:#4A2600;font-weight:900;box-shadow:0 3px 0 #C96A00}
+  .small.noads[hidden]{display:none}
+  .noadsheet{text-align:center}
+  .noadsheet .naicon{font-size:52px;line-height:1.1;margin-bottom:4px;font-family:"Noto Color Emoji","Rubik",sans-serif}
+  .naList{list-style:none;margin:10px 0 4px;padding:0;text-align:start}
+  .naList li{position:relative;padding:7px 30px 7px 8px;font-weight:700;font-size:14px;border-radius:12px;background:var(--card2);margin-bottom:6px}
+  [dir="ltr"] .naList li{padding:7px 8px 7px 30px}
+  .naList li::before{content:'✓';position:absolute;inset-inline-start:10px;top:7px;color:var(--green);font-weight:900}
+  .naOwned{margin:8px 0;padding:10px;border-radius:14px;background:var(--green-l);color:var(--green-d);font-weight:900}
+  .naOwned[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -524,7 +592,7 @@
 <div id="app">
   <header class="top">
     <div class="row">
-      <button class="stage" id="stageBtn" data-i18n-aria="stagesAria"><span id="stageIcon"></span><span id="stageName"></span><span class="info">ⓘ</span></button>
+      <button class="stage" id="stageBtn" data-i18n-aria="stagesAria"><span id="stageIcon"></span><span id="stageName"></span></button>
       <div class="right">
         <button id="lbBtn" class="help" data-i18n-aria="lbAria"><svg class="ic"><use href="#i-trophy"/></svg></button>
         <button id="helpBtn" class="help" data-i18n-aria="helpAria"><svg class="ic"><use href="#i-help"/></svg></button>
@@ -532,10 +600,10 @@
     </div>
     <div class="lbl"><span data-i18n="cashLbl"></span><button class="ib" data-info="numbers" data-i18n-aria="infoAria">i</button>
       <div class="val runclock" id="runClock"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="runTime"></span><b id="runClockT"></b></div><button class="holdbtn" id="holdBtn" data-i18n-aria="holdAria"><i></i><i></i></button></div>
-    <div class="cash" id="cash">$0</div>
-    <div class="incrow"><div class="income" id="income"></div><button class="ib" data-info="income" data-i18n-aria="infoAria">i</button></div>
+    <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div></div>
+    <div class="incrow"><button class="income" id="income" data-info="income" data-i18n-aria="infoAria"></button></div>
     <div class="vrow">
-      <div class="vtxt"><div class="val"><span data-i18n="valueLbl"></span> <b id="valuation">$0</b> <button class="ib" data-info="value" data-i18n-aria="infoAria">i</button></div>
+      <div class="vtxt"><button class="val vbtn" data-info="value" data-i18n-aria="infoAria"><span data-i18n="valueLbl"></span> <b id="valuation">$0</b></button>
       <div class="val" id="nextStage"></div></div>
       <button id="exitBtn" class="exit" data-i18n-aria="exitAria"></button>
     </div>
@@ -551,7 +619,7 @@
     <div class="fullhint" id="fullHint"><svg viewBox="0 0 24 24" class="ic"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12a9 9 0 0 1 4-7.5M21 12a9 9 0 0 1-4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="fullHint"></span></div>
     <div class="teambar" id="teamBar">
       <div class="ico" id="tbIco"></div>
-      <div class="tbt"><div class="name"><span id="tbName"></span> <span class="own" id="tbOwn"></span> <button class="ib" data-info="team" data-i18n-aria="infoAria">i</button></div><div class="desc" id="tbDesc"></div><div class="stat" id="tbInfo"></div><div class="mbar"><div id="tbBar"></div></div><div class="bl" id="tbBl"></div></div>
+      <div class="tbt"><div class="name"><span id="tbName"></span> <span class="own" id="tbOwn"></span></div><div class="desc" id="tbDesc"></div><div class="stat" id="tbInfo"></div><div class="mbar"><div id="tbBar"></div></div><div class="bl" id="tbBl"></div></div>
       <button class="buy" id="tbBuy"><span class="bn"></span><span class="bc"></span></button>
     </div>
   </div>
@@ -585,6 +653,7 @@
     <div class="tools">
       <button class="small" id="installBtn" data-i18n="installBtn" hidden></button>
       <button class="small" id="shareBtn" data-i18n="shareBtn"></button>
+      <button class="small noads" id="noAdsBtn" hidden></button>
       <button class="small" id="soundBtn"></button>
       <button class="small" id="privacyBtn" data-i18n="privacyBtn" hidden></button>
       <button class="small" id="langBtn"></button>
@@ -595,6 +664,9 @@
   </footer>
 </div>
 
+<div id="cele" role="dialog" aria-live="assertive"><div class="rays"></div><div class="glow"></div><div class="badge" id="celeBadge"></div>
+  <div class="ribbon" id="celeTitle"></div><div class="name" id="celeName"></div><div class="text" id="celeText"></div>
+  <button class="b-gold go" id="celeGo"></button></div>
 <div id="toasts"></div><canvas id="partyFx"></canvas>
 <div id="tipbox"></div>
 
@@ -630,6 +702,19 @@
 </div></div>
 
 <!-- Piggy bank -->
+<div class="modal" id="noAdsModal"><div class="sheet noadsheet">
+  <div class="naicon">🚫📺</div>
+  <h2 data-i18n="noAdsTitle"></h2>
+  <p data-i18n="noAdsText"></p>
+  <ul class="naList"><li data-i18n="noAds1"></li><li data-i18n="noAds2"></li><li data-i18n="noAds3"></li></ul>
+  <div class="naOwned" id="noAdsOwned" data-i18n="noAdsOwned" hidden></div>
+  <div class="btns col">
+    <button class="b-gold" id="noAdsBuy"></button>
+    <button class="b-sec" id="noAdsRestore" data-i18n="noAdsRestore"></button>
+  </div>
+  <button class="linkbtn" id="noAdsClose" data-i18n="noAdsLater"></button>
+</div></div>
+
 <div class="modal" id="piggyModal"><div class="sheet">
   <h2><svg class="ic"><use href="#i-piggy"/></svg><span data-i18n="piggyTitle"></span></h2>
   <p id="piggyText"></p>
@@ -1054,7 +1139,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.6.2', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.7.0', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1131,6 +1216,15 @@ const STR = {
     coach2:'Great! Now tap "Write code" 3 times to earn more money.',
     coach3:'Your team earns money every second, even when you are not playing. The goal: grow into a billion-dollar company and sell it!',
     coachSkip:'Skip',
+    noAdsBtn:'🚫 No ads', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
+    noAds1:'All the prizes stay: double income, time jump, double bonus and the rest', noAds2:'No videos at all, never', noAds3:'Stays with you on a new phone too (same Google account)',
+    noAdsBuy:'Buy for {p}', noAdsBuyNoPrice:'Buy', noAdsRestore:'I already bought it: restore', noAdsLater:'Not now',
+    noAdsOwned:'✓ You have No ads. Thank you!', noAdsThanks:'No ads is on! Thank you for supporting the game',
+    noAdsRestored:'Your purchase was restored: no ads', noAdsNone:'No purchase was found on this Google account',
+    noAdsCancelled:'The purchase was cancelled', noAdsPending:'The payment is waiting to be completed. No ads turns on as soon as it goes through',
+    noAdsFailed:'The purchase did not go through. Try again later', noAdsUnavailable:'The purchase is not available yet. Try again later',
+    tipNoAds:'Tired of ads? "No ads" gives every 📺 prize right away, without a video. At the bottom of the screen.',
+    celeStage:'New stage!', celeGo:'Awesome!', celeChest:'Surprise chest!', celeChestText:'+{p} upgrade points and a manager card',
     devTitle:'Dev panel', dvInc:'Income / sec', dvVal:'Company value', dvRun:'Earned this company', dvLife:'Earned lifetime',
     dvRunTime:'Time in this company', dvPlay:'Play time (active)', dvExits:'Companies sold / XP', dvGain:'XP if sold now', dvTaps:'Taps / Ads watched',
     dSkip10:'Time skip +10 min', dSkip60:'Time skip +1 hour', dSpeed:'Speed {n}', dOffline:'Simulate 1h away',
@@ -1175,7 +1269,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.6.2', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.7.0', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1252,6 +1346,15 @@ const STR = {
     coach2:'מעולה! עכשיו לחץ 3 פעמים על "כתוב קוד" כדי להרוויח עוד כסף.',
     coach3:'הצוות מכניס לך כסף בכל שנייה, גם כשאתה לא משחק. המטרה: להפוך לחברת מיליארד ולמכור אותה!',
     coachSkip:'דלג',
+    noAdsBtn:'🚫 בלי פרסומות', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
+    noAds1:'כל הפרסים נשארים: הכנסה כפולה, קפיצה בזמן, בונוס כפול ועוד', noAds2:'אף סרטון, אף פעם', noAds3:'נשאר איתך גם בטלפון חדש (אותו חשבון Google)',
+    noAdsBuy:'לקנות ב-{p}', noAdsBuyNoPrice:'לקנות', noAdsRestore:'כבר קניתי: שחזור רכישה', noAdsLater:'לא עכשיו',
+    noAdsOwned:'✓ יש לך "בלי פרסומות". תודה!', noAdsThanks:'"בלי פרסומות" הופעל! תודה שאתה תומך במשחק',
+    noAdsRestored:'הרכישה שוחזרה: בלי פרסומות', noAdsNone:'לא נמצאה רכישה בחשבון Google הזה',
+    noAdsCancelled:'הרכישה בוטלה', noAdsPending:'התשלום ממתין לאישור. "בלי פרסומות" יופעל ברגע שהוא יעבור',
+    noAdsFailed:'הרכישה לא הצליחה. נסה שוב מאוחר יותר', noAdsUnavailable:'הרכישה עוד לא זמינה. נסה שוב מאוחר יותר',
+    tipNoAds:'נמאס מפרסומות? "בלי פרסומות" נותן כל פרס של 📺 מיד, בלי סרטון. בתחתית המסך.',
+    celeStage:'שלב חדש!', celeGo:'יאללה!', celeChest:'תיבת הפתעה!', celeChestText:'+{p} נקודות שדרוג וקלף מנהל',
     devTitle:'פאנל פיתוח', dvInc:'הכנסה לשנייה', dvVal:'שווי החברה', dvRun:'רווח בחברה הנוכחית', dvLife:'רווח מצטבר',
     dvRunTime:'זמן בחברה הנוכחית', dvPlay:'זמן משחק פעיל', dvExits:'חברות שנמכרו / ניסיון', dvGain:'ניסיון אם תמכור עכשיו', dvTaps:'לחיצות / פרסומות',
     dSkip10:'קפיצה של 10 דקות', dSkip60:'קפיצה של שעה', dSpeed:'מהירות {n}', dOffline:'הדמיית שעה בחוץ',
@@ -1298,7 +1401,7 @@ function fresh() {
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
     piggy:{ amt:0, sec:0, t:now }, stats:{}, missions:null, ach:{}, achNew:0, up:{}, xpSpent:0, xpGift:0,
-    gear:{}, mgr:{}, event:null, warp:null, adDay:null };
+    gear:{}, mgr:{}, event:null, warp:null, adDay:null, noAds:false };
 }
 function load() {
   try {
@@ -1326,6 +1429,7 @@ function load() {
     { const e = merged.event; if (e && (typeof e !== 'object' || typeof e.id !== 'string' || !e.n || typeof e.n !== 'object' || !Array.isArray(e.got))) merged.event = null; }
     { const w = merged.warp; if (w && (typeof w !== 'object' || typeof w.day !== 'string' || !isFinite(w.n))) merged.warp = null; }
     { const a = merged.adDay; if (a && (typeof a !== 'object' || typeof a.day !== 'string')) merged.adDay = null; }
+    merged.noAds = merged.noAds === true;
     if (s.ach === undefined) merged.ach = null; else if (!merged.ach || typeof merged.ach !== 'object') merged.ach = {};
     if (merged.missions && (typeof merged.missions !== 'object' || !Array.isArray(merged.missions.list))) merged.missions = null;
     ['xpSpent', 'xpGift', 'achNew'].forEach(k => { if (!isFinite(merged[k]) || merged[k] < 0) merged[k] = 0; });
@@ -1388,6 +1492,8 @@ const Ads = {
     return false;
   },
   showRewarded(placement) {
+    if (S.noAds) { track('ad_skipped_paid', { placement }); return Promise.resolve(true); }   // paid: the prize without the video
+    if (NATIVE && S.adsWatched >= 8) setTimeout(() => tip('noAds', 'tipNoAds'), 4000);    // one gentle hint after some ads
     if (NATIVE) return this.showNative(placement);
     if (this.busy) return Promise.resolve(false);
     this.busy = true;
@@ -1427,6 +1533,39 @@ const FX = {
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
   },
+  // White noise (made once) for the mechanical part of the cash register.
+  noise(c) {
+    if (this._nb && this._nb.sampleRate === c.sampleRate) return this._nb;
+    const b = c.createBuffer(1, Math.floor(c.sampleRate * .25), c.sampleRate), d = b.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+    return (this._nb = b);
+  },
+  hiss(c, at, dur, vol, freq, q) {
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t0 = c.currentTime + at;
+    n.buffer = this.noise(c); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    n.connect(f).connect(g).connect(c.destination); n.start(t0); n.stop(t0 + dur + .02);
+  },
+  // A metal ring: partials that are not whole multiples, which is what makes coins and bells sound like metal.
+  metal(c, f, at, dur, vol) {
+    [[1, 1], [2.76, .55], [5.40, .3], [8.93, .14]].forEach(([m, v]) => this.tone(c, f * m, at, dur / Math.sqrt(m), vol * v));
+  },
+  // A coin landing in the counter (rate limited, the pitch moves a little so many coins do not sound like one beep).
+  coin() {
+    const now = performance.now(); if (now - (this._lastCoin || 0) < 70) return; this._lastCoin = now;
+    const c = this.audio(); if (!c) return;
+    try { const f = 1850 * (1 + (Math.random() - .5) * .1); this.hiss(c, 0, .02, .05, 6000, 1.2); this.metal(c, f, 0, .32, .05); this.metal(c, f * 1.335, .055, .42, .045); } catch (_) {}
+  },
+  // Cash register: the drawer clunk ("ka") and the bell ("ching").
+  kaching() {
+    const now = performance.now(); if (now - (this._lastKa || 0) < 1200) return; this._lastKa = now;
+    const c = this.audio(); if (!c) return;
+    try {
+      this.hiss(c, 0, .05, .16, 1500, .9); this.tone(c, 150, 0, .09, .12, 'triangle'); this.hiss(c, .045, .04, .09, 3200, 1.5);
+      this.metal(c, 2093, .09, 1.1, .07); this.metal(c, 2637, .15, 1.2, .055);
+      for (let k = 0; k < 4; k++) this.hiss(c, .1 + k * .035, .03, .03, 7000, 2);   // little coins rattling in the drawer
+    } catch (_) {}
+  },
   // A bell: the note, its octave and a soft echo, so it rings instead of beeping.
   bell(c, f, at, dur, vol) {
     this.tone(c, f, at, dur, vol); this.tone(c, f * 2, at, dur * .7, vol * .3); this.tone(c, f * 3, at, dur * .4, vol * .1, 'triangle');
@@ -1444,6 +1583,8 @@ const FX = {
         if (name !== 'ding') (name === 'fanfare' ? SPARK.concat(SPARK.map(([f, at, d, v]) => [f * 1.26, at + .35, d, v])) : SPARK).forEach(([f, at, d, v]) => this.tone(c, f, at, d, v));
         return;
       }
+      if (name === 'buy') { this.tone(c, 420, 0, .07, .07, 'triangle'); this.tone(c, 630, .03, .08, .05); this.metal(c, 1760, .06, .28, .035); return; }
+      if (name === 'tap') { this.hiss(c, 0, .025, .05, 2500, 1); this.tone(c, 1320, 0, .045, .02, 'triangle'); return; }
       const notes = { tap: [[1320, 0, .05, .025, 'triangle']], buy: [[660, 0, .08, .06], [990, .06, .1, .06]],
         cant: [[190, 0, .12, .035, 'square']], bugAlert: [[880, 0, .09, .035, 'square'], [880, .15, .09, .035, 'square'], [880, .3, .09, .035, 'square']],
         milestone: [[784, 0, .12, .07], [988, .08, .12, .07], [1319, .16, .2, .07]],
@@ -1598,6 +1739,7 @@ function buy(i, btn) {
   if (gained === 0 && btn) { FX.play('buy'); FX.buzz('light'); }
   if (gained > 0) {
     party(t('toastMilestone', { name: genName(i), m: prevMilestone(S.owned[i]), k: Math.pow(2, gained) }), ['g-' + GENS[i].id]);
+    FX.kaching();
     track('milestone', { gen: GENS[i].id, owned: S.owned[i] });
     progress('milestone', gained);
   }
@@ -1612,7 +1754,8 @@ function checkStage() {
     for (let j = S.stageIdx + 1; j <= k; j++) {
       track('stage_reached', { stage: STAGES[j].id, run_sec: Math.round((Date.now() - S.runStartedAt) / 1000), exits: S.exits });
     }
-    party(t('toastStage', { name: stageName(k) }), ['s-' + STAGES[k].id], true);
+    if (!celebrate({ svg: 's-' + STAGES[k].id, title: t('celeStage'), name: stageName(k), text: stageDesc(k), kind: 'stage' }))
+      party(t('toastStage', { name: stageName(k) }), ['s-' + STAGES[k].id], true);
     progress('stage', k - S.stageIdx); S.stats.bestStage = Math.max(S.stats.bestStage || 0, k);
     S.stageIdx = k;
     MGRS.forEach(m => { if (!mgrSt(m.id).c && k >= MGR_STAGE[m.id]) giveCard(m.id, 'stage'); });   // a new manager joins
@@ -1671,7 +1814,7 @@ function render(force) {
   if (force || visibleGens() !== shownCount) buildCards();
   renderHold();
   const inc = income(), val = valuation(), b2 = boostActive() ? 2 : 1;
-  $('cash').textContent = money(S.cash);
+  $('cash').textContent = money(shownCash());
   if (typeof Scene !== 'undefined' && Scene.isFull()) {
     $('fhCash').textContent = money(S.cash); $('fhInc').textContent = t('incomeLine', { v: money(inc, true) });
     if (document.querySelector('.modal.show')) Scene.full(false);
@@ -1820,6 +1963,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   $('langBtn').innerHTML = svgIcon('i-globe'); $('langBtn').append(t('langBtn'));
   $('soundBtn').textContent = t(S.sound ? 'soundOn' : 'soundOff');
+  if (typeof renderNoAds === 'function') renderNoAds();
   { const wa = $('soldWa'); wa.innerHTML = svgIcon('i-wa'); const sp = document.createElement('span'); sp.textContent = t('soldWa'); wa.appendChild(sp); }
   $('dSpeed').textContent = t('dSpeed', { n: iso('×' + speed) });
   $('dReset').textContent = t(resetArmed ? 'dResetConfirm' : 'dReset');
@@ -1867,6 +2011,82 @@ function party(text, icon, big) {
   requestAnimationFrame(() => sparkle(el, big));
   return el;
 }
+// Money counter that counts up to the new amount (only after rewards, so the number is always right otherwise).
+let roll = null;
+function shownCash() {
+  if (!roll) return S.cash;
+  const k = (performance.now() - roll.t0) / roll.dur;
+  if (k >= 1 || S.cash < roll.from) { roll = null; return S.cash; }
+  return roll.from + (S.cash - roll.from) * (1 - Math.pow(1 - k, 3));
+}
+function rollCash(amt) {
+  if (!(amt > 0)) return;
+  roll = { from: Math.max(0, (roll ? shownCash() : S.cash) - (roll ? 0 : amt)), t0: performance.now(), dur: 950 };
+  (function step() { if (!roll) return; $('cash').textContent = money(shownCash()); requestAnimationFrame(step); })();
+}
+function bumpCash() {
+  const c = typeof Scene !== 'undefined' && Scene.isFull() ? $('fhCash') : $('cash');
+  c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+}
+// Coins fly in a curve from where the money came from to the money counter. src: an element or a rectangle.
+function coinsTo(src, n, amt) {
+  if (amt) rollCash(amt);
+  if (document.hidden) return;
+  const full = typeof Scene !== 'undefined' && Scene.isFull();
+  if (full) { bumpCash(); FX.coin(); return; }                          // the full office view is turned on its side
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r = src && src.getBoundingClientRect ? src.getBoundingClientRect() : src;
+  const sr = r && r.width ? r : { left: innerWidth / 2 - 30, top: innerHeight / 2 - 30, width: 60, height: 60 };
+  const cashEl = $('cash'), rg = document.createRange(); rg.selectNodeContents(cashEl);
+  const tr = rg.getBoundingClientRect(); if (!tr.width) return;
+  const x1 = tr.left + Math.min(tr.width, 40) / 2 + (document.documentElement.dir === 'rtl' ? tr.width - Math.min(tr.width, 40) : 0), y1 = tr.top + tr.height / 2;
+  n = Math.max(1, Math.min(calm ? 3 : n, 18));
+  for (let k = 0; k < n; k++) setTimeout(() => {
+    const el = document.createElement('div'); el.className = 'coinfly';
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coin"/></svg>';
+    document.body.appendChild(el);
+    const x0 = sr.left + sr.width / 2 + (Math.random() - .5) * Math.min(sr.width, 140) * .6, y0 = sr.top + sr.height / 2 + (Math.random() - .5) * 24;
+    const cx = (x0 + x1) / 2 + (Math.random() - .5) * 160, cy = Math.min(y0, y1) - 40 - Math.random() * 70;
+    const pt = u => [(1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1];
+    const fr = [0, .2, .45, .7, 1].map((u, j) => { const [x, y] = pt(u); return { transform: `translate(${x}px,${y}px) scale(${[.5, 1.15, 1.05, .9, .6][j]}) rotate(${u * 540}deg)`, opacity: j === 4 ? .9 : 1 }; });
+    let done = false;
+    const end = () => { if (done) return; done = true; el.remove(); bumpCash(); FX.coin(); };
+    try { const a = el.animate(fr, { duration: 620 + Math.random() * 260, easing: 'cubic-bezier(.45,.05,.7,.55)' }); a.onfinish = end; } catch (_) { end(); }
+    setTimeout(end, 1300);                                                 // never leave a coin on screen
+  }, k * (calm ? 120 : 55));
+}
+// A reward: coins and the counting number (the money was already added with earn()).
+function rewardFx(v, src, n) { coinsTo(src, n || 10, v); }
+
+// The big celebration screen (new stage, chest). Not used in the turned full office view or in the background:
+// there the gold card (party) is used. Returns false when the caller should use party().
+const celeQ = []; let celeCur = null, celeAt = 0, celeTm = 0;
+function celebrate(o) {
+  if (document.hidden || (typeof Scene !== 'undefined' && Scene.isFull()) || coachOn()) return false;
+  if ($('cele').classList.contains('show')) { if (celeQ.length < 3) celeQ.push(o); return true; }
+  celeCur = o; celeAt = Date.now();
+  const b = $('celeBadge'); if (o.svg) b.innerHTML = svgIcon(o.svg); else b.textContent = o.icon || '🎉';
+  $('celeTitle').textContent = o.title; $('celeName').textContent = o.name || ''; $('celeText').textContent = o.text || '';
+  $('celeGo').textContent = t('celeGo');
+  $('cele').classList.add('show'); document.body.classList.add('celeOn');
+  FX.play('fanfare'); setTimeout(() => FX.kaching(), 380); FX.buzz('heavy');
+  const app = $('app'); app.classList.remove('quake'); void app.offsetWidth; app.classList.add('quake');
+  requestAnimationFrame(() => { sparkle(b, true); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => sparkle($('celeTitle'), true), 300); });
+  clearTimeout(celeTm); celeTm = setTimeout(() => celeClose(true), 9000);
+  track('celebration', { kind: o.kind });
+  return true;
+}
+function celeClose(force, all) {
+  if (all) celeQ.length = 0;
+  if (!$('cele').classList.contains('show') || (!force && Date.now() - celeAt < 700)) return;
+  clearTimeout(celeTm);
+  const o = celeCur, br = $('celeBadge').getBoundingClientRect();
+  $('cele').classList.remove('show'); document.body.classList.remove('celeOn'); celeCur = null;
+  if (o && o.coins) coinsTo(br, 16, o.coins);
+  if (celeQ.length) setTimeout(() => celebrate(celeQ.shift()), 350);
+}
+$('cele').addEventListener('click', () => celeClose());
+
 // Confetti and little stars that burst out of a celebration card.
 const sparks = [];
 function sparkle(el, big) {
@@ -1973,7 +2193,8 @@ function progress(kind, n) {
 function claimMission(i) {
   const m = missionsToday().list[i];
   if (!m || !m.done || m.got) return;
-  const v = misPrize(); m.got = true; earn(v); S.stats.mission = (S.stats.mission || 0) + 1;
+  const src = document.querySelector(`#misList [data-mis="${i}"]`);
+  const v = misPrize(); m.got = true; earn(v); S.stats.mission = (S.stats.mission || 0) + 1; rewardFx(v, src, 8); FX.kaching();
   track('mission_claimed', { kind: m.k });
   party(t('misClaimToast', { v: money(v) }), MIS[m.k][1]);
   save(); renderMis(); render(); checkAch();
@@ -1983,7 +2204,8 @@ function openChest(mult = 1) {
   if (ms.chest || !ms.list.every(m => m.done)) return;
   const v = chestPrize() * mult, pts = CHEST_PTS * mult; ms.chest = true; earn(v); S.xpGift = (S.xpGift || 0) + pts; S.stats.chest = (S.stats.chest || 0) + 1;
   track('mission_chest', { mult });
-  party(t('misChestToast', { v: money(v), p: pts }), '📦', true);
+  if (!celebrate({ svg: 'i-gift', title: t('celeChest'), name: '+' + plain(money(v)), text: t('celeChestText', { p: iso(pts) }), coins: v, kind: 'chest' }))
+    party(t('misChestToast', { v: money(v), p: pts }), '📦', true);
   setTimeout(() => { giveCard(randMgr(), 'chest'); save(); render(); }, 1200);   // and a manager card
   save(); renderMis(); render(); checkAch();
 }
@@ -2169,7 +2391,7 @@ function useMgr(id) {
   const m = S.mgr[id], now = Date.now(), def = MGRS.find(x => x.id === id);
   if (!m || !m.c || S.hold || now < m.ready || now < m.until) return false;
   m.ready = now + def.cd * 60e3;
-  if (id === 'cmo') { const v = baseIncome() * 60 * cmoMin(); earn(v); party(t('mgrCmoDone', { v: money(v) }), def.icon); }
+  if (id === 'cmo') { const v = baseIncome() * 60 * cmoMin(); earn(v); rewardFx(v, document.querySelector('button[data-mgr=cmo]'), 12); FX.kaching(); party(t('mgrCmoDone', { v: money(v) }), def.icon); }
   else { m.until = now + MGR_MS; party(t(id === 'cto' ? 'mgrCtoDone' : 'mgrCfoDone', { m: ctoMult(), p: iso(Math.round(cfoCut() * 100) + '%') }), def.icon); }
   progress('mgr', 1); track('mgr_used', { id, lv: mgrLv(id) });
   save(); render(true);
@@ -2218,7 +2440,7 @@ function claimEv(k) {
   const ev = eventNow(), es = evState(), g = EV_GOALS[k];
   if (!es || es.got[k] || evCur(es, g) < g.n) return false;
   es.got[k] = true;
-  if (g.min) earn(evCash(g));
+  if (g.min) { earn(evCash(g)); rewardFx(evCash(g), document.querySelector(`#evList [data-ev="${k}"]`), 12); }
   if (g.xp) S.xpGift = (S.xpGift || 0) + g.xp;
   party(t('evClaimToast', { p: evPrizeText(g) }), ev.theme.icon, true);
   for (let c = 0; c < g.cards; c++) giveCard(randMgr(), 'event', true);
@@ -2273,7 +2495,7 @@ $('surX2').addEventListener('click', async () => {
   const o = surX2; if (!o) return;
   $('surX2').hidden = true; surX2 = null; clearTimeout(offerSurX2.tm);
   if (!(await adFor('surprise_x2', 'sur'))) return;
-  earn(o.amt); party(t('adSurToast', { v: money(o.amt) }), '📺');
+  earn(o.amt); rewardFx(o.amt, $('office'), 10); party(t('adSurToast', { v: money(o.amt) }), '📺');
   save(); render(true);
 });
 function rerollMission(i) {
@@ -2350,7 +2572,7 @@ $('warpBtn').addEventListener('click', async () => {
   if (!ok || warpLeft() <= 0) return;
   const d = todayKey(); if (!S.warp || S.warp.day !== d) S.warp = { day: d, n: 0 };
   S.warp.n++;
-  const v = baseIncome() * WARP_SEC; earn(v);
+  const v = baseIncome() * WARP_SEC; earn(v); rewardFx(v, $('warpBtn'), 14); FX.kaching();
   party(t('warpToast', { v: money(v) }), '⏩', true);
   save(); render(true);
 });
@@ -2380,8 +2602,10 @@ $('tapBtn').addEventListener('click', e => {
   if (e.isTrusted && !document.body.classList.contains('fullmode')) floatText(x, y, iso('+$' + fmt(v, true)));
   if (S.taps === 1) track('first_tap');
   FX.play('tap'); FX.buzz('light');
+  if (e.isTrusted && !document.body.classList.contains('fullmode') && performance.now() - (tapCoinAt || 0) > 110) { tapCoinAt = performance.now(); coinsTo($('tapBtn'), 1); }
   render();
 });
+var tapCoinAt = 0;
 
 $('tbBuy').addEventListener('click', () => buy(Scene.sel(), $('tbBuy')));
 $('boostBtn').addEventListener('click', async () => {
@@ -2499,7 +2723,8 @@ function showSold(d) {
   $('soldShare').textContent = t(NATIVE || navigator.share ? 'soldShare' : 'soldShareImg');
   $('toasts').innerHTML = '';   // older tips would cover the celebration
   $('soldModal').classList.add('show');
-  FX.play('exit'); FX.buzz('heavy');
+  FX.play('exit'); FX.buzz('heavy'); setTimeout(() => FX.kaching(), 500);
+  { const app = $('app'); app.classList.remove('quake'); void app.offsetWidth; app.classList.add('quake'); }
   confetti();
   track('sold_screen', { best: d.best, counted: d.counted });
 }
@@ -2866,7 +3091,7 @@ function processOffline() {
 function collectOffline(mult) {
   const po = S.pendingOffline;
   if (po.amt > 0) {
-    earn(po.amt * mult);
+    earn(po.amt * mult); rewardFx(po.amt * mult, $('offlineModal').querySelector('.sheet'), 14); FX.kaching();
     party(t('toastCollected', { v: money(po.amt * mult) }), ['i-coin']);
     track('offline_collected', { mult });
   }
@@ -2921,7 +3146,7 @@ function renderDaily() {
 function claimDaily(mult) {
   const d = pendingDaily; if (!d) return;
   pendingDaily = null;
-  earn(d.amount * mult);
+  earn(d.amount * mult); rewardFx(d.amount * mult, $('dailyModal').querySelector('.sheet'), 12); FX.kaching();
   if (d.idx === 6) { const now = Date.now(); S.boostUntil = Math.min(Math.max(S.boostUntil, now) + BOOST_STEP_MS, now + BOOST_MAX_MS); }
   S.daily = { last: todayKey(), streak: d.streak };
   $('dailyModal').classList.remove('show');
@@ -2975,7 +3200,7 @@ function collectPiggy(mult) {
   updatePiggy();
   const v = S.piggy.amt * mult;
   if (v > 0) {
-    earn(v);
+    earn(v); rewardFx(v, $('piggyBtn'), 12); FX.kaching();
     party(t('toastPiggy', { v: money(v) }), ['i-piggy']);
     progress('piggy', 1);
   }
@@ -3195,9 +3420,26 @@ const Scene = (() => {
     if (e === 1 || e === 3) for (let v = .5; v < GV; v += .5) { b.beginPath(); b.moveTo(...P(0, v)); b.lineTo(...P(GU, v)); b.stroke(); }     // planks
     else for (let k = 1; k < Math.max(GU, GV); k++) { if (k < GU) { b.beginPath(); b.moveTo(...P(k, 0)); b.lineTo(...P(k, GV)); b.stroke(); } if (k < GV) { b.beginPath(); b.moveTo(...P(0, k)); b.lineTo(...P(GU, k)); b.stroke(); } }
     if (e === 3) { b.fillStyle = lin(b, 0, P(0, 0)[1], 0, P(GU, GV)[1], [[0, 'rgba(255,170,110,.18)'], [1, 'rgba(255,170,110,0)']]); b.beginPath(); [P(0, 0), P(GU, 0), P(GU, GV), P(0, GV)].forEach(([x, y], k) => k ? b.lineTo(x, y) : b.moveTo(x, y)); b.fill(); }
+    {                                                                     // light: a soft pool from the windows, darker where the floor meets the walls
+      b.save(); b.beginPath(); [P(0, 0), P(GU, 0), P(GU, GV), P(0, GV)].forEach(([x, y], k) => k ? b.lineTo(x, y) : b.moveTo(x, y)); b.closePath(); b.clip();
+      const [lx, ly] = P(GU * .5, GV * .4);
+      b.fillStyle = rad(b, lx, ly, 2, TW * GU * .5, [[0, e === 3 ? 'rgba(255,190,130,.26)' : 'rgba(255,252,230,.42)'], [1, 'rgba(255,252,230,0)']]); b.fillRect(0, 0, W, H);
+      b.fillStyle = lin(b, ...P(0, GV / 2), ...P(1.1, GV / 2), [[0, 'rgba(12,8,50,.26)'], [1, 'rgba(12,8,50,0)']]); b.fillRect(0, 0, W, H);
+      b.fillStyle = lin(b, ...P(GU / 2, 0), ...P(GU / 2, 1.1), [[0, 'rgba(12,8,50,.22)'], [1, 'rgba(12,8,50,0)']]); b.fillRect(0, 0, W, H);
+      const [fx, fy] = P(GU, GV);                                         // the front corner fades a little, like depth
+      b.fillStyle = rad(b, fx, fy, 2, TW * 4, [[0, 'rgba(12,8,50,.16)'], [1, 'rgba(12,8,50,0)']]); b.fillRect(0, 0, W, H);
+      b.restore();
+    }
     // walls (thin, with a light top edge)
     poly(b, [P(0, 0), P(0, GV), P(0, GV, WH), P(0, 0, WH)], shade(pl.wall, .9), INK, 1.1);
     poly(b, [P(0, 0), P(GU, 0), P(GU, 0, WH), P(0, 0, WH)], pl.wall, INK, 1.1);
+    [[P(0, 0), P(0, GV), P(0, GV, WH), P(0, 0, WH)], [P(0, 0), P(GU, 0), P(GU, 0, WH), P(0, 0, WH)]].forEach(pts => {   // walls: lighter at the top, darker low
+      const ys = pts.map(p => p[1]), top = Math.min(...ys), bot = Math.max(...ys);
+      b.save(); b.beginPath(); pts.forEach(([x, y], k) => k ? b.lineTo(x, y) : b.moveTo(x, y)); b.closePath(); b.clip();
+      b.fillStyle = lin(b, 0, top, 0, bot, [[0, 'rgba(255,255,255,.16)'], [.6, 'rgba(255,255,255,0)'], [1, 'rgba(12,8,50,.14)']]); b.fillRect(0, top, W, bot - top); b.restore();
+    });
+    poly(b, [P(0, GV, 0), P(0, 0, 0), P(0, 0, 2.6), P(0, GV, 2.6)], shade(pl.wall, .72), null);          // baseboard
+    poly(b, [P(0, 0, 0), P(GU, 0, 0), P(GU, 0, 2.6), P(0, 0, 2.6)], shade(pl.wall, .78), null);
     poly(b, [P(-.18, -.18, WH), P(GU, -.18, WH), P(GU, 0, WH), P(0, 0, WH), P(0, GV, WH), P(-.18, GV, WH)], pl.wallTop, INK, 1.1);
     poly(b, [P(GU, -.18, WH), P(GU, 0, WH), P(GU, 0, 0), P(GU, -.18, 0)], shade(pl.wall, .7), INK, 1);
     poly(b, [P(-.18, GV, WH), P(0, GV, WH), P(0, GV, 0), P(-.18, GV, 0)], shade(pl.wall, .6), INK, 1);
@@ -3506,6 +3748,7 @@ const Scene = (() => {
     } else {
       const amt = Math.max(income() * o.sec, 25 * tapValue()) * (1 + .5 * up('surRich'));
       earn(amt);
+      { const cr = cv.getBoundingClientRect(); coinsTo({ left: cr.left + x * cr.width / W - 20, top: cr.top + y * cr.height / H - 20, width: 40, height: 40 }, 8, amt); }
       floats.push({ x, y: y - 10, t0: now, txt: '+' + plain(money(amt)) });
       party(t({ investor: 'surInvestor', bug: 'surBug', client: 'surClient' }[sur.kind], { m: plain(money(amt)) }), o.icon, sur.kind === 'client');
       offerSurX2(amt);
@@ -3809,6 +4052,46 @@ $('installBtn').addEventListener('click', async () => {
   }
 });
 $('shareBtn').addEventListener('click', () => shareNow(null, 'footer'));
+// "No ads": a one-time Google Play purchase (Android app only; the web game has no real ads).
+var noAdsPriceTxt = null, noAdsBusy = false;   // var: the language switch may draw the button before this line runs
+function renderNoAds() {
+  const N = window.G2ENative, can = NATIVE && N && N.buyNoAds;
+  $('noAdsBtn').hidden = !can || S.noAds;
+  $('noAdsOwned').hidden = !S.noAds;
+  $('noAdsBuy').hidden = S.noAds; $('noAdsRestore').hidden = S.noAds;
+  $('noAdsBuy').textContent = noAdsPriceTxt ? t('noAdsBuy', { p: noAdsPriceTxt }) : t('noAdsBuyNoPrice');
+  $('noAdsBtn').textContent = t('noAdsBtn');
+}
+async function openNoAds(from) {
+  track('noads_opened', { from });
+  renderNoAds(); $('noAdsModal').classList.add('show');
+  const N = window.G2ENative;
+  if (N && N.noAdsPrice && !noAdsPriceTxt) { noAdsPriceTxt = await N.noAdsPrice(); renderNoAds(); }
+}
+function setNoAds(on, why) {
+  const was = S.noAds; S.noAds = !!on; save(); renderNoAds();
+  if (on && !was) { track('noads_on', { why }); if (why === 'bought') party(t('noAdsThanks'), '💜', true); }
+}
+$('noAdsBtn').addEventListener('click', () => openNoAds('footer'));
+$('noAdsClose').addEventListener('click', () => $('noAdsModal').classList.remove('show'));
+$('noAdsBuy').addEventListener('click', async () => {
+  const N = window.G2ENative; if (!N || !N.buyNoAds || noAdsBusy) return;
+  noAdsBusy = true; $('noAdsBuy').disabled = true; track('noads_buy_clicked');
+  let r; try { r = await N.buyNoAds(); } catch (_) { r = { ok: false, reason: 'failed' }; }
+  noAdsBusy = false; $('noAdsBuy').disabled = false;
+  if (r && r.ok) { setNoAds(true, 'bought'); $('noAdsModal').classList.remove('show'); return; }
+  const why = (r && r.reason) || 'failed'; track('noads_buy_failed', { why });
+  toast(t({ cancelled: 'noAdsCancelled', pending: 'noAdsPending', unavailable: 'noAdsUnavailable' }[why] || 'noAdsFailed'), null, 4000);
+});
+$('noAdsRestore').addEventListener('click', async () => {
+  const N = window.G2ENative; if (!N || !N.restoreNoAds || noAdsBusy) return;
+  noAdsBusy = true; $('noAdsRestore').disabled = true;
+  let r; try { r = await N.restoreNoAds(); } catch (_) { r = { ok: false }; }
+  noAdsBusy = false; $('noAdsRestore').disabled = false;
+  track('noads_restore', { owned: !!(r && r.owned) });
+  if (r && r.owned) { setNoAds(true, 'restored'); toast(t('noAdsRestored'), null, 3500); $('noAdsModal').classList.remove('show'); }
+  else toast(t(r && r.ok ? 'noAdsNone' : 'noAdsFailed'), null, 3500);
+});
 $('policyLink').href = PRIVACY_URL;
 $('privacyBtn').addEventListener('click', async () => {
   track('privacy_options_opened');
@@ -3838,11 +4121,12 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['noAdsModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
     if ($('adLoading').classList.contains('show') || $('ad').classList.contains('show')) return true;
+    if ($('cele').classList.contains('show')) { celeClose(true); return true; }
     if (typeof Scene !== 'undefined' && Scene.isFull()) { Scene.full(false); return true; }
     for (const id of MODAL_ORDER) {
       if (!$(id).classList.contains('show')) continue;
@@ -3858,12 +4142,13 @@ window.__g2eHooks = {
     return false;
   },
   pause() { if (paused) return; paused = true; stopLoop(); save(); scheduleReminders(); track('session_pause', { native: true }); },
+  setNoAds(on) { setNoAds(on, 'store'); },
   resume() { if (!paused) return; paused = false; cancelReminders(); processOffline(); last = performance.now(); startLoop(); render(); LB.sync(); setTimeout(checkDaily, 600); },
 };
 if (NATIVE) {
   const s = document.createElement('script');
   s.src = 'native.js';
-  s.onload = () => { if (window.G2ENative) window.G2ENative.onChange(st => { $('privacyBtn').hidden = !st.privacyOptionsRequired; }); };
+  s.onload = () => { if (window.G2ENative) { window.G2ENative.onChange(st => { $('privacyBtn').hidden = !st.privacyOptionsRequired; }); renderNoAds(); } };
   document.head.appendChild(s);
 }
 if (isWeb && 'serviceWorker' in navigator) {
@@ -3893,7 +4178,7 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   party, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, tapValue, progress, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, tapValue, progress, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene };
 })();
 </script>
