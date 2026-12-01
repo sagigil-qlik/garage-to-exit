@@ -1217,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.1', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.2', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1356,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.1', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.2', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -3040,12 +3040,16 @@ function currentSeason() {
     S.season = { id: si.id, score: 0, sales: 0, best: 0, fastestMin: 0, pending: false, list: [] };
   }
   if (!Array.isArray(S.season.list)) S.season.list = [];             // seasons saved before the sales list existed
+  if (S.season.cy === undefined && S.worldOpen) {                     // 1.8.2: Cyber sales made before they were counted (the Cyber world opened this week)
+    S.season.cy = Math.min(worldExits('cyber'), S.season.sales);
+    if (S.season.cy > 0) S.season.pending = true;                     // sent with the next sale (the rules only accept growing totals)
+  }
   return S.season;
 }
 function recordSale(val, mins, pts) {
   const s = currentSeason();
   s.score += pts; s.sales += 1;
-  s.list.push({ at: Date.now(), v: val, m: Math.max(.1, mins), p: pts }); if (s.list.length > 40) s.list.shift();   // each sale of the week
+  s.list.push({ at: Date.now(), v: val, m: Math.max(.1, mins), p: pts, w: S.world }); if (s.list.length > 40) s.list.shift();   // each sale of the week
   s.best = Math.max(s.best, val);
   if (S.world === 'cyber') s.cy = (s.cy || 0) + 1;   // shown on the leaderboard as Cyber sales
   mins = Math.max(.1, mins);
@@ -3126,7 +3130,7 @@ function renderSales(s) {
   list.forEach(x => {
     const r = document.createElement('div'); r.className = 'lbsale';
     const cells = [['d', new Date(x.at).toLocaleString(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit' })],
-      ['b', (x.p === best && best > 0 ? '👑 ' : '') + money(x.v)], ['m', lbMins(x.m)], ['p', t('lbSalePts', { p: iso('+' + lbNum(x.p)) })]];
+      ['b', (x.p === best && best > 0 ? '👑 ' : '') + (x.w === 'cyber' ? '🛡️ ' : '') + money(x.v)], ['m', lbMins(x.m)], ['p', t('lbSalePts', { p: iso('+' + lbNum(x.p)) })]];
     cells.forEach(([c, txt]) => { const e = document.createElement(c === 'b' ? 'b' : 'span'); if (c !== 'b') e.className = c; e.textContent = txt; r.appendChild(e); });
     box.appendChild(r);
   });
@@ -3163,6 +3167,7 @@ async function renderLB() {
   } catch (e) { status.textContent = t('lbError'); track('lb_error', { error: String(e && e.message || e) }); }
 }
 function lbRow(rank, r) {
+  if (r.me && S.season) r = { ...r, cy: Math.max(r.cy || 0, S.season.cy || 0) };   // my Cyber sales, even before the next sale sends them
   const el = document.createElement('div');
   el.className = 'lbrow' + (r.me ? ' me' : '');
   el.innerHTML = '<div class="lbr"></div><div class="lbn"><b></b><small></small></div><div class="lbp"></div>';
