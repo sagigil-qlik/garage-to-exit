@@ -33,13 +33,19 @@
       lang: d.lang === 'he' ? 'he' : 'en',
       updatedAt: F.serverTimestamp(),
     };
+    const cy = Math.max(0, Math.min(Math.round(Number(d.cy) || 0), data.sales));   // sales this week in the Cyber world (1.8.1)
+    if (cy > 0) data.cy = cy;
     const cur = await F.getDoc(ref);
     if (cur.exists() && cur.data().sales === data.sales && cur.data().score === data.score) {
       // Same totals: only the nickname may have changed.
       if (cur.data().name !== data.name) await F.updateDoc(ref, { name: data.name, updatedAt: F.serverTimestamp() });
       return;
     }
-    await F.setDoc(ref, data);
+    try { await F.setDoc(ref, data); }
+    catch (e) {   // rules from before 1.8.1 do not know 'cy' yet: send the totals without it
+      if (!('cy' in data)) throw e;
+      delete data.cy; await F.setDoc(ref, data);
+    }
   }
 
   async function top(seasonId, n = 50) {

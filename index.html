@@ -1217,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.0', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.1', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1276,7 +1276,7 @@ const STR = {
     lbOffline:'The global leaderboard is not connected yet. Your weekly score is saved on this device.',
     lbLoading:'Loading…', lbEmpty:'No sales this week yet. Be the first!',
     lbError:'Could not load the leaderboard. Check the internet connection and try again.', lbYou:' (you)',
-    lbRowStats:'{s} sold · biggest {b} · fastest {m}', competeTitle:'The weekly competition',
+    lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowCy:'🛡️ {n} in Cyber', competeTitle:'The weekly competition',
     nickTitle:'Choose a nickname', nickText:'This name appears on the global leaderboard next to your score. No sign-up and no email.',
     nickSave:'Save', nickLater:'Later', nickErr:'A nickname needs 2 to 16 characters.',
     tDH:'{d}d {h}h', tDH1:'1d {h}h', tHM:'{h}h {m}m',
@@ -1356,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.0', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.1', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1415,7 +1415,7 @@ const STR = {
     lbOffline:'לוח התוצאות העולמי עוד לא מחובר. הציון השבועי שלך נשמר במכשיר.',
     lbLoading:'טוען…', lbEmpty:'עוד אין מכירות השבוע. תהיה הראשון!',
     lbError:'לא הצלחנו לטעון את לוח התוצאות. בדוק את החיבור לאינטרנט ונסה שוב.', lbYou:' (אתה)',
-    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', competeTitle:'התחרות השבועית',
+    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowCy:'🛡️ {n} בסייבר', competeTitle:'התחרות השבועית',
     nickTitle:'בחר כינוי', nickText:'השם הזה יופיע בלוח התוצאות העולמי ליד הציון שלך. בלי הרשמה ובלי אימייל.',
     nickSave:'שמור', nickLater:'אחר כך', nickErr:'כינוי צריך להיות באורך 2 עד 16 תווים.',
     tDH:'{d} ימים ו-{h} שעות', tDH1:'יום ו-{h} שעות', tHM:'{h} שעות ו-{m} דקות',
@@ -3047,6 +3047,7 @@ function recordSale(val, mins, pts) {
   s.score += pts; s.sales += 1;
   s.list.push({ at: Date.now(), v: val, m: Math.max(.1, mins), p: pts }); if (s.list.length > 40) s.list.shift();   // each sale of the week
   s.best = Math.max(s.best, val);
+  if (S.world === 'cyber') s.cy = (s.cy || 0) + 1;   // shown on the leaderboard as Cyber sales
   mins = Math.max(.1, mins);
   s.fastestMin = s.fastestMin ? Math.min(s.fastestMin, mins) : mins;
   s.pending = true;
@@ -3083,7 +3084,7 @@ const LB = {
     try {
       const api = await this.ensure(); if (!api) return false;
       await api.submit(s.id, { name: S.nick, score: s.score, sales: s.sales, best: s.best,
-        fastestMin: Math.round(s.fastestMin * 10) / 10, lang: S.lang });
+        fastestMin: Math.round(s.fastestMin * 10) / 10, lang: S.lang, cy: s.cy || 0 });
       s.pending = false; save(); track('score_submitted', { score: s.score, sales: s.sales });
       return true;
     } catch (e) { this.error = String(e && e.message || e); track('score_submit_failed', { error: this.error }); return false; }
@@ -3170,7 +3171,7 @@ function lbRow(rank, r) {
   el.querySelector('.lbr').dataset.rank = rank;
   el.querySelector('b').textContent = r.name + (r.me ? t('lbYou') : '');
   el.querySelector('small').textContent = t('lbRowStats', { s: lbNum(r.sales), b: money(r.best || 0),
-    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' });
+    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' }) + (r.cy > 0 ? ' · ' + t('lbRowCy', { n: lbNum(r.cy) }) : '');
   el.querySelector('.lbp').textContent = lbNum(r.score);
   return el;
 }
