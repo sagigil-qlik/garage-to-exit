@@ -1217,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.2', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.3', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1356,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.2', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.3', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -3033,6 +3033,7 @@ $('soundBtn').addEventListener('click', () => {
 });
 
 /* ================= Weekly competition ================= */
+const CY_FIX_WEEK = '2026-11-29';
 function currentSeason() {
   const si = seasonInfo();
   if (!S.season || S.season.id !== si.id) {
@@ -3040,9 +3041,12 @@ function currentSeason() {
     S.season = { id: si.id, score: 0, sales: 0, best: 0, fastestMin: 0, pending: false, list: [] };
   }
   if (!Array.isArray(S.season.list)) S.season.list = [];             // seasons saved before the sales list existed
-  if (S.season.cy === undefined && S.worldOpen) {                     // 1.8.2: Cyber sales made before they were counted (the Cyber world opened this week)
-    S.season.cy = Math.min(worldExits('cyber'), S.season.sales);
-    if (S.season.cy > 0) S.season.pending = true;                     // sent with the next sale (the rules only accept growing totals)
+  // 1.8.3: the Cyber world opened in the week of 2026-11-29, so that week all its sales are this week's sales.
+  // Sales made on 1.8.0 (no counting) or counted from 1 on 1.8.1 are fixed once: the count becomes the Cyber world's sales.
+  if (S.season.id === CY_FIX_WEEK && !S.season.cyFix && S.worldOpen) {
+    const real = Math.min(worldExits('cyber'), S.season.sales);
+    if (real > (S.season.cy || 0)) { S.season.cy = real; S.season.pending = true; }   // sent with the next sale (the rules only accept growing totals)
+    S.season.cyFix = true;
   }
   return S.season;
 }
