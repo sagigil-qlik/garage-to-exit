@@ -1,7 +1,7 @@
 {
-  "name": "האקזיט המטורף – The Crazy Exit",
-  "short_name": "האקזיט המטורף",
-  "description": "משחק סטארטאפ: גייס צוות, בנה חברת מיליארד, מכור אותה והתחרה בטבלה השבועית. Hebrew and English.",
+  "name": "The Crazy Exit",
+  "short_name": "The Crazy Exit",
+  "description": "Build a startup from a garage to a billion-dollar exit: hire a team, sell the company and compete on the weekly leaderboard. English and Hebrew.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -32,6 +32,6 @@
       "purpose": "maskable"
     }
   ],
-  "lang": "he",
-  "dir": "rtl"
+  "lang": "en",
+  "dir": "ltr"
 }
