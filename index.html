@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<title>האקזיט המטורף — משחק סטארטאפ</title>
+<title>The Crazy Exit</title>
 <style>
   :root{
     --bg:#FFF6EA; --bg2:#EEF4FF; --card:#FFFFFF; --card2:#F5F1FF; --line:#ECE5FB;
@@ -1217,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.3', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.4', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1356,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.3', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.4', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1472,9 +1472,7 @@ const HEADLINES = {
     '{b} סוגרת עסקה של {v}. המייסדים: "זו רק ההתחלה"', 'מהמוסך ל-{v}: {b} ניצחה במכרז על הסטארטאפ'],
 };
 const LANGS = Object.keys(STR);
-const detectLang = () => {
-  try { return /^(he|iw)\b/i.test(navigator.language || '') ? 'he' : 'en'; } catch (_) { return 'en'; }
-};
+const DEFAULT_LANG = 'en';   // a new player starts in English; a language chosen in Settings is kept in the save (1.8.4)
 
 /* ================= Analytics hook ================= */
 // Later: replace the body with Firebase Analytics logEvent(name, params).
@@ -1493,7 +1491,7 @@ function fresh() {
   const now = Date.now();
   return { v:1, cash:START_CASH, runEarned:0, totalEarned:0, owned:GENS.map(() => 0), rep:0, exits:0,
     boostUntil:0, rushUntil:0, hold:false, holdAt:0, holdNew:false, lastSeen:now, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
-    adsWatched:0, stageIdx:0, playSec:0, lang:detectLang(), seenIntro:false, tips:{},
+    adsWatched:0, stageIdx:0, playSec:0, lang:DEFAULT_LANG, seenIntro:false, tips:{},
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
     piggy:{ amt:0, sec:0, t:now }, stats:{}, missions:null, ach:{}, achNew:0, up:{}, xpSpent:0, xpGift:0,
@@ -1507,7 +1505,7 @@ function load() {
     const merged = Object.assign(fresh(), s);
     merged.owned = GENS.map((_, i) => (Array.isArray(s.owned) && Number(s.owned[i])) || 0);
     ['cash','runEarned','totalEarned','rep'].forEach(k => { if (!isFinite(merged[k])) merged[k] = 0; });
-    if (!LANGS.includes(merged.lang)) merged.lang = detectLang();
+    if (!LANGS.includes(merged.lang)) merged.lang = DEFAULT_LANG;
     if (!merged.tips || typeof merged.tips !== 'object') merged.tips = {};
     if (![1, 10, 100, 'max'].includes(merged.buyMode)) merged.buyMode = 1;
     if (typeof merged.nick !== 'string') merged.nick = '';
