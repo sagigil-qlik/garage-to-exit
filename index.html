@@ -45,7 +45,7 @@
     -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   body{min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;
     background:radial-gradient(1200px 500px at 50% -120px,#FFE2C2 0%,rgba(255,226,194,0) 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed}
-  #app{width:100%;max-width:480px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+  #app{width:100%;max-width:480px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow-x:clip}   /* clip: a wide element must not widen the page (windows would shift) */
   button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
   button:disabled{cursor:default}
   button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
@@ -236,7 +236,7 @@
   .surbar.late i{background:linear-gradient(90deg,#FF4D4D var(--l,100%),rgba(0,0,0,.14) 0)}
   .office.full .surbar{top:64px}
   /* Missions, sticker album, upgrades: three buttons under the main actions, and their windows */
-  .hub{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+  .hub{display:flex;flex-wrap:wrap;gap:8px}   /* long words or a large phone font: a second row, never a page wider than the screen */
   .mgrbox{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:10px 10px 4px;margin-top:10px}
   .mgrbox[hidden]{display:none}
   .mgrh{font-weight:900;font-size:14px;margin:0 4px 8px}
@@ -265,7 +265,7 @@
   .hitem .he{font-size:26px;line-height:1}
   #gearList .none{color:var(--muted);font-weight:700;font-size:13px;padding:8px}
   .hub[hidden],.hub button[hidden]{display:none}
-  .hub button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border-radius:16px;padding:8px 4px 7px;box-shadow:var(--shadow);color:var(--text)}
+  .hub button{position:relative;flex:1 1 0;min-width:min-content;display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border-radius:16px;padding:8px 4px 7px;box-shadow:var(--shadow);color:var(--text)}
   .hub button:active{transform:translateY(2px)}
   .hub .hi{font-size:24px;line-height:1.15}
   .hub b{font-size:13px;font-weight:900}
@@ -1217,7 +1217,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.5', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.6', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1356,7 +1356,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.5', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.6', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
