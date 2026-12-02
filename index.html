@@ -45,7 +45,8 @@
     -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   body{min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;
     background:radial-gradient(1200px 500px at 50% -120px,#FFE2C2 0%,rgba(255,226,194,0) 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed}
-  #app{width:100%;max-width:480px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow-x:clip}   /* clip: a wide element must not widen the page (windows would shift) */
+  #app{width:100%;max-width:480px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+  @media (max-width:480px){#app{overflow-x:clip}}   /* a wide element must not widen the page (windows would shift); on a wide screen the side shadows stay whole */
   button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
   button:disabled{cursor:default}
   button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
@@ -65,8 +66,8 @@
   [dir="rtl"] .stage{padding:4px 5px 4px 12px}
   .stage svg.ic{font-size:26px}
   .stage .info{color:var(--soft);font-size:13px}
-  .vrow{display:flex;align-items:center;gap:10px;margin-top:2px}
-  .vtxt{flex:1;min-width:0}
+  .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}   /* large phone font: the sell button moves to its own row */
+  .vtxt{flex:1 1 105px;min-width:0}
   .exit{display:flex;flex:none;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
   .exit svg.ic{font-size:16px}
   .exit.ready{background:linear-gradient(180deg,#FFD452,#FF9A1F);border-color:transparent;color:#4A2600;box-shadow:0 3px 0 #C96A00}
@@ -1217,13 +1218,13 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.6', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.7', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
     surClient:'A huge client! {m}', surComeinvestor:'💼 An investor is here! Tap the investor', surComepizza:'🍕 Pizza is here! Tap it',
     surComebug:'🐛 A bug in the office! Tap it {n} times', surComebug1:'🐛 One more tap on the bug!', surComeclient:'⭐ A huge client is here! Tap quickly',
-    hubMis:'Missions', hubAlbum:'Stickers', hubUp:'Upgrades', hubUpPts:'{n} points', misClose:'Close',
+    hubMis:'Missions', hubAlbum:'Stickers', hubUp:'Upgrades', hubUpPts:'{n} points', hubUpPt:'1 point', misClose:'Close',
     misTitle:"Today's missions", misText:'3 new missions every day. Each one gives a prize, and finishing all 3 opens the surprise chest!',
     mis_hire:'Hire {n} workers', mis_tap:'Write code {n} times', mis_surprise:'Catch {n} office surprises', mis_milestone:'Reach {n} milestones (income doubles)',
     mis_stage:'Move up {n} stages', mis_sell:'Sell a company', mis_piggy:'Open the piggy bank {n} times',
@@ -1356,13 +1357,13 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.6', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.7', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
     surClient:'לקוח ענק! {m}', surComeinvestor:'💼 משקיע נכנס למשרד! לחץ עליו', surComepizza:'🍕 הגיעה פיצה! לחץ עליה',
     surComebug:'🐛 באג במשרד! לחץ עליו {n} פעמים', surComebug1:'🐛 עוד לחיצה אחת על הבאג!', surComeclient:'⭐ לקוח ענק במשרד! לחץ עליו מהר',
-    hubMis:'משימות', hubAlbum:'מדבקות', hubUp:'שדרוגים', hubUpPts:'{n} נקודות', misClose:'סגור',
+    hubMis:'משימות', hubAlbum:'מדבקות', hubUp:'שדרוגים', hubUpPts:'{n} נקודות', hubUpPt:'נקודה אחת', misClose:'סגור',
     misTitle:'משימות היום', misText:'כל יום 3 משימות חדשות. על כל משימה יש פרס, ואם תשלים את שלושתן תפתח את תיבת ההפתעה!',
     mis_hire:'גייס {n} עובדים', mis_tap:'כתוב קוד {n} פעמים', mis_surprise:'תפוס {n} הפתעות במשרד', mis_milestone:'הגע ל-{n} אבני דרך (הכפלת הכנסה)',
     mis_stage:'עלה {n} שלבים', mis_sell:'מכור חברה', mis_piggy:'פתח את הקופה {n} פעמים',
@@ -2380,7 +2381,7 @@ function renderHub() {
   $('albBtn').classList.toggle('has', (S.achNew || 0) > 0);
   const pts = upAvail();
   $('upBtn').hidden = S.exits === 0 && pts === 0;
-  $('upSub').textContent = t('hubUpPts', { n: iso(fmt(pts)) });
+  $('upSub').textContent = pts === 1 ? t('hubUpPt') : t('hubUpPts', { n: iso(fmt(pts)) });
   $('upBtn').classList.toggle('has', UPS.some(u => upCost(u) != null && upCost(u) <= pts));
   const gv = gearVisible(), gb = gv.filter(x => S.gear[x.id]).length;
   $('gearSub').textContent = iso(gb + '/' + gv.length);
