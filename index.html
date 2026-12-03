@@ -345,6 +345,21 @@
   .coach .cbtns button{padding:7px 14px;border-radius:12px;font-weight:800;font-size:13px}
   #coachHand{position:fixed;z-index:37;font-size:42px;line-height:1;pointer-events:none;transform:translateX(-50%);animation:hand 1s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
   #coachHand[hidden]{display:none}
+  /* 1.8.8: the first company has a 'next goal' line under the header, a quiet start and fewer numbers */
+  .goal{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:0 0 0 2.5px var(--accent),var(--shadow);color:var(--text);text-align:start}
+  .goal[hidden]{display:none}
+  .goal .gi{font-size:26px;line-height:1;flex:none;font-family:"Noto Color Emoji","Rubik",sans-serif}
+  .goal .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .goal .gl{font-size:11px;font-weight:800;color:var(--accent-t);text-transform:uppercase;letter-spacing:.3px}
+  .goal b{font-size:14px;font-weight:900;line-height:1.25}
+  .goal .gb{height:7px;border-radius:99px;background:var(--accent-l);overflow:hidden}
+  .goal .gb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),#5BD98F);transition:width .3s}
+  .goal .gn{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+  .goal.done{animation:pop .35s ease-out}
+  .goal.sell{background:#FFF4D1;box-shadow:0 0 0 2.5px #FFB800,var(--shadow)}
+  .goal.sell .gb i{background:linear-gradient(90deg,#FFD452,#FF9A1F)}
+  body.early #runClock,body.early #holdBtn,body.early #exitBtn{display:none}
+  body.quiet #hub,body.quiet #piggyBtn,body.quiet #warpBtn,body.quiet #evBar{display:none!important}
   @keyframes hand{0%,100%{margin-top:0}50%{margin-top:12px}}
   @media (prefers-reduced-motion:reduce){#coachHand{animation:none}}
   /* Watch-an-ad extras: double a surprise, skip a manager's wait, swap a mission, double the chest, bonus points after a sale */
@@ -639,6 +654,7 @@
     </div>
     <div class="bar"><div id="stageBar"></div></div>
   </header>
+  <button class="goal" id="goalBar" hidden><span class="gi" id="goalI">🎯</span><span class="gm"><span class="gl" data-i18n="goalLbl"></span><b id="goalT"></b><span class="gb"><i id="goalFill"></i></span></span><span class="gn" id="goalN"></span></button>
 
   <div class="office" id="office">
     <canvas id="scene" class="scene" role="img" data-i18n-aria="sceneAria"></canvas>
@@ -1218,7 +1234,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.7', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.8', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1295,6 +1311,9 @@ const STR = {
     coach2:'Great! Now tap "Write code" 3 times to earn more money.',
     coach3:'Your team earns money every second, even when you are not playing. The goal: grow into a billion-dollar company and sell it!',
     coachSkip:'Skip',
+    coach1b:'New company! Tap the green button and hire your first worker.', coach3b:'Your experience points make every worker earn more. Grow the company and sell it again for even more points!',
+    goalLbl:'Next goal', goalInterns:'Hire 3 Interns', goalJunior:'Hire your first Junior Developer',
+    goalStage:'Grow to {v} company value: {name}', goalDone:'Goal done! Next: {t}', goalSell:'Sell the company now: +{n} experience points',
     world_soft:'Software Startup', world_cyber:'Cyber Company', worldTitle:'Worlds',
     worldText:'Each world is a new business that starts from the garage, with its own team and its own experience points. Switch whenever you like: every world waits for you where you left it.',
     worldHere:'You are here', worldGo:'Go here', worldLocked:'Opens after {n} sales in the first world ({h}/{n})',
@@ -1357,7 +1376,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.7', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.8', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1434,6 +1453,9 @@ const STR = {
     coach2:'מעולה! עכשיו לחץ 3 פעמים על "כתוב קוד" כדי להרוויח עוד כסף.',
     coach3:'הצוות מכניס לך כסף בכל שנייה, גם כשאתה לא משחק. המטרה: להפוך לחברת מיליארד ולמכור אותה!',
     coachSkip:'דלג',
+    coach1b:'חברה חדשה! לחץ על הכפתור הירוק וגייס את העובד הראשון.', coach3b:'נקודות הניסיון שלך מגדילות את ההכנסה של כל עובד. הגדל את החברה ומכור אותה שוב בשביל עוד נקודות!',
+    goalLbl:'המטרה הבאה', goalInterns:'גייס 3 מתמחים', goalJunior:'גייס את המפתח המתחיל הראשון',
+    goalStage:'הגע לשווי חברה של {v}: {name}', goalDone:'המטרה הושגה! הבאה: {t}', goalSell:'מכור את החברה עכשיו: +{n} נקודות ניסיון',
     world_soft:'סטארטאפ תוכנה', world_cyber:'חברת סייבר', worldTitle:'עולמות',
     worldText:'כל עולם הוא עסק חדש שמתחיל מהמוסך, עם צוות משלו ונקודות ניסיון משלו. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
     worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
@@ -1491,7 +1513,7 @@ function xpFor(total) { return Math.floor(Math.cbrt(Math.max(0, total) / XP_DIVI
 function fresh() {
   const now = Date.now();
   return { v:1, cash:START_CASH, runEarned:0, totalEarned:0, owned:GENS.map(() => 0), rep:0, exits:0,
-    boostUntil:0, rushUntil:0, hold:false, holdAt:0, holdNew:false, lastSeen:now, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
+    boostUntil:0, rushUntil:0, hold:false, holdAt:0, holdNew:false, lastSeen:now, quietUntil:0, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
     adsWatched:0, stageIdx:0, playSec:0, lang:DEFAULT_LANG, seenIntro:false, tips:{},
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
@@ -1961,7 +1983,10 @@ function render(force) {
 
   // Hint for brand-new players
   const anyOwned = S.owned.some(n => n > 0);
-  $('hint').textContent = !anyOwned && S.exits === 0 ? t(S.cash >= GENS[0].cost ? 'hintHire' : 'hintTap') : '';
+  $('hint').textContent = !anyOwned && S.exits === 0 && !coachOn() ? t(S.cash >= GENS[0].cost ? 'hintHire' : 'hintTap') : '';   // the tutorial card already says it
+  document.body.classList.toggle('early', S.exits === 0 && k === 0 && g < 1);   // first company in the garage: no 'sell' button and no clock yet (unless it can already be sold)
+  document.body.classList.toggle('quiet', quiet());
+  renderGoal();
 
   // The selected team in the office (bar under the office)
   if (typeof Scene !== 'undefined') {
@@ -1984,7 +2009,7 @@ function render(force) {
 
   // Before the first hire: the hire button pulses, and 'double income' waits (there is no income to double yet)
   if (cardEls[0]) cardEls[0].btn.classList.toggle('nudge', !anyOwned && S.exits === 0);
-  { const solo = !anyOwned && S.exits === 0 && !boostActive(); $('boostBtn').hidden = solo; document.querySelector('.actions').classList.toggle('solo', solo); }
+  { const solo = ((!anyOwned && S.exits === 0) || quiet()) && !boostActive(); $('boostBtn').hidden = solo; document.querySelector('.actions').classList.toggle('solo', solo); }
 
   // Modes
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', String(S.buyMode) === b.dataset.m));
@@ -2223,7 +2248,7 @@ function sparkFrame(now) {
 const tipQueue = [];
 function nextTip() {
   const box = $('tipbox');
-  if (box.children.length || !tipQueue.length || coachOn()) return;
+  if (box.children.length || !tipQueue.length || coachOn() || quiet()) return;
   const [el, ms] = tipQueue.shift();
   box.appendChild(el);
   setTimeout(() => { el.remove(); nextTip(); }, ms);
@@ -2620,6 +2645,9 @@ function rerollMission(i) {
 // First minute: no welcome window. A small card at the bottom and a pointing hand walk through
 // 1) hire the first worker, 2) write code 3 times, 3) the goal. The language comes from the phone (header button changes it).
 var coachStep = -1, coachTaps = 0, coachIv = 0;   // var: tips and the language switch may ask before this line runs
+const QUIET_MS = 120000;   // after the tutorial's first hire: 2 minutes without events, tips, ads offers and extra buttons
+var PLAIN = !!window.G2E_PLAIN;   // older tests: no quiet start, no tutorial after a sale, no returning hand
+function quiet() { return !PLAIN && S.exits === 0 && Date.now() < (S.quietUntil || 0); }   // a function: render may ask before this line runs
 const coachOn = () => coachStep >= 0;
 function coachStart() {
   coachStep = S.owned.some(n => n > 0) ? 2 : 0; coachTaps = S.taps;
@@ -2631,7 +2659,7 @@ function coachStart() {
 function coachShow() {
   if (!coachOn()) return;
   $('coachE').textContent = ['👋', '⌨️', '🚀'][coachStep];
-  $('coachText').textContent = t('coach' + (coachStep + 1));
+  $('coachText').textContent = t('coach' + (coachStep + 1) + (S.exits > 0 && coachStep !== 1 ? 'b' : ''));   // after a sale: 'new company' words
   $('introStart').textContent = t(coachStep === 2 ? 'introStart' : 'coachSkip');
   $('introStart').className = coachStep === 2 ? 'b-pri' : 'b-sec';
   coachTick();
@@ -2644,7 +2672,7 @@ function coachTarget() {
 }
 function coachTick() {
   if (!coachOn()) return;
-  if (coachStep === 0 && S.owned.some(n => n > 0)) { coachStep = 1; coachTaps = S.taps; track('tutorial_step', { step: 2 }); coachShow(); return; }
+  if (coachStep === 0 && S.owned.some(n => n > 0)) { S.quietUntil = Date.now() + QUIET_MS; coachStep = 1; coachTaps = S.taps; track('tutorial_step', { step: 2 }); coachShow(); return; }
   if (coachStep === 1 && S.taps - coachTaps >= 3) { coachStep = 2; track('tutorial_step', { step: 3 }); coachShow(); return; }
   const h = $('coachHand'), el = coachTarget();
   const r = el && el.getBoundingClientRect();
@@ -2655,6 +2683,85 @@ function coachTick() {
   h.style.left = (r.left + r.width / 2) + 'px';
   h.style.top = Math.min(r.bottom - 6, innerHeight - 60) + 'px';
 }
+/* First company: one goal at a time under the header, and a hand that points at what to do after 8 seconds without a tap */
+var GOALS = [
+  { key: 'goalInterns', g: 0, n: 3 }, { key: 'goalJunior', g: 1, n: 1 }, { key: 'goalStage' } ];   // ~10 interns and a junior reach $50K value
+// Every company has a goal (1.8.8): the first one starts with the beginner goals; then the next stage,
+// and 'sell now' when selling is a good deal (the 'sell' button pulses) or there is no stage left.
+function goalNow() {
+  if (!S.seenIntro || coachOn() || S.hold) return null;
+  if (S.exits === 0 && S.world === 'soft')
+    for (const G of GOALS || []) if (G.g != null && S.owned[G.g] < G.n) return G;
+  const k = stageIndex(valuation()), g = exitGain();
+  if (g >= 1 && (g >= Math.max(5, Math.ceil(S.rep / 2)) || !STAGES[k + 1])) return { key: 'goalSell', n: g };
+  return STAGES[k + 1] ? { key: 'goalStage', k: k + 1 } : null;
+}
+const goalId = G => G ? G.key + (G.k || '') : '';
+const goalText = G => G.key === 'goalStage' ? t('goalStage', { v: money(STAGES[G.k].v), name: stageName(G.k) })
+  : G.key === 'goalSell' ? t('goalSell', { n: iso(fmt(G.n)) }) : t(G.key);
+const newbie = () => stageIndex(valuation()) < 1;   // the hand helps in the garage of every company (until the first investor)
+var goalShown;
+function renderGoal() {
+  const G = goalNow(), bar = $('goalBar');
+  bar.hidden = !G;
+  if (goalShown !== undefined && goalShown && goalShown !== goalId(G)) {   // the goal changed
+    const was = goalShown.replace(/\d+$/, '');
+    if (was !== 'goalSell') track('goal_done', { goal: was });
+    // a new stage and a sale have their own celebration: only the beginner goals get one here
+    if (G && /^goal(Interns|Junior)$/.test(was)) party(t('goalDone', { t: goalText(G) }), '🎯');
+    if (G) { bar.classList.remove('done'); void bar.offsetWidth; bar.classList.add('done'); }
+  }
+  goalShown = goalId(G);
+  bar.classList.toggle('sell', !!G && G.key === 'goalSell');
+  if (!G) return;
+  let f, n;
+  if (G.key === 'goalStage') {
+    const v = valuation(), a = Math.log10(STAGES[G.k - 1].v + 1), b = Math.log10(STAGES[G.k].v);
+    f = (Math.log10(v + 1) - a) / (b - a); n = money(v) + ' / ' + money(STAGES[G.k].v);
+  }
+  else if (G.key === 'goalSell') { f = 1; n = ''; }
+  else if (G.n > 1) { f = S.owned[G.g] / G.n; n = iso(S.owned[G.g] + '/' + G.n); }
+  else { const c = costN(G.g, 1); f = S.cash / c; n = money(Math.min(S.cash, c)) + ' / ' + money(c); }
+  setTxt($('goalT'), goalText(G)); setTxt($('goalN'), n);
+  $('goalFill').style.width = (Math.max(0, Math.min(1, f)) * 100).toFixed(1) + '%';
+}
+const onScreen = el => { const r = el && el.getBoundingClientRect(); return !!(r && r.height && r.top >= 0 && r.bottom <= innerHeight); };
+function goalTarget() {   // what helps most right now: hiring for the goal if there is money, otherwise 'Write code'
+  const G = goalNow(); if (!G) return null;
+  if (G.key === 'goalSell') return $('exitBtn');
+  const i = G.g != null ? G.g : Math.max(0, ...GENS.map((g, j) => (cardEls[j] && costN(j, buyCount(j)) <= S.cash) ? j : 0));
+  if (costN(i, buyCount(i)) <= S.cash) {
+    if (typeof Scene !== 'undefined' && Scene.sel() === i && onScreen($('tbBuy'))) return $('tbBuy');
+    if (cardEls[i] && onScreen(cardEls[i].btn)) return cardEls[i].btn;
+  }
+  return onScreen($('tapBtn')) ? $('tapBtn') : null;
+}
+function pointAt(el) {
+  const h = $('coachHand'), r = el && el.getBoundingClientRect();
+  if (!r || !r.height) { h.hidden = true; return false; }
+  h.hidden = false;
+  h.style.left = (r.left + r.width / 2) + 'px';
+  h.style.top = Math.min(r.bottom - 6, innerHeight - 60) + 'px';
+  return true;
+}
+var lastAct = Date.now(), idleHand = false, handUntil = 0;   // handUntil: the hand shown by tapping the goal stays 3 seconds
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); if (idleHand) { idleHand = false; $('coachHand').hidden = true; } }, true));
+function idleTick() {
+  nextTip();   // tips held back by the quiet start come out when it ends
+  if (coachOn() || PLAIN) return;
+  const stuck = Date.now() - lastAct >= 8000 && !document.hidden && !S.hold && !document.querySelector('.modal.show, #cele.show')
+    && !(typeof Scene !== 'undefined' && Scene.isFull()) && newbie() && goalNow();
+  if (Date.now() < handUntil) return;
+  if (!stuck) { if (idleHand) { idleHand = false; $('coachHand').hidden = true; } return; }
+  idleHand = pointAt(goalTarget());
+}
+setInterval(idleTick, 300);
+$('goalBar').addEventListener('click', () => {   // tapping the goal shows where to tap
+  const el = goalTarget() || $('tapBtn');
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(() => { idleHand = pointAt(goalTarget() || el); handUntil = Date.now() + 3000; }, 450);
+  track('goal_tap', { goal: (goalNow() || {}).key });
+});
 function coachEnd() {
   if (!coachOn()) return;
   coachStep = -1; clearInterval(coachIv);
@@ -3208,9 +3315,11 @@ function resumeGame() {
   MGRS.forEach(m => { const x = S.mgr[m.id]; if (x && x.until > S.holdAt) x.until += d; });   // a running ability keeps its time left
   S.piggy.t = now; S.lastSeen = now;
   track('game_resumed', { new_company: S.holdNew, paused_sec: Math.round(d / 1000) });
+  const isNew = S.holdNew;
   S.hold = false; S.holdNew = false; S.holdAt = 0;
   last = performance.now();
   save(); render(true);
+  if (isNew && !PLAIN && S.seenIntro && !S.owned.some(n => n > 0)) coachStart();   // every new company starts with the tutorial (Skip ends it)
 }
 let holdShown = '';
 // 'Are you sure?' window: askConfirm({ icon, title, text, yes }, onYes). Cancel or the Android back button close it.
@@ -3929,7 +4038,7 @@ const Scene = (() => {
   }
   function surTick() {
     const anyModal = !!document.querySelector('.modal.show');
-    if (!S.owned.some(n => n > 0) || !S.seenIntro || S.hold) { sur = null; surNext = now + 25; return; }
+    if (!S.owned.some(n => n > 0) || !S.seenIntro || S.hold || quiet()) { sur = null; surNext = now + 25; return; }
     if (sur && now - sur.t0 > sur.ttl) { track('surprise_missed', { kind: sur.kind }); sur = null; surNext = now + surGap(); }
     if (surNext < 0 || now - surNext > 600) surNext = now + 25;           // the first one comes soon; after a long break, start over
     if (!sur && !anyModal && now >= surNext) surSpawn();
@@ -4384,7 +4493,7 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
   repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
-  holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene };
+  holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
 </body>
