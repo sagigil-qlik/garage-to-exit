@@ -561,6 +561,15 @@
   .hub .nahub small{color:#7A4A00}
   .nalink[hidden]{display:none}
   #noAdsModal{z-index:42}
+  /* 1.8.9: the 'How to play' video, opened from the help window */
+  #vidModal{z-index:44;background:rgba(14,10,40,.88);padding:10px}
+  .vidbox{position:relative;height:min(92vh,168vw);aspect-ratio:9/16;max-width:96vw;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .vidbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  .vidx{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:900;line-height:44px;padding:0;z-index:2;cursor:pointer}
+  .howvid{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 8px;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#7B5CFF,#4B33D6);color:#fff;text-align:start;box-shadow:0 4px 0 #3220A8;font:inherit;cursor:pointer}
+  .howvid .hve{font-size:30px;line-height:1}
+  .howvid b{display:block;font-size:17px;font-weight:800}
+  .howvid small{display:block;font-size:13px;opacity:.85}
   .setsheet h2{display:flex;align-items:center;gap:8px}
   .setsheet .seti{font-family:"Noto Color Emoji","Rubik",sans-serif}
   .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card2);margin-bottom:8px;font-weight:800}
@@ -915,8 +924,15 @@
 </div></div>
 <div class="modal" id="helpModal"><div class="sheet">
   <h2 id="helpTitle"></h2>
+  <button class="howvid" id="howBtn"><span class="hve">🎬</span><span><b data-i18n="howBtn"></b><small data-i18n="howSub"></small></span></button>
   <div class="helplist" id="helpList"></div>
   <div class="btns"><button class="b-pri" id="helpClose" data-i18n="helpClose"></button></div>
+</div></div>
+
+<!-- 1.8.9: 'How to play' video (media/howto_en.mp4, media/howto_he.mp4) -->
+<div class="modal" id="vidModal"><div class="vidbox">
+  <video id="howVid" playsinline controls preload="none"></video>
+  <button class="vidx" id="vidClose" data-i18n-aria="vidClose">✕</button>
 </div></div>
 
 <!-- First-launch welcome (kept last so it sits on top of other modals) -->
@@ -1234,7 +1250,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.8', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.9', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1302,7 +1318,7 @@ const STR = {
     exitNote:'Reset: employees, cash and stage. Kept: experience points and active double income.',
     exitCancel:'Not yet', exitConfirm:'Sell and start over',
     stagesTitle:'Company stages', stagesIntro:'Your stage depends on company value (income per second × 10,000).', stageFrom:'from {v}',
-    helpTitle:'Terms and how to play', helpClose:'Got it',
+    helpTitle:'Terms and how to play', helpClose:'Got it', howBtn:'Watch how to play', howSub:'A short video, 24 seconds', vidClose:'Close the video',
     infoValueTitle:'Company value and selling', infoIncomeTitle:'Income', xpHow:'What are experience points?',
     infoEventTitle:'Weekend event', infoNumbersTitle:'What the numbers mean', infoTeamTitle:'How hiring works', infoXpTitle:'Selling and experience',
     introText:'You have a laptop, a garage and an idea. Hire a team, grow your income, become a billion-dollar company and sell it. Then start a new company, stronger.',
@@ -1376,7 +1392,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.8', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.9', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1444,7 +1460,7 @@ const STR = {
     exitNote:'מתאפס: העובדים, הכסף והשלב. נשמר: נקודות הניסיון והכנסה כפולה פעילה.',
     exitCancel:'עוד לא', exitConfirm:'מכור והתחל מחדש',
     stagesTitle:'שלבי החברה', stagesIntro:'השלב נקבע לפי שווי החברה (ההכנסה לשנייה כפול 10,000).', stageFrom:'מ-{v}',
-    helpTitle:'מונחים והסבר', helpClose:'הבנתי',
+    helpTitle:'מונחים והסבר', helpClose:'הבנתי', howBtn:'צפו איך משחקים', howSub:'סרטון קצר, 24 שניות', vidClose:'סגירת הסרטון',
     infoValueTitle:'שווי החברה ומכירה', infoIncomeTitle:'הכנסה', xpHow:'מה זה נקודות ניסיון?',
     infoEventTitle:'אירוע סוף שבוע', infoNumbersTitle:'מה המספרים אומרים', infoTeamTitle:'איך עובד הגיוס', infoXpTitle:'מכירה ונקודות ניסיון',
     introText:'יש לך מחשב נייד, מוסך ורעיון. גייס צוות, הגדל את ההכנסה, הפוך לחברת מיליארד ומכור אותה. אחר כך תתחיל חברה חדשה, חזקה יותר.',
@@ -2922,6 +2938,21 @@ $('introStart').addEventListener('click', () => {
 $('introHelp').addEventListener('click', () => { coachEnd(); openHelp('all', 'helpTitle', 'intro'); });
 $('helpBtn').addEventListener('click', () => openHelp('all', 'helpTitle', 'header'));
 $('helpClose').addEventListener('click', () => { $('helpModal').classList.remove('show'); finishIntro(); });
+// 1.8.9: the 'How to play' video, in the player's language; with sound only when the game sound is on
+function openHowTo() {
+  const v = $('howVid'), src = 'media/howto_' + (S.lang === 'he' ? 'he' : 'en') + '.mp4';
+  if (!v.getAttribute('src') || v.getAttribute('src') !== src) v.setAttribute('src', src);
+  v.muted = !S.sound;
+  try { v.currentTime = 0; } catch (_) {}
+  $('vidModal').classList.add('show');
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  track('howto_video', { lang: S.lang });
+}
+function closeHowTo() { $('howVid').pause(); $('vidModal').classList.remove('show'); }
+$('howBtn').addEventListener('click', openHowTo);
+$('vidClose').addEventListener('click', closeHowTo);
+$('vidModal').addEventListener('click', e => { if (e.target.id === 'vidModal') closeHowTo(); });
+$('howVid').addEventListener('ended', () => setTimeout(closeHowTo, 700));
 const INFO_TITLES = { gear: 'gearTitle', mgr: 'mgrTitle', event: 'infoEventTitle', numbers: 'infoNumbersTitle', team: 'infoTeamTitle', xp: 'infoXpTitle', value: 'infoValueTitle', income: 'infoIncomeTitle', install: 'installTitle', compete: 'competeTitle' };
 document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () =>
   openHelp(b.dataset.info, INFO_TITLES[b.dataset.info], 'info_' + b.dataset.info)));
@@ -4432,7 +4463,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['noAdsModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'noAdsModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -4447,6 +4478,7 @@ window.__g2eHooks = {
       else if (id === 'devModal') closeDev();
       else if (id === 'introModal') coachEnd();
       else if (id === 'helpModal') { $(id).classList.remove('show'); finishIntro(); }
+      else if (id === 'vidModal') closeHowTo();
       else $(id).classList.remove('show');
       return true;
     }
@@ -4493,7 +4525,7 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
   repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
-  holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
+  openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
 </body>
