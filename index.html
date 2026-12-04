@@ -562,7 +562,7 @@
   .nalink[hidden]{display:none}
   #noAdsModal{z-index:42}
   /* 1.8.9: the 'How to play' video, opened from the help window */
-  #vidModal{z-index:44;background:rgba(14,10,40,.88);padding:10px}
+  #vidModal{z-index:44;background:rgba(14,10,40,.94);padding:10px;backdrop-filter:none;-webkit-backdrop-filter:none}   /* 1.8.10: no blur over a moving page: the video plays smoothly */
   .vidbox{position:relative;height:min(92vh,168vw);aspect-ratio:9/16;max-width:96vw;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
   .vidbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
   .vidx{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;font-weight:900;line-height:44px;padding:0;z-index:2;cursor:pointer}
@@ -1250,7 +1250,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.9', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', version:'v1.8.10', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! Income 3 times higher for {s} seconds', surBug:'Bug fixed! {m}',
@@ -1318,7 +1318,7 @@ const STR = {
     exitNote:'Reset: employees, cash and stage. Kept: experience points and active double income.',
     exitCancel:'Not yet', exitConfirm:'Sell and start over',
     stagesTitle:'Company stages', stagesIntro:'Your stage depends on company value (income per second × 10,000).', stageFrom:'from {v}',
-    helpTitle:'Terms and how to play', helpClose:'Got it', howBtn:'Watch how to play', howSub:'A short video, 24 seconds', vidClose:'Close the video',
+    helpTitle:'Terms and how to play', helpClose:'Got it', howBtn:'Watch how to play', howSub:'A short video, 23 seconds', vidClose:'Close the video',
     infoValueTitle:'Company value and selling', infoIncomeTitle:'Income', xpHow:'What are experience points?',
     infoEventTitle:'Weekend event', infoNumbersTitle:'What the numbers mean', infoTeamTitle:'How hiring works', infoXpTitle:'Selling and experience',
     introText:'You have a laptop, a garage and an idea. Hire a team, grow your income, become a billion-dollar company and sell it. Then start a new company, stronger.',
@@ -1392,7 +1392,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.9', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', version:'גרסה 1.8.10', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! הכנסה פי 3 ל-{s} שניות', surBug:'תיקנת את הבאג! {m}',
@@ -1460,7 +1460,7 @@ const STR = {
     exitNote:'מתאפס: העובדים, הכסף והשלב. נשמר: נקודות הניסיון והכנסה כפולה פעילה.',
     exitCancel:'עוד לא', exitConfirm:'מכור והתחל מחדש',
     stagesTitle:'שלבי החברה', stagesIntro:'השלב נקבע לפי שווי החברה (ההכנסה לשנייה כפול 10,000).', stageFrom:'מ-{v}',
-    helpTitle:'מונחים והסבר', helpClose:'הבנתי', howBtn:'צפו איך משחקים', howSub:'סרטון קצר, 24 שניות', vidClose:'סגירת הסרטון',
+    helpTitle:'מונחים והסבר', helpClose:'הבנתי', howBtn:'צפו איך משחקים', howSub:'סרטון קצר, 23 שניות', vidClose:'סגירת הסרטון',
     infoValueTitle:'שווי החברה ומכירה', infoIncomeTitle:'הכנסה', xpHow:'מה זה נקודות ניסיון?',
     infoEventTitle:'אירוע סוף שבוע', infoNumbersTitle:'מה המספרים אומרים', infoTeamTitle:'איך עובד הגיוס', infoXpTitle:'מכירה ונקודות ניסיון',
     introText:'יש לך מחשב נייד, מוסך ורעיון. גייס צוות, הגדל את ההכנסה, הפוך לחברת מיליארד ומכור אותה. אחר כך תתחיל חברה חדשה, חזקה יותר.',
@@ -2945,10 +2945,11 @@ function openHowTo() {
   v.muted = !S.sound;
   try { v.currentTime = 0; } catch (_) {}
   $('vidModal').classList.add('show');
+  if (typeof Scene !== 'undefined') Scene.hold(true);
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   track('howto_video', { lang: S.lang });
 }
-function closeHowTo() { $('howVid').pause(); $('vidModal').classList.remove('show'); }
+function closeHowTo() { $('howVid').pause(); $('vidModal').classList.remove('show'); if (typeof Scene !== 'undefined') Scene.hold(false); }
 $('howBtn').addEventListener('click', openHowTo);
 $('vidClose').addEventListener('click', closeHowTo);
 $('vidModal').addEventListener('click', e => { if (e.target.id === 'vidModal') closeHowTo(); });
@@ -3646,7 +3647,7 @@ const Scene = (() => {
   let shown = GENS.map(() => false), prev = GENS.map(() => 0), seatsPrev = GENS.map(() => 0), ready = false;
   let walkers = [], floats = [], parts = [], rings = [], drops = {}, focusI = -1, focusT = -99;
   let lastCoin = 0, coinI = 0, tapUntil = -99, tapT = -99, frames = 0, boxes = [];
-  let onScreen = true, raf = null, lastDraw = 0, now = 0;
+  let onScreen = true, raf = null, lastDraw = 0, now = 0, held = false;   // held (1.8.10): no drawing while the video plays
   // Office surprises: one at a time, only while the office is on screen and no window is open.
   // kind: weight (chance), sec = reward in seconds of income, taps needed, ttl = seconds before it leaves.
   const SUR = { investor: { w: 45, sec: 30, icon: '💼', shirt: '#22264A', tie: 1 }, pizza: { w: 30, icon: '🍕', shirt: '#E8402A', cap: '#E8402A' },
@@ -4269,12 +4270,12 @@ const Scene = (() => {
 
   function loop(ts) {
     raf = null;
-    if (!onScreen || document.hidden) return;
+    if (!onScreen || document.hidden || held) return;
     raf = requestAnimationFrame(loop);
     if (ts - lastDraw < (reduce ? 500 : 33)) return;                     // about 30 frames a second
     lastDraw = ts; draw(ts / 1000);
   }
-  const kick = () => { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(loop); };
+  const kick = () => { if (!raf && onScreen && !document.hidden && !held) raf = requestAnimationFrame(loop); };
   try { new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; kick(); }).observe(cv); } catch (_) {}
   document.addEventListener('visibilitychange', kick);
   window.addEventListener('resize', kick);
@@ -4334,7 +4335,7 @@ const Scene = (() => {
   $('fullClose').addEventListener('click', () => setFull(false));
   window.addEventListener('resize', () => { if (document.body.classList.contains('fullmode')) { W = 0; resize(); } });
   kick();
-  return { kick, focus, full: on => setFull(on),
+  return { kick, focus, full: on => setFull(on), hold: on => { held = !!on; kick(); }, held: () => held,
     spawn: (kind, ttl) => { surSpawn(kind, ttl); kick(); },
     surprise: () => { if (!sur) return null; const b = surBox(); return { kind: sur.kind, x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, left: sur.taps - sur.hit, next: surNext - now }; },
     noSurprise: () => { sur = null; surNext = now + 1e6; },
