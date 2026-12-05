@@ -588,6 +588,7 @@
   .hub .nahub small{color:#7A4A00}
   .nalink[hidden]{display:none}
   #noAdsModal{z-index:42}
+  #x2Modal{z-index:42}
   .repnext{display:block;width:100%;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}   /* 1.8.11: the next experience point */
   /* 1.8.11: Android 15+ draws the app under the status bar (clock, battery) and the navigation bar. When the page scrolled,
      the game passed under their icons and looked cut at the top. Two fixed strips the size of the bars keep them clear
@@ -720,7 +721,6 @@
     <button id="boostBtn" class="boost"><span class="bi"><svg class="ic"><use href="#i-play"/></svg></span><span data-i18n="boostTitle"></span><small id="boostText"></small></button>
   </section>
   <button id="piggyBtn" class="piggy" hidden><span class="pi"><svg class="ic"><use href="#i-piggy"/></svg></span><span class="pm"><span class="pt"><span data-i18n="piggyTitle"></span><b id="piggyAmt"></b></span><span class="pbar"><i id="piggyFill"></i></span><small id="piggyStatus"></small></span></button>
-  <button id="warpBtn" class="warp" hidden><span class="wi">⏩</span><span><b data-i18n="warpTitle"></b><small id="warpText"></small></span></button>
   <div id="hint" class="hint"></div>
   <button class="evbar worldbar" id="worldBar" hidden><span class="ei" id="worldBarI"></span><span><b id="worldBarT"></b><small id="worldBarS"></small></span><i class="dot"></i></button>
   <button class="evbar" id="evBar" hidden><span class="ei" id="evBarI"></span><span><b id="evBarT"></b><small id="evBarS"></small></span><i class="dot"></i></button>
@@ -729,9 +729,9 @@
     <button id="misBtn"><span class="hi">🎯</span><b data-i18n="hubMis"></b><small id="misSub"></small><i class="dot"></i></button>
     <button id="albBtn"><span class="hi">🏅</span><b data-i18n="hubAlbum"></b><small id="albSub"></small><i class="dot"></i></button>
     <button id="upBtn"><span class="hi">⬆️</span><b data-i18n="hubUp"></b><small id="upSub"></small><i class="dot"></i></button>
+    <button id="x2Btn" class="nahub" hidden><span class="hi">💎</span><b data-i18n="x2Hub"></b><small data-i18n="x2HubSub"></small></button>
     <button id="noAdsBtn" class="nahub" hidden><span class="hi">🚫</span><b data-i18n="noAdsHub"></b><small data-i18n="noAdsHubSub"></small></button>
   </div>
-  <div class="mgrbox" id="mgrBox" hidden><div class="mgrh"><span data-i18n="mgrTitle"></span> <button class="ib" data-info="mgr" data-i18n-aria="infoAria">i</button></div><div id="mgrList"></div></div>
 
   <div class="sect"><svg class="ic"><use href="#i-team"/></svg><span data-i18n="teamTitle"></span><button class="ib" data-info="team" data-i18n-aria="infoAria">i</button></div>
   <div class="modes" id="modes">
@@ -740,6 +740,10 @@
   </div>
 
   <main id="gens"></main>
+
+  <!-- 1.8.12: below the team list, so hiring is one swipe away -->
+  <div class="mgrbox" id="mgrBox" hidden><div class="mgrh"><span data-i18n="mgrTitle"></span> <button class="ib" data-info="mgr" data-i18n-aria="infoAria">i</button></div><div id="mgrList"></div></div>
+  <button id="warpBtn" class="warp" hidden><span class="wi">⏩</span><span><b data-i18n="warpTitle"></b><small id="warpText"></small></span></button>
 
   <footer>
     <div class="xp"><svg class="ic"><use href="#i-cap"/></svg><span data-i18n="xpLbl"></span> <b id="rep">0</b> <span id="repBonus"></span><button class="ib" data-info="xp" data-i18n-aria="infoAria">i</button><small class="repnext" id="repNext"></small></div>
@@ -963,6 +967,20 @@
   <button class="howvid" id="howBtn"><span class="hve">🎬</span><span><b data-i18n="howBtn"></b><small data-i18n="howSub"></small></span></button>
   <div class="helplist" id="helpList"></div>
   <div class="btns"><button class="b-pri" id="helpClose" data-i18n="helpClose"></button></div>
+</div></div>
+
+<!-- 1.8.12: Double income forever (a one-time Google Play purchase, app only) -->
+<div class="modal" id="x2Modal"><div class="sheet noadsheet">
+  <div class="naicon">💎</div>
+  <h2 data-i18n="x2Title"></h2>
+  <p data-i18n="x2Text"></p>
+  <ul class="naList"><li data-i18n="x2a"></li><li data-i18n="x2b"></li><li data-i18n="x2c"></li></ul>
+  <div class="naOwned" id="x2Owned" data-i18n="x2OwnedTxt" hidden></div>
+  <div class="btns col">
+    <button class="b-gold" id="x2Buy"></button>
+    <button class="b-sec" id="x2Restore" data-i18n="noAdsRestore"></button>
+  </div>
+  <button class="linkbtn" id="x2Close" data-i18n="noAdsLater"></button>
 </div></div>
 
 <!-- 1.8.11: what the income is made of -->
@@ -1274,6 +1292,11 @@ const STR = {
     incTeams:'Your teams', incTeamsSub:'{n} employees, with the team doublings', incPerm:'Permanent bonuses', incPermNone:'none yet: they come from experience points, equipment and more',
     incXp:'Experience points', incXpSub:'{p} points, kept forever', incWorld:'Cyber world', incWorldSub:'{n} sales in the Cyber world', incGear:'Office equipment', incGearSub:'each item multiplies its team or all teams', incEv:'Weekend event', incEvSub:'one team ×3',
     incAd:'Double income (ad)', incAdOff:'watch a short ad: ×2 for 30 minutes', incPizza:'Pizza', incPizzaOff:'tap a pizza in the office: ×3 for 20 seconds', incCto:'CTO sprint', incCtoOff:'use the CTO: ×{m} for a minute',
+    toastFaster:'{name}: reached in {a} instead of {b} last time. Your experience points are working!',
+    x2Title:'Double income forever', x2Short:'bought: ×2 forever', x2Hub:'Income ×2', x2HubSub:'forever',
+    x2Text:'All your income ×2, forever: in every company, after every sale and in both worlds. One payment, no subscription.',
+    x2a:'×2 income in every company, forever', x2b:'Multiplies with all your other boosts', x2c:'Kept after selling and on a new phone (same Google account)',
+    x2Buy:'Buy for {p}', x2BuyNoPrice:'Buy', x2OwnedTxt:'✓ You have it: income ×2 forever', x2Thanks:'Thank you! Your income is ×2 forever', x2NotFound:'No purchase found on this Google account',
     incLeft:'{t} left', incTotal:'Your income now', incTotalSub:'all bonuses multiply each other', incPerSec:'{v}/s',
     holdAria:'Pause the game', holdTitle:'The game is paused', holdText:'Money, income and the company clock are stopped. Time away from the game is not counted either. Your double income waits for you too.',
     holdGo:'Continue playing', holdNewTitle:'Your new company is waiting', holdNewText:'The company clock starts when you tap Start, so only the time you really play is counted.', holdNewGo:'Start a new company', holdReset:'Restart this company from the garage', cfNo:'Cancel', hubGear:'Equipment', gearTitle:'Office equipment', gearText:'Bought with the company money. Each item multiplies income until the company is sold or restarted.',
@@ -1301,7 +1324,7 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', kvNextXp:'Next point after that', version:'v1.8.11', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', kvNextXp:'Next point after that', version:'v1.8.12', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1421,6 +1444,11 @@ const STR = {
     incTeams:'הצוותים שלך', incTeamsSub:'{n} עובדים, כולל הכפלות הצוותים', incPerm:'בונוסים קבועים', incPermNone:'עוד אין: מגיעים מנקודות ניסיון, ציוד ועוד',
     incXp:'נקודות ניסיון', incXpSub:'{p} נקודות, נשמרות לתמיד', incWorld:'עולם הסייבר', incWorldSub:'{n} מכירות בעולם הסייבר', incGear:'ציוד למשרד', incGearSub:'כל פריט מכפיל את הצוות שלו או את כל הצוותים', incEv:'אירוע סוף שבוע', incEvSub:'צוות אחד פי 3',
     incAd:'הכנסה כפולה (פרסומת)', incAdOff:'צפה בפרסומת קצרה: פי 2 ל-30 דקות', incPizza:'פיצה', incPizzaOff:'לחץ על פיצה במשרד: פי 3 ל-20 שניות', incCto:'ספרינט של ה-CTO', incCtoOff:'הפעל את ה-CTO: פי {m} לדקה',
+    toastFaster:'{name}: הגעת תוך {a} במקום {b} בפעם הקודמת. נקודות הניסיון עובדות!',
+    x2Title:'הכנסה כפולה לתמיד', x2Short:'נקנה: פי 2 לתמיד', x2Hub:'הכנסה פי 2', x2HubSub:'לתמיד',
+    x2Text:'כל ההכנסה פי 2, לתמיד: בכל חברה, אחרי כל מכירה ובשני העולמות. תשלום אחד, בלי מנוי.',
+    x2a:'הכנסה פי 2 בכל חברה, לתמיד', x2b:'מוכפל עם כל שאר הבונוסים', x2c:'נשמר אחרי מכירה ובטלפון חדש (אותו חשבון Google)',
+    x2Buy:'קנה ב-{p}', x2BuyNoPrice:'קנה', x2OwnedTxt:'✓ יש לך: הכנסה פי 2 לתמיד', x2Thanks:'תודה! ההכנסה שלך פי 2 לתמיד', x2NotFound:'לא נמצאה רכישה בחשבון Google הזה',
     incLeft:'נשארו {t}', incTotal:'ההכנסה שלך עכשיו', incTotalSub:'כל הבונוסים מוכפלים זה בזה', incPerSec:'{v} לשנייה',
     holdAria:'עצור את המשחק', holdTitle:'המשחק בהפסקה', holdText:'הכסף, ההכנסה ושעון החברה עצורים. גם הזמן שלא תהיה במשחק לא נספר. גם ההכנסה הכפולה מחכה לך.',
     holdGo:'המשך לשחק', holdNewTitle:'החברה החדשה מחכה לך', holdNewText:'שעון החברה יתחיל לרוץ כשתלחץ על "התחל", כך שנספר רק הזמן שאתה באמת משחק.', holdNewGo:'התחל חברה חדשה', holdReset:'התחל את החברה מחדש מהמוסך', cfNo:'ביטול', hubGear:'ציוד', gearTitle:'ציוד למשרד', gearText:'קונים בכסף של החברה. כל פריט מכפיל הכנסה עד שמוכרים את החברה או מתחילים אותה מחדש.',
@@ -1448,7 +1476,7 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.11', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.12', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1601,6 +1629,7 @@ function load() {
     merged.owned = GENS.map((_, i) => (Array.isArray(s.owned) && Number(s.owned[i])) || 0);
     ['cash','runEarned','totalEarned','rep'].forEach(k => { if (!isFinite(merged[k])) merged[k] = 0; });
     if (!LANGS.includes(merged.lang)) merged.lang = DEFAULT_LANG;
+    if (!merged.bigStage) { const b = (merged.stats && merged.stats.bestStage) || 0; merged.bigStage = { soft: b, cyber: b }; }   // 1.8.12: big celebration once per stage
     if (!merged.tips || typeof merged.tips !== 'object') merged.tips = {};
     if (![1, 10, 100, 'max'].includes(merged.buyMode)) merged.buyMode = 1;
     if (typeof merged.nick !== 'string') merged.nick = '';
@@ -1818,7 +1847,8 @@ const mgrOn = id => Date.now() < mgrSt(id).until;
 const ctoMult = () => 3 + mgrLv('cto');               // sprint: income ×4 to ×8
 const cfoCut = () => .3 + .1 * mgrLv('cfo');          // hiring sale: 40% to 80% cheaper
 const cmoMin = () => 5 + 5 * mgrLv('cmo');            // viral campaign: 10 to 30 minutes of income
-const genIncome = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i])) * repMult() * gearMult(i) * evMult(i);
+const paidMult = () => S.permX2 ? 2 : 1;   // 1.8.12: 'Double income forever' (one-time purchase)
+const genIncome = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i])) * repMult() * gearMult(i) * evMult(i) * paidMult();
 const baseIncome = () => GENS.reduce((sum, _, i) => sum + genIncome(i), 0);
 // Temporary boosts (1.8.11: shown on the income line). All of them multiply each other, and the base income.
 function tempBoosts() {
@@ -1829,6 +1859,7 @@ function tempBoosts() {
   return list;
 }
 const tempMult = () => tempBoosts().reduce((m, b) => m * b.m, 1);
+const minTxt = m => m < 1 ? Math.max(1, Math.round(m * 60)) + (S.lang === 'he' ? ' שנ\'' : ' s') : Math.round(m) + (S.lang === 'he' ? ' דק\'' : ' min');
 const income = () => baseIncome() * tempMult();
 const multNum = m => Math.abs(m - Math.round(m)) < .05 ? Math.round(m).toLocaleString('en-US') : m < 10 ? m.toFixed(2).replace(/0$/, '') : m.toFixed(1);
 const multTxt = m => S.lang === 'he' ? 'פי ' + iso(multNum(m)) : '×' + multNum(m);   // Hebrew says 'פי 6', not ×6 (test_clarity)
@@ -1838,7 +1869,7 @@ function incParts() {
   const team = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i]));
   let raw = 0, g = 0, ge = 0;
   GENS.forEach((_, i) => { const r = team(i); raw += r; g += r * gearMult(i); ge += r * gearMult(i) * evMult(i); });
-  return { raw, xp: repMultFor(S.rep), world: worldMult(), gear: raw ? g / raw : 1, ev: g ? ge / g : 1 };
+  return { raw, xp: repMultFor(S.rep), world: worldMult(), gear: raw ? g / raw : 1, ev: g ? ge / g : 1, paid: paidMult() };
 }
 // Weekend event now (or null). Worked out at most every 5 seconds: income asks for it many times a second.
 let evCache = { at: 0, v: null, f: null }, evForce = null;   // evForce: tests turn the event on or off
@@ -1854,7 +1885,11 @@ function eventNow() {
 const valuation = () => baseIncome() * VAL_MULT;
 // Experience comes from everything ever earned; a sale gives only what was added since the last sale.
 const xpTotal = () => xpFor(S.totalEarned);
-const exitGain = () => Math.max(0, xpTotal() - S.rep);
+// 1.8.12: the first sale in a world comes sooner. Once 2 points are earned (about $200K), it gives at least 5,
+// so the first 'sell now' comes after about 10-15 minutes instead of 30. Later sales count as before.
+const FIRST_SALE_MIN_XP = 5, FIRST_SALE_FROM = 2;
+const saleGain = (extra = 0) => { const g = Math.max(0, xpFor(S.totalEarned + extra) - S.rep); return S.exits === 0 && S.rep === 0 && g >= FIRST_SALE_FROM ? Math.max(g, FIRST_SALE_MIN_XP) : g; };
+const exitGain = () => saleGain();
 const nextXpAt = () => Math.pow(S.rep + 1, 3) * XP_DIVISOR;          // lifetime earnings needed for the next point
 // Competition points for selling a company worth v, built in m minutes.
 function salePoints(v, m) {
@@ -1880,7 +1915,7 @@ function seasonInfo(ms = Date.now()) {
   const endsAt = startLocal + 7 * 864e5 - offset;
   return { id, prevId, endsAt };
 }
-const tapValue = () => (1 + 0.05 * income()) * (1 + up('tap'));
+const tapValue = () => (1 + 0.15 * income()) * (1 + up('tap'));   // 1.8.12: 15% of a second of income (5% made taps worthless later on)
 const stageIndex = v => { let k = 0; STAGES.forEach((s, i) => { if (v >= s.v) k = i; }); return k; };
 
 function unitCost(i) { return GENS[i].cost * Math.pow(R, S.owned[i]) * (mgrOn('cfo') ? 1 - cfoCut() : 1); }   // CFO: hiring sale
@@ -1930,7 +1965,8 @@ function clock(ms) {
 function tip(id, key) {
   if (S.tips[id]) return;
   S.tips[id] = 1;
-  toast(t(key), 'tip', 7000, ['i-bulb']);
+  const ic = ['i-bulb']; ic.key = key;
+  toast(t(key), 'tip', 7000, ic);
   track('tip_shown', { id });
 }
 
@@ -1972,12 +2008,19 @@ function checkStage() {
     for (let j = S.stageIdx + 1; j <= k; j++) {
       track('stage_reached', { stage: STAGES[j].id, run_sec: Math.round((Date.now() - S.runStartedAt) / 1000), exits: S.exits });
     }
-    if (!celebrate({ svg: 's-' + STAGES[k].id, title: t('celeStage'), name: stageName(k), text: stageDesc(k), kind: 'stage' }))
-      party(t('toastStage', { name: stageName(k) }), ['s-' + STAGES[k].id], true);
+    const mins = (Date.now() - S.runStartedAt) / 60000, prev = (S.prevStageAt || {})[k];   // 1.8.12: how fast this company got here
+    S.stageAt = S.stageAt || {}; if (S.stageAt[k] == null) S.stageAt[k] = Math.round(mins * 10) / 10;
+    S.bigStage = S.bigStage || {}; const first = k > (S.bigStage[S.world] ?? -1);   // 1.8.12: once per stage and world, then a toast
+    if (first) S.bigStage[S.world] = k;
+    if (!first || !celebrate({ svg: 's-' + STAGES[k].id, title: t('celeStage'), name: stageName(k), text: stageDesc(k), kind: 'stage' }))
+      party(!first && prev && mins < prev * .8 && prev - mins >= .5
+        ? t('toastFaster', { name: stageName(k), a: iso(minTxt(mins)), b: iso(minTxt(prev)) })
+        : t('toastStage', { name: stageName(k) }), ['s-' + STAGES[k].id], first);
     progress('stage', k - S.stageIdx); S.stats.bestStage = Math.max(S.stats.bestStage || 0, k);
     S.stageIdx = k;
     MGRS.forEach(m => { if (!mgrSt(m.id).c && k >= MGR_STAGE[m.id]) giveCard(m.id, 'stage'); });   // a new manager joins
     if (k >= 1) tip('preSeed', 'tipPreSeed');
+    logInstall('stage');
   }
   if (exitGain() >= 1) tip('exit', 'tipExit');
 }
@@ -2216,10 +2259,10 @@ function toast(text, cls, ms = 2600, icon) {
   el.className = 'toast' + (cls ? ' ' + cls : '');
   if (icon) { el.innerHTML = svgIcon(icon[0], icon[1]); const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); }
   else el.textContent = text;
-  if (cls === 'tip') { tipQueue.push([el, ms]); nextTip(); return; }   // tips wait their turn at the bottom
+  if (cls === 'tip') { tipQueue.push([el, ms, icon && icon.key]); nextTip(); return; }   // tips wait their turn at the bottom
   const box = $('toasts');
   box.appendChild(el);
-  while (box.children.length > 2) box.firstChild.remove();
+  while (box.children.length > 1) box.firstChild.remove();   // 1.8.12: one at a time, the money stays visible
   setTimeout(() => el.classList.add('out'), Math.max(0, ms - 450));
   setTimeout(() => el.remove(), ms);
   return el;
@@ -2341,12 +2384,20 @@ function sparkFrame(now) {
   if (sparks.length) requestAnimationFrame(sparkFrame); else x.clearRect(0, 0, cv.width, cv.height);
 }
 const tipQueue = [];
+const TIP_GAP = 20e3;                                                  // 1.8.12: tips at least 20 s apart (5 came in 35 s)
+const TIP_STILL = { tipFirstHire: () => S.owned.reduce((a, b) => a + b, 0) < 15 };   // a beginner tip is dropped once it is no longer true
+let tipEnd = 0;
 function nextTip() {
   const box = $('tipbox');
   if (box.children.length || !tipQueue.length || coachOn() || quiet()) return;
-  const [el, ms] = tipQueue.shift();
+  const wait = tipEnd + TIP_GAP - Date.now();
+  if (wait > 0) { clearTimeout(nextTip.t); nextTip.t = setTimeout(nextTip, wait + 50); return; }
+  let item;
+  while ((item = tipQueue.shift()) && item[2] && TIP_STILL[item[2]] && !TIP_STILL[item[2]]()) {}
+  if (!item) return;
+  const [el, ms] = item;
   box.appendChild(el);
-  setTimeout(() => { el.remove(); nextTip(); }, ms);
+  setTimeout(() => { el.remove(); tipEnd = Date.now(); nextTip(); }, ms);
 }
 function floatText(x, y, text) {
   const el = document.createElement('div');
@@ -3007,6 +3058,7 @@ document.querySelectorAll('#langPick button').forEach(b => b.addEventListener('c
 function finishIntro() {
   if (S.seenIntro) return;
   S.seenIntro = true;
+  setTimeout(() => logInstall('tutorial'), 1500);   // 1.8.12: the install log knows the tutorial was done
   track('tutorial_completed', { lang: S.lang });
   save();
 }
@@ -3046,7 +3098,7 @@ $('stagesClose').addEventListener('click', () => $('stagesModal').classList.remo
 $('exitBtn').addEventListener('click', () => {
   updatePiggy();
   const pAmt = S.piggy.amt;
-  const g = Math.max(0, xpFor(S.totalEarned + pAmt) - S.rep), val = valuation();
+  const g = saleGain(pAmt), val = valuation();
   const mins = (Date.now() - S.runStartedAt) / 60000;
   track('exit_screen_opened', { gain: g });
   $('exitText').textContent = g < 1
@@ -3069,7 +3121,7 @@ $('exitCancel').addEventListener('click', () => $('exitModal').classList.remove(
 $('exitXpHow').addEventListener('click', () => openHelp('xp', 'infoXpTitle', 'exit'));
 $('exitConfirm').addEventListener('click', () => {
   updatePiggy();
-  if (Math.max(0, xpFor(S.totalEarned + S.piggy.amt) - S.rep) < 1) return;
+  if (saleGain(S.piggy.amt) < 1) return;
   if (S.piggy.amt > 0) { earn(S.piggy.amt); track('piggy_collected', { mult: 1, on_sale: true }); }
   resetPiggy();
   const g = exitGain();
@@ -3077,6 +3129,8 @@ $('exitConfirm').addEventListener('click', () => {
   const counted = !S.runTainted, pts = counted ? salePoints(val, mins) : 0;
   track('exit', { gain: g, valuation: Math.round(val), run_sec: Math.round(mins * 60), exit_no: S.exits + 1, points: pts, counted });
   if (counted) recordSale(val, mins, pts);
+  S.lastRunInc = baseIncome();   // 1.8.12: for the daily bonus right after a sale
+  S.prevStageAt = S.stageAt || {}; S.stageAt = {};   // 1.8.12: the next company is compared with this one
   S.rep += g; S.exits++;
   S.rushUntil = 0; S.cash = START_CASH; S.runEarned = 0; S.owned = GENS.map(() => 0); S.stageIdx = 0; S.runStartedAt = Date.now();
   S.cash = START_CASH + START_BONUS[up('cash')];                              // upgrade: starting money
@@ -3099,7 +3153,8 @@ const SITE_URL = 'https://sagigil-qlik.github.io/garage-to-exit/';
 const plain = s => String(s).replace(/[\u2066-\u2069]/g, '');
 const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
 function makeHeadline(val) {
-  return rnd(pick(HEADLINES)).replace('{b}', rnd(pick(BUYERS))).replace('{v}', money(val));
+  const h = rnd(pick(HEADLINES)).replace('{b}', rnd(pick(BUYERS))).replace('{v}', money(val));
+  return S.lang === 'en' ? h.charAt(0).toUpperCase() + h.slice(1) : h;   // 1.8.12
 }
 let lastSold = null, reviewPending = false;
 function showSold(d) {
@@ -3128,7 +3183,7 @@ function closeSold() {
   $('soldModal').classList.remove('show');
   setTimeout(worldCheck, 400);
   const d = lastSold;
-  if (d && d.counted && !S.nick) { reviewPending = true; setTimeout(() => openNick('first_sale'), 250); return; }
+  if (d && d.counted && !S.nick && S.exits >= 3 && !S.nickOffered) { S.nickOffered = 1; save(); reviewPending = true; setTimeout(() => openNick('third_sale'), 250); return; }   // 1.8.12: not at the first sale (3 windows at once)
   maybeAskReview();
 }
 // Google Play rating window at a happy moment: after the 1st, 5th and 15th sale (Google also limits how often it shows).
@@ -3322,19 +3377,31 @@ const LB = {
 
 // 1.8.11: install log (app only). Once a day the app writes where it was installed from (Google Play, App Tester...),
 // its version, the phone model, language and nickname to Firebase: installs/{anonymous user id}. No email or name.
-async function logInstall() {
+// 1.8.12: the record also holds the player's progress (tutorial, best stage, sales, ads, minutes played), so the
+// owner can see where players stop. Written at moments that matter (tutorial done, a new stage, a sale, leaving the
+// app, a new day), at most every 10 minutes (the Firestore rules check it too).
+const INST_GAP = 10.5 * 60e3;
+let instBusy = false;
+async function logInstall(why = 'manual') {
   const N = window.G2ENative;
-  if (!NATIVE || !N || !N.installInfo || !LB.connected() || S.instLog === todayKey()) return false;
+  if (!NATIVE || !N || !N.installInfo || !LB.connected() || instBusy) return false;
+  const newDay = S.instLog !== todayKey();
+  if (!newDay && Date.now() - (S.instAt || 0) < INST_GAP) return false;
+  instBusy = true;
   try {
     const info = await N.installInfo();
     const api = await LB.ensure();
     if (!api || !api.logInstall) return false;
     const region = ((navigator.language || '').split('-')[1] || '').toUpperCase();
-    await api.logInstall({ ...info, lang: S.lang, region, nick: S.nick || '' });
-    S.instLog = todayKey(); save();
-    track('install_logged', { source: info.source });
+    const sales = worldExits('soft') + worldExits('cyber');
+    await api.logInstall({ ...info, lang: S.lang, region, nick: S.nick || '', newDay,
+      tut: !!S.seenIntro, stage: Math.max(S.stats.bestStage || 0, S.stageIdx), sales, ads: S.adsWatched || 0,
+      playMin: Math.round((S.playSec || 0) / 60), noAds: !!S.noAds, x2: !!S.permX2 });
+    S.instLog = todayKey(); S.instAt = Date.now(); save();
+    track('install_logged', { source: info.source, why });
     return true;
   } catch (e) { track('install_log_failed', { error: String(e && e.message || e) }); return false; }
+  finally { instBusy = false; }
 }
 
 // 1.8.11: the combined ×N tag on the income line, a chip with a timer for each active boost, and the breakdown window.
@@ -3348,9 +3415,10 @@ function renderBoosts() {
   const html = list.map(b => `<span class="bchip">${b.e} ${multTxt(b.m)} ${iso(shortClock(b.left))}</span>`).join('');
   if (row.innerHTML !== html) row.innerHTML = html;
   if ($('incModal').classList.contains('show')) renderInc();
+  if (typeof renderX2 === 'function') renderX2();   // 1.8.12: the 'Income ×2 forever' button appears after the first hire
 }
 function renderInc() {
-  const p = incParts(), list = tempBoosts(), perm = p.xp * p.world * p.gear * p.ev, all = perm * list.reduce((m, b) => m * b.m, 1);
+  const p = incParts(), list = tempBoosts(), perm = p.xp * p.world * p.gear * p.ev * p.paid, all = perm * list.reduce((m, b) => m * b.m, 1);
   const n = S.owned.reduce((a, b) => a + b, 0);
   const row = (e, title, sub, val, cls = '') => `<div class="irow ${cls}"><span class="ie">${e}</span><span class="it"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="iv">${val}</span></div>`;
   let h = row('👥', t('incTeams'), t('incTeamsSub', { n: iso(fmt(n)) }), t('incPerSec', { v: money(p.raw, true) }));
@@ -3359,6 +3427,7 @@ function renderInc() {
   if (p.world > 1.0001) parts.push(row('🛡️', t('incWorld'), t('incWorldSub', { n: iso(fmt(worldExits('cyber'))) }), multTxt(p.world), 'sub'));
   if (p.gear > 1.0001) parts.push(row('🛋️', t('incGear'), t('incGearSub'), multTxt(p.gear), 'sub'));
   if (p.ev > 1.0001) parts.push(row('🎉', t('incEv'), t('incEvSub'), multTxt(p.ev), 'sub'));
+  if (p.paid > 1) parts.push(row('💎', t('x2Title'), t('x2Short'), multTxt(p.paid), 'sub'));
   h += parts.length
     ? `<details class="iperm"><summary>${row('⭐', t('incPerm') + '<span class="chev">▼</span>', '', multTxt(perm))}</summary>${parts.join('')}</details>`
     : row('⭐', t('incPerm'), t('incPermNone'), '–', 'off');
@@ -3502,7 +3571,7 @@ function resumeGame() {
   S.hold = false; S.holdNew = false; S.holdAt = 0;
   last = performance.now();
   save(); render(true);
-  if (isNew && !PLAIN && S.seenIntro && !S.owned.some(n => n > 0)) coachStart();   // every new company starts with the tutorial (Skip ends it)
+  if (isNew && !PLAIN && S.seenIntro && !S.owned.some(n => n > 0) && S.exits <= 2) coachStart();   // the first new companies start with the tutorial (1.8.12: not forever)
 }
 let holdShown = '';
 // 'Are you sure?' window: askConfirm({ icon, title, text, yes }, onYes). Cancel or the Android back button close it.
@@ -3519,6 +3588,7 @@ $('cfYes').addEventListener('click', () => { const f = cfYes; cfYes = null; $('c
 function restartCompany() {
   if (!S.hold || S.holdNew) return;
   track('company_restarted', { run_sec: Math.round((S.holdAt - S.runStartedAt) / 1000), stage: S.stageIdx });
+  S.lastRunInc = Math.max(S.lastRunInc || 0, baseIncome());
   const now = Date.now();
   S.rushUntil = 0; S.cash = START_CASH; S.runEarned = 0; S.owned = GENS.map(() => 0); S.cash += START_BONUS[up('cash')];
   S.gear = {}; MGRS.forEach(m => { if (S.mgr[m.id]) S.mgr[m.id].until = 0; });
@@ -3598,7 +3668,7 @@ function checkDaily() {
   const cont = S.daily.last === yesterdayKey();
   const streak = cont ? S.daily.streak + 1 : 1;
   const idx = (streak - 1) % 7;
-  const amount = Math.max(baseIncome() * DAILY_MIN[idx] * 60, DAILY_FLOOR[idx]);
+  const amount = Math.max(Math.max(baseIncome(), S.lastRunInc || 0) * DAILY_MIN[idx] * 60, DAILY_FLOOR[idx]);   // 1.8.12: not 0 right after a sale
   pendingDaily = { streak, idx, amount, broken: !cont && S.daily.streak > 1 };
   renderDaily();
   $('dailyModal').classList.add('show');
@@ -4548,6 +4618,7 @@ $('shareBtn').addEventListener('click', () => shareNow(null, 'footer'));
 var noAdsPriceTxt = null, noAdsBusy = false;   // var: the language switch may draw the button before this line runs
 function renderNoAds() {
   const N = window.G2ENative, can = NATIVE && N && N.buyNoAds;
+  renderX2();
   $('noAdsBtn').hidden = !can || S.noAds;
   document.querySelectorAll('.nalink').forEach(b => { b.hidden = !can || S.noAds; });
   $('setRestore').hidden = !can;
@@ -4566,6 +4637,39 @@ function setNoAds(on, why) {
   if (on && !was) { track('noads_on', { why }); if (why === 'bought') party(t('noAdsThanks'), '💜', true); }
 }
 $('noAdsBtn').addEventListener('click', () => openNoAds('hub'));
+// 1.8.12: Double income forever
+let x2PriceTxt = null, x2Busy = false;
+function renderX2() {
+  const N = window.G2ENative, can = !!(NATIVE && N && N.buyX2);
+  $('x2Btn').hidden = !can || !!S.permX2 || !S.seenIntro || !S.owned.some(n => n > 0);
+  $('x2Owned').hidden = !S.permX2;
+  $('x2Buy').hidden = !!S.permX2; $('x2Restore').hidden = !!S.permX2;
+  $('x2Buy').textContent = x2PriceTxt ? t('x2Buy', { p: x2PriceTxt }) : t('x2BuyNoPrice');
+}
+async function openX2(from) {
+  track('x2_opened', { from });
+  renderX2(); $('x2Modal').classList.add('show');
+  const N = window.G2ENative;
+  if (N && N.x2Price && !x2PriceTxt) { x2PriceTxt = await N.x2Price(); renderX2(); }
+}
+function setX2(on, why) {
+  const was = !!S.permX2; S.permX2 = !!on; save(); renderX2(); render(true);
+  if (on && !was) track('x2_on', { why });
+}
+$('x2Btn').addEventListener('click', () => openX2('hub'));
+$('x2Close').addEventListener('click', () => $('x2Modal').classList.remove('show'));
+$('x2Buy').addEventListener('click', async () => {
+  const N = window.G2ENative; if (!N || !N.buyX2 || x2Busy) return;
+  x2Busy = true; track('x2_buy_clicked');
+  const r = await N.buyX2(); x2Busy = false;
+  if (r && r.ok) { setX2(true, 'bought'); $('x2Modal').classList.remove('show'); party(t('x2Thanks'), '💎', true); }   // the store may have turned it on already
+  else if (r && r.reason !== 'cancelled') toast(t(r.reason === 'pending' ? 'noAdsPending' : r.reason === 'unavailable' ? 'noAdsUnavailable' : 'noAdsFailed'), null, 4000);
+});
+$('x2Restore').addEventListener('click', async () => {
+  const N = window.G2ENative; if (!N || !N.restoreNoAds) return;
+  const r = await N.restoreNoAds();
+  if (!S.permX2) toast(t('x2NotFound'), null, 3500);
+});
 document.querySelectorAll('.nalink').forEach(b => b.addEventListener('click', () => openNoAds(b.closest('.modal').id)));
 $('setBtn').addEventListener('click', () => { renderNoAds(); $('setModal').classList.add('show'); track('settings_opened'); });
 $('setClose').addEventListener('click', () => $('setModal').classList.remove('show'));
@@ -4619,7 +4723,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['vidModal', 'incModal', 'noAdsModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'incModal', 'x2Modal', 'noAdsModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -4640,14 +4744,15 @@ window.__g2eHooks = {
     }
     return false;
   },
-  pause() { if (paused) return; paused = true; stopLoop(); save(); scheduleReminders(); track('session_pause', { native: true }); },
+  pause() { if (paused) return; paused = true; stopLoop(); save(); scheduleReminders(); logInstall('pause'); track('session_pause', { native: true }); },
   setNoAds(on) { setNoAds(on, 'store'); },
+  setX2(on) { setX2(on, 'store'); },
   resume() { if (!paused) return; paused = false; cancelReminders(); processOffline(); last = performance.now(); startLoop(); render(); LB.sync(); setTimeout(checkDaily, 600); },
 };
 if (NATIVE) {
   const s = document.createElement('script');
   s.src = 'native.js';
-  s.onload = () => { if (window.G2ENative) { window.G2ENative.onChange(st => { $('privacyBtn').hidden = !st.privacyOptionsRequired; }); renderNoAds(); setTimeout(logInstall, 4000); } };
+  s.onload = () => { if (window.G2ENative) { window.G2ENative.onChange(st => { $('privacyBtn').hidden = !st.privacyOptionsRequired; }); renderNoAds(); setTimeout(() => logInstall(S.seenIntro ? 'start' : 'start_new'), S.seenIntro ? 4000 : 180e3); } };
   document.head.appendChild(s);
 }
 if (isWeb && 'serviceWorker' in navigator) {
@@ -4677,11 +4782,11 @@ window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 // Tiny debug handle for automated tests.
 window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
-  party, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
+  party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
   repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
-  genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
+  setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
 </body>
