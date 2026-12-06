@@ -73,6 +73,8 @@
   .exit.ready{background:linear-gradient(180deg,#FFD452,#FF9A1F);border-color:transparent;color:#4A2600;box-shadow:0 3px 0 #C96A00}
   .exit.hot{animation:pulse 1.4s infinite}
   .help{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-size:19px;box-shadow:0 3px 0 rgba(30,20,110,.25)}
+  .help{position:relative} .help .dot{position:absolute;top:-1px;inset-inline-end:-1px;width:12px;height:12px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px #fff;display:none}
+  .help.has .dot{display:block;animation:dotPulse 1.2s ease-in-out infinite}   /* 1.8.15: something new in the weekly competition */
   .help:active,.stage:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(30,20,110,.25)}
   @keyframes pulse{0%,100%{box-shadow:0 3px 0 #C96A00,0 0 0 0 rgba(255,212,82,.85)}50%{box-shadow:0 3px 0 #C96A00,0 0 0 9px rgba(255,212,82,0)}}
   .lbl{display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;margin-top:6px}
@@ -161,6 +163,9 @@
   .gen .name{font-weight:800;font-size:16px;line-height:1.25}
   .tmx{display:inline-block;background:linear-gradient(#FFE27A,#FFC21F);color:#4A2600;font-weight:900;font-size:12px;border-radius:999px;padding:0 7px;margin-inline-start:4px;vertical-align:1px;box-shadow:0 1px 0 rgba(120,60,0,.3);white-space:nowrap}
   .tmx[hidden]{display:none}
+  .tmx{cursor:pointer}   /* 1.8.14: tap the tag to see why the team earns more */
+  #tmModal .tmi{display:block}   /* one equipment item per line */
+  #tmModal .tmnote{font-size:13px;color:var(--muted);margin-top:4px}
   .gen .own{display:inline-block;background:var(--accent-l);color:var(--accent-t);font-weight:800;font-size:12px;border-radius:999px;padding:0 8px;margin-inline-start:4px;vertical-align:1px}
   .gen .desc{color:var(--muted);font-size:12px;margin-top:1px}
   .gen .stat{font-size:12px;margin-top:3px;color:var(--text);font-weight:600}
@@ -206,7 +211,7 @@
   .float{position:fixed;pointer-events:none;font-weight:900;color:#FFB800;font-size:20px;animation:floatUp .9s ease-out forwards;z-index:50;
     text-shadow:0 2px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 4px 8px rgba(0,0,0,.15)}
   @keyframes floatUp{from{opacity:1;transform:translate(-50%,0) scale(1)}to{opacity:0;transform:translate(-50%,-80px) scale(1.15)}}
-  #toasts{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:60;width:min(92vw,440px);pointer-events:none}
+  #toasts{position:fixed;top:max(calc(10px + env(safe-area-inset-top)), var(--toastTop, 0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:60;width:min(92vw,440px);pointer-events:none}
   .toast{display:flex;align-items:center;gap:10px;background:#fff;color:var(--text);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 0 #E2D9FA,0 12px 28px rgba(40,30,110,.18);animation:tin .25s ease-out;line-height:1.45}
   .toast svg.ic{font-size:28px}
   .toast.tip{background:#FFF4D1;color:#5C3D00;box-shadow:0 4px 0 #F3DE9E,0 12px 28px rgba(120,90,0,.15)}
@@ -605,6 +610,15 @@
   .worldbar .ei,.wcard .mi{font-family:"Noto Color Emoji","Rubik",sans-serif}
   .wcard.here{box-shadow:0 0 0 2.5px var(--accent) inset}
   .wcard .wlock{font-size:12px;color:var(--muted);font-weight:700;max-width:120px;text-align:center}
+  /* the Space world (1.8.16): a deep purple night-sky header, team icons in warm colors */
+  body.w-space .top{background:linear-gradient(150deg,#2A1460 0%,#120A3A 50%,#3D1C7A 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #0B0628,0 14px 30px rgba(40,10,90,.4)}
+  body.w-space .gen .ico svg,body.w-space #tbIco svg{filter:hue-rotate(250deg) saturate(1.2) drop-shadow(0 3px 0 rgba(30,20,110,.16))}
+  body.w-space{background:radial-gradient(900px 460px at 50% -150px,#D9C8FF 0%,rgba(217,200,255,0) 62%),radial-gradient(700px 420px at 100% 105%,#FFD9C2 0%,rgba(255,217,194,0) 60%),linear-gradient(180deg,#EEE8FF 0%,#FFF0E8 100%) fixed}
+  .warp.launch{margin-top:0}   /* right under the action buttons */
+  .warp.launch .fuel{display:block;height:7px;border-radius:99px;background:#E7E1FF;overflow:hidden;margin-top:4px}
+  .warp.launch .fuel i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FF9A1F,#FF4D4D);transition:width .3s}
+  .warp.launch.ready{background:linear-gradient(180deg,#FFE27A,#FFB22E);animation:pulse 1.4s infinite}
+  .warp.launch:disabled{opacity:1}
   /* the Cyber world: a dark teal header, team icons in other colors */
   body.w-cyber .top{background:linear-gradient(150deg,#1C2A66 0%,#18245A 45%,#0B7A78 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #0F1A4A,0 14px 30px rgba(10,60,90,.35)}
   body.w-cyber .gen .ico svg,body.w-cyber #tbIco svg{filter:hue-rotate(150deg) saturate(1.15) drop-shadow(0 3px 0 rgba(30,20,110,.16))}
@@ -716,7 +730,7 @@
       <button class="stage" id="stageBtn" data-i18n-aria="stagesAria"><span id="stageIcon"></span><span id="stageName"></span></button>
       <div class="right">
         <button id="setBtn" class="help" data-i18n-aria="setAria"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
-        <button id="lbBtn" class="help" data-i18n-aria="lbAria"><svg class="ic"><use href="#i-trophy"/></svg></button>
+        <button id="lbBtn" class="help" data-i18n-aria="lbAria"><svg class="ic"><use href="#i-trophy"/></svg><i class="dot"></i></button>
         <button id="helpBtn" class="help" data-i18n-aria="helpAria"><svg class="ic"><use href="#i-help"/></svg></button>
       </div>
     </div>
@@ -753,6 +767,7 @@
     <button id="tapBtn" class="tap" data-i18n-aria="shipAria"><span class="ic"><svg class="ic"><use href="#i-code"/></svg></span><span data-i18n="ship"></span><small id="tapValue"></small></button>
     <button id="boostBtn" class="boost"><span class="bi"><svg class="ic"><use href="#i-play"/></svg></span><span data-i18n="boostTitle"></span><small id="boostText"></small></button>
   </section>
+  <button id="launchBtn" class="warp launch" hidden><span class="wi">🚀</span><span><b data-i18n="launchTitle"></b><small id="launchText"></small><span class="fuel"><i id="fuelFill"></i></span></span></button>
   <button id="piggyBtn" class="piggy" hidden><span class="pi"><svg class="ic"><use href="#i-piggy"/></svg></span><span class="pm"><span class="pt"><span data-i18n="piggyTitle"></span><b id="piggyAmt"></b></span><span class="pbar"><i id="piggyFill"></i></span><small id="piggyStatus"></small></span></button>
   <div id="hint" class="hint"></div>
   <button class="evbar worldbar" id="worldBar" hidden><span class="ei" id="worldBarI"></span><span><b id="worldBarT"></b><small id="worldBarS"></small></span><i class="dot"></i></button>
@@ -902,6 +917,7 @@
     <button class="b-gold" id="soldAd" hidden></button>
     <button class="b-wa" id="soldWa"></button>
     <button class="b-gold" id="soldShare" data-i18n="soldShare"></button>
+    <button class="b-sec" id="soldLb" data-i18n="soldLb"></button>
     <button class="b-sec" id="soldClose" data-i18n="soldClose"></button>
   </div>
 </div></div>
@@ -1037,6 +1053,14 @@
 </div></div>
 
 <!-- 1.8.11: what the income is made of -->
+<div class="modal" id="tmModal"><div class="sheet">
+  <h2 id="tmTitle"></h2>
+  <p id="tmIntro"></p>
+  <div class="incrows" id="tmRows"></div>
+  <p class="tmnote" data-i18n="tmNote"></p>
+  <button class="linkbtn" id="tmHelp" data-i18n="tmHelp"></button>
+  <div class="btns"><button class="b-pri" id="tmClose" data-i18n="helpClose"></button></div>
+</div></div>
 <div class="modal" id="incModal"><div class="sheet">
   <h2 data-i18n="incTitle"></h2>
   <div class="incrows" id="incRows"></div>
@@ -1183,9 +1207,33 @@ const GEN_TXT = {
 };
 
 // Worlds: the same company stages and numbers, a new business with its own team, look and experience points.
-const WORLDS = [{ id: 'soft', icon: '💻' }, { id: 'cyber', icon: '🛡️' }];
-const WORLD_UNLOCK = 20;          // sales in the first world that open the second
-const WORLD_BONUS = 0.02;         // every sale in the cyber world: +2% income in every world
+const WORLDS = [{ id: 'soft', icon: '💻' }, { id: 'cyber', icon: '🛡️' }, { id: 'space', icon: '🚀' }];   // 1.8.16: the Space world
+const WORLD_UNLOCK = 5;           // sales in the first world that open the second (1.8.15: was 20)
+const WORLD_BONUS = 0.02;         // every sale in the cyber or space world: +2% income in every world
+const SPACE_UNLOCK = 5;           // 1.8.16: sales in the Cyber world that open the Space world
+const LAUNCH_FILL_SEC = 600, LAUNCH_MIN = 15;   // Space world: the fuel tank fills in 10 minutes of play; a launch gives 15 minutes of income
+const GEN_TXT_SP = {
+  en: {
+    intern:['Space Cadet','Dreams of the stars, fetches the coffee.'],
+    junior:['Rocket Engineer','Builds engines. Most of them do not explode.'],
+    senior:['Flight Controller','Says "Go for launch" with total calm.'],
+    cloud:['Launch Pad','Fire, smoke and a countdown.'],
+    sales:['Satellite Network','Internet from orbit, for everyone.'],
+    mkt:['Space Tourism','Tickets to orbit, sold out again.'],
+    ai:['Asteroid Mining AI','Finds gold among the rocks.'],
+    global:['Moon Base','The first office with a view of Earth.'],
+  },
+  he: {
+    intern:['צוער חלל','חולם על הכוכבים, מביא את הקפה.'],
+    junior:['מהנדסת טילים','בונה מנועים. רובם לא מתפוצצים.'],
+    senior:['בקר טיסה','אומר "מוכנים לשיגור" ברוגע מוחלט.'],
+    cloud:['כן שיגור','אש, עשן וספירה לאחור.'],
+    sales:['רשת לוויינים','אינטרנט מהמסלול, לכולם.'],
+    mkt:['תיירות חלל','כרטיסים למסלול, שוב אזלו.'],
+    ai:['AI לכריית אסטרואידים','מוצא זהב בין הסלעים.'],
+    global:['בסיס על הירח','המשרד הראשון עם נוף לכדור הארץ.'],
+  },
+};
 const GEN_TXT_CY = {
   en: {
     intern:['Security Intern','Checks passwords all day.'],
@@ -1257,7 +1305,7 @@ const TERMS = {
     tap:['💻','Write code','Each tap earns money right away. A tap is worth more as your income grows.'],
     hire:['👥','Hiring','Every employee earns a fixed amount every second, even while you are not playing. Each team card (and the bar under the office) shows how much one employee earns and how much the whole team earns. New kinds of employees unlock as the company earns more.'],
     cash:['💵','Cash','The money you have right now. It grows by itself every second (your income), and with every tap on "Write code". You spend it on hiring.'],
-    income:['⏱️','Income per second','How much your whole team earns every second, automatically: all your employees together. When double income is on, it shows "doubled" and the number already includes it.'],
+    income:['⏱️','Income per second','How much your whole team earns every second, automatically: all your employees together. When boosts are on (double income, a manager…), a gold ×N tag shows them all and the number already includes them. Tap the line to see what it is made of.'],
     cost:['💲','Hiring price','Each hire makes the next one of the same kind 12% more expensive. The CFO can make hiring much cheaper for a minute.'],
     bonus:['⭐','Team doubling (×2)','When you have 10, 25, 50, 100 and so on of the same kind, their income doubles: a team doubling. The yellow bar on each card shows how many are left.'],
     value:['🏷️','Company value','What buyers would pay for your company: income per second × 10,000. For example, $100 per second = $1M value. It does not count temporary boosts (double income from an ad, pizza, the CTO sprint), so while one is on, the value is less than 10,000 times the income shown. The value decides the company stage and, when you sell, your weekly score points 🏆.'],
@@ -1265,9 +1313,9 @@ const TERMS = {
     double:['📺','Double income','Watch a short ad (up to 30 seconds): ×2 all income for 30 minutes. Each extra ad adds another 30 minutes, up to 4 hours. It multiplies with your other boosts: with pizza (×3) your income is ×6. It is optional: the game works without ads.'],
     boosts:['✖️','How boosts combine','All boosts multiply each other. Example: double income from an ad (×2) and pizza (×3) together make ×6, and with the CTO sprint (×4) on top, ×24. Equipment and the weekend event multiply only their team; experience points and the Cyber world multiply all income, all the time. Tap the income line to see what your income is made of.'],
     offline:['🌙','Earnings while away','When you are not playing, your team keeps earning for up to 8 hours. When you come back you can collect, or watch an ad to get 2 times more.'],
-    sell:['🏁','Selling the company','You can sell the company as soon as you have a new experience point to collect, usually already at the "First Funding Round" stage. You get experience points 🎓, points for your weekly score 🏆 and a manager card, and "Start a new company" starts the next one from the garage. Lost: employees, cash, stage and office equipment. Kept: experience points, upgrades, managers, stickers and active double income. Best time: when the button pulses. After the sale you can watch a short ad for up to 10 more upgrade points ⬆️.'],
-    xp:['🎓','Experience points','Points that are never lost. Up to 100 points, each one adds 10% to all your income, forever (10 points = double income); after 100, each point adds a little less than the one before. You collect them when you sell a company, based on all the money you have ever earned; each new point needs more money than the one before. Examples, money earned in total: $25K = 1 point, $200K = 2, $25M = 10, $3.1B = 50, $25B = 100. The first sale gives at least 5 points (an advance: later sales count from your real total). The line at the bottom of the screen shows how much more you need for the next point.'],
-    worlds:['🌍','Worlds','After 20 sales a second world opens: a Cyber Company that starts from zero in the garage, with its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Switch between worlds whenever you like. Every sale in the Cyber world adds 2% income in every world.'],
+    sell:['🏁','Selling the company','The first sale opens when you have earned about $200K in total, and gives at least 5 experience points. After that you can sell as soon as there is a new point to collect. You get experience points 🎓, points for your weekly score 🏆 and a manager card, and "Start a new company" starts the next one from the garage. Lost: employees, cash, stage and office equipment. Kept: experience points, upgrades, managers, stickers and active double income. Best time: when the button pulses. After the sale you can watch a short ad for up to 10 more upgrade points ⬆️.'],
+    xp:['🎓','Experience points','Points that are never lost. Up to 100 points, each one adds 10% to all your income, forever (10 points = double income); after 100, each point adds 2% up to about 250 points, and a little less after that. You collect them when you sell a company, based on all the money you have ever earned; each new point needs more money than the one before. Examples, money earned in total: $25K = 1 point, $200K = 2, $25M = 10, $3.1B = 50, $25B = 100. The first sale gives at least 5 points (an advance: later sales count from your real total). The line at the bottom of the screen shows how much more you need for the next point.'],
+    worlds:['🌍','Worlds','After 5 sales a second world opens: a Cyber Company that starts from zero in the garage, with its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Switch between worlds whenever you like. Every sale in the Cyber world adds 2% income in every world. After 5 sales in Cyber, a third world opens: a Space Company, where a fuel tank fills while you play and a full tank launches a rocket for 15 minutes of income. Space sales add 2% everywhere too.'],
     compete:['🏆','Weekly competition','Everyone competes on one global leaderboard. A week runs from Sunday 00:00 to Saturday night, Israel time. Then the winner is announced and a new week starts.'],
     points:['🎯','Points per sale','Every company you sell earns points by its sale value: $1M = 10, $10M = 20, $1B = 40. Every 10 times more value adds 10 points.'],
     speed:['⚡','Speed bonus','A company built in under an hour earns up to 50% more points. The faster you built it, the bigger the bonus.'],
@@ -1286,7 +1334,7 @@ const TERMS = {
     tap:['💻','כתוב קוד','כל לחיצה מכניסה כסף מיד. לחיצה שווה יותר ככל שההכנסה שלך גדלה.'],
     hire:['👥','גיוס עובדים','כל עובד מכניס סכום קבוע בכל שנייה, גם כשאתה לא במשחק. בכל כרטיס צוות (ובפס מתחת למשרד) רואים כמה מכניס עובד אחד וכמה מכניס כל הצוות. סוגי עובדים חדשים נפתחים ככל שהחברה מרוויחה.'],
     cash:['💵','כסף בקופה','הכסף שיש לך עכשיו. הוא גדל לבד בכל שנייה (לפי ההכנסה), ובכל לחיצה על "כתוב קוד". משתמשים בו כדי לגייס עובדים.'],
-    income:['⏱️','הכנסה לשנייה','כמה כסף כל הצוות מרוויח בכל שנייה, אוטומטית: כל העובדים ביחד. כשההכנסה הכפולה פעילה כתוב "כפולה", והמספר כבר כולל אותה.'],
+    income:['⏱️','הכנסה לשנייה','כמה כסף כל הצוות מרוויח בכל שנייה, אוטומטית: כל העובדים ביחד. כשיש בונוסים (הכנסה כפולה, מנהל…), תג זהוב "פי N" מראה את כולם, והמספר כבר כולל אותם. לחץ על השורה כדי לראות ממה היא מורכבת.'],
     cost:['💲','מחיר גיוס','כל גיוס מייקר ב-12% את הגיוס הבא מאותו סוג. מנהל הכספים (CFO) יכול להוזיל את הגיוס מאוד למשך דקה.'],
     bonus:['⭐','הכפלת צוות (פי 2)','כשיש לך 10, 25, 50, 100 וכן הלאה מאותו סוג, ההכנסה מהם מוכפלת: הכפלת צוות. הפס הצהוב בכל כרטיס מראה כמה נשאר.'],
     value:['🏷️','שווי החברה','כמה קונים היו משלמים על החברה שלך: ההכנסה לשנייה כפול 10,000. למשל הכנסה של $100 לשנייה = שווי של $1M. השווי לא כולל בונוסים זמניים (הכנסה כפולה מפרסומת, פיצה, הספרינט של ה-CTO), ולכן כשאחד מהם פעיל השווי קטן מפי 10,000 מההכנסה שמוצגת. השווי קובע את שלב החברה, וכשמוכרים, גם את הנקודות לציון השבועי 🏆.'],
@@ -1294,9 +1342,9 @@ const TERMS = {
     double:['📺','הכנסה כפולה','צפה בפרסומת קצרה (עד 30 שניות): פי 2 לכל ההכנסה ל-30 דקות. כל פרסומת נוספת מוסיפה עוד 30 דקות, עד 4 שעות. זה מוכפל עם שאר הבונוסים: עם פיצה (פי 3) ההכנסה פי 6. זה לא חובה: המשחק עובד גם בלי פרסומות.'],
     boosts:['✖️','איך הבונוסים מתחברים','כל הבונוסים מוכפלים זה בזה. לדוגמה: הכנסה כפולה מפרסומת (פי 2) ופיצה (פי 3) ביחד נותנות פי 6, ועם ספרינט של ה-CTO (פי 4) מעליהן, פי 24. ציוד ואירוע סוף שבוע מכפילים רק את הצוות שלהם; נקודות ניסיון ועולם הסייבר מכפילים את כל ההכנסה, כל הזמן. לחץ על שורת ההכנסה כדי לראות ממה היא מורכבת.'],
     offline:['🌙','רווח בזמן שלא היית','כשאתה לא במשחק, הצוות ממשיך להרוויח עד 8 שעות. כשתחזור תוכל לאסוף, או לצפות בפרסומת ולקבל פי 2.'],
-    sell:['🏁','מכירת החברה','אפשר למכור את החברה ברגע שיש לך נקודת ניסיון חדשה לאסוף, בדרך כלל כבר בשלב "גיוס ראשון". מקבלים נקודות ניסיון 🎓, נקודות לציון השבועי 🏆 וקלף מנהל, ו"התחל חברה חדשה" מתחיל את הבאה מהמוסך. הולכים: העובדים, הכסף, השלב והציוד למשרד. נשארים: נקודות הניסיון, השדרוגים, המנהלים, המדבקות והכנסה כפולה פעילה. הזמן הכי טוב: כשהכפתור מהבהב. אחרי המכירה אפשר לצפות בפרסומת קצרה ולקבל עד 10 נקודות שדרוג ⬆️ נוספות.'],
-    xp:['🎓','נקודות ניסיון','נקודות שלא נמחקות לעולם. עד 100 נקודות, כל נקודה מוסיפה 10% לכל ההכנסה, לתמיד (10 נקודות = הכנסה כפולה). אחרי 100, כל נקודה מוסיפה קצת פחות מהקודמת. מקבלים אותן כשמוכרים חברה, לפי כל הכסף שהרווחת אי פעם. כל נקודה חדשה דורשת יותר כסף מהקודמת. דוגמאות, כל הכסף שהרווחת: ⁦$25K⁩ = נקודה אחת, ⁦$200K⁩ = 2, ⁦$25M⁩ = 10, ⁦$3.1B⁩ = 50, ⁦$25B⁩ = 100. המכירה הראשונה נותנת לפחות 5 נקודות (מקדמה: המכירות הבאות נספרות לפי הסכום האמיתי). השורה בתחתית המסך מראה כמה עוד חסר לנקודה הבאה.'],
-    worlds:['🌍','עולמות','אחרי 20 מכירות נפתח עולם שני: חברת סייבר שמתחילה מאפס במוסך, עם צוות, כסף ונקודות ניסיון משלה. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. אפשר לעבור בין העולמות מתי שרוצים. כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל העולמות.'],
+    sell:['🏁','מכירת החברה','המכירה הראשונה נפתחת כשהרווחת בסך הכול בערך ⁦$200K⁩, והיא נותנת לפחות 5 נקודות ניסיון. אחר כך אפשר למכור ברגע שיש נקודה חדשה לאסוף. מקבלים נקודות ניסיון 🎓, נקודות לציון השבועי 🏆 וקלף מנהל, ו"התחל חברה חדשה" מתחיל את הבאה מהמוסך. הולכים: העובדים, הכסף, השלב והציוד למשרד. נשארים: נקודות הניסיון, השדרוגים, המנהלים, המדבקות והכנסה כפולה פעילה. הזמן הכי טוב: כשהכפתור מהבהב. אחרי המכירה אפשר לצפות בפרסומת קצרה ולקבל עד 10 נקודות שדרוג ⬆️ נוספות.'],
+    xp:['🎓','נקודות ניסיון','נקודות שלא נמחקות לעולם. עד 100 נקודות, כל נקודה מוסיפה 10% לכל ההכנסה, לתמיד (10 נקודות = הכנסה כפולה). אחרי 100, כל נקודה מוסיפה 2% עד בערך 250 נקודות, ומעט פחות אחרי זה. מקבלים אותן כשמוכרים חברה, לפי כל הכסף שהרווחת אי פעם. כל נקודה חדשה דורשת יותר כסף מהקודמת. דוגמאות, כל הכסף שהרווחת: ⁦$25K⁩ = נקודה אחת, ⁦$200K⁩ = 2, ⁦$25M⁩ = 10, ⁦$3.1B⁩ = 50, ⁦$25B⁩ = 100. המכירה הראשונה נותנת לפחות 5 נקודות (מקדמה: המכירות הבאות נספרות לפי הסכום האמיתי). השורה בתחתית המסך מראה כמה עוד חסר לנקודה הבאה.'],
+    worlds:['🌍','עולמות','אחרי 5 מכירות נפתח עולם שני: חברת סייבר שמתחילה מאפס במוסך, עם צוות, כסף ונקודות ניסיון משלה. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. אפשר לעבור בין העולמות מתי שרוצים. כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל העולמות. אחרי 5 מכירות בסייבר נפתח עולם שלישי: חברת חלל, שבה מכל דלק מתמלא בזמן המשחק, ומכל מלא משגר טיל שנותן 15 דקות של הכנסה. גם מכירות בחלל מוסיפות 2% בכל מקום.'],
     compete:['🏆','תחרות שבועית','כל השחקנים מתחרים בלוח תוצאות עולמי אחד. שבוע מתחיל ביום ראשון בחצות ונגמר במוצאי שבת, לפי שעון ישראל. אז מוכרז המנצח ומתחיל שבוע חדש.'],
     points:['🎯','נקודות על מכירה','כל חברה שמכרת מזכה בנקודות לפי סכום המכירה: מכירה ב-$1M שווה 10 נקודות, ב-$10M שווה 20, וב-$1B שווה 40. כל הכפלה פי 10 בשווי מוסיפה 10 נקודות.'],
     speed:['⚡','בונוס מהירות','חברה שנבנתה בפחות משעה מקבלת עד 50% נקודות נוספות. ככל שבנית אותה מהר יותר, הבונוס גדול יותר.'],
@@ -1348,7 +1396,7 @@ const STR = {
     cashLbl:'Cash', incomeLine:'Income: {v} per second', doubleBadge:'doubled',
     incAria:'What your income is made of', incTitle:'What your income is made of', incHelp:'How do boosts work?',
     incTeams:'Your teams', incTeamsSub:'{n} employees, with the team doublings', incPerm:'Permanent bonuses', incPermNone:'none yet: they come from experience points, equipment and more',
-    incXp:'Experience points', incXpSub:'{p} points, kept forever', incWorld:'Cyber world', incWorldSub:'{n} sales in the Cyber world', incGear:'Office equipment', incGearSub:'each item multiplies its team or all teams', incEv:'Weekend event', incEvSub:'one team ×3',
+    incXp:'Experience points', incXpSub:'{p} points, kept forever', incWorld:'Cyber and Space worlds', incWorldSub:'{n} sales in the Cyber and Space worlds', incGear:'Office equipment', incGearSub:'each item multiplies its team or all teams', incEv:'Weekend event', incEvSub:'one team ×3',
     incAd:'Double income (ad)', incAdOff:'watch a short ad: ×2 for 30 minutes', incPizza:'Pizza', incPizzaOff:'tap a pizza in the office: ×3 for 20 seconds', incCto:'CTO sprint', incCtoOff:'use the CTO: ×{m} for a minute',
     toastFaster:'{name}: reached in {a} instead of {b} last time. Your experience points are working!',
     x2Title:'Double income forever', x2Short:'bought: ×2 forever', x2Hub:'Income ×2', x2HubSub:'forever',
@@ -1373,6 +1421,12 @@ const STR = {
     lbSalesList:'Your sales this week ({n})', lbSalesNone:'Each sale will be listed here from your next sale', lbSalePts:'{p} pts',
     cfRestartTitle:'Restart the company?', cfRestartText:'The company goes back to the garage with no workers. The experience you earned is not lost: you get it on your next sale.', cfRestartYes:'Yes, start over',
     tmSize:'Team doubling', tmGear:'Equipment', tmEvent:'Weekend event',
+    tmSizeN:'Team doubling ({n} on the team)',
+    tmTitle:'{name}: {m}', tmIntro:'Each {name} earns {m} their starting income. Why:',
+    tmSizeSub:'×2 at 10, 25, 50, 100… of the same team. Next ×2 at {n}', tmSizeMax:'×2 at 10, 25, 50, 100… of the same team',
+    tmGearSub:'Office equipment you bought', tmEventSub:'This team is in the weekend event',
+    tmNote:'Bonuses for all the income (experience, ads, managers) come on top. Tap the income line to see them.', tmHelp:'How hiring works',
+    tipTmx:'Tip: the gold tag on a team (like ×2) shows how much more it earns. Tap it to see why.',
     setStartOver:'Start the game over', cfOverTitle:'Start the game over?',
     cfOverText:'Everything goes back to zero: experience points, companies, upgrades, managers, equipment, stickers, missions and both worlds. Kept: your purchases, your nickname and this week\'s competition score.',
     cfOverYes:'Continue', cfOver2Title:'Are you sure?', cfOver2Text:'All your progress will be deleted. This cannot be undone.', cfOver2Yes:'Delete and start over',
@@ -1386,7 +1440,12 @@ const STR = {
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
     hintTap:'Tap "Write code" to earn money.', hintHire:'You have enough money: tap "Hire" under the office to hire your first Intern!',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', kvNextXp:'Next point after that', version:'v1.8.13', langBtn:'עברית',
+    soldLb:'🏆 See your weekly rank',
+    tipCompete:'Every sale adds to your weekly score 🏆. Tap the trophy at the top to see the weekly leaderboard. A new week starts every Sunday.',
+    weekRank:'Last week you finished #{r} on the weekly leaderboard, with {p} points!', weekNoRank:'Last week: {p} weekly points from {s} sales. A new week has started!',
+    notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
+    notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.8.16', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1435,6 +1494,7 @@ const STR = {
     offTitle:'Welcome back!', offText:'You were away for {t}{cap}. Meanwhile your team earned:',
     offCap:' (we count up to 8 hours)', offCollect:'Collect', offDouble:'Watch ad, collect 2 times more',
     exitTitle:'Sell the company?',
+    exitFirstText:'Your first sale gives at least {n} experience points. It opens when you have earned {v} in total: {w} more. Keep growing!',
     exitLockedText:'Selling now would give no new experience points. Experience comes from all the money you have ever earned: {v} more to the next point. Keep growing!',
     kvCompete:'🏆 Weekly score', kvPractice:'Not counted (developer tools used)',
     toastPoints:'{p} points in this week\'s competition', toastPractice:'This sale is not counted in the competition because developer tools were used.',
@@ -1451,7 +1511,7 @@ const STR = {
     nickTitle:'Choose a nickname', nickText:'This name appears on the global leaderboard next to your score. No sign-up and no email.',
     nickSave:'Save', nickLater:'Later', nickErr:'A nickname needs 2 to 16 characters.',
     tDH:'{d}d {h}h', tDH1:'1d {h}h', tHM:'{h}h {m}m',
-    exitOffer:'A buyer wants to acquire your company. If you sell, you start a new company from zero and get experience points. Each point increases income forever (10% each, 2% after 100 points).',
+    exitOffer:'A buyer wants to acquire your company. If you sell, you start a new company from zero and get experience points. Each point increases income forever (10% each up to 100 points, then 2% each up to about 250, and a little less after that).',
     kvValuation:'Company value', kvRepGain:'Experience points you get', kvBonusNow:'Income bonus now', kvBonusAfter:'Income bonus after selling',
     exitNote:'Lost: employees, cash, stage and equipment. Kept: experience points, upgrades, managers, stickers and active double income.', exitGear:'⚠️ Your equipment ({v}) stays with the sold company.',
     exitCancel:'Not yet', exitConfirm:'Sell and start over',
@@ -1471,10 +1531,14 @@ const STR = {
     shopHub:'Shop', shopTitle:'Shop', shopText:'One-time purchases through Google Play. They stay yours forever, also on a new phone.', gearToBuy:'{n} to buy', mgrHubReady:'{n} ready',
     goalSenior:'Hire your first Senior Developer', goalJuniors:'Hire 10 Junior Developers: a team doubling (×2)', goalGear:'Buy your first equipment (🛋️ Equipment)', goalPrize:'Goal prize: +{v}',
     goalStage:'Grow to {v} company value: {name}', goalDone:'Goal done! Next: {t}', goalSell:'Sell the company now: +{n} experience points',
-    world_soft:'Software Startup', world_cyber:'Cyber Company', worldTitle:'Worlds',
+    world_soft:'Software Startup', world_cyber:'Cyber Company', world_space:'Space Company', worldTitle:'Worlds',
+    worldLockedSp:'Opens after {n} sales in the Cyber world ({h}/{n})', worldGoSpace:'Go to Space',
+    worldNewSpace:'Space Company is open! It starts from zero in the garage, with rockets, satellites and a moon base. A new thing: the fuel tank fills while you play, and a full tank launches a rocket for 15 minutes of income at once.',
+    launchTitle:'Rocket launch', launchFill:'Fuel {p} · ready in {t}', launchReady:'Ready! Launch for {v} (15 minutes of income)', launchToast:'Liftoff! +{v}',
+    tipLaunch:'In the Space world the fuel tank fills while you play. When it is full, launch the rocket for 15 minutes of income at once.',
     worldText:'Each world is a new business that starts from zero in the garage: its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Every sale in Cyber adds income to all worlds. Switch whenever you like: every world waits for you where you left it.',
     worldHere:'You are here', worldGo:'Go here', worldLocked:'Opens after {n} sales in the first world ({h}/{n})',
-    worldStats:'Experience points: {x} · Sales: {n}', worldBonusLine:'Bonus for all worlds: every sale in the Cyber world adds 2% income everywhere. Now: {p}',
+    worldStats:'Experience points: {x} · Sales: {n}', worldBonusLine:'Bonus for all worlds: every sale in the Cyber or Space world adds 2% income everywhere. Now: {p}',
     worldBarT:'World: {name}', worldBarS:'Tap to switch worlds', worldBarNew:'New world open: {name}!',
     worldNew:'A new world!', worldNewText:'Cyber Company is open. It starts from zero in the garage (your upgrades and managers come with you), and every sale there adds income to all worlds.', worldGoCyber:'Go to Cyber', celeLater:'Later',
     worldMoved:'Welcome to {name}!',
@@ -1509,7 +1573,7 @@ const STR = {
     cashLbl:'כסף בקופה', incomeLine:'הכנסה: {v} לשנייה', doubleBadge:'כפולה',
     incAria:'ממה מורכבת ההכנסה', incTitle:'ממה מורכבת ההכנסה', incHelp:'איך הבונוסים עובדים?',
     incTeams:'הצוותים שלך', incTeamsSub:'{n} עובדים, כולל הכפלות הצוותים', incPerm:'בונוסים קבועים', incPermNone:'עוד אין: מגיעים מנקודות ניסיון, ציוד ועוד',
-    incXp:'נקודות ניסיון', incXpSub:'{p} נקודות, נשמרות לתמיד', incWorld:'עולם הסייבר', incWorldSub:'{n} מכירות בעולם הסייבר', incGear:'ציוד למשרד', incGearSub:'כל פריט מכפיל את הצוות שלו או את כל הצוותים', incEv:'אירוע סוף שבוע', incEvSub:'צוות אחד פי 3',
+    incXp:'נקודות ניסיון', incXpSub:'{p} נקודות, נשמרות לתמיד', incWorld:'עולמות הסייבר והחלל', incWorldSub:'{n} מכירות בעולמות הסייבר והחלל', incGear:'ציוד למשרד', incGearSub:'כל פריט מכפיל את הצוות שלו או את כל הצוותים', incEv:'אירוע סוף שבוע', incEvSub:'צוות אחד פי 3',
     incAd:'הכנסה כפולה (פרסומת)', incAdOff:'צפה בפרסומת קצרה: פי 2 ל-30 דקות', incPizza:'פיצה', incPizzaOff:'לחץ על פיצה במשרד: פי 3 ל-20 שניות', incCto:'ספרינט של ה-CTO', incCtoOff:'הפעל את ה-CTO: פי {m} לדקה',
     toastFaster:'{name}: הגעת תוך {a} במקום {b} בפעם הקודמת. נקודות הניסיון עובדות!',
     x2Title:'הכנסה כפולה לתמיד', x2Short:'נקנה: פי 2 לתמיד', x2Hub:'הכנסה פי 2', x2HubSub:'לתמיד',
@@ -1534,6 +1598,12 @@ const STR = {
     lbSalesList:'המכירות שלך השבוע ({n})', lbSalesNone:'מהמכירה הבאה, כל מכירה תופיע כאן בפירוט', lbSalePts:'{p} נק׳',
     cfRestartTitle:'להתחיל את החברה מחדש?', cfRestartText:'החברה תחזור למוסך בלי עובדים. נקודות הניסיון שצברת לא הולכות לאיבוד: תקבל אותן במכירה הבאה.', cfRestartYes:'כן, התחל מחדש',
     tmSize:'הכפלת צוות', tmGear:'ציוד', tmEvent:'אירוע סוף שבוע',
+    tmSizeN:'הכפלת צוות ({n} בצוות)',
+    tmTitle:'{name}: {m}', tmIntro:'כל {name} מרוויח {m} ממה שהרוויח בהתחלה. למה:',
+    tmSizeSub:'פי 2 ב-10, 25, 50, 100… עובדים מאותו צוות. ההכפלה הבאה ב-{n}', tmSizeMax:'פי 2 ב-10, 25, 50, 100… עובדים מאותו צוות',
+    tmGearSub:'ציוד למשרד שקנית', tmEventSub:'הצוות הזה באירוע סוף השבוע',
+    tmNote:'בונוסים על כל ההכנסה (ניסיון, פרסומות, מנהלים) באים בנוסף. לחץ על שורת ההכנסה כדי לראות אותם.', tmHelp:'איך עובד הגיוס',
+    tipTmx:'טיפ: התג הזהוב על צוות (למשל פי 2) מראה כמה יותר הוא מרוויח. לחץ עליו כדי לראות למה.',
     setStartOver:'להתחיל את המשחק מההתחלה', cfOverTitle:'להתחיל את המשחק מההתחלה?',
     cfOverText:'הכול יחזור לאפס: נקודות הניסיון, החברות, השדרוגים, המנהלים, הציוד, המדבקות, המשימות ושני העולמות. נשארים: הקניות שלך, הכינוי והציון שלך בתחרות של השבוע.',
     cfOverYes:'המשך', cfOver2Title:'בטוח?', cfOver2Text:'כל ההתקדמות שלך תימחק. אי אפשר לבטל את זה.', cfOver2Yes:'למחוק ולהתחיל מחדש',
@@ -1547,7 +1617,12 @@ const STR = {
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
     hintTap:'לחץ על "כתוב קוד" כדי להרוויח כסף.', hintHire:'יש לך מספיק כסף: לחץ על "גייס" מתחת למשרד כדי לגייס את המתמחה הראשון!',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.13', langBtn:'English',
+    soldLb:'🏆 המקום שלך בטבלה השבועית',
+    tipCompete:'כל מכירה מוסיפה לציון השבועי שלך 🏆. לחץ על הגביע למעלה כדי לראות את הטבלה השבועית. שבוע חדש מתחיל בכל יום ראשון.',
+    weekRank:'בשבוע שעבר סיימת במקום {r} בטבלה השבועית, עם {p} נקודות!', weekNoRank:'בשבוע שעבר: {p} נקודות בציון השבועי מ-{s} מכירות. שבוע חדש התחיל!',
+    notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
+    notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.16', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1596,6 +1671,7 @@ const STR = {
     offTitle:'טוב שחזרת!', offText:'לא היית כאן {t}{cap}. בזמן הזה הצוות הרוויח:',
     offCap:' (סופרים עד 8 שעות)', offCollect:'אסוף', offDouble:'צפה בפרסומת ואסוף פי 2',
     exitTitle:'למכור את החברה?',
+    exitFirstText:'המכירה הראשונה נותנת לפחות {n} נקודות ניסיון. היא נפתחת כשהרווחת בסך הכול {v}: חסרים עוד {w}. תמשיך לגדול!',
     exitLockedText:'מכירה עכשיו לא תיתן נקודות ניסיון חדשות. נקודות ניסיון מחושבות לפי כל הכסף שהרווחת אי פעם: חסרים עוד {v} לנקודה הבאה. תמשיך לגדול!',
     kvCompete:'🏆 ציון שבועי', kvPractice:'לא נספר (נעשה שימוש בכלי פיתוח)',
     toastPoints:'{p} נקודות בתחרות השבועית', toastPractice:'המכירה הזו לא נספרת בתחרות, כי נעשה שימוש בכלי פיתוח.',
@@ -1612,7 +1688,7 @@ const STR = {
     nickTitle:'בחר כינוי', nickText:'השם הזה יופיע בלוח התוצאות העולמי ליד הציון שלך. בלי הרשמה ובלי אימייל.',
     nickSave:'שמור', nickLater:'אחר כך', nickErr:'כינוי צריך להיות באורך 2 עד 16 תווים.',
     tDH:'{d} ימים ו-{h} שעות', tDH1:'יום ו-{h} שעות', tHM:'{h} שעות ו-{m} דקות',
-    exitOffer:'קונה רוצה לרכוש את החברה שלך. אם תמכור, תתחיל חברה חדשה מאפס ותקבל נקודות ניסיון. כל נקודה מגדילה את ההכנסה לתמיד (10%, ואחרי 100 נקודות 2%).',
+    exitOffer:'קונה רוצה לרכוש את החברה שלך. אם תמכור, תתחיל חברה חדשה מאפס ותקבל נקודות ניסיון. כל נקודה מגדילה את ההכנסה לתמיד (10% לכל נקודה עד 100 נקודות, אחר כך 2% לכל נקודה עד בערך 250, ומעט פחות אחרי זה).',
     kvValuation:'שווי החברה', kvRepGain:'נקודות ניסיון שתקבל', kvBonusNow:'בונוס הכנסה עכשיו', kvBonusAfter:'בונוס הכנסה אחרי המכירה',
     exitNote:'הולכים: העובדים, הכסף, השלב והציוד. נשארים: נקודות הניסיון, השדרוגים, המנהלים, המדבקות והכנסה כפולה פעילה.', exitGear:'⚠️ הציוד שלך ({v}) נשאר בחברה שנמכרת.',
     exitCancel:'עוד לא', exitConfirm:'מכור והתחל מחדש',
@@ -1632,10 +1708,14 @@ const STR = {
     shopHub:'חנות', shopTitle:'חנות', shopText:'קניות חד-פעמיות דרך Google Play. הן שלך לתמיד, גם בטלפון חדש.', gearToBuy:'{n} לקנייה', mgrHubReady:'{n} מוכנים',
     goalSenior:'גייס את המפתח הבכיר הראשון', goalJuniors:'גייס 10 מפתחים מתחילים: הכפלת צוות (פי 2)', goalGear:'קנה את הציוד הראשון (🛋️ ציוד)', goalPrize:'פרס על המטרה: +{v}',
     goalStage:'הגע לשווי חברה של {v}: {name}', goalDone:'המטרה הושגה! הבאה: {t}', goalSell:'מכור את החברה עכשיו: +{n} נקודות ניסיון',
-    world_soft:'סטארטאפ תוכנה', world_cyber:'חברת סייבר', worldTitle:'עולמות',
+    world_soft:'סטארטאפ תוכנה', world_cyber:'חברת סייבר', world_space:'חברת חלל', worldTitle:'עולמות',
+    worldLockedSp:'נפתח אחרי {n} מכירות בעולם הסייבר ({h}/{n})', worldGoSpace:'עבור לחלל',
+    worldNewSpace:'חברת החלל נפתחה! היא מתחילה מאפס במוסך, עם טילים, לוויינים ובסיס על הירח. חדש: מכל הדלק מתמלא בזמן שאתה משחק, ומכל מלא משגר טיל שנותן 15 דקות של הכנסה בבת אחת.',
+    launchTitle:'שיגור טיל', launchFill:'דלק {p} · מוכן בעוד {t}', launchReady:'מוכן! שגר וקבל {v} (15 דקות הכנסה)', launchToast:'המראה! +{v}',
+    tipLaunch:'בעולם החלל מכל הדלק מתמלא בזמן שאתה משחק. כשהוא מלא, שגר את הטיל וקבל 15 דקות של הכנסה בבת אחת.',
     worldText:'כל עולם הוא עסק חדש שמתחיל מאפס במוסך: צוות, כסף ונקודות ניסיון משלו. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. כל מכירה בסייבר מוסיפה הכנסה לכל העולמות. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
     worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
-    worldStats:'נקודות ניסיון: {x} · מכירות: {n}', worldBonusLine:'בונוס לכל העולמות: כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל מקום. עכשיו: {p}',
+    worldStats:'נקודות ניסיון: {x} · מכירות: {n}', worldBonusLine:'בונוס לכל העולמות: כל מכירה בעולם הסייבר או החלל מוסיפה 2% הכנסה בכל מקום. עכשיו: {p}',
     worldBarT:'עולם: {name}', worldBarS:'לחץ כדי לעבור בין עולמות', worldBarNew:'נפתח עולם חדש: {name}!',
     worldNew:'עולם חדש!', worldNewText:'חברת הסייבר נפתחה. היא מתחילה מאפס במוסך (השדרוגים והמנהלים עוברים איתך), וכל מכירה שם מוסיפה הכנסה לכל העולמות.', worldGoCyber:'עבור לסייבר', celeLater:'אחר כך',
     worldMoved:'ברוך הבא ל{name}!',
@@ -1689,12 +1769,12 @@ function xpFor(total) { return Math.floor(Math.cbrt(Math.max(0, total) / XP_DIVI
 function fresh() {
   const now = Date.now();
   return { v:1, cash:START_CASH, runEarned:0, totalEarned:0, owned:GENS.map(() => 0), rep:0, exits:0,
-    boostUntil:0, rushUntil:0, hold:false, holdAt:0, holdNew:false, lastSeen:now, quietUntil:0, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
+    boostUntil:0, rushUntil:0, hold:false, holdAt:0, holdNew:false, lastSeen:now, quietUntil:0, goalPaid:{}, taps:0, createdAt:now, runStartedAt:now, buyMode:1,
     adsWatched:0, stageIdx:0, playSec:0, lang:DEFAULT_LANG, seenIntro:false, tips:{},
     nick:'', runTainted:false, season:null, prevSeason:null, econ:ECON_VERSION,
     sound:true, bestSale:0, reviewAsked:0, daily:{ last:'', streak:0 }, notifAsked:false, pendingOffline:{ amt:0, sec:0 },
     piggy:{ amt:0, sec:0, t:now }, stats:{}, missions:null, ach:{}, achNew:0, up:{}, xpSpent:0, xpGift:0,
-    gear:{}, mgr:{}, event:null, warp:null, adDay:null, noAds:false, world:'soft', worldSave:{}, worldOpen:false, bal2:true };
+    gear:{}, mgr:{}, event:null, warp:null, adDay:null, noAds:false, world:'soft', worldSave:{}, worldOpen:false, spaceOpen:false, fuel:0, bal2:true };
 }
 function load() {
   try {
@@ -1728,6 +1808,7 @@ function load() {
     if (!merged.worldSave || typeof merged.worldSave !== 'object') merged.worldSave = {};
     Object.keys(merged.worldSave).forEach(k => { const w = merged.worldSave[k]; if (!w || typeof w !== 'object' || !Array.isArray(w.owned) || !isFinite(w.cash)) delete merged.worldSave[k]; });
     merged.worldOpen = merged.worldOpen === true;
+    merged.spaceOpen = merged.spaceOpen === true; if (!isFinite(merged.fuel)) merged.fuel = 0;
     if (s.bal2 === undefined) merged.bal2 = false;   // a save from before 1.8.0: gets the one-time gift (see balanceGift)
     if (s.ach === undefined) merged.ach = null; else if (!merged.ach || typeof merged.ach !== 'object') merged.ach = {};
     if (merged.missions && (typeof merged.missions !== 'object' || !Array.isArray(merged.missions.list))) merged.missions = null;
@@ -1759,7 +1840,7 @@ function t(key, p) {
   return p ? s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m)) : s;
 }
 const pick = obj => obj[S.lang] || obj.en;
-const genTxt = () => pick(S.world === 'cyber' ? GEN_TXT_CY : GEN_TXT);
+const genTxt = () => pick(S.world === 'cyber' ? GEN_TXT_CY : S.world === 'space' ? GEN_TXT_SP : GEN_TXT);
 const genName = i => genTxt()[GENS[i].id][0];
 const genDesc = i => genTxt()[GENS[i].id][1];
 const stageName = k => pick(STAGE_TXT)[STAGES[k].id];
@@ -1939,8 +2020,29 @@ const teamMult = i => teamMultParts(i).reduce((m, p) => m * p[1], 1);
 function setTeamMult(el, i) {
   const m = S.owned[i] ? teamMult(i) : 1, txt = m > 1 ? multTxt(m) : '';
   if (el.textContent !== txt) { el.textContent = txt; el.hidden = !txt; }
-  const tip = m > 1 ? teamMultParts(i).map(([k, v]) => t(k) + ' ' + multTxt(v)).join(' · ') : '';
-  if (el.title !== tip) { el.title = tip; el.setAttribute('aria-label', tip); }
+  const why = m > 1 ? teamMultParts(i).map(([k, v]) => t(k) + ' ' + multTxt(v)).join(' · ') : '';
+  if (el.title !== why) { el.title = why; el.setAttribute('aria-label', why); }
+  el.dataset.i = i;
+  if (!el.dataset.tm) {   // 1.8.14: the tag opens a short explanation
+    el.dataset.tm = 1; el.setAttribute('role', 'button'); el.tabIndex = 0;
+    el.addEventListener('click', e => { e.stopPropagation(); openTm(+el.dataset.i); });
+  }
+  if (m > 1 && !el.closest('[hidden]')) tip('tmx', 'tipTmx');
+}
+const TM_ICON = { tmSize: '👥', tmGear: '🛋️', tmEvent: '🎉' };
+function renderTm(i) {
+  const m = teamMult(i), nm = nextMilestone(S.owned[i]);
+  setTxt($('tmTitle'), t('tmTitle', { name: genName(i), m: multTxt(m) }));
+  setTxt($('tmIntro'), t('tmIntro', { name: genName(i), m: multTxt(m) }));
+  const items = GEAR.filter(x => S.gear[x.id] && (x.g === i || x.g === -1)).map(x => GEAR_TXT.icon[x.id] + ' ⁨' + pick(GEAR_TXT)[x.id] + '⁩ ' + multTxt(x.m));   // FSI: an English name (Slack Premium) stays whole in a Hebrew line   // 1.8.15: the items by name
+  const sub = { tmSize: nm ? t('tmSizeSub', { n: iso(String(nm)) }) : t('tmSizeMax'), tmGear: t('tmGearSub'), tmEvent: t('tmEventSub') };
+  const head = { tmSize: t('tmSizeN', { n: iso(fmt(S.owned[i])) }) };
+  $('tmRows').innerHTML = teamMultParts(i).map(([k, v]) => `<div class="irow"><span class="ie">${TM_ICON[k]}</span><span class="it"><b>${esc(head[k] || t(k))}</b><small>${k === 'tmGear' && items.length ? items.map(x => `<span class="tmi">${esc(x)}</span>`).join('') : esc(sub[k])}</small></span><span class="iv">${esc(multTxt(v))}</span></div>`).join('');
+}
+function openTm(i) {
+  if (!(teamMult(i) > 1)) return;
+  renderTm(i); $('tmModal').classList.add('show');
+  track('team_mult_opened', { gen: GENS[i].id, mult: teamMult(i) });
 }
 // Temporary boosts (1.8.11: shown on the income line). All of them multiply each other, and the base income.
 function tempBoosts() {
@@ -1980,7 +2082,9 @@ const xpTotal = () => xpFor(S.totalEarned);
 // 1.8.12: the first sale in a world comes sooner. Once 2 points are earned (about $200K), it gives at least 5,
 // so the first 'sell now' comes after about 10-15 minutes instead of 30. Later sales count as before.
 const FIRST_SALE_MIN_XP = 5, FIRST_SALE_FROM = 2;
-const saleGain = (extra = 0) => { const g = Math.max(0, xpFor(S.totalEarned + extra) - S.rep); return S.exits === 0 && S.rep === 0 && g >= FIRST_SALE_FROM ? Math.max(g, FIRST_SALE_MIN_XP) : g; };
+const firstSale = () => S.exits === 0 && S.rep === 0;
+const saleGain = (extra = 0) => { const g = Math.max(0, xpFor(S.totalEarned + extra) - S.rep); return !firstSale() ? g : g >= FIRST_SALE_FROM ? Math.max(g, FIRST_SALE_MIN_XP) : 0; };   // 1.8.14: no +1 trap before the first-sale advance
+const firstSaleAt = () => Math.pow(FIRST_SALE_FROM, 3) * XP_DIVISOR;   // ~$200K earned in total
 const exitGain = () => saleGain();
 const nextXpAt = () => Math.pow(S.rep + 1, 3) * XP_DIVISOR;          // lifetime earnings needed for the next point
 // Competition points for selling a company worth v, built in m minutes.
@@ -2164,6 +2268,8 @@ function buildCards() {
 }
 
 function render(force) {
+  toastSpot();
+  { const h = lbDot(); if ($('lbBtn').classList.contains('has') !== h) $('lbBtn').classList.toggle('has', h); }
   if (force || visibleGens() !== shownCount) buildCards();
   if (typeof renderWorld === 'function' && (force || !$('worldBar').hidden !== !!S.worldOpen)) renderWorld();
   renderHold();
@@ -2208,7 +2314,7 @@ function render(force) {
   } else { $('boostText').textContent = t('boostIdle'); bb.disabled = false; }
   renderPiggy();
   renderHub();
-  renderMgr(); renderEvBar(); renderWarp();
+  renderMgr(); renderEvBar(); renderWarp(); renderLaunch();
 
   // Hint for brand-new players
   const anyOwned = S.owned.some(n => n > 0);
@@ -2261,7 +2367,7 @@ function render(force) {
 
   $('rep').textContent = fmt(S.rep);
   { const tot = S.totalEarned, g = saleGain(), next = Math.max(xpFor(tot), S.rep + g) + 1, more = money(Math.max(0, Math.pow(next, 3) * XP_DIVISOR - tot));   // 1.8.13: the same +N as the Sell button, and the next point after the ones already held
-    const txt = g >= 1 ? t('xpNextSale', { n: iso(fmt(g)), v: more }) : t('xpNextLine', { v: more });
+    const txt = g >= 1 ? t('xpNextSale', { n: iso(fmt(g)), v: more }) : firstSale() ? t('xpFirstLine', { n: iso(String(FIRST_SALE_MIN_XP)), v: money(Math.max(0, firstSaleAt() - tot)) }) : t('xpNextLine', { v: more });
     if ($('repNext').textContent !== txt) $('repNext').textContent = txt; }
   $('repBonus').textContent = t('xpBonus', { p: iso('+' + Math.round((repMult() - 1) * 100).toLocaleString('en-US') + '%') });   // '+2,716%', not '+2.72K%'
 }
@@ -2351,7 +2457,14 @@ function setLang(lang) {
 function svgIcon(id, color) {
   return `<svg class="ic" aria-hidden="true"${color ? ` style="color:${color}"` : ''}><use href="#${id}"/></svg>`;
 }
+function toastSpot() {   // 1.8.14: messages at the top must not cover the clock and the pause button
+  const row = $('runClock') && $('runClock').parentElement, b = row ? row.getBoundingClientRect().bottom : 0;
+  const v = b > 0 && b < innerHeight * 0.4 ? Math.round(b + 6) + 'px' : '0px';
+  if (document.documentElement.style.getPropertyValue('--toastTop') !== v) document.documentElement.style.setProperty('--toastTop', v);
+}
+addEventListener('scroll', toastSpot, { passive: true }); addEventListener('resize', toastSpot);
 function toast(text, cls, ms = 2600, icon) {
+  toastSpot();
   const el = document.createElement('div');
   el.className = 'toast' + (cls ? ' ' + cls : '');
   if (icon) { el.innerHTML = svgIcon(icon[0], icon[1]); const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); }
@@ -2985,12 +3098,16 @@ function renderGoal() {
     if (was !== 'goalSell') track('goal_done', { goal: was });
     // a new stage and a sale have their own celebration: only the beginner goals get one here
     if (G && /^goal(Interns|Junior|Senior|Juniors|Gear)$/.test(was)) party(t('goalDone', { t: goalText(G) }), '🎯');
-    const P = (GOALS || []).find(x => x.key === was && x.prize);
-    if (P && goalMet(P)) { const v = goalPrize(); earn(v); rewardFx(v, bar, 8); toast(t('goalPrize', { v: money(v) }), null, 2600, ['i-coin', '#E0A800']); }   // 1.8.13
     if (G && G.g != null && typeof Scene !== 'undefined' && Scene.sel() !== G.g && cardEls[G.g]) Scene.select(G.g);   // 14: the green button under the office hires for the goal
     if (G) { bar.classList.remove('done'); void bar.offsetWidth; bar.classList.add('done'); }
   }
   goalShown = goalId(G);
+  if (S.exits === 0 && S.world === 'soft' && S.seenIntro && !S.hold) {   // 1.8.14: every prize goal pays once when it is met, whichever goal is on screen
+    const k = stageIndex(valuation()); S.goalPaid = S.goalPaid || {};
+    for (const P of GOALS || []) if (P.prize && k >= P.after && !S.goalPaid[P.key] && goalMet(P)) {
+      S.goalPaid[P.key] = 1; const v = goalPrize(); earn(v); rewardFx(v, bar, 8); toast(t('goalPrize', { v: money(v) }), null, 2600, ['i-coin', '#E0A800']);
+    }
+  }
   bar.classList.toggle('sell', !!G && G.key === 'goalSell');
   if (!G) return;
   let f, n;
@@ -3051,25 +3168,27 @@ function coachEnd() {
 }
 
 // Worlds. The run and its experience belong to a world; managers, stickers, missions, events and the competition are shared.
-const WORLD_KEYS = ['cash', 'runEarned', 'totalEarned', 'owned', 'stageIdx', 'rep', 'exits', 'runStartedAt', 'bestSale', 'gear', 'piggy', 'runTainted', 'hold', 'holdAt', 'holdNew'];   // 1.8.13: upgrades are shared
+const WORLD_KEYS = ['cash', 'runEarned', 'totalEarned', 'owned', 'stageIdx', 'rep', 'exits', 'runStartedAt', 'bestSale', 'gear', 'piggy', 'runTainted', 'hold', 'holdAt', 'holdNew', 'fuel'];   // 1.8.13: upgrades are shared
 const worldName = id => t('world_' + id);
 const worldIcon = id => WORLDS.find(w => w.id === id).icon;
 function worldOf(id) { return id === S.world ? S : (S.worldSave && S.worldSave[id]) || null; }
 const worldExits = id => { const w = worldOf(id); return w ? (w.exits || 0) : 0; };
-function worldMult() { return 1 + WORLD_BONUS * worldExits('cyber'); }
+function worldMult() { return 1 + WORLD_BONUS * (worldExits('cyber') + worldExits('space')); }
 function freshWorld() {
   const now = Date.now();
   return { cash: START_CASH + START_BONUS[0], runEarned: 0, totalEarned: 0, owned: GENS.map(() => 0), stageIdx: 0, rep: 0, exits: 0, runStartedAt: now, bestSale: 0,
-    gear: {}, piggy: { amt: 0, sec: 0, t: now }, up: {}, xpSpent: 0, xpGift: 0, runTainted: false, hold: false, holdAt: 0, holdNew: false };
+    gear: {}, piggy: { amt: 0, sec: 0, t: now }, up: {}, xpSpent: 0, xpGift: 0, runTainted: false, hold: false, holdAt: 0, holdNew: false, fuel: 0 };
 }
-function applyWorld() { document.body.classList.toggle('w-cyber', S.world === 'cyber'); }
+function applyWorld() { document.body.classList.toggle('w-cyber', S.world === 'cyber'); document.body.classList.toggle('w-space', S.world === 'space'); }
+const worldIsOpen = id => id === 'soft' || (id === 'cyber' && S.worldOpen) || (id === 'space' && S.spaceOpen);
 function switchWorld(id) {
-  if (id === S.world || !WORLDS.some(w => w.id === id) || (id === 'cyber' && !S.worldOpen)) return false;
+  if (id === S.world || !WORLDS.some(w => w.id === id) || !worldIsOpen(id)) return false;
   updatePiggy();
-  const mine = {}; WORLD_KEYS.forEach(k => { mine[k] = JSON.parse(JSON.stringify(S[k])); });
+  const mine = {}; WORLD_KEYS.forEach(k => { mine[k] = S[k] === undefined ? undefined : JSON.parse(JSON.stringify(S[k])); });
   S.worldSave[S.world] = mine;
   const next = S.worldSave[id] || freshWorld();
   WORLD_KEYS.forEach(k => { S[k] = next[k]; });
+  if (!isFinite(S.fuel)) S.fuel = 0;   // worlds saved before 1.8.16
   delete S.worldSave[id];
   const from = S.world; S.world = id;
   S.piggy.t = Date.now(); S.rushUntil = 0;
@@ -3079,7 +3198,13 @@ function switchWorld(id) {
   party(t('worldMoved', { name: worldName(id) }), worldIcon(id), true);
   return true;
 }
-function worldCheck() {   // the second world opens after enough sales in the first one
+function worldCheck() {   // the second world opens after enough sales in the first one; the third after enough sales in Cyber (1.8.16)
+  if (S.worldOpen && !S.spaceOpen && worldExits('cyber') >= SPACE_UNLOCK) {
+    S.spaceOpen = true; save(); renderWorld();
+    track('world_unlocked', { id: 'space' });
+    if (!celebrate({ icon: '🚀', title: t('worldNew'), name: worldName('space'), text: t('worldNewSpace'), kind: 'world', goKey: 'worldGoSpace', onGo: () => switchWorld('space') })) party(t('worldBarNew', { name: worldName('space') }), '🚀', true);
+    return true;
+  }
   if (S.worldOpen || worldExits('soft') < WORLD_UNLOCK) return false;
   S.worldOpen = true; save(); renderWorld();
   track('world_unlocked', { id: 'cyber' });
@@ -3092,15 +3217,16 @@ function renderWorld() {
   setTxt($('worldBarI'), worldIcon(S.world));
   setTxt($('worldBarT'), t('worldBarT', { name: worldName(S.world) }));
   setTxt($('worldBarS'), t('worldBarS'));
-  b.classList.toggle('has', !worldOf('cyber'));                       // a dot until the player first visits the new world
+  b.classList.toggle('has', !worldOf('cyber') || (S.spaceOpen && !worldOf('space')));   // a dot until the player first visits the new world
   if ($('worldModal').classList.contains('show')) renderWorlds();
 }
 function renderWorlds() {
   $('worldList').innerHTML = WORLDS.map(w => {
-    const st = worldOf(w.id), here = w.id === S.world, open = w.id === 'soft' || S.worldOpen;
+    const st = worldOf(w.id), here = w.id === S.world, open = worldIsOpen(w.id);
+    const lock = w.id === 'space' ? t('worldLockedSp', { n: SPACE_UNLOCK, h: Math.min(worldExits('cyber'), SPACE_UNLOCK) }) : t('worldLocked', { n: WORLD_UNLOCK, h: Math.min(worldExits('soft'), WORLD_UNLOCK) });
     const stats = st ? t('worldStats', { x: iso(fmt(st.rep || 0)), n: iso(st.exits || 0) }) : '';
     const right = here ? `<span class="ok">✓</span>` : open ? `<button class="b-gold claim" data-world="${w.id}">${esc(t('worldGo'))}</button>`
-      : `<span class="wlock">${esc(t('worldLocked', { n: WORLD_UNLOCK, h: Math.min(worldExits('soft'), WORLD_UNLOCK) }))}</span>`;
+      : `<span class="wlock">${esc(lock)}</span>`;
     return `<div class="mis wcard${here ? ' here' : ''}"><div class="mi">${w.icon}</div><div><b>${esc(worldName(w.id))}</b><small>${esc(here ? t('worldHere') + (stats ? ' · ' + stats : '') : stats)}</small></div>${right}</div>`;
   }).join('');
   $('worldBonus').textContent = t('worldBonusLine', { p: iso('+' + Math.round((worldMult() - 1) * 100) + '%') });
@@ -3119,6 +3245,26 @@ function balanceGift() {
 
 // Time jump
 function warpLeft() { return !S.warp || S.warp.day !== todayKey() ? WARP_PER_DAY : Math.max(0, WARP_PER_DAY - S.warp.n); }
+// 1.8.16: Space world: the fuel tank fills in 10 minutes of play; a full tank launches a rocket (15 minutes of income)
+const launchReady = () => S.world === 'space' && S.fuel >= LAUNCH_FILL_SEC;
+function renderLaunch() {
+  const b = $('launchBtn'), inc = baseIncome();
+  b.hidden = S.world !== 'space' || !S.seenIntro || S.hold || !(inc > 0); if (b.hidden) return;
+  tip('launch', 'tipLaunch');
+  const ready = launchReady(), f = Math.min(1, (S.fuel || 0) / LAUNCH_FILL_SEC);
+  setTxt($('launchText'), ready ? t('launchReady', { v: money(inc * 60 * LAUNCH_MIN) }) : t('launchFill', { p: iso(Math.floor(f * 100) + '%'), t: clock((LAUNCH_FILL_SEC - (S.fuel || 0)) * 1000) }));
+  $('fuelFill').style.width = (f * 100).toFixed(1) + '%';
+  b.classList.toggle('ready', ready); b.disabled = !ready;
+}
+function launch() {
+  if (!launchReady() || S.hold) return false;
+  const v = baseIncome() * 60 * LAUNCH_MIN;
+  S.fuel = 0; earn(v); rewardFx(v, $('launchBtn'), 16); FX.kaching();
+  party(t('launchToast', { v: money(v) }), '🚀', true);
+  track('rocket_launch', { v: Math.round(v) }); save(); render(true);
+  return true;
+}
+$('launchBtn').addEventListener('click', launch);
 function renderWarp() {
   const b = $('warpBtn'), inc = baseIncome();
   b.hidden = !S.seenIntro || S.hold || !(inc > 0); if (b.hidden) return;
@@ -3206,6 +3352,8 @@ $('helpBtn').addEventListener('click', () => openHelp('all', 'helpTitle', 'heade
 $('helpClose').addEventListener('click', () => { $('helpModal').classList.remove('show'); finishIntro(); });
 $('income').addEventListener('click', openInc);
 $('incClose').addEventListener('click', () => $('incModal').classList.remove('show'));
+$('tmClose').addEventListener('click', () => $('tmModal').classList.remove('show'));
+$('tmHelp').addEventListener('click', () => { $('tmModal').classList.remove('show'); openHelp('team', 'infoTeamTitle', 'team_mult'); });
 $('incHelp').addEventListener('click', () => { $('incModal').classList.remove('show'); openHelp('income', 'infoIncomeTitle', 'income_breakdown'); });
 // 1.8.9: the 'How to play' video, in the player's language; with sound only when the game sound is on
 function openHowTo() {
@@ -3237,7 +3385,7 @@ $('exitBtn').addEventListener('click', () => {
   const mins = (Date.now() - S.runStartedAt) / 60000;
   track('exit_screen_opened', { gain: g });
   $('exitText').textContent = g < 1
-    ? t('exitLockedText', { v: money(nextXpAt() - S.totalEarned) })
+    ? (firstSale() ? t('exitFirstText', { n: iso(String(FIRST_SALE_MIN_XP)), v: money(firstSaleAt()), w: money(Math.max(0, firstSaleAt() - S.totalEarned)) }) : t('exitLockedText', { v: money(nextXpAt() - S.totalEarned) }))
     : t('exitOffer');
   const kv = $('exitKv');
   kv.innerHTML = '';
@@ -3296,6 +3444,7 @@ function makeHeadline(val) {
 let lastSold = null, reviewPending = false, pendingSaleCard = null;
 function showSold(d) {
   lastSold = d;
+  $('soldLb').hidden = !d.counted;   // 1.8.15: the way to the weekly leaderboard
   $('soldVal').textContent = money(d.val);
   $('soldHeadline').textContent = d.headline;
   const st = $('soldStats'); st.innerHTML = '';
@@ -3324,6 +3473,7 @@ function closeSold() {
   if (pendingSaleCard) { const c = pendingSaleCard; pendingSaleCard = null; setTimeout(() => { giveCard(c, 'sale'); save(); }, 900); }   // 20: after the celebration
   setTimeout(worldCheck, 400);
   const d = lastSold;
+  if (d && d.counted) setTimeout(() => tip('compete', 'tipCompete'), 1500);   // 1.8.15: say once that there is a weekly competition
   if (d && d.counted && !S.nick && S.exits >= 3 && !S.nickOffered) { S.nickOffered = 1; save(); reviewPending = true; setTimeout(() => openNick('third_sale'), 250); return; }   // 1.8.12: not at the first sale (3 windows at once)
   maybeAskReview();
 }
@@ -3435,6 +3585,7 @@ function confetti() {
 $('soldShare').addEventListener('click', () => shareNow(lastSold, 'sold'));
 $('soldWa').addEventListener('click', () => openWhatsApp(shareText(lastSold), 'sold'));
 $('soldClose').addEventListener('click', closeSold);
+$('soldLb').addEventListener('click', () => { closeSold(); setTimeout(() => { if (!document.querySelector('.modal.show')) $('lbBtn').click(); }, 350); track('sold_lb'); });   // 1.8.15
 $('soldAd').addEventListener('click', async () => {
   const d = lastSold; if (!d || d.adGot) return;
   $('soldAd').disabled = true;
@@ -3565,7 +3716,7 @@ function renderInc() {
   let h = row('👥', t('incTeams'), t('incTeamsSub', { n: iso(fmt(n)) }), t('incPerSec', { v: money(p.raw, true) }));
   const parts = [];
   if (p.xp > 1.0001) parts.push(row('🎓', t('incXp'), t('incXpSub', { p: iso(fmt(S.rep)) }), multTxt(p.xp), 'sub'));
-  if (p.world > 1.0001) parts.push(row('🛡️', t('incWorld'), t('incWorldSub', { n: iso(fmt(worldExits('cyber'))) }), multTxt(p.world), 'sub'));
+  if (p.world > 1.0001) parts.push(row('🛡️', t('incWorld'), t('incWorldSub', { n: iso(fmt(worldExits('cyber') + worldExits('space'))) }), multTxt(p.world), 'sub'));
   if (p.gear > 1.0001) parts.push(row('🛋️', t('incGear'), t('incGearSub'), multTxt(p.gear), 'sub'));
   if (p.ev > 1.0001) parts.push(row('🎉', t('incEv'), t('incEvSub'), multTxt(p.ev), 'sub'));
   if (p.paid > 1) parts.push(row('💎', t('x2Title'), t('x2Short'), multTxt(p.paid), 'sub'));
@@ -3633,7 +3784,7 @@ function renderSales(s) {
   list.forEach(x => {
     const r = document.createElement('div'); r.className = 'lbsale';
     const cells = [['d', new Date(x.at).toLocaleString(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit' })],
-      ['b', (x.p === best && best > 0 ? '👑 ' : '') + (x.w === 'cyber' ? '🛡️ ' : '') + money(x.v)], ['m', lbMins(x.m)], ['p', t('lbSalePts', { p: iso('+' + lbNum(x.p)) })]];
+      ['b', (x.p === best && best > 0 ? '👑 ' : '') + (x.w === 'cyber' ? '🛡️ ' : x.w === 'space' ? '🚀 ' : '') + money(x.v)], ['m', lbMins(x.m)], ['p', t('lbSalePts', { p: iso('+' + lbNum(x.p)) })]];
     cells.forEach(([c, txt]) => { const e = document.createElement(c === 'b' ? 'b' : 'span'); if (c !== 'b') e.className = c; e.textContent = txt; r.appendChild(e); });
     box.appendChild(r);
   });
@@ -3669,6 +3820,29 @@ async function renderLB() {
       list.appendChild(lbRow(rank, { name: S.nick, score: s.score, sales: s.sales, best: s.best, fastestMin: s.fastestMin, me: true }));
     }
   } catch (e) { status.textContent = t('lbError'); track('lb_error', { error: String(e && e.message || e) }); }
+}
+// 1.8.15: a red dot on the trophy when there is something new: a sale since the board was last opened, or the last 6 hours of the week
+function lbSeen() {
+  const si = seasonInfo(), s = currentSeason(), late = si.endsAt - Date.now() < 6 * 3600e3;
+  S.lbSeen = { id: si.id, sales: s.sales, late: late ? si.id : (S.lbSeen && S.lbSeen.late) || '' };
+}
+function lbDot() {
+  if (!S.seenIntro) return false;
+  const si = seasonInfo(), s = currentSeason(), seen = S.lbSeen && S.lbSeen.id === si.id ? S.lbSeen : { sales: 0, late: '' };
+  return s.sales > seen.sales || (s.sales > 0 && si.endsAt - Date.now() < 6 * 3600e3 && seen.late !== si.id);
+}
+// 1.8.15: the first time the game opens in a new week, it says how the last week ended (the rank when there is a nickname and a connection)
+let weekBusy = false;
+async function weekResult() {
+  currentSeason();
+  const p = S.prevSeason, si = seasonInfo();
+  if (weekBusy || !S.seenIntro || S.hold || !p || p.told || !(p.sales > 0) || p.id !== si.prevId || document.querySelector('.modal.show')) return;
+  weekBusy = true; p.told = 1; save();
+  let r = 0;
+  try { if (S.nick && LB.connected()) { const api = await LB.ensure(); if (api) r = await api.rank(p.id, p.score); } } catch (_) { r = 0; }
+  weekBusy = false;
+  party(r ? t('weekRank', { r: iso(String(r)), p: lbNum(p.score) }) : t('weekNoRank', { p: lbNum(p.score), s: lbNum(p.sales) }), '🏆', true);
+  track('week_result_shown', { rank: r, score: p.score });
 }
 function lbRow(rank, r, past) {
   if (r.me && S.season && !past) r = { ...r, cy: Math.max(r.cy || 0, S.season.cy || 0) };   // my Cyber sales, even before the next sale sends them
@@ -3728,7 +3902,7 @@ function lbTab(hall) {
 }
 $('lbTabWeek').addEventListener('click', () => lbTab(false));
 $('lbTabHall').addEventListener('click', () => lbTab(true));
-$('lbBtn').addEventListener('click', () => { lbTab(false); $('lbModal').classList.add('show'); track('leaderboard_opened'); renderLB(); });
+$('lbBtn').addEventListener('click', () => { lbSeen();  lbTab(false); $('lbModal').classList.add('show'); track('leaderboard_opened'); renderLB(); });
 $('lbClose').addEventListener('click', () => $('lbModal').classList.remove('show'));
 $('lbNickBtn').addEventListener('click', () => openNick('leaderboard'));
 $('lbHow').addEventListener('click', () => openHelp('compete', 'competeTitle', 'leaderboard'));
@@ -3785,7 +3959,7 @@ function restartCompany() {
 function renderHold() {
   const m = $('holdModal'), key = S.hold ? (S.holdNew ? 'new' : 'pause') + S.lang : '';
   m.classList.toggle('show', S.hold);
-  $('holdBtn').hidden = !S.seenIntro || S.exits === 0;   // 1.8.13
+  $('holdBtn').hidden = !S.seenIntro;   // 1.8.14: in the first garage body.early hides it; from the first investor it is next to the clock
   if (key === holdShown) return;
   holdShown = key;
   if (!S.hold) return;
@@ -3975,6 +4149,9 @@ async function askNotifications() {
 // While the app is in the background: one reminder when the till is full, one for tomorrow's daily bonus (19:00).
 function scheduleReminders() {
   const N = window.G2ENative; if (!NATIVE || !N || !N.scheduleReminders) return;
+  N.scheduleReminders(t('gameName'), reminderList());
+}
+function reminderList() {   // 1.8.15: built apart from scheduling, so the web tests can check it
   const list = [], inc = S.hold ? 0 : baseIncome();
   if (inc > 0) list.push({ id: 1, at: Date.now() + OFFLINE_CAP_SEC * 1000, body: plain(t('notifFull', { v: money(inc * OFFLINE_CAP_SEC) })) });
   if (S.seenIntro && (S.totalEarned >= 50 || S.exits > 0)) {   // first reminder can be for tomorrow, the first bonus day
@@ -3989,7 +4166,20 @@ function scheduleReminders() {
   const pr = piggyRate(), pleft = PIGGY_CAP_SEC - S.piggy.sec;
   if (!S.hold && piggyShown() && pr > 0 && pleft > 600)
     list.push({ id: 3, at: Date.now() + pleft * 1000, body: plain(t('notifPiggy', { v: money(S.piggy.amt + pr * pleft) })) });
-  N.scheduleReminders(t('gameName'), list);
+  // 1.8.15: a manager ready again, the weekend event, the last hours of the weekly competition (players who have sold a company)
+  if (S.seenIntro && S.exits > 0 && !S.hold) {
+    const now = Date.now(), si = seasonInfo(), s = currentSeason();
+    const rd = MGRS.filter(m => (S.mgr[m.id] || {}).c > 0 && S.mgr[m.id].ready > now + 600e3).sort((a, b) => S.mgr[a.id].ready - S.mgr[b.id].ready)[0];
+    if (rd) list.push({ id: 4, at: S.mgr[rd.id].ready, body: plain(t('notifMgr', { name: mgrName(rd.id) })) });
+    const evAt = si.endsAt - 38 * 3600e3;   // Friday 10:00, Israel time
+    if (evAt > now + 600e3) list.push({ id: 5, at: evAt, body: plain(t('notifEvent', { m: EV_MULT })) });
+    const endAt = si.endsAt - 4 * 3600e3;   // Saturday 20:00, 4 hours before the week ends
+    if (s.sales > 0 && endAt > now + 600e3) list.push({ id: 6, at: endAt, body: plain(t('notifWeekEnd', { p: plain(lbNum(s.score)) })) });
+  }
+  // never two reminders within 3 hours: the more important one stays
+  const PRI = [2, 6, 5, 1, 3, 4], kept = [];
+  list.sort((a, b) => PRI.indexOf(a.id) - PRI.indexOf(b.id)).forEach(n => { if (kept.every(k => Math.abs(k.at - n.at) >= 3 * 3600e3)) kept.push(n); });
+  return kept.sort((a, b) => a.at - b.at);
 }
 function cancelReminders() { const N = window.G2ENative; if (NATIVE && N && N.scheduleReminders) N.scheduleReminders(t('gameName'), []); }
 
@@ -4042,6 +4232,9 @@ const Scene = (() => {
   const SHORT = {
     he: { intern: 'מתמחים', junior: 'מפתחים מתחילים', senior: 'מפתחים בכירים', cloud: 'חדר שרתים', sales: 'מכירות', mkt: 'שיווק', ai: 'מעבדת AI', global: 'סניפים בעולם' },
     en: { intern: 'Interns', junior: 'Junior Devs', senior: 'Senior Devs', cloud: 'Server Room', sales: 'Sales', mkt: 'Marketing', ai: 'AI Lab', global: 'Global' } };
+  const SHORT_SP = {
+    he: { intern: 'צוערים', junior: 'מהנדסים', senior: 'בקרת משימה', cloud: 'כן שיגור', sales: 'לוויינים', mkt: 'תיירות חלל', ai: 'כרייה', global: 'בסיס ירח' },
+    en: { intern: 'Cadets', junior: 'Engineers', senior: 'Mission Ctrl', cloud: 'Launch Pad', sales: 'Satellites', mkt: 'Tourism', ai: 'Mining AI', global: 'Moon Base' } };
   const SHORT_CY = {
     he: { intern: 'מתמחי אבטחה', junior: 'האקרים', senior: 'חוקרי חולשות', cloud: 'חומת אש', sales: 'מכירות', mkt: 'כנסים', ai: 'AI איומים', global: 'SOC בעולם' },
     en: { intern: 'Sec Interns', junior: 'Hackers', senior: 'Researchers', cloud: 'Firewall', sales: 'Sales', mkt: 'Events', ai: 'Threat AI', global: 'Global SOC' } };
@@ -4132,7 +4325,13 @@ const Scene = (() => {
     { floor: '#2F3758', line: 'rgba(80,255,200,.16)', wall: '#272E50', wallTop: '#6E7AC8', glass: ['#122063', '#3BF0C0'] },
     { floor: '#232A48', line: 'rgba(255,80,220,.18)', wall: '#1B2140', wallTop: '#5E6AB8', glass: ['#0C1450', '#FF4FD8'] },
   ];
-  const PL = () => S.world === 'cyber' ? PLACE_CY : PLACE;
+  const PLACE_SP = [   // 1.8.16: Space world: a launch garage, a mission room, a space station, a moon base at night
+    { floor: '#8A8FA8', line: 'rgba(255,200,120,.14)', wall: '#4B3F78', wallTop: '#8C7FC8', glass: null },
+    { floor: '#6E7394', line: 'rgba(255,200,120,.16)', wall: '#3A2F68', wallTop: '#9A8CE0', glass: ['#1A0F4A', '#FFB45A'] },
+    { floor: '#C9CEDC', line: 'rgba(60,50,120,.16)', wall: '#E8E6F5', wallTop: '#FFFFFF', glass: ['#0C0830', '#7B5CFF'] },
+    { floor: '#9CA0B0', line: 'rgba(20,10,60,.22)', wall: '#241B4E', wallTop: '#6E62B8', glass: ['#05031A', '#FF8A3D'] },
+  ];
+  const PL = () => S.world === 'cyber' ? PLACE_CY : S.world === 'space' ? PLACE_SP : PLACE;
   function windowOn(c, side, a, b2, z1, z2, e) {     // a window on the left (u=0) or right (v=0) wall between a and b2
     const q = side === 'L' ? (t, z) => P(0, t, z) : (t, z) => P(t, 0, z);
     const pl = PL()[e];
@@ -4159,8 +4358,8 @@ const Scene = (() => {
     const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
     const b = c.getContext('2d'); b.scale(dpr, dpr); b.direction = 'ltr';
     const pl = PL()[e], R = rng(17 + e);
-    b.fillStyle = rad(b, W / 2, H * .45, 10, Math.max(W, H) * .8, S.world === 'cyber' ? [[0, '#2FB8B0'], [.55, '#173A8C'], [1, '#08113A']] : [[0, '#4D8DFF'], [.55, '#1F4FC9'], [1, '#0B2160']]); b.fillRect(0, 0, W, H);
-    for (let k = 0; k < 18; k++) { b.fillStyle = `rgba(255,255,255,${.04 + R() * .08})`; b.beginPath(); b.arc(R() * W, R() * H, 1 + R() * 2, 0, 7); b.fill(); }
+    b.fillStyle = rad(b, W / 2, H * .45, 10, Math.max(W, H) * .8, S.world === 'cyber' ? [[0, '#2FB8B0'], [.55, '#173A8C'], [1, '#08113A']] : S.world === 'space' ? [[0, '#7B4DFF'], [.5, '#22104F'], [1, '#05031A']] : [[0, '#4D8DFF'], [.55, '#1F4FC9'], [1, '#0B2160']]); b.fillRect(0, 0, W, H);
+    for (let k = 0; k < (S.world === 'space' ? 70 : 18); k++) { b.fillStyle = `rgba(255,255,255,${S.world === 'space' ? .25 + R() * .5 : .04 + R() * .08})`; b.beginPath(); b.arc(R() * W, R() * H, 1 + R() * 2, 0, 7); b.fill(); }
     const [cx, cy] = P(GU / 2, GV / 2);                                   // soft shadow under the floating floor
     b.fillStyle = rad(b, cx, cy + TH * 2.5, 4, W * .5, [[0, 'rgba(5,10,50,.55)'], [1, 'rgba(5,10,50,0)']]);
     b.beginPath(); b.ellipse(cx, cy + TH * 2.5, W * .48, TH * 4.4, 0, 0, 7); b.fill();
@@ -4407,7 +4606,7 @@ const Scene = (() => {
 
   /* ---------- bubble: zone name + head count ---------- */
   function bubble(i, x, y, n, pop, ghost) {
-    const id = GENS[i].id, z = UZ() * (1 + .3 * pop), name = ((S.world === 'cyber' ? SHORT_CY : SHORT)[S.lang] || SHORT.en)[id];
+    const id = GENS[i].id, z = UZ() * (1 + .3 * pop), name = ((S.world === 'cyber' ? SHORT_CY : S.world === 'space' ? SHORT_SP : SHORT)[S.lang] || SHORT.en)[id];
     g.font = `800 ${8.2 * z}px Rubik,system-ui,sans-serif`; g.textBaseline = 'middle';
     const tw = g.measureText(name).width, num = ghost ? '?' : fmt(n);
     g.font = `900 ${9 * z}px Rubik,system-ui,sans-serif`;
@@ -4797,6 +4996,7 @@ function tick() {
   S.playSec += dt;
   if (speed > 1) S.runTainted = true;   // developer speed: this company does not count in the competition
   earn(income() * dt * speed);
+  if (S.world === 'space' && S.fuel < LAUNCH_FILL_SEC && baseIncome() > 0) S.fuel = Math.min(LAUNCH_FILL_SEC, (S.fuel || 0) + dt * speed);   // 1.8.16
   updatePiggy();
   checkStage();
   render();
@@ -4954,7 +5154,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['vidModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -5001,7 +5201,7 @@ if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { p
 startLoop();
 currentSeason();
 setTimeout(() => LB.sync(), 3000);
-setInterval(() => { if (!document.hidden && !paused) { save(); checkDaily(); } }, 5000);
+setInterval(() => { if (!document.hidden && !paused) { save(); checkDaily(); weekResult(); } }, 5000);
 if (NATIVE) cancelReminders();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { soldLeft(); save(); track('session_pause'); }
@@ -5015,9 +5215,9 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
-  renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
-  setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
+  renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, openTm, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, reminderList, lbDot, weekResult, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
 </body>
