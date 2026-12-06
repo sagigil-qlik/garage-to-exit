@@ -64,7 +64,7 @@
 
   <div class="card msg" id="login">
     <p style="margin-bottom:14px">כניסה עם חשבון Google של בעל המשחק</p>
-    <button class="pri" id="signIn">כניסה עם Google</button>
+    <button class="pri" id="signIn">כניסה עם Google</button> <button class="sec" id="signOut2" hidden>יציאה</button>
     <p class="err" id="loginErr" style="margin-top:12px"></p>
   </div>
 
@@ -89,7 +89,7 @@
   </div>
 </div>
 
-<script src="dashboard.js?v=1"></script>
+<script src="dashboard.js?v=2"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -158,12 +158,14 @@
       $('lb').innerHTML = top.length ? top.map(r => `<div><span><b>${esc(r.name)}</b></span><b>${Number(r.score || 0).toLocaleString('en-US')}</b></div>`).join('') : '<p class="note">עוד אין מכירות השבוע</p>';
     } catch (e) {
       $('dash').hidden = true; $('login').hidden = false;
-      $('loginErr').textContent = /permission/i.test(String(e && (e.code || e.message))) ? 'לחשבון הזה אין הרשאה לראות את הנתונים.' : 'שגיאה בטעינה: ' + (e && (e.code || e.message));
+      $('loginErr').textContent = /permission/i.test(String(e && (e.code || e.message))) ? 'לחשבון הזה אין הרשאה לראות את הנתונים. צא והיכנס עם חשבון בעל המשחק.' : 'שגיאה בטעינה: ' + (e && (e.code || e.message));
+      $('signOut2').hidden = false;
     } finally { $('refresh').disabled = false; }
   }
 
   $('signIn').addEventListener('click', () => { $('loginErr').textContent = ''; D.signIn().catch(e => { $('loginErr').textContent = 'הכניסה נכשלה: ' + (e && (e.code || e.message)); }); });
   $('signOut').addEventListener('click', () => D.signOut());
+  $('signOut2').addEventListener('click', () => { D.signOut(); $('signOut2').hidden = true; $('loginErr').textContent = ''; });
   $('refresh').addEventListener('click', load);
   $('filters').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; filter = b.dataset.f;
     document.querySelectorAll('#filters button').forEach(x => { x.className = x === b ? 'on' : 'sec'; }); render(); });
