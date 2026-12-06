@@ -51,6 +51,9 @@
   .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
   .filters button{padding:5px 11px;font-size:13px}
   .filters button.on{background:var(--accent);color:#fff}
+  .labsw{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .labsw input{width:18px;height:18px;accent-color:var(--accent)}
+  .t-lab{background:#FFE3E3;color:#B4232A}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -69,6 +72,7 @@
   </div>
 
   <div id="dash" hidden>
+    <label class="labsw"><input type="checkbox" id="showLab"> הצג גם מכשירי בדיקה של גוגל (<span id="nLab">0</span>)</label>
     <div class="kpis" id="kpis"></div>
     <div class="grid2" style="margin-top:12px">
       <div class="card"><h2>מאיפה הותקן</h2><div class="bars" id="bySource"></div></div>
@@ -84,7 +88,7 @@
       </div>
       <div class="players" id="players"></div>
     </div>
-    <p class="note" style="margin-top:10px">נרשמים רק שחקנים באפליקציה (Play ו-App Tester), לא באתר. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
+    <p class="note" style="margin-top:10px">נרשמים רק שחקנים באפליקציה (Play ו-App Tester), לא באתר. מכשירי הבדיקה של גוגל (שבודקים כל גרסה חדשה) מוסתרים, אלא אם מסמנים להציג אותם. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
     <p class="note" style="margin-top:6px"><button class="sec" id="signOut">יציאה</button></p>
   </div>
 </div>
@@ -98,7 +102,9 @@
   const SRC = { play: 'Google Play', apptester: 'App Tester', sideload: 'התקנה ידנית', other: 'אחר' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAY = 864e5;
-  let rows = [], filter = 'all';
+  let all = [], rows = [], filter = 'all', showLab = false;
+  // Google's test devices (Play pre-launch report): marked by the app from 1.8.18 (lab: true); older records are recognised by the robot's phone model.
+  const isLab = r => r.lab === true || (r.lab !== false && /OnePlus\s*OnePlus8Pro/i.test(r.model || ''));
 
   // Israel calendar day and the week's Sunday (the leaderboard week)
   const ilDate = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
@@ -124,6 +130,8 @@
   const count = (list, f) => list.reduce((m, r) => { const k = f(r); if (k != null && k !== '') m[k] = (m[k] || 0) + 1; return m; }, {});
 
   function render() {
+    rows = showLab ? all : all.filter(r => !isLab(r));
+    $('nLab').textContent = all.filter(isLab).length;
     const now = Date.now(), today = ilDate(now);
     const isToday = r => r.lastSeen && ilDate(r.lastSeen) === today;
     const week = r => r.lastSeen && now - r.lastSeen < 7 * DAY;
@@ -142,7 +150,7 @@
     const list = rows.filter(F).sort((a, b) => b.lastSeen - a.lastSeen);
     $('nPlayers').textContent = list.length;
     $('players').innerHTML = list.length ? list.map(r => `<div class="p">
-        <div>${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(r.nick || 'בלי כינוי')}</b><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source)}</span></div>
+        <div>${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(r.nick || 'בלי כינוי')}</b><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source)}</span>${isLab(r) ? '<span class="tag t-lab">מכשיר בדיקה</span>' : ''}</div>
         <div class="when">${esc(ago(r.lastSeen))}</div>
         <div class="meta">גרסה ${esc(r.version || '?')} · ${esc(STAGES[r.stage] || '—')} · ${r.sales || 0} מכירות · ${r.playMin || 0} דק׳ משחק · ${r.days || 1} ימים · ${esc(r.model || '')}${r.android ? ' · Android ' + esc(r.android) : ''}<br>הותקן לראשונה: ${esc(dt(r.firstInstall || r.firstSeen))}${r.noAds ? ' · 💎 בלי פרסומות' : ''}${r.x2 ? ' · 💎 הכנסה כפולה' : ''}</div>
       </div>`).join('') : '<p class="note">אין שחקנים בסינון הזה</p>';
@@ -152,7 +160,7 @@
   async function load() {
     $('refresh').disabled = true;
     try {
-      rows = await D.installs();
+      all = await D.installs();
       render();
       const top = await D.weekTop(seasonId()).catch(() => []);
       $('lb').innerHTML = top.length ? top.map(r => `<div><span><b>${esc(r.name)}</b></span><b>${Number(r.score || 0).toLocaleString('en-US')}</b></div>`).join('') : '<p class="note">עוד אין מכירות השבוע</p>';
@@ -165,6 +173,7 @@
 
   $('signIn').addEventListener('click', () => { $('loginErr').textContent = ''; D.signIn().catch(e => { $('loginErr').textContent = 'הכניסה נכשלה: ' + (e && (e.code || e.message)); }); });
   $('signOut').addEventListener('click', () => D.signOut());
+  $('showLab').addEventListener('change', e => { showLab = e.target.checked; render(); });
   $('signOut2').addEventListener('click', () => { D.signOut(); $('signOut2').hidden = true; $('loginErr').textContent = ''; });
   $('refresh').addEventListener('click', load);
   $('filters').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; filter = b.dataset.f;
