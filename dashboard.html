@@ -51,6 +51,14 @@
   .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
   .filters button{padding:5px 11px;font-size:13px}
   .filters button.on{background:var(--accent);color:#fff}
+  .nickf{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .nickf>label:first-child{font-size:13px;font-weight:800}
+  .nrow{display:flex;gap:8px;align-items:center}
+  .nrow select{flex:1;min-width:0;font:inherit;font-weight:700;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+  .seg{display:flex;background:var(--accent-l);border-radius:999px;padding:3px}
+  .seg button{background:transparent;color:var(--accent);padding:6px 12px;font-size:13px}
+  .seg button.on{background:var(--accent);color:#fff}
+  .seg.off{opacity:.45;pointer-events:none}
   .labsw{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
   .labsw input{width:18px;height:18px;accent-color:var(--accent)}
   .t-lab{background:#FFE3E3;color:#B4232A}
@@ -72,7 +80,12 @@
   </div>
 
   <div id="dash" hidden>
-    <label class="labsw"><input type="checkbox" id="showLab"> הצג גם מכשירי בדיקה של גוגל (<span id="nLab">0</span>)</label>
+    <div class="card nickf">
+      <label for="nickSel">סינון לפי כינוי</label>
+      <div class="nrow"><select id="nickSel"><option value="">כל השחקנים</option></select>
+        <span class="seg" id="nickMode"><button class="on" data-m="only">רק הוא</button><button data-m="hide">בלעדיו</button></span></div>
+      <label class="labsw"><input type="checkbox" id="showLab"> הצג גם מכשירי בדיקה של גוגל (<span id="nLab">0</span>)</label>
+    </div>
     <div class="kpis" id="kpis"></div>
     <div class="grid2" style="margin-top:12px">
       <div class="card"><h2>מאיפה הותקן</h2><div class="bars" id="bySource"></div></div>
@@ -102,7 +115,8 @@
   const SRC = { play: 'Google Play', apptester: 'App Tester', sideload: 'התקנה ידנית', other: 'אחר' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAY = 864e5;
-  let all = [], rows = [], filter = 'all', showLab = false;
+  let all = [], rows = [], filter = 'all', showLab = false, nickSel = '', nickMode = 'only';
+  const nickOf = r => (r.nick || '').trim() || 'בלי כינוי';
   // Google's test devices (Play pre-launch report): marked by the app from 1.8.18 (lab: true); older records are recognised by the robot's phone model.
   const isLab = r => r.lab === true || (r.lab !== false && /OnePlus\s*OnePlus8Pro/i.test(r.model || ''));
 
@@ -130,8 +144,15 @@
   const count = (list, f) => list.reduce((m, r) => { const k = f(r); if (k != null && k !== '') m[k] = (m[k] || 0) + 1; return m; }, {});
 
   function render() {
-    rows = showLab ? all : all.filter(r => !isLab(r));
+    const base = showLab ? all : all.filter(r => !isLab(r));
     $('nLab').textContent = all.filter(isLab).length;
+    // the nickname list: every nickname among the shown records, with how many records each has
+    const cnt = count(base, nickOf), sel = $('nickSel');
+    if (nickSel && !cnt[nickSel]) nickSel = '';
+    sel.innerHTML = '<option value="">כל השחקנים (' + base.length + ')</option>' + Object.keys(cnt).sort((a, b) => a.localeCompare(b, 'he'))
+      .map(k => `<option value="${esc(k)}"${k === nickSel ? ' selected' : ''}>${esc(k)}${cnt[k] > 1 ? ' (' + cnt[k] + ')' : ''}</option>`).join('');
+    $('nickMode').classList.toggle('off', !nickSel);
+    rows = !nickSel ? base : base.filter(r => (nickOf(r) === nickSel) === (nickMode === 'only'));
     const now = Date.now(), today = ilDate(now);
     const isToday = r => r.lastSeen && ilDate(r.lastSeen) === today;
     const week = r => r.lastSeen && now - r.lastSeen < 7 * DAY;
@@ -174,6 +195,9 @@
   $('signIn').addEventListener('click', () => { $('loginErr').textContent = ''; D.signIn().catch(e => { $('loginErr').textContent = 'הכניסה נכשלה: ' + (e && (e.code || e.message)); }); });
   $('signOut').addEventListener('click', () => D.signOut());
   $('showLab').addEventListener('change', e => { showLab = e.target.checked; render(); });
+  $('nickSel').addEventListener('change', e => { nickSel = e.target.value; render(); });
+  $('nickMode').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; nickMode = b.dataset.m;
+    document.querySelectorAll('#nickMode button').forEach(x => x.classList.toggle('on', x === b)); render(); });
   $('signOut2').addEventListener('click', () => { D.signOut(); $('signOut2').hidden = true; $('loginErr').textContent = ''; });
   $('refresh').addEventListener('click', load);
   $('filters').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; filter = b.dataset.f;
