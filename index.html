@@ -73,6 +73,8 @@
   .exit.ready{background:linear-gradient(180deg,#FFD452,#FF9A1F);border-color:transparent;color:#4A2600;box-shadow:0 3px 0 #C96A00}
   .exit.hot{animation:pulse 1.4s infinite}
   .help{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-size:19px;box-shadow:0 3px 0 rgba(30,20,110,.25)}
+  .soldnick{font-size:14px;font-weight:700;color:var(--muted);text-align:center;margin-top:8px} .soldnick[hidden]{display:none} .soldnick b{color:var(--text)}
+  .nickbtn{margin-top:6px;background:#fff;color:var(--accent-t);border:2px solid var(--accent);border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #DDD3FA}   /* 1.8.17: a clear 'change name' button */
   .help{position:relative} .help .dot{position:absolute;top:-1px;inset-inline-end:-1px;width:12px;height:12px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px #fff;display:none}
   .help.has .dot{display:block;animation:dotPulse 1.2s ease-in-out infinite}   /* 1.8.15: something new in the weekly competition */
   .help:active,.stage:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(30,20,110,.25)}
@@ -913,6 +915,7 @@
   <div class="headline"><small data-i18n="soldBreaking"></small><span id="soldHeadline"></span></div>
   <div class="soldstats" id="soldStats"></div>
   <div class="soldbest" id="soldBest"></div>
+  <div class="soldnick" id="soldNick"><div id="soldNickT"></div><button class="nickbtn" id="soldNickBtn"></button></div>
   <div class="btns col">
     <button class="b-gold" id="soldAd" hidden></button>
     <button class="b-wa" id="soldWa"></button>
@@ -968,7 +971,7 @@
   <div id="lbWinner" class="lbwin"></div>
   <div id="lbMine"></div>
   <details class="lbsales" id="lbSales"><summary id="lbSalesT"></summary><div id="lbSalesList"></div></details>
-  <div class="lbsub"><span id="lbNick"></span> · <button class="linkbtn" id="lbNickBtn" data-i18n="lbNickChange"></button></div>
+  <div class="lbsub"><span id="lbNick"></span> <button class="linkbtn nickbtn" id="lbNickBtn" data-i18n="lbNickChange"></button></div>
   <div id="lbStatus" class="lbstatus"></div>
   <div id="lbList" class="lblist"></div>
   </div>
@@ -1400,7 +1403,7 @@ const STR = {
     incAd:'Double income (ad)', incAdOff:'watch a short ad: ×2 for 30 minutes', incPizza:'Pizza', incPizzaOff:'tap a pizza in the office: ×3 for 20 seconds', incCto:'CTO sprint', incCtoOff:'use the CTO: ×{m} for a minute',
     toastFaster:'{name}: reached in {a} instead of {b} last time. Your experience points are working!',
     x2Title:'Double income forever', x2Short:'bought: ×2 forever', x2Hub:'Income ×2', x2HubSub:'forever',
-    x2Text:'All your income ×2, forever: in every company, after every sale and in both worlds. One payment, no subscription.',
+    x2Text:'All your income ×2, forever: in every company, after every sale and in every world. One payment, no subscription.',
     x2a:'×2 income in every company, forever', x2b:'Multiplies with all your other boosts', x2c:'Kept after selling and on a new phone (same Google account)',
     x2Buy:'Buy for {p}', x2BuyNoPrice:'Buy', x2OwnedTxt:'✓ You have it: income ×2 forever', x2Thanks:'Thank you! Your income is ×2 forever', x2NotFound:'No purchase found on this Google account',
     incLeft:'{t} left', incTotal:'Your income now', incTotalSub:'all bonuses multiply each other', incPerSec:'{v}/s',
@@ -1428,7 +1431,7 @@ const STR = {
     tmNote:'Bonuses for all the income (experience, ads, managers) come on top. Tap the income line to see them.', tmHelp:'How hiring works',
     tipTmx:'Tip: the gold tag on a team (like ×2) shows how much more it earns. Tap it to see why.',
     setStartOver:'Start the game over', cfOverTitle:'Start the game over?',
-    cfOverText:'Everything goes back to zero: experience points, companies, upgrades, managers, equipment, stickers, missions and both worlds. Kept: your purchases, your nickname and this week\'s competition score.',
+    cfOverText:'Everything goes back to zero: experience points, companies, upgrades, managers, equipment, stickers, missions and all the worlds. Kept: your purchases, your nickname and this week\'s competition score.',
     cfOverYes:'Continue', cfOver2Title:'Are you sure?', cfOver2Text:'All your progress will be deleted. This cannot be undone.', cfOver2Yes:'Delete and start over',
     cfXpTitle:'Reset experience points?', cfXpText:'Experience points, the income bonus, upgrades and the current company and managers go back to zero: you start again in the garage. Stickers, missions and the competition stay. This cannot be undone.', cfXpYes:'Yes, reset', toastXpReset:'Experience points were reset',
     holdResetDone:'The company starts over. The experience you earned waits for your next sale',
@@ -1445,7 +1448,7 @@ const STR = {
     weekRank:'Last week you finished #{r} on the weekly leaderboard, with {p} points!', weekNoRank:'Last week: {p} weekly points from {s} sales. A new week has started!',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.8.16', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.8.17', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1500,8 +1503,9 @@ const STR = {
     toastPoints:'{p} points in this week\'s competition', toastPractice:'This sale is not counted in the competition because developer tools were used.',
     lbAria:'Weekly leaderboard', lbTitle:'Weekly leaderboard', lbEnds:'Ends in {t}', lbHow:'How is the score calculated?',
     lbWinner:'Last week\'s winner: {n} with {p} points', lbScore:'Your score this week', lbSales:'Companies sold',
-    lbBest:'Biggest sale', lbFastest:'Fastest company', lbMin:'{m} min', lbNickIs:'Your nickname: {n}', lbNickNone:'Without a nickname you are not on the board: choose one (no sign-up)',
-    lbNickChange:'Change', lbNickChoose:'Choose a nickname',
+    lbBest:'Biggest sale', lbFastest:'Fastest company', lbMin:'{m} min', lbNickIs:'Your nickname: {n}', lbNickAuto:'Your automatic nickname: {n}. You can choose your own',
+    soldNick:'You are on the weekly leaderboard as {n}.', soldNickBtn:'✏️ Change name', soldNickPick:'✏️ Choose your own name', lbNickNone:'Without a nickname you are not on the board: choose one (no sign-up)',
+    lbNickChange:'✏️ Change nickname', lbNickChoose:'✏️ Choose a nickname',
     lbOffline:'The global leaderboard is not connected yet. Your weekly score is saved on this device.',
     lbLoading:'Loading…', lbEmpty:'No sales this week yet. Be the first!',
     lbTabWeek:'This week', lbTabHall:'🏛️ Hall of fame', lbHallSub:'The top 3 of every week that ended. Winners stay here forever.',
@@ -1577,7 +1581,7 @@ const STR = {
     incAd:'הכנסה כפולה (פרסומת)', incAdOff:'צפה בפרסומת קצרה: פי 2 ל-30 דקות', incPizza:'פיצה', incPizzaOff:'לחץ על פיצה במשרד: פי 3 ל-20 שניות', incCto:'ספרינט של ה-CTO', incCtoOff:'הפעל את ה-CTO: פי {m} לדקה',
     toastFaster:'{name}: הגעת תוך {a} במקום {b} בפעם הקודמת. נקודות הניסיון עובדות!',
     x2Title:'הכנסה כפולה לתמיד', x2Short:'נקנה: פי 2 לתמיד', x2Hub:'הכנסה פי 2', x2HubSub:'לתמיד',
-    x2Text:'כל ההכנסה פי 2, לתמיד: בכל חברה, אחרי כל מכירה ובשני העולמות. תשלום אחד, בלי מנוי.',
+    x2Text:'כל ההכנסה פי 2, לתמיד: בכל חברה, אחרי כל מכירה ובכל העולמות. תשלום אחד, בלי מנוי.',
     x2a:'הכנסה פי 2 בכל חברה, לתמיד', x2b:'מוכפל עם כל שאר הבונוסים', x2c:'נשמר אחרי מכירה ובטלפון חדש (אותו חשבון Google)',
     x2Buy:'קנה ב-{p}', x2BuyNoPrice:'קנה', x2OwnedTxt:'✓ יש לך: הכנסה פי 2 לתמיד', x2Thanks:'תודה! ההכנסה שלך פי 2 לתמיד', x2NotFound:'לא נמצאה רכישה בחשבון Google הזה',
     incLeft:'נשארו {t}', incTotal:'ההכנסה שלך עכשיו', incTotalSub:'כל הבונוסים מוכפלים זה בזה', incPerSec:'{v} לשנייה',
@@ -1605,7 +1609,7 @@ const STR = {
     tmNote:'בונוסים על כל ההכנסה (ניסיון, פרסומות, מנהלים) באים בנוסף. לחץ על שורת ההכנסה כדי לראות אותם.', tmHelp:'איך עובד הגיוס',
     tipTmx:'טיפ: התג הזהוב על צוות (למשל פי 2) מראה כמה יותר הוא מרוויח. לחץ עליו כדי לראות למה.',
     setStartOver:'להתחיל את המשחק מההתחלה', cfOverTitle:'להתחיל את המשחק מההתחלה?',
-    cfOverText:'הכול יחזור לאפס: נקודות הניסיון, החברות, השדרוגים, המנהלים, הציוד, המדבקות, המשימות ושני העולמות. נשארים: הקניות שלך, הכינוי והציון שלך בתחרות של השבוע.',
+    cfOverText:'הכול יחזור לאפס: נקודות הניסיון, החברות, השדרוגים, המנהלים, הציוד, המדבקות, המשימות וכל העולמות. נשארים: הקניות שלך, הכינוי והציון שלך בתחרות של השבוע.',
     cfOverYes:'המשך', cfOver2Title:'בטוח?', cfOver2Text:'כל ההתקדמות שלך תימחק. אי אפשר לבטל את זה.', cfOver2Yes:'למחוק ולהתחיל מחדש',
     cfXpTitle:'לאפס את נקודות הניסיון?', cfXpText:'נקודות הניסיון, הבונוס להכנסה, השדרוגים, המנהלים והחברה הנוכחית יחזרו לאפס: מתחילים שוב מהמוסך. המדבקות, המשימות והתחרות נשארים. אי אפשר לבטל את זה.', cfXpYes:'כן, אפס', toastXpReset:'נקודות הניסיון אופסו',
     holdResetDone:'החברה מתחילה מחדש. נקודות הניסיון שצברת מחכות למכירה הבאה',
@@ -1622,7 +1626,7 @@ const STR = {
     weekRank:'בשבוע שעבר סיימת במקום {r} בטבלה השבועית, עם {p} נקודות!', weekNoRank:'בשבוע שעבר: {p} נקודות בציון השבועי מ-{s} מכירות. שבוע חדש התחיל!',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.16', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.8.17', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1677,8 +1681,9 @@ const STR = {
     toastPoints:'{p} נקודות בתחרות השבועית', toastPractice:'המכירה הזו לא נספרת בתחרות, כי נעשה שימוש בכלי פיתוח.',
     lbAria:'לוח התוצאות השבועי', lbTitle:'לוח התוצאות השבועי', lbEnds:'נגמר בעוד {t}', lbHow:'איך מחושב הציון?',
     lbWinner:'המנצח של השבוע שעבר: {n} עם {p} נקודות', lbScore:'הציון שלך השבוע', lbSales:'חברות שנמכרו',
-    lbBest:'המכירה הגדולה', lbFastest:'החברה הכי מהירה', lbMin:'{m} דק׳', lbNickIs:'הכינוי שלך: {n}', lbNickNone:'בלי כינוי אתה לא מופיע בטבלה: בחר כינוי (בלי הרשמה)',
-    lbNickChange:'שנה', lbNickChoose:'בחר כינוי',
+    lbBest:'המכירה הגדולה', lbFastest:'החברה הכי מהירה', lbMin:'{m} דק׳', lbNickIs:'הכינוי שלך: {n}', lbNickAuto:'הכינוי האוטומטי שלך: {n}. אפשר לבחור כינוי משלך',
+    soldNick:'אתה בטבלה השבועית בשם {n}.', soldNickBtn:'✏️ החלף שם', soldNickPick:'✏️ בחר שם משלך', lbNickNone:'בלי כינוי אתה לא מופיע בטבלה: בחר כינוי (בלי הרשמה)',
+    lbNickChange:'✏️ שנה כינוי', lbNickChoose:'✏️ בחר כינוי',
     lbOffline:'לוח התוצאות העולמי עוד לא מחובר. הציון השבועי שלך נשמר במכשיר.',
     lbLoading:'טוען…', lbEmpty:'עוד אין מכירות השבוע. תהיה הראשון!',
     lbTabWeek:'השבוע', lbTabHall:'🏛️ היכל התהילה', lbHallSub:'3 המקומות הראשונים של כל שבוע שנגמר. מי שזכה נשאר כאן לתמיד.',
@@ -3453,6 +3458,8 @@ function showSold(d) {
     d.counted ? ['i-trophy', t('soldPts', { p: iso(d.pts) })] : ['i-lab', t('soldPractice'), '#8A6400']];
   items.forEach(([ic, txt, col]) => { const sp = document.createElement('span'); sp.innerHTML = svgIcon(ic, col); sp.append(txt); st.appendChild(sp); });
   $('soldBest').textContent = d.best && S.exits > 1 ? t('soldBest') : '';
+  ensureNick(); $('soldNick').hidden = !d.counted; { const parts = t('soldNick', { n: ' ' }).split(' '), el = $('soldNickT'); el.textContent = parts[0]; const bn = document.createElement('b'); bn.textContent = S.nick; el.append(bn, parts[1] || ''); }
+  $('soldNickBtn').textContent = t(S.nickAuto ? 'soldNickPick' : 'soldNickBtn');   // 1.8.17
   $('soldWa').hidden = NATIVE;
   d.adPts = Math.max(1, Math.min(10, Math.round(d.xp / 2)));
   $('soldAd').hidden = !(d.xp >= 1); $('soldAd').disabled = false;
@@ -3585,6 +3592,7 @@ function confetti() {
 $('soldShare').addEventListener('click', () => shareNow(lastSold, 'sold'));
 $('soldWa').addEventListener('click', () => openWhatsApp(shareText(lastSold), 'sold'));
 $('soldClose').addEventListener('click', closeSold);
+$('soldNickBtn').addEventListener('click', () => openNick('sold'));
 $('soldLb').addEventListener('click', () => { closeSold(); setTimeout(() => { if (!document.querySelector('.modal.show')) $('lbBtn').click(); }, 350); track('sold_lb'); });   // 1.8.15
 $('soldAd').addEventListener('click', async () => {
   const d = lastSold; if (!d || d.adGot) return;
@@ -3750,6 +3758,17 @@ function boostFx(before, m) {
 }
 
 // Nickname
+// 1.8.17: every player gets a fun automatic nickname, so every counted sale is on the leaderboard (2-16 characters, as the server rules ask).
+const NICK_A = ['Rocket', 'Turbo', 'Lucky', 'Brave', 'Swift', 'Cosmic', 'Pixel', 'Mighty', 'Happy', 'Bold', 'Neon', 'Epic'];
+const NICK_B = ['Founder', 'Coder', 'Hacker', 'Maker', 'Tycoon', 'Unicorn', 'Pilot', 'Wizard', 'Ninja', 'Boss'];
+const pickOf = a => a[Math.floor(Math.random() * a.length)];
+function autoNick() { return pickOf(NICK_A) + pickOf(NICK_B) + (10 + Math.floor(Math.random() * 990)); }
+function ensureNick() {
+  if (S.nick) return false;
+  S.nick = autoNick(); S.nickAuto = true;
+  const s = currentSeason(); if (s.sales > 0) s.pending = true;   // sales from before 1.8.17 go to the board with the new name
+  track('nick_auto', {}); return true;   // saved with the next save (not at start-up: the language may still change)
+}
 function openNick(from) {
   $('nickInput').value = S.nick || '';
   $('nickErr').textContent = '';
@@ -3761,7 +3780,7 @@ $('nickSave').addEventListener('click', async () => {
   const v = $('nickInput').value.trim().replace(/\s+/g, ' ');
   if (v.length < 2 || v.length > 16) { $('nickErr').textContent = t('nickErr'); return; }
   const renamed = !!S.nick && S.nick !== v;
-  S.nick = v; save();
+  S.nick = v; S.nickAuto = false; save();
   $('nickModal').classList.remove('show');
   track('nick_set', { renamed });
   const s = currentSeason();
@@ -3800,9 +3819,9 @@ async function renderLB() {
     c.firstChild.textContent = a; c.lastChild.textContent = b; mine.appendChild(c); });
   $('lbMine').appendChild(mine);
   renderSales(s);
-  $('lbNick').textContent = S.nick ? t('lbNickIs', { n: S.nick }) : t('lbNickNone');
-  $('lbNickBtn').textContent = t(S.nick ? 'lbNickChange' : 'lbNickChoose');
-  $('lbNickBtn').classList.toggle('lbnickgo', !S.nick);   // 1.8.13
+  $('lbNick').textContent = S.nick ? t(S.nickAuto ? 'lbNickAuto' : 'lbNickIs', { n: S.nick }) : t('lbNickNone');
+  $('lbNickBtn').textContent = t(S.nick && !S.nickAuto ? 'lbNickChange' : 'lbNickChoose');
+  $('lbNickBtn').classList.toggle('lbnickgo', !S.nick || !!S.nickAuto);   // 1.8.13; 1.8.17: also while the name is automatic
   const list = $('lbList'), status = $('lbStatus');
   list.innerHTML = ''; $('lbWinner').textContent = '';
   if (!LB.connected()) { status.textContent = t('lbOffline'); return; }
@@ -5195,6 +5214,7 @@ applyLang();
 if (!S.seenIntro) coachStart();
 if (saved) processOffline();
 applyWorld();
+ensureNick();   // 1.8.17
 if (S.seenIntro) setTimeout(() => { balanceGift(); worldCheck(); renderWorld(); }, 3200);
 else S.bal2 = true;
 if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { party(t('mgrOld', { n }), '🧑‍💼', true); tip('mgr', 'tipMgr'); }, 2500); } }
@@ -5216,7 +5236,7 @@ window.__g2e = { get S() { return S; }, income, valuation, exitGain, costN, maxA
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, openTm, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, reminderList, lbDot, weekResult, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
