@@ -350,7 +350,7 @@
     try {
       all = await D.installs();
       render();
-      const top = await D.weekTop(seasonId()).catch(() => []);
+      const top = (await D.weekTop(seasonId(), 40).catch(() => [])).filter(r => !r.hidden && r.name).slice(0, 10);   // hidden: Google's test devices
       $('lb').innerHTML = top.length ? top.map((r, i) => `<div><span class="r">${i + 1}</span><b>${esc(r.name)}</b><span class="s">${Number(r.score || 0).toLocaleString('en-US')}</span></div>`).join('') : '<p class="note">עוד אין מכירות השבוע</p>';
     } catch (e) {
       $('dash').hidden = true; $('login').hidden = false;
