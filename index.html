@@ -456,9 +456,28 @@
   .linkbtn.lbnickgo{background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:3px 12px}
   .hsec{margin:14px 2px 4px;font-size:14px;font-weight:900;color:var(--accent-d)}
   .hsec:first-child{margin-top:2px}
-  .lbtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:10px}
+  .lbtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:10px}
   .lbtabs button{border:0;background:none;border-radius:11px;padding:8px 4px;font:inherit;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer}
   .lbtabs button.on{background:#fff;color:var(--accent-d);box-shadow:0 2px 0 #E6E0FA}
+  /* 1.8.19: all-time board of the honor titles */
+  .atmine{background:linear-gradient(135deg,#6C4DFF,#4B2FD6);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;text-align:center;box-shadow:0 4px 0 #3A22B0}
+  .atmine .att{font-size:15px;font-weight:900}
+  .atmine .ats{font-size:12.5px;font-weight:700;opacity:.9;margin-top:3px}
+  .atbar{height:10px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden;margin:9px 0 5px}
+  .atbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FFD452,#FF9A1F)}
+  .atmine .atn{font-size:12.5px;font-weight:800;color:#FFE9A8}
+  .atexp{background:#F6F3FF;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .atexp b{font-size:14px;font-weight:900;color:var(--text)}
+  .atexp p{font-size:12.5px;line-height:1.45;margin:4px 0 8px;color:var(--muted);font-weight:600}
+  .atladder{display:flex;flex-direction:column;gap:4px}
+  .atstep{display:grid;grid-template-columns:26px 1fr auto 18px;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:5px 9px;font-size:13px;font-weight:800;color:var(--text)}
+  .atstep .ati{font-size:17px;text-align:center}
+  .atstep small{color:var(--muted);font-weight:700;font-size:12px}
+  .atstep .atok{color:var(--green);font-weight:900;text-align:center}
+  .atstep.got{background:#ECFBF2}
+  .atstep.cur{box-shadow:inset 0 0 0 2px var(--accent)}
+  .atlistt{font-size:14px;font-weight:900;margin:2px 2px 8px}
+  .lbrow .lbpt{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center}
   .lbhall{display:flex;flex-direction:column;gap:10px}
   .lbweek h3{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--muted)}
   .lbweek .lblist{gap:5px}
@@ -1007,7 +1026,7 @@
 <!-- Weekly leaderboard -->
 <div class="modal" id="lbModal"><div class="sheet">
   <h2><svg class="ic"><use href="#i-trophy"/></svg><span data-i18n="lbTitle"></span></h2>
-  <div class="lbtabs" role="tablist"><button id="lbTabWeek" class="on" role="tab" data-i18n="lbTabWeek"></button><button id="lbTabHall" role="tab" data-i18n="lbTabHall"></button></div>
+  <div class="lbtabs" role="tablist"><button id="lbTabWeek" class="on" role="tab" data-i18n="lbTabWeek"></button><button id="lbTabHall" role="tab" data-i18n="lbTabHall"></button><button id="lbTabAll" role="tab" data-i18n="lbTabAll"></button></div>
   <div id="lbWeekBox">
   <div class="lbsub"><span id="lbEnds"></span> · <button class="linkbtn" id="lbHow" data-i18n="lbHow"></button></div>
   <div id="lbWinner" class="lbwin"></div>
@@ -1021,6 +1040,13 @@
   <div class="lbsub" data-i18n="lbHallSub"></div>
   <div id="lbHallStatus" class="lbstatus"></div>
   <div id="lbHallList" class="lbhall"></div>
+  </div>
+  <div id="lbAllBox" hidden>
+  <div id="atMine" class="atmine"></div>
+  <div class="atexp"><b data-i18n="atHowT"></b><p data-i18n="atHow"></p><div id="atLadder" class="atladder"></div></div>
+  <h3 class="atlistt" data-i18n="atListT"></h3>
+  <div id="atStatus" class="lbstatus"></div>
+  <div id="atList" class="lblist"></div>
   </div>
   <div class="btns"><button class="b-pri" id="lbClose" data-i18n="helpClose"></button></div>
 </div></div>
@@ -1377,7 +1403,7 @@ const TERMS = {
     daily:['🎁','Daily bonus','From your second day, a daily bonus waits for you once a day when you open the game. It grows every day in a row, for 7 days: days 3 and 5 also give a manager card, and day 7 also gives 30 minutes of double income. Missed a day? The streak starts again from day 1. A short ad gives the bonus 2 times bigger.'],
     piggy:['🐷','Piggy bank','The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full and stops filling until you collect it, so come back often. A short ad gives 2 times more.'],
     pause:['⏸️','Pause','The pause button next to the company clock stops everything: money, income and the company clock. Time away is not counted either, and double income waits for you. In the pause window you can also start the company again from the garage: you keep the experience you earned and get it on your next sale.'],
-    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 7 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend. It is never lost, and everyone sees it next to your nickname on the leaderboard. Play on more than one device? Sign in with Google in the settings, and the title counts the sales from all of them.'],
+    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 7 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend. It is never lost, and everyone sees it next to your nickname on the leaderboard. Play on more than one device? Sign in with Google in the settings, and the title counts the sales from all of them. The titles of all players: the trophy 🏆 > All time.'],
     nick:['🏷️','Nickname','Every player gets an automatic nickname in English for the leaderboard. To choose your own, tap "Choose your own name" on the sale screen, or the ✏️ button on the leaderboard. No sign-up and no email.'],
     notif:['🔔','Phone notifications','In the Android app the game can remind you when the till is full, when the daily bonus is ready (19:00), when the piggy bank or a manager is ready, when the weekend event starts, and 4 hours before the week ends. Never two within 3 hours. You can turn them off in the phone settings.'],
     weekScore:['📊','Weekly score','Your weekly score is the sum of points from all the companies you sold this week. The leaderboard also shows how many you sold, your biggest sale and your fastest company.'],
@@ -1412,7 +1438,7 @@ const TERMS = {
     daily:['🎁','בונוס יומי','מהיום השני שלך במשחק, בונוס יומי מחכה לך פעם ביום כשאתה נכנס למשחק. הוא גדל בכל יום ברצף, במשך 7 ימים: הימים 3 ו-5 נותנים גם קלף מנהל, ויום 7 נותן גם 30 דקות של הכנסה כפולה. פספסת יום? הרצף מתחיל שוב מיום 1. פרסומת קצרה נותנת את הבונוס פי 2.'],
     piggy:['🐷','קופת חיסכון','הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה ומפסיקה להתמלא עד שתאסוף אותה, אז כדאי לחזור לעתים קרובות. פרסומת קצרה נותנת פי 2.'],
     pause:['⏸️','עצירה','כפתור העצירה שליד שעון החברה עוצר הכול: הכסף, ההכנסה ושעון החברה. גם הזמן שלא תהיה במשחק לא נספר, וההכנסה הכפולה מחכה לך. בחלון העצירה אפשר גם להתחיל את החברה מחדש מהמוסך: נקודות הניסיון שצברת לא הולכות לאיבוד, ותקבל אותן במכירה הבאה.'],
-    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 7 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה. משחק ביותר ממכשיר אחד? התחבר עם Google בהגדרות, והדרגה תספור את המכירות מכולם.'],
+    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 7 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה. משחק ביותר ממכשיר אחד? התחבר עם Google בהגדרות, והדרגה תספור את המכירות מכולם. הדרגות של כולם: בגביע 🏆 ← כל הזמנים.'],
     nick:['🏷️','כינוי','כל שחקן מקבל כינוי אוטומטי באנגלית לטבלה השבועית. כדי לבחור כינוי משלך, לחץ על "בחר שם משלך" במסך המכירה, או על כפתור ✏️ בטבלה. בלי הרשמה ובלי אימייל.'],
     notif:['🔔','התראות בטלפון','באפליקציה לאנדרואיד המשחק יכול להזכיר לך כשהקופה מלאה, כשהבונוס היומי מחכה (19:00), כשקופת החיסכון או מנהל מוכנים, כשאירוע סוף השבוע מתחיל, ו-4 שעות לפני סוף השבוע. אף פעם לא שתיים בהפרש של פחות מ-3 שעות. אפשר לכבות אותן בהגדרות הטלפון.'],
     weekScore:['📊','ציון שבועי','הציון השבועי הוא סכום הנקודות מכל החברות שמכרת השבוע. בלוח רואים גם כמה חברות מכרת, את המכירה הגדולה ואת החברה הכי מהירה.'],
@@ -1530,7 +1556,7 @@ const STR = {
     installBtn:'Install', shareBtn:'Share', installTitle:'Install on your phone',
     shareText:'Try my game: from a garage to a billion-dollar company 🚀', shareBest:'My record in The Crazy Exit: I sold a startup for {v} 🚀 Can you beat me?',
     shareExit:'I just sold my startup for {v} after {m} minutes in The Crazy Exit 🚀 Can you beat me?',
-    soldStamp:'SOLD!', soldBreaking:'BREAKING', soldShare:'Share my exit', soldShareImg:'Download the image', soldWa:'Send on WhatsApp', soldClose:'Start a new company',
+    soldStamp:'SOLD!', soldBreaking:'BREAKING', soldShare:'Share my exit', soldShareImg:'Download the image', soldWa:'Send on WhatsApp', waPaste:'The picture is copied: paste it into the WhatsApp chat (Ctrl+V)', soldClose:'Start a new company',
     soldMin:'{m} min', soldPts:'+{p} weekly score', soldXp:'+{x} experience points', soldBest:'New personal record!', soldPractice:'Not counted in the competition',
     soundOn:'Sound: on', soundOff:'Sound: off',
     dailyTitle:'Daily bonus', dailyDay:'Day {d}', dailyText:'Come back every day: the bonus grows each day of your streak.',
@@ -1569,7 +1595,7 @@ const STR = {
     lbNickChange:'✏️ Change nickname', lbNickChoose:'✏️ Choose a nickname',
     lbOffline:'The global leaderboard is not connected yet. Your weekly score is saved on this device.',
     lbLoading:'Loading…', lbEmpty:'No sales this week yet. Be the first!',
-    lbTabWeek:'This week', lbTabHall:'🏛️ Hall of fame', lbHallSub:'The top 3 of every week that ended. Winners stay here forever.',
+    lbTabWeek:'This week', lbTabHall:'🏛️ Hall of fame', lbTabAll:'🎖️ All time', atHowT:'How is the title decided?', atHow:'Every company you have ever sold counts, in every world. The title never goes down and never resets at the end of the week. Signed in with Google? The sales from all your devices count.', atSales:'{n} sales', atSale1:'1 sale', atMineT:'Your title: {t}', atMineNone:'No title yet: sell your first company to become 🌱 Beginner founder', atTotal:'Your sales, all time: {n}', atOther:'(including {n} from your other devices)', atTop:'You reached the highest title! 👑', atNoNick:'Pick a nickname to appear in the list', atListT:'All players by sales', atEmpty:'No players in the list yet.', atRowS:'{n} sales in total', atSalesCol:'sales', lbHallSub:'The top 3 of every week that ended. Winners stay here forever.',
     lbHallWeek:'Week of {a}–{b}', lbHallEmpty:'No week has ended yet. This week\'s winners will be the first here!',
     lbError:'Could not load the leaderboard. Check the internet connection and try again.', lbYou:' (you)',
     lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowCy:'🛡️ {n} in Cyber', competeTitle:'The weekly competition',
@@ -1714,7 +1740,7 @@ const STR = {
     installBtn:'התקנה', shareBtn:'שיתוף', installTitle:'התקנה בטלפון',
     shareText:'בוא תנסה את האקזיט המטורף: מהמוסך לחברת מיליארד 🚀', shareBest:'השיא שלי באקזיט המטורף: מכרתי סטארטאפ ב-{v} 🚀 תעקוף אותי?',
     shareExit:'מכרתי עכשיו סטארטאפ ב-{v} אחרי {m} דקות באקזיט המטורף 🚀 תעקוף אותי?',
-    soldStamp:'נמכרה!', soldBreaking:'מבזק', soldShare:'שתף את המכירה', soldShareImg:'הורד את התמונה', soldWa:'שלח בוואטסאפ', soldClose:'התחל חברה חדשה',
+    soldStamp:'נמכרה!', soldBreaking:'מבזק', soldShare:'שתף את המכירה', soldShareImg:'הורד את התמונה', soldWa:'שלח בוואטסאפ', waPaste:'התמונה הועתקה: הדבק אותה בצ׳אט של וואטסאפ (Ctrl+V)', soldClose:'התחל חברה חדשה',
     soldMin:'{m} דק׳', soldPts:'+{p} לציון השבועי', soldXp:'+{x} נקודות ניסיון', soldBest:'שיא אישי חדש!', soldPractice:'לא נספר בתחרות',
     soundOn:'צליל: פועל', soundOff:'צליל: כבוי',
     dailyTitle:'בונוס יומי', dailyDay:'יום {d}', dailyText:'כדאי לחזור כל יום: הבונוס גדל בכל יום ברצף.',
@@ -1753,7 +1779,7 @@ const STR = {
     lbNickChange:'✏️ שנה כינוי', lbNickChoose:'✏️ בחר כינוי',
     lbOffline:'לוח התוצאות העולמי עוד לא מחובר. הציון השבועי שלך נשמר במכשיר.',
     lbLoading:'טוען…', lbEmpty:'עוד אין מכירות השבוע. תהיה הראשון!',
-    lbTabWeek:'השבוע', lbTabHall:'🏛️ היכל התהילה', lbHallSub:'3 המקומות הראשונים של כל שבוע שנגמר. מי שזכה נשאר כאן לתמיד.',
+    lbTabWeek:'השבוע', lbTabHall:'🏛️ היכל התהילה', lbTabAll:'🎖️ כל הזמנים', atHowT:'איך נקבעת הדרגה?', atHow:'כל חברה שמכרת אי פעם נספרת, בכל העולמות. הדרגה לא יורדת ולא מתאפסת בסוף השבוע. התחברת עם Google? נספרות המכירות מכל המכשירים שלך.', atSales:'{n} מכירות', atSale1:'מכירה אחת', atMineT:'הדרגה שלך: {t}', atMineNone:'עוד אין לך דרגה: מכור חברה ראשונה כדי להיות 🌱 יזם מתחיל', atTotal:'סך כל המכירות שלך: {n}', atOther:'(כולל {n} ממכשירים אחרים)', atTop:'הגעת לדרגה הגבוהה ביותר! 👑', atNoNick:'בחר כינוי כדי להופיע ברשימה', atListT:'כל השחקנים לפי מכירות', atEmpty:'עוד אין שחקנים ברשימה.', atRowS:'{n} מכירות בסך הכול', atSalesCol:'מכירות', lbHallSub:'3 המקומות הראשונים של כל שבוע שנגמר. מי שזכה נשאר כאן לתמיד.',
     lbHallWeek:'שבוע {a}–{b}', lbHallEmpty:'עוד לא נגמר אף שבוע. הזוכים של השבוע יהיו הראשונים כאן!',
     lbError:'לא הצלחנו לטעון את לוח התוצאות. בדוק את החיבור לאינטרנט ונסה שוב.', lbYou:' (אתה)',
     lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowCy:'🛡️ {n} בסייבר', competeTitle:'התחרות השבועית',
@@ -3523,7 +3549,7 @@ $('exitConfirm').addEventListener('click', () => {
   $('exitModal').classList.remove('show');
   save(); render(true);
   if (counted) LB.sync();
-  ACCT.sync();   // 1.8.19: the account gets the sale right away (the sold screen may never be closed: the tab is closed)
+  ACCT.sync().finally(() => playerSync());   // 1.8.19: the account gets the sale right away, then the all-time board (the sold screen may never be closed: the tab is closed)
   showSold({ val, mins, pts, counted, xp: g, best, headline: makeHeadline(val) });
   progress('sell', 1);
   pendingSaleCard = randMgr();                                                   // every sale brings a manager card (1.8.13: given when the sold screen closes)
@@ -3663,6 +3689,31 @@ async function shareNow(d, from) {
   }
   openWhatsApp(text, from);
 }
+// 7.12.2026: 'Send on WhatsApp' (website) sends the sale picture, not only the text. Phones (and computers with a share
+// menu): the share menu with the picture, where WhatsApp is chosen. Otherwise the picture is copied and WhatsApp opens
+// with the text: the player pastes the picture into the chat.
+async function shareWa(d) {
+  const text = shareText(d), card = d ? await makeCard(d).catch(() => null) : null;
+  const blob = card ? await new Promise(r => card.toBlob(r, 'image/png')) : null;
+  if (blob && navigator.share && navigator.canShare) {
+    try {
+      const file = new File([blob], 'the-crazy-exit.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: text + '\n' + SHARE_URL });
+        track('share_done', { from: 'wa_img' }); return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let copied = false;
+  if (blob && navigator.clipboard && window.ClipboardItem) {
+    try {   // never wait long: a browser that asks for permission must not stop WhatsApp from opening
+      await Promise.race([navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 1200))]);
+      copied = true;
+    } catch (_) {}
+  }
+  openWhatsApp(text, 'sold');
+  if (copied) toast(t('waPaste'), null, 6000);
+}
 function openWhatsApp(text, from) {
   track('share_whatsapp', { from });
   window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SHARE_URL), '_blank', 'noopener');
@@ -3686,7 +3737,7 @@ function confetti() {
   })(t0);
 }
 $('soldShare').addEventListener('click', () => shareNow(lastSold, 'sold'));
-$('soldWa').addEventListener('click', () => openWhatsApp(shareText(lastSold), 'sold'));
+$('soldWa').addEventListener('click', () => shareWa(lastSold));
 $('soldClose').addEventListener('click', closeSold);
 $('soldNickBtn').addEventListener('click', () => openNick('sold'));
 $('soldLb').addEventListener('click', () => { closeSold(); setTimeout(() => { if (!document.querySelector('.modal.show')) $('lbBtn').click(); }, 350); track('sold_lb'); });   // 1.8.15
@@ -3803,6 +3854,7 @@ const ACCT = {
       const u = await api.profileSignIn(tok);   // the website: Google's sign-in window
       S.acct = { name: String((u && u.name) || name || '').trim().split(/\s+/)[0].slice(0, 20), other: 0 }; save();
       await this.sync();
+      if (!S.acct) throw new Error('signed-in-but-lost (' + (this.lastErr || 'no account after sync') + ')');   // 7.12.2026: never silent
       toast(t('acctOk', { n: iso(String(titleSales())) }));
       track('acct_signed_in', { total: titleSales() });
       const lv = titleLv();
@@ -3810,7 +3862,7 @@ const ACCT = {
     } catch (e) {
       const m = String(e && (e.code || e.message) || e);
       if (/popup-closed|cancelled-popup|CANCELED/i.test(m)) track('acct_sign_in_canceled');
-      else { toast(t('acctFail')); track('acct_sign_in_failed', { error: m.slice(0, 80) }); }
+      else { toast(t('acctFail') + ' (' + m.slice(0, 70) + ')', null, 9000); track('acct_sign_in_failed', { error: m.slice(0, 80) }); }   // 7.12.2026: the reason shows, to find what failed on a phone
     } finally { this.busy = false; this.render(); }
   },
   async signOut() {
@@ -3850,10 +3902,10 @@ const ACCT = {
       const api = await this.api(); if (!api) return false;
       const r = await api.profileSync(totalSales());
       if (!S.acct) return false;
-      if (!r) { S.acct = null; save(); this.render(); return false; }   // signed out (for example the account was removed)
+      if (!r) { this.lastErr = 'no-google-user-or-device-id'; S.acct = null; save(); this.render(); return false; }   // signed out (for example the account was removed)
       S.acct.other = Math.max(0, (Number(r.total) || 0) - totalSales()); save(); this.render();
       return true;
-    } catch (e) { track('acct_sync_failed', { error: String(e && (e.code || e.message) || e).slice(0, 80) }); return false; }
+    } catch (e) { this.lastErr = String(e && (e.code || e.message) || e).slice(0, 80); track('acct_sync_failed', { error: this.lastErr }); return false; }
   },
 };
 
@@ -3990,6 +4042,7 @@ $('nickSave').addEventListener('click', async () => {
   if (v.length < 2 || v.length > 16) { $('nickErr').textContent = t('nickErr'); return; }
   const renamed = !!S.nick && S.nick !== v;
   S.nick = v; S.nickAuto = false; save();
+  setTimeout(playerSync, 0);   // 1.8.19: the all-time board shows the new name
   $('nickModal').classList.remove('show');
   track('nick_set', { renamed });
   const s = currentSeason();
@@ -4167,14 +4220,87 @@ async function renderHall() {
     status.textContent = n ? '' : t('lbHallEmpty');
   } catch (e) { status.textContent = t('lbError'); track('lb_error', { error: String(e && e.message || e), hall: true }); }
 }
-function lbTab(hall) {
-  $('lbTabWeek').classList.toggle('on', !hall); $('lbTabHall').classList.toggle('on', hall);
-  $('lbTabWeek').setAttribute('aria-selected', !hall); $('lbTabHall').setAttribute('aria-selected', hall);
-  $('lbWeekBox').hidden = hall; $('lbHallBox').hidden = !hall;
-  if (hall) { track('hall_of_fame_opened'); renderHall(); }
+function lbTab(v) {   // false / 'week': this week; true / 'hall': hall of fame; 'all': all time (1.8.19)
+  const k = v === true ? 'hall' : v === 'all' || v === 'hall' ? v : 'week';
+  [['week', 'lbTabWeek', 'lbWeekBox'], ['hall', 'lbTabHall', 'lbHallBox'], ['all', 'lbTabAll', 'lbAllBox']].forEach(([n, tb, bx]) => {
+    $(tb).classList.toggle('on', n === k); $(tb).setAttribute('aria-selected', n === k); $(bx).hidden = n !== k; });
+  if (k === 'hall') { track('hall_of_fame_opened'); renderHall(); }
+  if (k === 'all') { track('all_time_opened'); renderAllTime(); }
+}
+// 1.8.19: all-time board. Makes the honor titles clear: the ladder of the 7 titles, the player's own title and progress,
+// and every player by all the companies they ever sold (players/{id} in Firebase, written by playerSync()).
+const salesTxt = n => n === 1 ? t('atSale1') : t('atSales', { n: iso(String(n)) });
+function renderAllMine() {
+  const n = titleSales(), lv = titleLv(n), other = (S.acct && S.acct.other) || 0, box = $('atMine');
+  const from = lv ? TITLE_AT[lv - 1] : 0, to = lv < 7 ? TITLE_AT[lv] : n, p = lv >= 7 ? 100 : Math.round((n - from) / Math.max(1, to - from) * 100);
+  box.innerHTML = '<div class="att"></div><div class="ats"></div><div class="atbar"><i></i></div><div class="atn"></div>';
+  box.querySelector('.att').textContent = lv ? t('atMineT', { t: titleTxt(lv) }) : t('atMineNone');
+  box.querySelector('.ats').textContent = t('atTotal', { n: iso(String(n)) }) + (other ? ' ' + t('atOther', { n: iso(String(other)) }) : '');
+  box.querySelector('.atbar i').style.width = Math.max(0, Math.min(100, p)) + '%';
+  box.querySelector('.atn').textContent = lv >= 7 ? t('atTop') : t(to - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(to - n)), t: titleTxt(lv + 1) });
+  $('atLadder').innerHTML = '';
+  TITLE_AT.forEach((at, i) => {
+    const el = document.createElement('div'); el.className = 'atstep' + (lv > i ? ' got' : '') + (lv === i + 1 ? ' cur' : '');
+    el.innerHTML = '<span class="ati"></span><span></span><small></small><span class="atok"></span>';
+    el.children[0].textContent = TITLE_ICON[i];
+    el.children[1].textContent = t('title' + (i + 1)) + ' ' + t('titleOf', { n: iso(String(i + 1)), m: iso('7') });
+    el.children[2].textContent = salesTxt(at);
+    el.children[3].textContent = lv > i ? '✓' : '';
+    $('atLadder').appendChild(el);
+  });
+}
+function atRow(rank, r) {
+  const el = document.createElement('div'), tl = r.me ? titleLv() : Math.max(0, Math.min(7, Math.round(Number(r.tl) || 0)));
+  const sales = r.me ? Math.max(titleSales(), Number(r.sales) || 0) : Number(r.sales) || 0;
+  el.className = 'lbrow' + (r.me ? ' me' : '');
+  el.innerHTML = '<div class="lbr"></div><div class="lbn"><b></b><small></small></div><div class="lbp"></div>';
+  if (rank <= 3) el.querySelector('.lbr').innerHTML = svgIcon(['m-gold', 'm-silver', 'm-bronze'][rank - 1]);
+  else el.querySelector('.lbr').textContent = iso(String(rank));
+  el.querySelector('b').textContent = (tl ? TITLE_ICON[tl - 1] + ' ' : '') + r.name + (r.me ? t('lbYou') : '');
+  if (tl) { const ti = document.createElement('span'); ti.className = 'lbtitle'; ti.textContent = t('title' + tl) + ' ' + t('titleOf', { n: iso(String(tl)), m: iso('7') }); el.querySelector('.lbn').insertBefore(ti, el.querySelector('small')); }
+  el.querySelector('small').textContent = t('atRowS', { n: lbNum(sales) });
+  el.querySelector('.lbp').innerHTML = '<span></span><span class="lbpt"></span>';
+  el.querySelector('.lbp span').textContent = lbNum(sales); el.querySelector('.lbpt').textContent = t('atSalesCol');
+  return el;
+}
+async function renderAllTime() {
+  renderAllMine();
+  const box = $('atList'), status = $('atStatus');
+  box.innerHTML = '';
+  if (!LB.connected()) { status.textContent = t('lbOffline'); return; }
+  status.textContent = t('lbLoading');
+  try {
+    await playerSync();
+    const api = await LB.ensure();
+    if (!api || !api.playersTop) { status.textContent = t('lbError'); return; }
+    const rows = (await api.playersTop(60)).filter(r => !r.hidden).slice(0, 50);
+    if (!$('lbModal').classList.contains('show') || $('lbAllBox').hidden) return;
+    box.innerHTML = '';
+    rows.forEach((r, i) => box.appendChild(atRow(i + 1, r)));
+    if (!rows.some(r => r.me)) {
+      if (S.nick && titleSales() > 0 && api.playerRank) {
+        const rk = await api.playerRank(titleSales()).catch(() => 0);
+        if (rk) { const gap = document.createElement('div'); gap.className = 'lbgap'; gap.textContent = '⋯'; box.appendChild(gap); box.appendChild(atRow(rk, { name: S.nick, me: true, sales: titleSales() })); }
+      } else if (!S.nick) { const nn = document.createElement('div'); nn.className = 'lbstatus'; nn.textContent = t('atNoNick'); box.appendChild(nn); }
+    }
+    status.textContent = rows.length ? '' : t('atEmpty');
+  } catch (e) { status.textContent = t('lbError'); track('lb_error', { error: String(e && e.message || e), all: true }); }
+}
+// Sends this player's all-time sales and title (only with a nickname, never from Google's test devices).
+async function playerSync() {
+  if (!S.nick || !LB.connected()) return false;
+  const sales = titleSales(), last = S.plSent || {};
+  if (sales < 1 || (last.s === sales && last.n === S.nick)) return false;
+  try {
+    if (await isLab()) return false;
+    const api = await LB.ensure(); if (!api || !api.playerSave) return false;
+    await api.playerSave({ name: S.nick, sales, tl: titleLv(sales), lang: S.lang });
+    S.plSent = { s: sales, n: S.nick }; save(); return true;
+  } catch (e) { track('player_sync_failed', { error: String(e && (e.code || e.message) || e).slice(0, 80) }); return false; }
 }
 $('lbTabWeek').addEventListener('click', () => lbTab(false));
 $('lbTabHall').addEventListener('click', () => lbTab(true));
+$('lbTabAll').addEventListener('click', () => lbTab('all'));
 $('lbBtn').addEventListener('click', () => { lbSeen();  lbTab(false); $('lbModal').classList.add('show'); track('leaderboard_opened'); renderLB(); });
 $('lbClose').addEventListener('click', () => $('lbModal').classList.remove('show'));
 $('lbNickBtn').addEventListener('click', () => openNick('leaderboard'));
@@ -5488,7 +5614,7 @@ if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { p
 startLoop();
 currentSeason();
 setTimeout(() => LB.sync(), 3000);
-setTimeout(() => ACCT.sync(), 4500);   // 1.8.19: the title from all the player's devices
+setTimeout(() => ACCT.sync().finally(() => playerSync()), 4500);   // 1.8.19: the title from all the player's devices
 setInterval(() => { if (!document.hidden && !paused) { save(); checkDaily(); weekResult(); } }, 5000);
 if (NATIVE) cancelReminders();
 document.addEventListener('visibilitychange', () => {
@@ -5499,7 +5625,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 
 // Tiny debug handle for automated tests.
-window.__g2e = { get S() { return S; }, LB, topSnap, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
+window.__g2e = { get S() { return S; }, LB, topSnap, playerSync, renderAllTime, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
