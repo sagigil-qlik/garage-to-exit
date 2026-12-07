@@ -118,7 +118,8 @@
   let all = [], rows = [], filter = 'all', showLab = false, nickSel = '', nickMode = 'only';
   const nickOf = r => (r.nick || '').trim() || 'בלי כינוי';
   // Google's test devices (Play pre-launch report): marked by the app from 1.8.18 (lab: true); older records are recognised by the robot's phone model.
-  const isLab = r => r.lab === true || (r.lab !== false && /OnePlus\s*OnePlus8Pro/i.test(r.model || ''));
+  // 7.12.2026: Google's test devices answer lab: false, so the model decides too (OnePlus 8 Pro is the device Google tests on)
+  const isLab = r => r.lab === true || /OnePlus\s*OnePlus8Pro/i.test(r.model || '');
 
   // Israel calendar day and the week's Sunday (the leaderboard week)
   const ilDate = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
