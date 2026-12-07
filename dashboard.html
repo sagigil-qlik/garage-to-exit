@@ -172,7 +172,7 @@
         <div class="kpis" id="pKpis"></div>
         <div class="mini" id="pMini"></div>
         <div class="panel">
-          <h2>התקנות והסרות ביום <small>לפי Google Play</small> <span class="grow" style="flex:1"></span><span class="seg" id="pRange"><button data-r="30" class="on">30 יום</button><button data-r="90">90 יום</button></span></h2>
+          <h2>התקנות והסרות <span id="pUnit">ביום</span> <small>לפי Google Play</small> <span class="grow" style="flex:1"></span><span class="seg" id="pRange"><button data-r="30" class="on">30 יום</button><button data-r="90">90 יום</button><button data-r="0">הכול</button></span></h2>
           <div class="legend"><span style="--c:var(--cyan)">התקנות</span><span style="--c:var(--pink)">הסרות</span><span style="--c:var(--violet)">מכשירים פעילים</span></div>
           <div id="pChart"></div>
         </div>
@@ -415,8 +415,18 @@
     <li>ב-Play Console, בתפריט "Download reports", מעתיקים את כתובת ה-Cloud Storage (<code>gs://pubsite_prod_…</code>).</li>
     <li>ב-GitHub, במאגר <code>garage-to-exit-app</code>, מוסיפים Secret בשם <code>PLAY_SA</code> (תוכן קובץ ה-JSON) ו-Variable בשם <code>PLAY_BUCKET</code> (הכתובת מסעיף 3), ומריצים את "Google Play stats for the dashboard".</li></ol></div>`;
 
+  // Over half a year, one bar per week (installs and uninstalls summed, active devices at the week's end)
+  function weekly(list) {
+    const out = [];
+    list.forEach((d, i) => {
+      if (i % 7 === 0) out.push({ d: d.d, ins: 0, unins: 0 });
+      const w = out[out.length - 1]; w.ins += d.ins || 0; w.unins += d.unins || 0; if (d.active != null) w.active = d.active;
+    });
+    return out;
+  }
   function pChart() {
-    const days = P.days.slice(-pRange);
+    const all = pRange ? P.days.slice(-pRange) : P.days, wk = all.length > 180, days = wk ? weekly(all) : all;
+    $('pUnit').textContent = wk ? 'בכל שבוע' : 'ביום';
     const W = 720, H = 280, L = 40, R = 44, T = 16, B = 30;
     // one scale for both: installs above the line, uninstalls below it
     const maxI = Math.max(4, ...days.map(d => d.ins || 0)), maxU = Math.max(1, ...days.map(d => d.unins || 0)), mid = T + (H - B - T) * maxI / (maxI + maxU);
@@ -428,13 +438,14 @@
     [[yI(maxI), maxI], [yU(maxU), '−' + maxU]].forEach(([yy, t]) => { s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#1F2A4A" stroke-dasharray="3 5"/><text x="${L - 8}" y="${yy + 4}" fill="#5B6488" font-size="11" text-anchor="end">${t}</text>`; });
     s += `<text x="${W - R + 8}" y="${T + 4}" fill="#A78BFA" font-size="11">${fmt(aMax)}</text><text x="${W - R + 8}" y="${H - B}" fill="#A78BFA" font-size="11">0</text>`;
     days.forEach((d, i) => {
-      if (d.ins) s += `<rect x="${x(i) - bw / 2}" y="${yI(d.ins)}" width="${bw}" height="${mid - yI(d.ins)}" rx="2" fill="#22D3EE" opacity=".85"><title>${dLabel(d.d)}: ${d.ins} התקנות</title></rect>`;
-      if (d.unins) s += `<rect x="${x(i) - bw / 2}" y="${mid}" width="${bw}" height="${yU(d.unins) - mid}" rx="2" fill="#F472B6" opacity=".8"><title>${dLabel(d.d)}: ${d.unins} הסרות</title></rect>`;
+      const when = (wk ? 'השבוע של ' : '') + dLabel(d.d);
+      if (d.ins) s += `<rect x="${x(i) - bw / 2}" y="${yI(d.ins)}" width="${bw}" height="${mid - yI(d.ins)}" rx="2" fill="#22D3EE" opacity=".85"><title>${when}: ${d.ins} התקנות</title></rect>`;
+      if (d.unins) s += `<rect x="${x(i) - bw / 2}" y="${mid}" width="${bw}" height="${yU(d.unins) - mid}" rx="2" fill="#F472B6" opacity=".8"><title>${when}: ${d.unins} הסרות</title></rect>`;
     });
     const pts = days.map((d, i) => d.active == null ? null : x(i) + ',' + yA(d.active)).filter(Boolean);
     if (pts.length > 1) s += `<polyline fill="none" stroke="#A78BFA" stroke-width="2.5" filter="url(#pgl)" points="${pts.join(' ')}"/>`;
     const every = Math.ceil(days.length / 10);
-    days.forEach((d, i) => { if ((days.length - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 8}" fill="#8A93B8" font-size="11" text-anchor="middle">${+d.d.slice(8)}.${+d.d.slice(5, 7)}</text>`; });
+    days.forEach((d, i) => { if ((days.length - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 8}" fill="#8A93B8" font-size="11" text-anchor="middle">${all.length > 300 ? +d.d.slice(5, 7) + '.' + d.d.slice(2, 4) : +d.d.slice(8) + '.' + +d.d.slice(5, 7)}</text>`; });
     $('pChart').innerHTML = s + '</svg>';
   }
 
