@@ -39,6 +39,7 @@
   .p b{font-weight:800;unicode-bidi:plaintext}
   .p .when{font-size:12px;color:var(--muted);font-weight:700;text-align:left;white-space:nowrap}
   .p .meta{grid-column:1/-1;font-size:12px;color:var(--muted)}
+  .p .mail{font-size:12px;color:var(--muted);margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}   /* 1.8.19: signed in with Google */
   .tag{display:inline-block;border-radius:999px;padding:0 7px;font-size:11px;font-weight:800;margin-inline-start:4px;vertical-align:1px}
   .t-play{background:#DDF6E8;color:#11894B} .t-apptester{background:#FFF1CC;color:#8A5A00} .t-sideload,.t-other{background:var(--accent-l);color:var(--accent)}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:4px}
@@ -172,7 +173,7 @@
     const list = rows.filter(F).sort((a, b) => b.lastSeen - a.lastSeen);
     $('nPlayers').textContent = list.length;
     $('players').innerHTML = list.length ? list.map(r => `<div class="p">
-        <div>${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(r.nick || 'בלי כינוי')}</b><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source)}</span>${isLab(r) ? '<span class="tag t-lab">מכשיר בדיקה</span>' : ''}</div>
+        <div>${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(r.nick || 'בלי כינוי')}</b>${r.email ? `<span class="mail">${esc(r.email)}</span>` : ''}<span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source)}</span>${isLab(r) ? '<span class="tag t-lab">מכשיר בדיקה</span>' : ''}</div>
         <div class="when">${esc(ago(r.lastSeen))}</div>
         <div class="meta">גרסה ${esc(r.version || '?')} · ${esc(STAGES[r.stage] || '—')} · ${r.sales || 0} מכירות · ${r.playMin || 0} דק׳ משחק · ${r.days || 1} ימים · ${esc(r.model || '')}${r.android ? ' · Android ' + esc(r.android) : ''}<br>הותקן לראשונה: ${esc(dt(r.firstInstall || r.firstSeen))}${r.noAds ? ' · 💎 בלי פרסומות' : ''}${r.x2 ? ' · 💎 הכנסה כפולה' : ''}</div>
       </div>`).join('') : '<p class="note">אין שחקנים בסינון הזה</p>';

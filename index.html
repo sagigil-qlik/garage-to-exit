@@ -668,6 +668,8 @@
   .setrow .small{min-width:92px;justify-content:center;font-size:13px;color:var(--accent-t)}
   .setlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .setbtn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 #E3DAFB;color:var(--text);text-decoration:none;font-size:14px;text-align:start}
+  .acctbtn b{display:flex;flex-direction:column;gap:1px}.acctbtn small{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.3}.acctbtn:disabled{opacity:.6}   /* 1.8.19 */
+  #acctModal,#acctMgrModal{z-index:42}.acctsheet{text-align:center}.acctico{font-size:44px;line-height:1;margin:4px 0 6px}   /* 1.8.19: the one-time offer */
   .setbtn[hidden]{display:none}
   .setbtn span{font-size:20px;font-family:"Noto Color Emoji","Rubik",sans-serif}
   .setbtn b{font-weight:800}
@@ -869,11 +871,33 @@
   <button class="b-pri setclose" id="worldClose" data-i18n="setClose"></button>
 </div></div>
 
+<div class="modal" id="acctModal"><div class="sheet acctsheet">
+  <div class="acctico">🔗</div>
+  <h2 id="acctOfT"></h2>
+  <p data-i18n="acctOfText"></p>
+  <div class="btns col">
+    <button class="b-pri" id="acctOfYes" data-i18n="acctIn"></button>
+    <button class="b-sec" id="acctOfNo" data-i18n="acctOfNo"></button>
+  </div>
+</div></div>
+
+<div class="modal" id="acctMgrModal"><div class="sheet acctsheet">
+  <div class="acctico">🔗</div>
+  <h2 data-i18n="acctMgrTitle"></h2>
+  <p id="acctMgrText"></p>
+  <div class="btns col">
+    <button class="b-sec" id="acctMgrOut" data-i18n="acctOutYes"></button>
+    <button class="b-pri" id="acctMgrClose" data-i18n="setClose"></button>
+  </div>
+  <button class="setdanger" id="acctMgrDel" data-i18n="acctDelete"></button>
+</div></div>
+
 <div class="modal" id="setModal"><div class="sheet setsheet">
   <h2><span class="seti">⚙️</span><span data-i18n="setTitle"></span></h2>
   <div class="setrow"><span data-i18n="setLang"></span><button class="small" id="langBtn"></button></div>
   <div class="setrow"><span data-i18n="setSound"></span><button class="small" id="soundBtn"></button></div>
   <div class="setlist">
+    <button class="setbtn acctbtn" id="acctBtn" hidden><span>🔗</span><b><span id="acctT"></span><small id="acctSub"></small></b></button>
     <button class="setbtn" id="shareBtn"><span>📣</span><b data-i18n="setShare"></b></button>
     <button class="setbtn" id="installBtn" hidden><span>📲</span><b data-i18n="installBtn"></b></button>
     <button class="setbtn" id="setRestore" hidden><span>🔄</span><b data-i18n="setRestore"></b></button>
@@ -1331,7 +1355,7 @@ const TERMS = {
     cost:['💲','Hiring price','Each hire makes the next one of the same kind 12% more expensive. The CFO can make hiring much cheaper for a minute.'],
     bonus:['⭐','Team doubling (×2)','When you have 10, 25, 50, 100 and so on of the same kind, their income doubles: a team doubling. The yellow bar on each card shows how many are left. Tap the gold tag on a team (for example ×2) to see everything that makes it earn more.'],
     value:['🏷️','Company value','What buyers would pay for your company: income per second × 10,000. For example, $100 per second = $1M value. It does not count temporary boosts (double income from an ad, pizza, the CTO sprint), so while one is on, the value is less than 10,000 times the income shown. The value decides the company stage and, when you sell, your weekly score points 🏆.'],
-    stage:['📈','Company stage','From the Garage to the stock market. The bar at the top shows how close the next stage is. Tap the stage badge to see all stages.'],
+    stage:['📈','Company stage','13 stages, from the Garage all the way to a Galactic Empire. The company moves up a stage as its value grows. The bar at the top shows how close the next stage is. Tap the stage badge to see all stages.'],
     double:['📺','Double income','Watch a short ad (up to 30 seconds): ×2 all income for 30 minutes. Each extra ad adds another 30 minutes, up to 4 hours. It multiplies with your other boosts: with pizza (×3) your income is ×6. It is optional: the game works without ads.'],
     boosts:['✖️','How boosts combine','All boosts multiply each other. Example: double income from an ad (×2) and pizza (×3) together make ×6, and with the CTO sprint (×4) on top, ×24. Equipment and the weekend event multiply only their team; experience points and sales in the Cyber and Space worlds multiply all income, all the time. Tap the income line to see what your income is made of.'],
     offline:['🌙','Earnings while away','When you are not playing, your team keeps earning for up to 8 hours. When you come back you can collect, or watch an ad to get 2 times more.'],
@@ -1353,7 +1377,7 @@ const TERMS = {
     daily:['🎁','Daily bonus','From your second day, a daily bonus waits for you once a day when you open the game. It grows every day in a row, for 7 days: days 3 and 5 also give a manager card, and day 7 also gives 30 minutes of double income. Missed a day? The streak starts again from day 1. A short ad gives the bonus 2 times bigger.'],
     piggy:['🐷','Piggy bank','The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full and stops filling until you collect it, so come back often. A short ad gives 2 times more.'],
     pause:['⏸️','Pause','The pause button next to the company clock stops everything: money, income and the company clock. Time away is not counted either, and double income waits for you. In the pause window you can also start the company again from the garage: you keep the experience you earned and get it on your next sale.'],
-    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 7 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend. It is never lost, and everyone sees it next to your nickname on the leaderboard.'],
+    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 7 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend. It is never lost, and everyone sees it next to your nickname on the leaderboard. Play on more than one device? Sign in with Google in the settings, and the title counts the sales from all of them.'],
     nick:['🏷️','Nickname','Every player gets an automatic nickname in English for the leaderboard. To choose your own, tap "Choose your own name" on the sale screen, or the ✏️ button on the leaderboard. No sign-up and no email.'],
     notif:['🔔','Phone notifications','In the Android app the game can remind you when the till is full, when the daily bonus is ready (19:00), when the piggy bank or a manager is ready, when the weekend event starts, and 4 hours before the week ends. Never two within 3 hours. You can turn them off in the phone settings.'],
     weekScore:['📊','Weekly score','Your weekly score is the sum of points from all the companies you sold this week. The leaderboard also shows how many you sold, your biggest sale and your fastest company.'],
@@ -1366,7 +1390,7 @@ const TERMS = {
     cost:['💲','מחיר גיוס','כל גיוס מייקר ב-12% את הגיוס הבא מאותו סוג. מנהל הכספים (CFO) יכול להוזיל את הגיוס מאוד למשך דקה.'],
     bonus:['⭐','הכפלת צוות (פי 2)','כשיש לך 10, 25, 50, 100 וכן הלאה מאותו סוג, ההכנסה מהם מוכפלת: הכפלת צוות. הפס הצהוב בכל כרטיס מראה כמה נשאר. לחץ על התג הזהוב של צוות (למשל פי 2) כדי לראות את כל מה שמגדיל את ההכנסה שלו.'],
     value:['🏷️','שווי החברה','כמה קונים היו משלמים על החברה שלך: ההכנסה לשנייה כפול 10,000. למשל הכנסה של $100 לשנייה = שווי של $1M. השווי לא כולל בונוסים זמניים (הכנסה כפולה מפרסומת, פיצה, הספרינט של ה-CTO), ולכן כשאחד מהם פעיל השווי קטן מפי 10,000 מההכנסה שמוצגת. השווי קובע את שלב החברה, וכשמוכרים, גם את הנקודות לציון השבועי 🏆.'],
-    stage:['📈','שלב החברה','מהמוסך ועד הבורסה. הפס למעלה מראה כמה נשאר לשלב הבא. לחץ על תג השלב כדי לראות את כל השלבים.'],
+    stage:['📈','שלב החברה','13 שלבים, מהמוסך ועד אימפריה גלקטית. החברה עולה שלב כשהשווי שלה גדל. הפס למעלה מראה כמה נשאר לשלב הבא. לחץ על תג השלב כדי לראות את כל השלבים.'],
     double:['📺','הכנסה כפולה','צפה בפרסומת קצרה (עד 30 שניות): פי 2 לכל ההכנסה ל-30 דקות. כל פרסומת נוספת מוסיפה עוד 30 דקות, עד 4 שעות. זה מוכפל עם שאר הבונוסים: עם פיצה (פי 3) ההכנסה פי 6. זה לא חובה: המשחק עובד גם בלי פרסומות.'],
     boosts:['✖️','איך הבונוסים מתחברים','כל הבונוסים מוכפלים זה בזה. לדוגמה: הכנסה כפולה מפרסומת (פי 2) ופיצה (פי 3) ביחד נותנות פי 6, ועם ספרינט של ה-CTO (פי 4) מעליהן, פי 24. ציוד ואירוע סוף שבוע מכפילים רק את הצוות שלהם; נקודות ניסיון ומכירות בעולמות הסייבר והחלל מכפילים את כל ההכנסה, כל הזמן. לחץ על שורת ההכנסה כדי לראות ממה היא מורכבת.'],
     offline:['🌙','רווח בזמן שלא היית','כשאתה לא במשחק, הצוות ממשיך להרוויח עד 8 שעות. כשתחזור תוכל לאסוף, או לצפות בפרסומת ולקבל פי 2.'],
@@ -1388,7 +1412,7 @@ const TERMS = {
     daily:['🎁','בונוס יומי','מהיום השני שלך במשחק, בונוס יומי מחכה לך פעם ביום כשאתה נכנס למשחק. הוא גדל בכל יום ברצף, במשך 7 ימים: הימים 3 ו-5 נותנים גם קלף מנהל, ויום 7 נותן גם 30 דקות של הכנסה כפולה. פספסת יום? הרצף מתחיל שוב מיום 1. פרסומת קצרה נותנת את הבונוס פי 2.'],
     piggy:['🐷','קופת חיסכון','הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה ומפסיקה להתמלא עד שתאסוף אותה, אז כדאי לחזור לעתים קרובות. פרסומת קצרה נותנת פי 2.'],
     pause:['⏸️','עצירה','כפתור העצירה שליד שעון החברה עוצר הכול: הכסף, ההכנסה ושעון החברה. גם הזמן שלא תהיה במשחק לא נספר, וההכנסה הכפולה מחכה לך. בחלון העצירה אפשר גם להתחיל את החברה מחדש מהמוסך: נקודות הניסיון שצברת לא הולכות לאיבוד, ותקבל אותן במכירה הבאה.'],
-    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 7 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה.'],
+    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 7 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה. משחק ביותר ממכשיר אחד? התחבר עם Google בהגדרות, והדרגה תספור את המכירות מכולם.'],
     nick:['🏷️','כינוי','כל שחקן מקבל כינוי אוטומטי באנגלית לטבלה השבועית. כדי לבחור כינוי משלך, לחץ על "בחר שם משלך" במסך המכירה, או על כפתור ✏️ בטבלה. בלי הרשמה ובלי אימייל.'],
     notif:['🔔','התראות בטלפון','באפליקציה לאנדרואיד המשחק יכול להזכיר לך כשהקופה מלאה, כשהבונוס היומי מחכה (19:00), כשקופת החיסכון או מנהל מוכנים, כשאירוע סוף השבוע מתחיל, ו-4 שעות לפני סוף השבוע. אף פעם לא שתיים בהפרש של פחות מ-3 שעות. אפשר לכבות אותן בהגדרות הטלפון.'],
     weekScore:['📊','ציון שבועי','הציון השבועי הוא סכום הנקודות מכל החברות שמכרת השבוע. בלוח רואים גם כמה חברות מכרת, את המכירה הגדולה ואת החברה הכי מהירה.'],
@@ -1585,7 +1609,7 @@ const STR = {
     worldMoved:'Welcome to {name}!',
     bal2Gift:'Game balance update: the experience bonus now grows more gently at high levels. As a thank-you: a manager card of each kind!',
     noAdsBtn:'🚫 No ads', noAdsHub:'No ads', noAdsHubSub:'forever', naLink:'🚫 Or: no ads, forever',
-    setAria:'Settings', setTitle:'Settings', setLang:'Language', setSound:'Sound and vibration', setShare:'Share the game', setRestore:'Restore purchase', setClose:'Close', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
+    setAria:'Settings', setTitle:'Settings', setLang:'Language', setSound:'Sound and vibration', setShare:'Share the game', acctIn:'Sign in with Google', acctInSub:'Your title will count the sales from all your devices', acctOn:'Signed in: {n}', acctOnSub:'Your title counts {n} sales from all your devices · tap to manage', acctBusy:'Signing in…', acctOk:'Signed in! Your title counts {n} sales from all your devices', acctFail:'Sign-in did not work. Try again', acctOff:'No internet. Try again later', acctOutTitle:'Sign out?', acctOutText:'Your title will count only the sales on this device. Your sales stay saved in your Google account.', acctOutYes:'Sign out', acctOutDone:'Signed out. Your title counts this device only', acctOfTitle:'{n} sales already! 🚀', acctOfText:'Also playing on another phone or on the website? Sign in with Google, and your title counts the sales from all your devices. The game never sees your password.', acctOfNo:'Not now', acctMgrTitle:'Google account', acctMgrText:'Signed in: {n}. Your title counts {s} sales from all your devices.', acctDelete:'Delete the sales saved in the account', acctDelTitle:'Delete?', acctDelText:'The sales saved from all your devices are deleted, and the sign-in is removed. Your game on this device stays. Google asks you to pick the account again to confirm.', acctDelYes:'Delete', acctDeleted:'The saved sales were deleted and the account was removed', acctDelFail:'Deleting did not work. Try again', setRestore:'Restore purchase', setClose:'Close', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
     noAds1:'All the prizes stay: double income, time jump, double bonus and the rest', noAds2:'No videos at all, never', noAds3:'Stays with you on a new phone too (same Google account)',
     noAdsBuy:'Buy for {p}', noAdsBuyNoPrice:'Buy', noAdsRestore:'I already bought it: restore', noAdsLater:'Not now',
     noAdsOwned:'✓ You have No ads. Thank you!', noAdsThanks:'No ads is on! Thank you for supporting the game',
@@ -1769,7 +1793,7 @@ const STR = {
     worldMoved:'ברוך הבא ל{name}!',
     bal2Gift:'עדכון איזון: בונוס הניסיון גדל עכשיו בעדינות ברמות גבוהות. כתודה: קלף מנהל מכל סוג!',
     noAdsBtn:'🚫 בלי פרסומות', noAdsHub:'בלי פרסומות', noAdsHubSub:'לתמיד', naLink:'🚫 או: בלי פרסומות לתמיד',
-    setAria:'הגדרות', setTitle:'הגדרות', setLang:'שפה', setSound:'צליל ורטט', setShare:'שתף את המשחק', setRestore:'שחזור רכישה', setClose:'סגור', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
+    setAria:'הגדרות', setTitle:'הגדרות', setLang:'שפה', setSound:'צליל ורטט', setShare:'שתף את המשחק', acctIn:'התחבר עם Google', acctInSub:'הדרגה תספור את המכירות מכל המכשירים שלך', acctOn:'מחובר: {n}', acctOnSub:'הדרגה סופרת {n} מכירות מכל המכשירים · לחיצה לניהול', acctBusy:'מתחבר…', acctOk:'התחברת! הדרגה סופרת {n} מכירות מכל המכשירים', acctFail:'ההתחברות לא הצליחה. נסה שוב', acctOff:'אין אינטרנט. נסה שוב מאוחר יותר', acctOutTitle:'להתנתק?', acctOutText:'הדרגה תספור רק את המכירות במכשיר הזה. המכירות נשארות שמורות בחשבון Google שלך.', acctOutYes:'התנתק', acctOutDone:'התנתקת. הדרגה סופרת רק את המכשיר הזה', acctOfTitle:'יש לך כבר {n} מכירות! 🚀', acctOfText:'משחק גם בטלפון אחר או באתר? התחבר עם Google, והדרגה שלך תספור את המכירות מכל המכשירים. המשחק לא רואה את הסיסמה שלך.', acctOfNo:'לא עכשיו', acctMgrTitle:'חשבון Google', acctMgrText:'מחובר: {n}. הדרגה סופרת {s} מכירות מכל המכשירים שלך.', acctDelete:'מחק את המכירות השמורות בחשבון', acctDelTitle:'למחוק?', acctDelText:'המכירות שנשמרו מכל המכשירים יימחקו, וההתחברות תבוטל. המשחק במכשיר הזה נשאר. Google תבקש לבחור שוב את החשבון כדי לאשר.', acctDelYes:'מחק', acctDeleted:'המכירות השמורות נמחקו והחשבון הוסר', acctDelFail:'המחיקה לא הצליחה. נסה שוב', setRestore:'שחזור רכישה', setClose:'סגור', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
     noAds1:'כל הפרסים נשארים: הכנסה כפולה, קפיצה בזמן, בונוס כפול ועוד', noAds2:'אף סרטון, אף פעם', noAds3:'נשאר איתך גם בטלפון חדש (אותו חשבון Google)',
     noAdsBuy:'לקנות ב-{p}', noAdsBuyNoPrice:'לקנות', noAdsRestore:'כבר קניתי: שחזור רכישה', noAdsLater:'לא עכשיו',
     noAdsOwned:'✓ יש לך "בלי פרסומות". תודה!', noAdsThanks:'"בלי פרסומות" הופעל! תודה שאתה תומך במשחק',
@@ -3202,6 +3226,23 @@ function idleTick() {
   idleHand = pointAt(goalTarget());
 }
 setInterval(idleTick, 300);
+// 1.8.19: a page that stops a little below the top hides the settings and trophy buttons under the phone's status bar and
+// cuts the money card in half. When it comes to rest there (finger lifted), it slides back to the top.
+const topSnap = (() => {
+  let timer = 0, touching = false;
+  const limit = () => { const r = document.querySelector('.cashrow'); return r ? r.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.body, '::before').height || 0) : 0; };
+  const check = () => {
+    if (touching || document.body.classList.contains('fullmode') || document.querySelector('.modal.show')) return;
+    const y = scrollY;
+    if (y > 1 && y < limit()) window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(check, 260); };
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('touchstart', () => { touching = true; clearTimeout(timer); }, { passive: true });
+  addEventListener('touchend', () => { touching = false; later(); }, { passive: true });
+  addEventListener('touchcancel', () => { touching = false; later(); }, { passive: true });
+  return { check, limit };
+})();
 $('goalBar').addEventListener('click', () => {   // tapping the goal shows where to tap
   const el = goalTarget() || $('tapBtn');
   el.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -3224,7 +3265,9 @@ const worldExits = id => { const w = worldOf(id); return w ? (w.exits || 0) : 0;
 // 1.8.18: honor titles by all the companies ever sold, in every world. Shown next to the nickname on the leaderboard.
 const TITLE_AT = [1, 5, 15, 30, 60, 120, 250], TITLE_ICON = ['🌱', '🚀', '💼', '🤝', '🦄', '🏛️', '👑'];
 const totalSales = () => WORLDS.reduce((a, w) => a + worldExits(w.id), 0);
-const titleLv = (n = totalSales()) => TITLE_AT.filter(x => n >= x).length;   // 0 = no title yet, 1-7
+// 1.8.19: signed in with Google, the title also counts the player's sales on their other devices (S.acct.other)
+const titleSales = () => totalSales() + ((S.acct && S.acct.other) || 0);
+const titleLv = (n = titleSales()) => TITLE_AT.filter(x => n >= x).length;   // 0 = no title yet, 1-7
 const titleTxt = lv => lv ? TITLE_ICON[lv - 1] + ' ' + t('title' + lv) + ' ' + t('titleOf', { n: iso(String(lv)), m: iso(String(TITLE_AT.length)) }) : '';   // '(1 of 7)'
 function worldMult() { return 1 + WORLD_BONUS * (worldExits('cyber') + worldExits('space')); }
 function freshWorld() {
@@ -3486,8 +3529,9 @@ $('exitConfirm').addEventListener('click', () => {
 });
 
 /* ================= Company sold: celebration, result card, sharing ================= */
-// Until the app is on Google Play, shared links lead to the website (playable, and installable from there).
+// 1.8.19: shared results lead to Google Play (marketing points only to Play). SITE_URL is the website's own address.
 const SITE_URL = 'https://sagigil-qlik.github.io/garage-to-exit/';
+const SHARE_URL = 'https://play.google.com/store/apps/details?id=com.sagigil.garagetoexit';
 const plain = s => String(s).replace(/[\u2066-\u2069]/g, '');
 const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
 function makeHeadline(val) {
@@ -3527,7 +3571,9 @@ function closeSold() {
   if (S.hold && S.holdNew) resumeGame();   // 1.8.13: 'Start a new company' on the sold screen is the start (no second window)
   if (pendingSaleCard) { const c = pendingSaleCard; pendingSaleCard = null; setTimeout(() => { giveCard(c, 'sale'); save(); }, 900); }   // 20: after the celebration
   setTimeout(worldCheck, 400);
-  { const lv = titleLv(); if (lv > (S.titleSeen || 0)) { S.titleSeen = lv; save(); setTimeout(() => party(t('titleUp', { t: titleTxt(lv) }), TITLE_ICON[lv - 1]), 2800); /* after the manager card, not over it */ track('title_up', { lv }); } }
+  ACCT.sync();   // 1.8.19: this device's sales to the Google account (signed-in players only)
+  { const lv = titleLv(), up = lv > (S.titleSeen || 0); if (up) { S.titleSeen = lv; save(); setTimeout(() => party(t('titleUp', { t: titleTxt(lv) }), TITLE_ICON[lv - 1]), 2800); /* after the manager card, not over it */ track('title_up', { lv }); }
+    if (![1, 5, 15].includes(S.exits)) setTimeout(offerAcct, up ? 6500 : 4200); }   // 1.8.19: after the title party, not with the Play rating
   const d = lastSold;
   if (d && d.counted) setTimeout(() => tip('compete', 'tipCompete'), 1500);   // 1.8.15: say once that there is a weekly competition
   if (d && d.counted && !S.nick && S.exits >= 3 && !S.nickOffered) { S.nickOffered = 1; save(); reviewPending = true; setTimeout(() => openNick('third_sale'), 250); return; }   // 1.8.12: not at the first sale (3 windows at once)
@@ -3596,16 +3642,16 @@ async function shareNow(d, from) {
   if (NATIVE) {
     const N = window.G2ENative; if (!N) return;
     const b64 = card ? card.toDataURL('image/png').split(',')[1] : null;
-    if (await N.share(t('gameName'), text, SITE_URL, b64)) track('share_done', { from });
+    if (await N.share(t('gameName'), text, SHARE_URL, b64)) track('share_done', { from });
     return;
   }
   if (navigator.share) {
     try {
-      const data = { title: t('gameName'), text, url: SITE_URL };
+      const data = { title: t('gameName'), text, url: SHARE_URL };
       if (card && navigator.canShare) {
         const blob = await new Promise(r => card.toBlob(r, 'image/png'));
         const file = new File([blob], 'garage-to-exit.png', { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) { data.files = [file]; data.text = text + '\n' + SITE_URL; delete data.url; }
+        if (navigator.canShare({ files: [file] })) { data.files = [file]; data.text = text + '\n' + SHARE_URL; delete data.url; }
       }
       await navigator.share(data); track('share_done', { from }); return;
     } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -3618,7 +3664,7 @@ async function shareNow(d, from) {
 }
 function openWhatsApp(text, from) {
   track('share_whatsapp', { from });
-  window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SITE_URL), '_blank', 'noopener');
+  window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SHARE_URL), '_blank', 'noopener');
 }
 // Short confetti burst over the sold screen.
 function confetti() {
@@ -3724,6 +3770,105 @@ const LB = {
     } catch (e) { this.error = String(e && e.message || e); track('score_submit_failed', { error: this.error }); return false; }
   },
 };
+
+// 1.8.19: optional "Sign in with Google" (settings). Signed in, the honor title adds up the player's sales from all their
+// devices (phone, website...). Firebase keeps each device's number of sales and the account's email (for the owner's dashboard).
+// The leaderboard keeps its own anonymous id on each device, so the weekly competition does not change.
+const GOOGLE_WEB_CLIENT = '66565522025-ib3p4qvgg7v46a2601ssajetar99vfcs.apps.googleusercontent.com';
+const ACCT = {
+  busy: false,
+  render() {
+    const b = $('acctBtn'); if (!b) return;
+    b.hidden = !LB.connected();
+    const on = !!S.acct;
+    $('acctT').textContent = this.busy ? t('acctBusy') : on ? t('acctOn', { n: S.acct.name || 'Google' }) : t('acctIn');
+    $('acctSub').textContent = on ? t('acctOnSub', { n: iso(String(titleSales())) }) : t('acctInSub');
+    b.disabled = this.busy;
+  },
+  async api() { const a = await LB.ensure(); return a && a.profileSync ? a : null; },
+  async signIn() {
+    if (this.busy) return;
+    this.busy = true; this.render(); track('acct_sign_in_started');
+    try {
+      const api = await this.api().catch(() => null);
+      if (!api) { toast(t('acctOff')); return; }
+      let tok = null, name = '';
+      if (NATIVE) {   // the app: Google's own account picker on the phone
+        const N = window.G2ENative; if (!N || !N.googleSignIn) throw new Error('no native sign-in');
+        const r = await N.googleSignIn(GOOGLE_WEB_CLIENT);
+        if (!r) { track('acct_sign_in_canceled'); return; }
+        tok = r.idToken; name = r.name || '';
+      }
+      const u = await api.profileSignIn(tok);   // the website: Google's sign-in window
+      S.acct = { name: String((u && u.name) || name || '').trim().split(/\s+/)[0].slice(0, 20), other: 0 }; save();
+      await this.sync();
+      toast(t('acctOk', { n: iso(String(titleSales())) }));
+      track('acct_signed_in', { total: titleSales() });
+      const lv = titleLv();
+      if (lv > (S.titleSeen || 0)) { S.titleSeen = lv; save(); setTimeout(() => party(t('titleUp', { t: titleTxt(lv) }), TITLE_ICON[lv - 1]), 1200); }
+    } catch (e) {
+      const m = String(e && (e.code || e.message) || e);
+      if (/popup-closed|cancelled-popup|CANCELED/i.test(m)) track('acct_sign_in_canceled');
+      else { toast(t('acctFail')); track('acct_sign_in_failed', { error: m.slice(0, 80) }); }
+    } finally { this.busy = false; this.render(); }
+  },
+  async signOut() {
+    S.acct = null; save(); this.render(); track('acct_signed_out');
+    try { const api = await this.api(); if (api) await api.profileSignOut(); } catch (_) {}
+    const N = window.G2ENative; if (NATIVE && N && N.googleSignOut) N.googleSignOut();
+  },
+  // Google Play's rule: an account made in the app can also be deleted from the app.
+  async deleteAll() {
+    if (this.busy) return;
+    this.busy = true; this.render(); track('acct_delete_started');
+    try {
+      const api = await this.api().catch(() => null);
+      if (!api || !api.profileDelete) { toast(t('acctOff')); return; }
+      let tok = null;
+      if (NATIVE) {
+        const N = window.G2ENative; if (!N || !N.googleSignIn) throw new Error('no native sign-in');
+        const r = await N.googleSignIn(GOOGLE_WEB_CLIENT);
+        if (!r) { track('acct_delete_canceled'); return; }
+        tok = r.idToken;
+      }
+      const r = await api.profileDelete(tok);
+      S.acct = null; save();
+      const N = window.G2ENative; if (NATIVE && N && N.googleSignOut) N.googleSignOut();
+      toast(t('acctDeleted'));
+      track('acct_deleted', { devices: (r && r.devices) || 0, record: !!(r && r.record) });
+    } catch (e) {
+      const m = String(e && (e.code || e.message) || e);
+      if (/popup-closed|cancelled-popup|CANCELED/i.test(m)) track('acct_delete_canceled');
+      else { toast(t('acctDelFail')); track('acct_delete_failed', { error: m.slice(0, 80) }); }
+    } finally { this.busy = false; this.render(); }
+  },
+  async sync() {
+    if (!S.acct || !LB.connected()) return false;
+    try {
+      if (await isLab()) return false;
+      const api = await this.api(); if (!api) return false;
+      const r = await api.profileSync(totalSales());
+      if (!S.acct) return false;
+      if (!r) { S.acct = null; save(); this.render(); return false; }   // signed out (for example the account was removed)
+      S.acct.other = Math.max(0, (Number(r.total) || 0) - totalSales()); save(); this.render();
+      return true;
+    } catch (e) { track('acct_sync_failed', { error: String(e && (e.code || e.message) || e).slice(0, 80) }); return false; }
+  },
+};
+
+// 1.8.19: once, after a sale, from 5 sales on: offer to sign in with Google. Never with another window open, never at the
+// sale that asks for a Play rating; if the moment is busy, it waits for a later sale. 'Not now' never shows it again.
+const ACCT_OFFER_AT = 5;
+function offerAcct() {
+  if (S.acct || S.acctAsked || S.lab === true || !LB.connected() || titleSales() < ACCT_OFFER_AT) return false;
+  if (document.querySelector('.modal.show, #cele.show') || (typeof Scene !== 'undefined' && Scene.isFull())) return false;
+  S.acctAsked = 1; save();
+  $('acctOfT').textContent = t('acctOfTitle', { n: iso(String(titleSales())) });
+  $('acctModal').classList.add('show'); track('acct_offer_shown', { sales: titleSales() });
+  return true;
+}
+$('acctOfYes').addEventListener('click', () => { $('acctModal').classList.remove('show'); track('acct_offer_yes'); ACCT.signIn(); });
+$('acctOfNo').addEventListener('click', () => { $('acctModal').classList.remove('show'); track('acct_offer_no'); });
 
 // 1.8.11: install log (app only). Once a day the app writes where it was installed from (Google Play, App Tester...),
 // its version, the phone model, language and nickname to Firebase: installs/{anonymous user id}. No email or name.
@@ -3881,7 +4026,7 @@ async function renderLB() {
   stats.forEach(([a, b]) => { const c = document.createElement('div'); c.innerHTML = '<span></span><b></b>';
     c.firstChild.textContent = a; c.lastChild.textContent = b; mine.appendChild(c); });
   $('lbMine').appendChild(mine);
-  { const lv = titleLv(), n = totalSales(), tt = document.createElement('div'); tt.className = 'lbmytitle'; tt.id = 'lbMyTitle';
+  { const lv = titleLv(), n = titleSales(), tt = document.createElement('div'); tt.className = 'lbmytitle'; tt.id = 'lbMyTitle';
     tt.textContent = (lv ? t('titleMine', { t: titleTxt(lv) }) : t('titleNone')) + (lv < 7 ? ' · ' + t(TITLE_AT[lv] - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(TITLE_AT[lv] - n)), t: titleTxt(lv + 1) }) : '');
     $('lbMine').appendChild(tt); }
   renderSales(s);
@@ -5213,7 +5358,19 @@ $('x2Restore').addEventListener('click', async () => {
   if (!S.permX2) toast(t('x2NotFound'), null, 3500);
 });
 document.querySelectorAll('.nalink').forEach(b => b.addEventListener('click', () => openNoAds(b.closest('.modal').id)));
-$('setBtn').addEventListener('click', () => { renderNoAds(); $('setModal').classList.add('show'); track('settings_opened'); });
+$('acctBtn').addEventListener('click', () => {
+  if (!S.acct) { ACCT.signIn(); return; }
+  $('setModal').classList.remove('show');
+  $('acctMgrText').textContent = t('acctMgrText', { n: S.acct.name || 'Google', s: iso(String(titleSales())) });
+  $('acctMgrModal').classList.add('show'); track('acct_manage_opened');
+});
+$('acctMgrClose').addEventListener('click', () => $('acctMgrModal').classList.remove('show'));
+$('acctMgrOut').addEventListener('click', () => { $('acctMgrModal').classList.remove('show'); ACCT.signOut(); toast(t('acctOutDone')); });
+$('acctMgrDel').addEventListener('click', () => {
+  $('acctMgrModal').classList.remove('show');
+  askConfirm({ icon: '🗑️', title: 'acctDelTitle', text: 'acctDelText', yes: 'acctDelYes' }, () => ACCT.deleteAll());
+});
+$('setBtn').addEventListener('click', () => { renderNoAds(); ACCT.render(); $('setModal').classList.add('show'); track('settings_opened'); });
 $('setClose').addEventListener('click', () => $('setModal').classList.remove('show'));
 $('setRestore').addEventListener('click', () => restoreNoAds('settings'));
 $('noAdsClose').addEventListener('click', () => $('noAdsModal').classList.remove('show'));
@@ -5248,7 +5405,7 @@ const isTester = () => String(S.nick || '').trim().toLowerCase() === 'sagi';
 // 1.8.13: a player may start the whole game over (settings, two confirmations). Purchases, the nickname, this week's
 // competition totals and a few one-time flags are kept, so a restart cannot be used to replay the competition or lose a purchase.
 const KEEP_ON_START_OVER = ['lang', 'sound', 'nick', 'nickOffered', 'season', 'prevSeason', 'noAds', 'permX2', 'reviewAsked', 'notifAsked',
-  'instLog', 'instAt', 'createdAt', 'adsWatched'];
+  'instLog', 'instAt', 'createdAt', 'adsWatched', 'acct'];
 function startOver() {
   track('game_started_over', { exits: S.exits, rep: S.rep });
   const keep = {}; KEEP_ON_START_OVER.forEach(k => { if (k in S) keep[k] = S[k]; });
@@ -5281,7 +5438,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['vidModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'acctModal', 'acctMgrModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -5330,6 +5487,7 @@ if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { p
 startLoop();
 currentSeason();
 setTimeout(() => LB.sync(), 3000);
+setTimeout(() => ACCT.sync(), 4500);   // 1.8.19: the title from all the player's devices
 setInterval(() => { if (!document.hidden && !paused) { save(); checkDaily(); weekResult(); } }, 5000);
 if (NATIVE) cancelReminders();
 document.addEventListener('visibilitychange', () => {
@@ -5340,7 +5498,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 
 // Tiny debug handle for automated tests.
-window.__g2e = { get S() { return S; }, LB, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
+window.__g2e = { get S() { return S; }, LB, topSnap, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
