@@ -446,7 +446,13 @@
   function renderPlay() {
     const empty = !P || !P.days || !P.days.length;
     $('pMsg').hidden = !empty; $('pBody').hidden = empty;
-    if (empty) { $('pMsg').innerHTML = P === undefined ? '<p class="err">שגיאה בטעינת נתוני Google Play.</p>' : SETUP; return; }
+    if (empty) {
+      $('pMsg').innerHTML = P === undefined ? '<p class="err">שגיאה בטעינת נתוני Google Play.</p>'
+        : !P ? SETUP
+        : P.wait === 'access' ? `<div class="setup"><b>ממתין להרשאה מ-Google Play.</b> חשבון השירות הוזמן ל-Play Console, וגוגל מפעילה את הגישה שלו לדוחות תוך יום-יומיים. הבדיקה רצה כל בוקר מעצמה. בדיקה אחרונה: ${esc(dt(Date.parse(P.at)))}.</div>`
+        : `<div class="setup"><b>עוד אין דוחות ב-Google Play.</b> החיבור עובד, אבל Play עוד לא יצר דוחות חודשיים למשחק (זה קורה בדרך כלל אחרי שהוא יוצא לציבור). הבדיקה רצה כל בוקר מעצמה. בדיקה אחרונה: ${esc(dt(Date.parse(P.at)))}.</div>`;
+      return;
+    }
     const n = P.now || {}, churn = n.ins30 ? Math.round(n.unins30 / n.ins30 * 100) : 0;
     const prev = P.days.slice(-60, -30).reduce((a, d) => a + (d.ins || 0), 0), grow = prev ? Math.round((n.ins30 - prev) / prev * 100) : null;
     $('pKpis').innerHTML = [
