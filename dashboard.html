@@ -235,11 +235,17 @@
 
     <p class="note">נרשמים שחקנים באפליקציה (Play ו-App Tester). שחקנים באתר מופיעים רק אם התחברו עם Google (מסומנים "אתר"). מכשירי הבדיקה של גוגל מוסתרים, אלא אם מסמנים להציג אותם. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
     </div>
+    <div class="panel" style="text-align:center">
+      <h2 style="justify-content:center">🎖️ לוח "כל הזמנים" במשחק</h2>
+      <p class="note" style="margin-bottom:10px">ממלא את הלוח בגביע עם כל השחקנים האמיתיים שמופיעים כאן (עם כינוי ולפחות מכירה אחת), לפי סך המכירות שלהם. מספר אף פעם לא יורד, ומכשירי בדיקה ומוסתרים לא נכנסים.</p>
+      <button class="pri" id="seedAll">עדכן את לוח כל הזמנים</button>
+      <p class="note" id="seedMsg" style="margin-top:8px"></p>
+    </div>
     <p class="note"><button id="signOut">יציאה</button></p>
   </div>
 </div>
 
-<script src="dashboard.js?v=5"></script>
+<script src="dashboard.js?v=6"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -504,6 +510,17 @@
 
   $('signIn').addEventListener('click', () => { $('loginErr').textContent = ''; D.signIn().catch(e => { $('loginErr').textContent = 'הכניסה נכשלה: ' + (e && (e.code || e.message)); }); });
   $('signOut').addEventListener('click', () => D.signOut());
+  // 7.12.2026: fill the game's "All time" board from the real players listed here
+  $('seedAll').addEventListener('click', async () => {
+    const list = all.filter(r => !isLab(r) && (r.nick || '').trim().length >= 2 && (r.sales || 0) >= 1)
+      .map(r => ({ id: r.id, name: r.nick.trim(), sales: r.sales, lang: r.lang }));
+    if (!list.length) { $('seedMsg').textContent = 'אין שחקנים להוסיף'; return; }
+    if (!confirm(`להכניס ${list.length} שחקנים ללוח "כל הזמנים" במשחק?\n\n` + list.map(p => `${p.name}: ${p.sales} מכירות`).join('\n'))) return;
+    $('seedAll').disabled = true; $('seedMsg').textContent = 'מעדכן…';
+    try { const r = await D.seedPlayers(list); $('seedMsg').textContent = `✓ נוספו ${r.added}, עודכנו ${r.raised}, כבר מעודכנים ${r.kept}`; }
+    catch (e) { $('seedMsg').textContent = 'שגיאה: ' + (e && (e.code || e.message)) + (/permission/i.test(String(e && (e.code || e.message))) ? ' (צריך לפרסם את הכלל החדש ב-Firebase)' : ''); }
+    finally { $('seedAll').disabled = false; }
+  });
   $('signOut2').addEventListener('click', () => { D.signOut(); $('signOut2').hidden = true; $('loginErr').textContent = ''; });
   $('showLab').addEventListener('change', e => { showLab = e.target.checked; render(); });
   $('nickSel').addEventListener('change', e => { nickSel = e.target.value; render(); });
