@@ -3523,6 +3523,7 @@ $('exitConfirm').addEventListener('click', () => {
   $('exitModal').classList.remove('show');
   save(); render(true);
   if (counted) LB.sync();
+  ACCT.sync();   // 1.8.19: the account gets the sale right away (the sold screen may never be closed: the tab is closed)
   showSold({ val, mins, pts, counted, xp: g, best, headline: makeHeadline(val) });
   progress('sell', 1);
   pendingSaleCard = randMgr();                                                   // every sale brings a manager card (1.8.13: given when the sold screen closes)

@@ -122,6 +122,7 @@
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-inline-end:6px}
   .tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;margin-inline-start:4px}
   .t-play{background:rgba(52,211,153,.14);color:var(--green)} .t-apptester{background:rgba(251,191,36,.14);color:var(--gold)}
+  .t-web{background:rgba(244,114,182,.15);color:var(--pink)}
   .t-sideload,.t-other{background:rgba(167,139,250,.14);color:var(--violet)} .t-lab{background:rgba(248,113,113,.15);color:var(--red)}
   .gem{color:var(--gold)}
   tbody tr.row{cursor:pointer}
@@ -194,18 +195,18 @@
         </table></div>
     </div>
 
-    <p class="note">נרשמים רק שחקנים באפליקציה (Play ו-App Tester), לא באתר. מכשירי הבדיקה של גוגל מוסתרים, אלא אם מסמנים להציג אותם. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
+    <p class="note">נרשמים שחקנים באפליקציה (Play ו-App Tester). שחקנים באתר מופיעים רק אם התחברו עם Google (מסומנים "אתר"). מכשירי הבדיקה של גוגל מוסתרים, אלא אם מסמנים להציג אותם. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
     <p class="note"><button id="signOut">יציאה</button></p>
   </div>
 </div>
 
-<script src="dashboard.js?v=3"></script>
+<script src="dashboard.js?v=4"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const D = window.G2EDash;
   const STAGES = ['מוסך', 'משקיע ראשון', 'גיוס ראשון', 'חברה צומחת', 'חברה מתרחבת', 'חברת מיליארד', 'ענקית טכנולוגיה', 'הנפקה בבורסה', 'תאגיד ענק', 'מובילה עולמית', 'בסיס על הירח', 'מושבה במאדים', 'אימפריה גלקטית'];   // as in the game (STAGE_TXT.he)
-  const SRC = { play: 'Google Play', apptester: 'App Tester', sideload: 'התקנה ידנית', other: 'אחר' };
+  const SRC = { play: 'Google Play', apptester: 'App Tester', sideload: 'התקנה ידנית', other: 'אחר', web: 'אתר' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAY = 864e5;
   let hiddenIds = new Set(JSON.parse(localStorage.getItem('g2eDashHidden') || '[]')), openId = '', all = [], rows = [], filter = 'all', showLab = false, nickSel = '', nickMode = 'only', sortK = 'lastSeen', sortUp = false;
@@ -348,9 +349,13 @@
   async function load() {
     $('refresh').disabled = true;
     try {
-      all = await D.installs();
+      const [ins, week] = await Promise.all([D.installs(), D.weekTop(seasonId(), 300).catch(() => [])]);
+      // website players have no install record: their nickname comes from this week's leaderboard row (same id)
+      const byId = {}; week.forEach(w => { byId[w.id] = w; });
+      ins.forEach(r => { const w = byId[r.id]; if (w && !r.nick && w.name) r.nick = w.name; if (r.web && w) { r.lang = r.lang || w.lang; } });
+      all = ins;
       render();
-      const top = (await D.weekTop(seasonId(), 40).catch(() => [])).filter(r => !r.hidden && r.name).slice(0, 10);   // hidden: Google's test devices
+      const top = week.filter(r => !r.hidden && r.name).slice(0, 10);   // hidden: Google's test devices
       $('lb').innerHTML = top.length ? top.map((r, i) => `<div><span class="r">${i + 1}</span><b>${esc(r.name)}</b><span class="s">${Number(r.score || 0).toLocaleString('en-US')}</span></div>`).join('') : '<p class="note">עוד אין מכירות השבוע</p>';
     } catch (e) {
       $('dash').hidden = true; $('login').hidden = false;
