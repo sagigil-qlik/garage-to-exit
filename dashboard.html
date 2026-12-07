@@ -131,6 +131,21 @@
   .dgrid div{font-size:12px;color:var(--muted);font-weight:700}
   .dgrid b{display:block;font-size:14px;color:var(--text);font-weight:800;unicode-bidi:plaintext}
   .warn{color:var(--gold)}
+
+  /* Google Play tab */
+  .tabs{width:max-content;max-width:100%}
+  .tabs button{font-size:14px;padding:8px 16px}
+  .kpi.bad{box-shadow:0 0 0 1px rgba(244,114,182,.4),0 0 18px rgba(244,114,182,.12)}
+  .kpi em.neg{color:var(--pink)}
+  .rv{display:flex;flex-direction:column}
+  .rv>div{padding:10px 0;border-top:1px solid var(--line)}
+  .rv>div:first-child{border-top:0}
+  .rv .h{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);font-weight:700}
+  .rv .st{color:var(--gold);letter-spacing:1px;font-size:14px}
+  .rv p{margin-top:4px;unicode-bidi:plaintext;text-align:start;white-space:pre-wrap}
+  .setup{max-width:720px;margin:0 auto;text-align:start;line-height:1.7}
+  .setup ol{padding-inline-start:22px;margin-top:8px}
+  .setup code{direction:ltr;unicode-bidi:isolate;background:var(--panel2);padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -149,6 +164,29 @@
   </div>
 
   <div id="dash" hidden class="wrap" style="max-width:none;width:100%">
+    <div class="seg tabs" id="tabs"><button class="on" data-t="game">🎮 שחקנים במשחק</button><button data-t="play">▶ Google Play</button></div>
+
+    <div id="vPlay" class="wrap" style="max-width:none;width:100%" hidden>
+      <div class="panel msg" id="pMsg">טוען…</div>
+      <div id="pBody" class="wrap" style="max-width:none;width:100%" hidden>
+        <div class="kpis" id="pKpis"></div>
+        <div class="mini" id="pMini"></div>
+        <div class="panel">
+          <h2>התקנות והסרות ביום <small>לפי Google Play</small> <span class="grow" style="flex:1"></span><span class="seg" id="pRange"><button data-r="30" class="on">30 יום</button><button data-r="90">90 יום</button></span></h2>
+          <div class="legend"><span style="--c:var(--cyan)">התקנות</span><span style="--c:var(--pink)">הסרות</span><span style="--c:var(--violet)">מכשירים פעילים</span></div>
+          <div id="pChart"></div>
+        </div>
+        <div class="g-3">
+          <div class="panel"><h2>מדינות <small>מכשירים פעילים</small></h2><div class="bars" id="pCountry"></div></div>
+          <div class="panel"><h2>דגמי מכשירים <small>מכשירים פעילים</small></h2><div class="bars" id="pDevice"></div></div>
+          <div class="panel"><h2>גרסת Android · גרסת המשחק</h2><div class="bars" id="pOs"></div><div class="bars" id="pVer" style="margin-top:14px"></div></div>
+        </div>
+        <div class="panel"><h2>ביקורות אחרונות <small id="pRevN"></small></h2><div class="rv" id="pReviews"></div></div>
+        <p class="note" id="pNote"></p>
+      </div>
+    </div>
+
+    <div id="vGame" class="wrap" style="max-width:none;width:100%">
     <div class="panel bar">
       <select id="nickSel" aria-label="סינון לפי כינוי"><option value="">כל השחקנים</option></select>
       <span class="seg off" id="nickMode"><button class="on" data-m="only">רק הוא</button><button data-m="hide">בלעדיו</button></span>
@@ -196,11 +234,12 @@
     </div>
 
     <p class="note">נרשמים שחקנים באפליקציה (Play ו-App Tester). שחקנים באתר מופיעים רק אם התחברו עם Google (מסומנים "אתר"). מכשירי הבדיקה של גוגל מוסתרים, אלא אם מסמנים להציג אותם. כל שחקן מעדכן פעם ביום, ובאירועים חשובים כמו מכירה או שלב חדש. <span id="updated"></span></p>
+    </div>
     <p class="note"><button id="signOut">יציאה</button></p>
   </div>
 </div>
 
-<script src="dashboard.js?v=4"></script>
+<script src="dashboard.js?v=5"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -364,6 +403,88 @@
     } finally { $('refresh').disabled = false; }
   }
 
+  // ---------- Google Play tab (play/summary, updated once a day by GitHub Actions) ----------
+  let tab = 'game', P = null, pLoaded = false, pRange = 30;
+  const fmt = v => v == null ? '—' : Number(v).toLocaleString('en-US');
+  const dLabel = d => d ? `${+d.slice(8)}.${+d.slice(5, 7)}.${d.slice(0, 4)}` : '—';
+  let regionName = k => k;
+  try { const dn = new Intl.DisplayNames(['he'], { type: 'region' }); regionName = k => { try { return /^[A-Z]{2}$/.test(k) ? dn.of(k) : k; } catch (_) { return k; } }; } catch (_) {}
+  const SETUP = `<div class="setup"><b>עוד אין נתונים מ-Google Play.</b> הנתונים מגיעים פעם ביום מהרצה אוטומטית ב-GitHub. כדי שהיא תעבוד:
+    <ol><li>ב-Google Cloud, בפרויקט <code>garage-to-exit</code>, יוצרים חשבון שירות עם התפקיד <code>Cloud Datastore User</code>, ומורידים לו מפתח JSON.</li>
+    <li>ב-Play Console, בתפריט "משתמשים והרשאות", מזמינים את כתובת המייל של חשבון השירות עם ההרשאה "View app information and download bulk reports".</li>
+    <li>ב-Play Console, בתפריט "Download reports", מעתיקים את כתובת ה-Cloud Storage (<code>gs://pubsite_prod_…</code>).</li>
+    <li>ב-GitHub, במאגר <code>garage-to-exit-app</code>, מוסיפים Secret בשם <code>PLAY_SA</code> (תוכן קובץ ה-JSON) ו-Variable בשם <code>PLAY_BUCKET</code> (הכתובת מסעיף 3), ומריצים את "Google Play stats for the dashboard".</li></ol></div>`;
+
+  function pChart() {
+    const days = P.days.slice(-pRange);
+    const W = 720, H = 280, L = 40, R = 44, T = 16, B = 30;
+    // one scale for both: installs above the line, uninstalls below it
+    const maxI = Math.max(4, ...days.map(d => d.ins || 0)), maxU = Math.max(1, ...days.map(d => d.unins || 0)), mid = T + (H - B - T) * maxI / (maxI + maxU);
+    const act = days.map(d => d.active), aMax = Math.max(4, ...act.filter(v => v != null)), aMin = 0;
+    const x = i => L + (W - L - R) * (i + .5) / days.length, bw = Math.max(2, (W - L - R) / days.length * .6);
+    const yI = v => mid - (mid - T) * v / maxI, yU = v => mid + (H - B - mid) * v / maxU, yA = v => T + (H - B - T) * (1 - (v - aMin) / (aMax - aMin));
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="התקנות והסרות"><defs><filter id="pgl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    s += `<line x1="${L}" x2="${W - R}" y1="${mid}" y2="${mid}" stroke="#1F2A4A"/>`;
+    [[yI(maxI), maxI], [yU(maxU), '−' + maxU]].forEach(([yy, t]) => { s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#1F2A4A" stroke-dasharray="3 5"/><text x="${L - 8}" y="${yy + 4}" fill="#5B6488" font-size="11" text-anchor="end">${t}</text>`; });
+    s += `<text x="${W - R + 8}" y="${T + 4}" fill="#A78BFA" font-size="11">${fmt(aMax)}</text><text x="${W - R + 8}" y="${H - B}" fill="#A78BFA" font-size="11">0</text>`;
+    days.forEach((d, i) => {
+      if (d.ins) s += `<rect x="${x(i) - bw / 2}" y="${yI(d.ins)}" width="${bw}" height="${mid - yI(d.ins)}" rx="2" fill="#22D3EE" opacity=".85"><title>${dLabel(d.d)}: ${d.ins} התקנות</title></rect>`;
+      if (d.unins) s += `<rect x="${x(i) - bw / 2}" y="${mid}" width="${bw}" height="${yU(d.unins) - mid}" rx="2" fill="#F472B6" opacity=".8"><title>${dLabel(d.d)}: ${d.unins} הסרות</title></rect>`;
+    });
+    const pts = days.map((d, i) => d.active == null ? null : x(i) + ',' + yA(d.active)).filter(Boolean);
+    if (pts.length > 1) s += `<polyline fill="none" stroke="#A78BFA" stroke-width="2.5" filter="url(#pgl)" points="${pts.join(' ')}"/>`;
+    const every = Math.ceil(days.length / 10);
+    days.forEach((d, i) => { if ((days.length - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 8}" fill="#8A93B8" font-size="11" text-anchor="middle">${+d.d.slice(8)}.${+d.d.slice(5, 7)}</text>`; });
+    $('pChart').innerHTML = s + '</svg>';
+  }
+
+  function pBars(el, list, label = k => k, cls = '') {
+    list = list || []; const max = Math.max(1, ...list.map(x => x[1] || x[2]));
+    el.innerHTML = list.length ? list.map(([k, a, n]) => `<div class="hb ${cls}"><span title="${esc(label(k))} · ${n} התקנות ב-30 יום">${esc(label(k))}</span><span class="t"><i style="width:${((a || n) / max * 100).toFixed(1)}%"></i></span><span class="n">${fmt(a || n)}</span></div>`).join('') : '<p class="note">אין נתונים</p>';
+  }
+
+  function renderPlay() {
+    const empty = !P || !P.days || !P.days.length;
+    $('pMsg').hidden = !empty; $('pBody').hidden = empty;
+    if (empty) { $('pMsg').innerHTML = P === undefined ? '<p class="err">שגיאה בטעינת נתוני Google Play.</p>' : SETUP; return; }
+    const n = P.now || {}, churn = n.ins30 ? Math.round(n.unins30 / n.ins30 * 100) : 0;
+    const prev = P.days.slice(-60, -30).reduce((a, d) => a + (d.ins || 0), 0), grow = prev ? Math.round((n.ins30 - prev) / prev * 100) : null;
+    $('pKpis').innerHTML = [
+      ['מכשירים פעילים', fmt(n.active), '📱', 'נכון ל-' + dLabel(P.last), 'hl', ''],
+      ['התקנות ב-30 יום', fmt(n.ins30), '⬇️', grow == null ? '' : (grow >= 0 ? '+' : '') + grow + '% מהחודש הקודם', '', grow != null && grow < 0 ? 'neg' : ''],
+      ['הסרות ב-30 יום', fmt(n.unins30), '🗑️', churn + '% מההתקנות', 'bad', 'neg'],
+      ['דירוג ממוצע', n.rating == null ? '—' : Number(n.rating).toFixed(2) + ' ★', '⭐', '', 'money', ''],
+    ].map(([t, v, ic, sub, c, sc]) => `<div class="kpi ${c}"><i>${ic}</i><span>${esc(t)}</span><b>${esc(v)}</b>${sub ? `<em class="${sc}">${esc(sub)}</em>` : ''}</div>`).join('');
+    $('pMini').innerHTML = [['סה״כ התקנות (משתמשים)', fmt(n.total)], ['קריסות ב-30 יום', fmt(n.crashes30)], ['ANR ב-30 יום', fmt(n.anrs30)], ['ביקורות', fmt((P.reviews || []).length)]]
+      .map(([t, v]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b></div>`).join('');
+    pChart();
+    const D2 = P.dims || {};
+    pBars($('pCountry'), D2.country, regionName);
+    pBars($('pDevice'), D2.device, k => k, 'v');
+    pBars($('pOs'), D2.os);
+    pBars($('pVer'), D2.version, k => 'קוד גרסה ' + k, 'v');
+    const rv = P.reviews || [];
+    $('pRevN').textContent = rv.length ? `(${rv.length} האחרונות)` : '';
+    $('pReviews').innerHTML = rv.length ? rv.map(r => `<div><div class="h"><span class="st">${'★'.repeat(r.stars || 0)}<span style="color:var(--line)">${'★'.repeat(5 - (r.stars || 0))}</span></span><span>${esc(dt(r.t))}</span><span>${esc(r.lang)}</span><span>${esc(r.device)}</span><span>${esc(r.ver)}</span>${r.reply ? '<span class="tag t-play">ענית</span>' : ''}</div>${r.title ? `<p><b>${esc(r.title)}</b></p>` : ''}<p>${esc(r.text) || '<span class="note">דירוג בלי טקסט</span>'}</p></div>`).join('')
+      : '<p class="note">אין ביקורות</p>';
+    $('pNote').textContent = `הנתונים מדוחות Google Play, שמתעדכנים בדרך כלל באיחור של יום-יומיים. ההרצה האחרונה: ${dt(Date.parse(P.at))}. ` + (P.missing && P.missing.length ? `דוחות שעוד לא קיימים: ${P.missing.join(', ')}.` : '');
+  }
+
+  async function loadPlay() {
+    $('pMsg').hidden = false; $('pBody').hidden = true; $('pMsg').textContent = 'טוען…';
+    try { P = await D.play(); } catch (e) { P = undefined; }
+    pLoaded = true; renderPlay();
+  }
+  function showTab(t) {
+    tab = t;
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $('vGame').hidden = t !== 'game'; $('vPlay').hidden = t !== 'play';
+    if (t === 'play' && !pLoaded) loadPlay();
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) showTab(b.dataset.t); });
+  $('pRange').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b) return; pRange = +b.dataset.r;
+    document.querySelectorAll('#pRange button').forEach(x => x.classList.toggle('on', x === b)); if (P && P.days) pChart(); });
+
   $('signIn').addEventListener('click', () => { $('loginErr').textContent = ''; D.signIn().catch(e => { $('loginErr').textContent = 'הכניסה נכשלה: ' + (e && (e.code || e.message)); }); });
   $('signOut').addEventListener('click', () => D.signOut());
   $('signOut2').addEventListener('click', () => { D.signOut(); $('signOut2').hidden = true; $('loginErr').textContent = ''; });
@@ -371,7 +492,7 @@
   $('nickSel').addEventListener('change', e => { nickSel = e.target.value; render(); });
   $('nickMode').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; nickMode = b.dataset.m;
     document.querySelectorAll('#nickMode button').forEach(x => x.classList.toggle('on', x === b)); render(); });
-  $('refresh').addEventListener('click', load);
+  $('refresh').addEventListener('click', () => { load(); if (pLoaded) loadPlay(); });
   $('filters').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; filter = b.dataset.f;
     document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b)); render(); });
   $('players').addEventListener('click', e => {
