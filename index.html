@@ -2,6 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>
+// 8.12.2026: the website game is closed for now (Sagi: players sign in and play only in the Android app). On the
+// website (github.io) the page sends visitors to closed.html, which points to Google Play. The app, tests and local
+// copies are not affected. To open the website again: WEB_CLOSED = false.
+var WEB_CLOSED = true;
+if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace('closed.html');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6C4DFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
