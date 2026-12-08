@@ -279,7 +279,7 @@
   // Everything we know about one player (the row opens when tapped)
   function detail(r) {
     const life = r.firstSeen && r.lastSeen ? Math.max(1, Math.round((r.lastSeen - r.firstSeen) / DAY) + 1) : 1;
-    const F = [['כינוי', nickOf(r)], ['מייל (התחבר עם Google)', r.email || 'לא התחבר'], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
+    const F = [['כינוי', nickOf(r)], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
       ['השלב הכי גבוה', STAGES[r.stage] || '—'], ['חברות שמכר', r.sales || 0], ['זמן משחק', hmin(r.playMin || 0)],
       ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / Math.max(1, r.days || 1)))], ['ימים שבהם שיחק', r.days || 1],
       ['תקופה מההתקנה', life + ' ימים'], ['צפה בפרסומות', r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
@@ -338,7 +338,7 @@
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
-      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : ''}</td>
+      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
       <td>${esc(STAGES[r.stage] || '—')}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
@@ -372,11 +372,11 @@
     // Retention: of the players installed at least 1 / 7 days ago, how many came back on another day / are still playing this week
     const old1 = rows.filter(r => r.firstSeen && now - r.firstSeen >= DAY), d1 = old1.filter(r => (r.days || 1) >= 2).length;
     const old7 = rows.filter(r => r.firstSeen && now - r.firstSeen >= 7 * DAY), d7 = old7.filter(r => r.lastSeen && r.lastSeen - r.firstSeen >= 6 * DAY).length;
-    const ads = rows.reduce((a, r) => a + (r.ads || 0), 0), sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email).length;
+    const ads = rows.reduce((a, r) => a + (r.ads || 0), 0), sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email || r.signed).length;
     $('mini').innerHTML = [['פעילים 7 ימים', rows.filter(week).length, pct(rows.filter(week).length, n)], ['חדשים השבוע', rows.filter(fresh).length, pct(rows.filter(fresh).length, n)],
       ['סיימו הדרכה', pct(tut, n) + '%', pct(tut, n)], ['מכרו חברה', pct(sold, n) + '%', pct(sold, n)],
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length)],
-      ['צפיות בפרסומות', ads, n ? Math.min(100, Math.round(ads / n * 10)) : 0], ['התחברו עם Google', mails, pct(mails, n)]]
+      ['צפיות בפרסומות', ads, n ? Math.min(100, Math.round(ads / n * 10)) : 0], ['התחברו עם חשבון Google', mails, pct(mails, n)]]
       .map(([t, v, p]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b><div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
     activity(rows); funnel(rows); donut(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
