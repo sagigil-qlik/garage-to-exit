@@ -109,7 +109,7 @@
   .irow .it b{display:block;font-size:14px}
   .irow .it small{display:block;font-size:12px;color:#6A6890}
   .irow .iv{font-weight:900;font-size:15px;color:#4B33D6;white-space:nowrap}
-  .irow.off{opacity:.55}
+  .irow.off{opacity:.72}
   .irow.sub{margin-inline-start:18px;background:#FAF8FF;padding:6px 12px}
   .irow.tot{background:linear-gradient(135deg,#7B5CFF,#4B33D6);color:#fff}
   .irow.tot .iv,.irow.tot small{color:#fff}
@@ -120,7 +120,7 @@
   #incModal .sheet{max-height:88vh;overflow:auto}
   .val{color:#fff;font-size:12px;margin-top:3px}
   .incrow{display:flex;align-items:center;gap:6px}
-  .rival{display:block;align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:800;text-align:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 1.9.0: your rival */
+  .rival{display:block;align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:800;text-align:start;max-width:100%;line-height:1.3}   /* 1.9.0: your rival; 1.9.3: wraps instead of cutting the text */
   .rival[hidden]{display:none}
   .val .ib{width:18px;height:18px;line-height:18px;font-size:11px}
   .lbl .runclock{margin:0;margin-inline-start:auto;font-size:12px}
@@ -186,6 +186,50 @@
   [dir="rtl"] .buy.cant{background:linear-gradient(270deg,#CFF3DE var(--p,0%),#F2F0F8 var(--p,0%))}
   .buy.shake{animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  /* 1.9.3: the hire button fills in its own world's way (fillBtn): startup = ink over a pencil sketch, cyber = a password
+     cracked digit by digit, space = a constellation joined star by star. The labels sit above the drawing. */
+  .buy{position:relative;overflow:hidden}
+  .buy .bn,.buy .bc,.buy .bx{position:relative;z-index:3}
+  .buy .fx{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;overflow:hidden}
+  .buy .fx>*{position:absolute}
+  .buy .bx{display:none;font-size:15px;font-variant-numeric:tabular-nums;font-family:"Consolas","Courier New",monospace;letter-spacing:.5px}
+  .buy:not(.cant) .fx .hatch,.buy:not(.cant) .fx .wet,.buy:not(.cant) .fx .nib,.buy:not(.cant) .fx .scan,.buy:not(.cant) .fx .lines{display:none}
+  .buy[data-fx=ink].cant{background:#FBFAF4;color:#7C7A70;box-shadow:0 4px 0 #DCD8C6}
+  .buy[data-fx=ink].cant .fx::before{content:"";position:absolute;inset:4px;border:2px dashed #B9B5A3;border-radius:11px;z-index:2}
+  .fx .hatch{inset:0;background:repeating-linear-gradient(-35deg,rgba(120,115,95,.13) 0 2px,transparent 2px 7px)}
+  .fx .wet{inset:0;z-index:1;background:linear-gradient(180deg,#14955A,#0B7340);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .3s}
+  [dir="rtl"] .fx .wet{clip-path:inset(0 0 0 calc(100% - var(--p,0%)))}
+  .fx .nib{bottom:-3px;left:calc(var(--p,0%) - 8px);z-index:3;font-size:14px;line-height:1;transform:rotate(-25deg);font-family:"Noto Color Emoji",sans-serif;transition:left .3s}
+  [dir="rtl"] .fx .nib{left:auto;right:calc(var(--p,0%) - 8px);transition:right .3s}
+  .buy[data-fx=ink].cant.inked{color:#fff;text-shadow:0 1px 0 rgba(0,60,30,.35)}
+  .fx .shine{inset:0;z-index:4;display:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)}
+  .buy.ready .fx .shine{display:block;animation:fxShine 1.4s ease-out both}
+  @keyframes fxShine{from{transform:translateX(120%)}to{transform:translateX(-120%)}}
+  .buy[data-fx=cy]{background:#0E6B66;box-shadow:inset 0 0 0 1.5px #3CE0C9,0 4px 0 #064844;text-shadow:0 1px 0 rgba(0,40,40,.4)}
+  .buy[data-fx=cy].cant{background:#0A1430;color:#3CE0C9;box-shadow:inset 0 0 0 1.5px #1E8C88,0 4px 0 #050B1E;text-shadow:none}
+  .buy[data-fx=cy].cant .bn{color:#8FB6D3}
+  .buy[data-fx=cy].cant .bc{display:none}.buy[data-fx=cy].cant .bx{display:block}
+  .fx .scan{inset:0;background:linear-gradient(90deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
+  [dir="rtl"] .fx .scan{background:linear-gradient(270deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
+  .fx .lines{inset:0;background:repeating-linear-gradient(0deg,rgba(60,224,201,.08) 0 1px,transparent 1px 3px)}
+  .fx .lock{top:2px;inset-inline-end:4px;font-size:10px;line-height:1;font-family:"Noto Color Emoji",sans-serif}
+  .buy .bx .ok{color:#fff}.buy .bx .x{color:#3AA89E}
+  .fx .granted{inset:0;z-index:5;display:none;place-items:center;font-size:10.5px;font-weight:900;letter-spacing:1px;color:#0A1430;background:#3CE0C9;font-family:"Rubik",sans-serif}
+  .buy.ready .fx .granted{display:grid;animation:fxGranted 1.2s ease-out both}
+  @keyframes fxGranted{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+  .buy[data-fx=sp]{background:#2A1A7A;box-shadow:inset 0 0 0 1.5px #FFE58A,0 4px 0 #150C45}
+  .buy[data-fx=sp].cant{background:#0C0830;color:#C9C3F0;box-shadow:inset 0 0 0 1.5px #3B2A86,0 4px 0 #050318;text-shadow:0 1px 2px #000}
+  .fx svg{inset:0;width:100%;height:100%}
+  .fx svg line{stroke:#FFE58A;stroke-width:1.4;stroke-linecap:round;opacity:.9}
+  .fx svg circle{fill:#6E64B8}.fx svg circle.lit{fill:#FFE58A}
+  .buy[data-fx=sp]:not(.cant) .fx svg line{stroke:#fff;opacity:1}
+  .buy[data-fx=sp]:not(.cant) .fx svg circle{fill:#fff}
+  .fx .flame{bottom:-7px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;display:none;font-family:"Noto Color Emoji",sans-serif}
+  .buy[data-fx=sp]:not(.cant) .fx .flame{display:block;animation:fxFlick .25s infinite alternate}
+  .buy[data-fx=sp].ready{animation:fxLift 1.2s ease-out}
+  @keyframes fxFlick{from{transform:translateX(-50%) scaleY(.85)}to{transform:translateX(-50%) scaleY(1.15)}}
+  @keyframes fxLift{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}}
+  @media (prefers-reduced-motion:reduce){.fx .wet,.fx .nib{transition:none}.buy .fx .flame,.buy.ready,.buy.ready .fx *{animation:none!important}}
   .gen.locked{grid-template-columns:54px 1fr;background:rgba(255,255,255,.55);box-shadow:none;border:2px dashed #DCD3F5}
   .gen.locked .ico svg{filter:grayscale(1) opacity(.45)}
   .gen.locked .name{color:var(--muted)}
@@ -232,7 +276,7 @@
   [dir="ltr"] .cash{--o:left}
   /* Big celebration (new stage, chest): light rays, a badge, a ribbon, tap to continue */
   #cele{position:fixed;inset:0;z-index:58;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;overflow:hidden;
-    background:radial-gradient(circle at 50% 40%,rgba(124,92,255,.78),rgba(18,14,58,.92) 70%)}
+    background:radial-gradient(circle at 50% 40%,rgba(124,92,255,.9),rgba(18,14,58,.95) 70%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}   /* 1.9.3: the game behind does not show through the text */
   #cele.show{display:flex;animation:celeIn .25s ease-out}
   #cele .rays{position:absolute;left:50%;top:40%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;pointer-events:none;
     background:repeating-conic-gradient(rgba(255,228,130,.30) 0 9deg,rgba(255,228,130,0) 9deg 18deg);
@@ -243,7 +287,7 @@
   #cele .ribbon{position:relative;margin-top:16px;padding:10px 34px;border-radius:14px;font-weight:900;font-size:27px;letter-spacing:.3px;color:#4A2600;
     background:linear-gradient(180deg,#FFE27A,#FFB22E 55%,#FF9A1F);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #C96A00,0 16px 34px rgba(0,0,0,.4);animation:ribbonIn .55s .2s cubic-bezier(.2,1.6,.4,1) both}
   #cele .name{position:relative;margin-top:14px;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:fadeUp .45s .45s both}
-  #cele .text{position:relative;margin-top:6px;font-size:15px;font-weight:600;opacity:.9;max-width:320px;line-height:1.45;animation:fadeUp .45s .55s both}
+  #cele .text{position:relative;margin-top:6px;font-size:15px;font-weight:600;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.45);max-width:320px;line-height:1.45;animation:fadeUp .45s .55s both}
   #cele .text:empty{display:none}
   #cele .celelater{position:relative;display:block;margin:10px auto 0;color:#fff;opacity:.9;font-weight:800;font-size:15px}
   #cele .celelater[hidden]{display:none}
@@ -321,7 +365,7 @@
   .mis small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
   .mis .claim{border-radius:12px;padding:8px 10px;font-weight:900;font-size:13px;white-space:nowrap}
   .mis .claim:disabled{opacity:.45}
-  .mis .ok{color:var(--green);font-size:24px;font-weight:900;padding:0 6px}
+  .mis .ok{color:var(--green-d);font-size:24px;font-weight:900;padding:0 6px}
   .mis.claimed{opacity:.62}
   .mis.ready{box-shadow:0 0 0 2.5px #FFC93C inset}
   .mis.chest{background:linear-gradient(135deg,#FFF6D6,#FFE08A)}
@@ -348,7 +392,7 @@
   .sheet h2{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900;margin-bottom:8px}
   .sheet h2 svg.ic{font-size:28px}
   .sheet p{color:#4A5072;font-size:14px;line-height:1.6;margin-bottom:10px}
-  .sheet .big{font-size:32px;font-weight:900;color:var(--green);margin:6px 0 12px;font-variant-numeric:tabular-nums}
+  .sheet .big{font-size:32px;font-weight:900;color:var(--green-d);margin:6px 0 12px;font-variant-numeric:tabular-nums}
   .btns{display:flex;gap:8px;margin-top:14px}
   .btns button{flex:1;padding:12px;border-radius:16px;font-weight:900;font-size:15px;transition:transform .05s}
   .btns button:active{transform:translateY(3px)}
@@ -425,7 +469,7 @@
   .srow .sd{color:#4A5072;font-size:12px;line-height:1.45}
   .srow .sv{color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .srow.cur{background:#FFF4D1;box-shadow:inset 0 0 0 2.5px #FFC43D}
-  .srow.done{opacity:.55}
+  .srow.done{opacity:.75}   /* 1.9.3: past stages stay readable */
 
   /* Leaderboard */
   .lbsub{color:var(--muted);font-size:12px;margin:2px 0 8px}
@@ -689,19 +733,19 @@
   .setrow .small{min-width:92px;justify-content:center;font-size:13px;color:var(--accent-t)}
   .setlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .setbtn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 #E3DAFB;color:var(--text);text-decoration:none;font-size:14px;text-align:start}
-  .acctbtn b{display:flex;flex-direction:column;gap:1px}.acctbtn small{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.3}.acctbtn:disabled{opacity:.6}   /* 1.8.19 */
+  .acctbtn b{display:flex;flex-direction:column;gap:1px;min-width:0;overflow-wrap:anywhere}.acctbtn small{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.3}.acctbtn:disabled{opacity:.6}   /* 1.8.19 */
   #acctModal,#acctMgrModal{z-index:42}.acctsheet{text-align:center}.acctico{font-size:44px;line-height:1;margin:4px 0 6px}   /* 1.8.19: the one-time offer */
   .setbtn[hidden]{display:none}
-  .setbtn span{font-size:20px;font-family:"Noto Color Emoji","Rubik",sans-serif}
+  .setbtn>span{font-size:20px;font-family:"Noto Color Emoji","Rubik",sans-serif}   /* 1.9.3: only the icon (the Play Games name is a span too) */
   .setbtn b{font-weight:800}
   .setdanger{display:block;margin:14px auto 0;background:none;border:0;color:#D93A3A;font:inherit;font-weight:800;font-size:13px;text-decoration:underline;padding:6px 10px;cursor:pointer}
-  .setver{text-align:center;color:var(--soft);font-size:12px;margin-top:12px;padding:6px}
+  .setver{text-align:center;color:var(--muted);font-size:12px;margin-top:12px;padding:6px}
   /* the header row keeps one line with the new settings button: the stage name shortens instead */
   .top .row{flex-wrap:nowrap}
   .top .right{flex:none;gap:6px}
   .top .help{width:40px;height:40px}
   .stage{min-width:0;flex:0 1 auto}
-  #stageName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #stageName{min-width:0;overflow:hidden;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}   /* 1.9.3: a long stage name takes two lines, not "Galactic E…" */
   .setclose{display:block;width:100%;margin-top:6px;padding:13px 16px;border-radius:16px;font-weight:900;font-size:16px}
   .noadsheet{text-align:center}
   .noadsheet .naicon{font-size:52px;line-height:1.1;margin-bottom:4px;font-family:"Noto Color Emoji","Rubik",sans-serif}
@@ -1538,7 +1582,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.2', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.3', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1601,7 +1645,7 @@ const STR = {
     lbTabWeek:'This week', lbTabHall:'🏛️ Hall of fame', lbTabAll:'🎖️ All time', atHowT:'How is the title decided?', atHow:'Every company you have ever sold counts, in every world. The title never goes down and never resets at the end of the week. Signed in with Google? The sales from all your devices count.', atSales:'{n} sales', atSale1:'1 sale', atMineT:'Your title: {t}', atMineNone:'No title yet: sell your first company to become 🌱 Beginner founder', atTotal:'Your sales, all time: {n}', atOther:'(including {n} from your other devices)', atTop:'You reached the highest title! 👑', atNoNick:'Pick a nickname to appear in the list', atListT:'All players by sales', atEmpty:'No players in the list yet.', atRowS:'{n} sales in total', atSalesCol:'sales', lbHallSub:'The top 3 of every week that ended. Winners stay here forever.',
     lbHallWeek:'Week of {a}–{b}', lbHallEmpty:'No week has ended yet. This week\'s winners will be the first here!',
     lbError:'Could not load the leaderboard. Check the internet connection and try again.', lbYou:' (you)',
-    lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowCy:'🛡️ {n} in Cyber', competeTitle:'The weekly competition',
+    lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowCy:'🛡️ {n} in Cyber', lbRowSp:'🚀 {n} in Space', competeTitle:'The weekly competition',
     nickTitle:'Choose a nickname', nickText:'This name appears on the global leaderboard next to your score. No sign-up and no email.',
     nickSave:'Save', nickLater:'Later', nickErr:'A nickname needs 2 to 16 characters.',
     tDH:'{d}d {h}h', tDH1:'1d {h}h', tHM:'{h}h {m}m',
@@ -1722,7 +1766,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.2', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.3', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1769,7 +1813,7 @@ const STR = {
     tipPreSeed:'טיפ: הכפתור "הכנסה כפולה" מכפיל את ההכנסה ל-30 דקות תמורת צפייה בפרסומת קצרה.',
     tipExit:'עכשיו אפשר למכור את החברה ולקבל נקודות ניסיון שמגדילות את ההכנסה לתמיד. ככל שתחכה, תקבל יותר. הכפתור מהבהב כשזו עסקה טובה.',
     offTitle:'טוב שחזרת!', offText:'לא היית כאן {t}{cap}. בזמן הזה הצוות הרוויח:',
-    offCap:' (סופרים עד 8 שעות)', offCollect:'אסוף', offDouble:'צפה בפרסומת ואסוף פי 2',
+    offCap:' (סופרים עד 8 שעות)', offCollect:'אסוף', offDouble:'צפה בפרסומת ואסוף פי 2',
     exitTitle:'למכור את החברה?',
     exitFirstText:'המכירה הראשונה נותנת לפחות {n} נקודות ניסיון. היא נפתחת כשהרווחת בסך הכול {v}: חסרים עוד {w}. תמשיך לגדול!',
     exitLockedText:'מכירה עכשיו לא תיתן נקודות ניסיון חדשות. נקודות ניסיון מחושבות לפי כל הכסף שהרווחת אי פעם: חסרים עוד {v} לנקודה הבאה. תמשיך לגדול!',
@@ -1785,7 +1829,7 @@ const STR = {
     lbTabWeek:'השבוע', lbTabHall:'🏛️ היכל התהילה', lbTabAll:'🎖️ כל הזמנים', atHowT:'איך נקבעת הדרגה?', atHow:'כל חברה שמכרת אי פעם נספרת, בכל העולמות. הדרגה לא יורדת ולא מתאפסת בסוף השבוע. התחברת עם Google? נספרות המכירות מכל המכשירים שלך.', atSales:'{n} מכירות', atSale1:'מכירה אחת', atMineT:'הדרגה שלך: {t}', atMineNone:'עוד אין לך דרגה: מכור חברה ראשונה כדי להיות 🌱 יזם מתחיל', atTotal:'סך כל המכירות שלך: {n}', atOther:'(כולל {n} ממכשירים אחרים)', atTop:'הגעת לדרגה הגבוהה ביותר! 👑', atNoNick:'בחר כינוי כדי להופיע ברשימה', atListT:'כל השחקנים לפי מכירות', atEmpty:'עוד אין שחקנים ברשימה.', atRowS:'{n} מכירות בסך הכול', atSalesCol:'מכירות', lbHallSub:'3 המקומות הראשונים של כל שבוע שנגמר. מי שזכה נשאר כאן לתמיד.',
     lbHallWeek:'שבוע {a}–{b}', lbHallEmpty:'עוד לא נגמר אף שבוע. הזוכים של השבוע יהיו הראשונים כאן!',
     lbError:'לא הצלחנו לטעון את לוח התוצאות. בדוק את החיבור לאינטרנט ונסה שוב.', lbYou:' (אתה)',
-    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowCy:'🛡️ {n} בסייבר', competeTitle:'התחרות השבועית',
+    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowCy:'🛡️ {n} בסייבר', lbRowSp:'🚀 {n} בחלל', competeTitle:'התחרות השבועית',
     nickTitle:'בחר כינוי', nickText:'השם הזה יופיע בלוח התוצאות העולמי ליד הציון שלך. בלי הרשמה ובלי אימייל.',
     nickSave:'שמור', nickLater:'אחר כך', nickErr:'כינוי צריך להיות באורך 2 עד 16 תווים.',
     tDH:'{d} ימים ו-{h} שעות', tDH1:'יום ו-{h} שעות', tHM:'{h} שעות ו-{m} דקות',
@@ -2368,6 +2412,55 @@ function buildCards() {
   shownCount = shown;
 }
 
+// 1.9.3: the hire button fills in its own world's way. Sets 'cant' and --p as before (the fill), and draws the world's
+// decoration: ink over a pencil sketch (startup), a password cracked digit by digit (cyber), stars joined one by one (space).
+// The real price stays in .bc (screen readers, tests); the scrambled price is a separate .bx, hidden from screen readers.
+const FX_GLYPHS = '#$%&@*?!0123456789ABCDEF';
+const FX_STARS = [[52,5],[78,7],[97,12],[99,30],[94,46],[68,47],[40,45],[12,47],[5,30],[8,10],[28,6],[52,5]];
+function fillBtn(btn, cost) {
+  const cant = cost > S.cash, p = cant ? Math.max(0, Math.min(100, S.cash / cost * 100)) : 100;
+  const fx = S.world === 'cyber' ? 'cy' : S.world === 'space' ? 'sp' : 'ink';
+  let box = btn.querySelector('.fx');
+  if (!box) {
+    box = document.createElement('span'); box.className = 'fx'; box.setAttribute('aria-hidden', 'true'); btn.prepend(box);
+    const bx = document.createElement('span'); bx.className = 'bx'; bx.setAttribute('aria-hidden', 'true'); btn.appendChild(bx);
+  }
+  if (btn.dataset.fx !== fx) {
+    btn.dataset.fx = fx; btn.dataset.k = '';
+    box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="nib">✒️</span><span class="shine"></span>'
+      : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span><span class="lock"></span><span class="granted">ACCESS GRANTED</span>'
+      : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg><span class="flame">🔥</span>';
+  }
+  const was = btn.classList.contains('cant');
+  btn.classList.toggle('cant', cant);
+  btn.style.setProperty('--p', cant ? p.toFixed(1) + '%' : '0%');
+  if (was && !cant && btn.dataset.seen) {   // just became affordable: the world's moment (shine / ACCESS GRANTED / lift-off)
+    btn.classList.remove('ready'); void btn.offsetWidth; btn.classList.add('ready');
+    clearTimeout(btn._rt); btn._rt = setTimeout(() => btn.classList.remove('ready'), 1500);
+  }
+  btn.dataset.seen = '1';
+  btn.classList.toggle('inked', fx === 'ink' && cant && p >= 55);   // the ink reached the words: white text
+  if (fx === 'cy') {
+    box.querySelector('.lock').textContent = cant ? '🔒' : '🔓';
+    if (cant) {
+      const ch = [...btn.querySelector('.bc').textContent.replace(/[\u2066-\u2069]/g, '')], open = Math.floor(p / 100 * ch.length + 1e-9);
+      const safe = c => c.replace(/[<>&"]/g, '');
+      btn.querySelector('.bx').innerHTML = ch.map((c, i) => i < open ? `<span class="ok">${safe(c)}</span>`
+        : `<span class="x">${FX_GLYPHS[Math.floor(Math.random() * FX_GLYPHS.length)]}</span>`).join('');
+      btn.querySelector('.bx').dir = 'ltr';
+    }
+  }
+  if (fx === 'sp') {
+    const n = FX_STARS.length - 1, k = cant ? Math.floor(p / 100 * n + 1e-9) : n;
+    if (btn.dataset.k !== String(k)) {
+      btn.dataset.k = String(k);
+      let h = '';
+      for (let i = 0; i < k; i++) h += `<line x1="${FX_STARS[i][0]}" y1="${FX_STARS[i][1]}" x2="${FX_STARS[i + 1][0]}" y2="${FX_STARS[i + 1][1]}"/>`;
+      FX_STARS.slice(0, n).forEach(([x, y], i) => { h += `<circle cx="${x}" cy="${y}" r="${i <= k ? 1.9 : 1.3}"${i <= k ? ' class="lit"' : ''}/>`; });
+      box.querySelector('svg').innerHTML = h;
+    }
+  }
+}
 function render(force) {
   toastSpot();
   { const h = lbDot(); if ($('lbBtn').classList.contains('has') !== h) $('lbBtn').classList.toggle('has', h); }
@@ -2440,7 +2533,7 @@ function render(force) {
     $('tbBl').textContent = nm ? t('cardBonus', { n: nm - S.owned[i] }) : t('cardAll');
     tb.querySelector('.bn').textContent = t('hireN', { n }); tb.querySelector('.bc').textContent = money(cost);
     const cant = cost > S.cash;
-    tb.classList.toggle('cant', cant); tb.style.setProperty('--p', cant ? Math.max(0, Math.min(100, S.cash / cost * 100)).toFixed(1) + '%' : '0%');
+    fillBtn(tb, cost);
     tb.classList.toggle('nudge', !anyOwned && S.exits === 0);
   }
 
@@ -2463,8 +2556,7 @@ function render(force) {
     c.bn.textContent = t('hireN', { n });
     c.bc.textContent = money(cost);
     const cant = cost > S.cash;
-    c.btn.classList.toggle('cant', cant);   // still an active button: tapping it explains what is missing
-    c.btn.style.setProperty('--p', cant ? Math.max(0, Math.min(100, S.cash / cost * 100)).toFixed(1) + '%' : '0%');
+    fillBtn(c.btn, cost);   // still an active button when it cannot buy: tapping it explains what is missing
   });
 
   $('rep').textContent = fmt(S.rep);
@@ -3788,6 +3880,7 @@ function recordSale(val, mins, pts) {
   s.list.push({ at: Date.now(), v: val, m: Math.max(.1, mins), p: pts, w: S.world }); if (s.list.length > 40) s.list.shift();   // each sale of the week
   s.best = Math.max(s.best, val);
   if (S.world === 'cyber') s.cy = (s.cy || 0) + 1;   // shown on the leaderboard as Cyber sales
+  if (S.world === 'space') s.sp = (s.sp || 0) + 1;   // 1.9.3: and Space sales, with a rocket
   mins = Math.max(.1, mins);
   s.fastestMin = s.fastestMin ? Math.min(s.fastestMin, mins) : mins;
   s.pending = true;
@@ -3825,7 +3918,7 @@ const LB = {
       if (await isLab()) { s.pending = false; save(); return false; }   // 1.8.18: Google's test devices stay off the leaderboard
       const api = await this.ensure(); if (!api) return false;
       await api.submit(s.id, { name: S.nick, score: s.score, sales: s.sales, best: s.best,
-        fastestMin: Math.round(s.fastestMin * 10) / 10, lang: S.lang, cy: s.cy || 0, tl: titleLv() });
+        fastestMin: Math.round(s.fastestMin * 10) / 10, lang: S.lang, cy: s.cy || 0, sp: s.sp || 0, tl: titleLv() });
       s.pending = false; save(); track('score_submitted', { score: s.score, sales: s.sales });
       return true;
     } catch (e) { this.error = String(e && e.message || e); track('score_submit_failed', { error: this.error }); return false; }
@@ -4227,7 +4320,7 @@ async function lbRank(api, id, score) {
 }
 let lbPrevTop = [];   // 1.8.18: last week's top 3 ('me' for this player): a crown or a medal next to their name this week
 function lbRow(rank, r, past) {
-  if (r.me && S.season && !past) r = { ...r, cy: Math.max(r.cy || 0, S.season.cy || 0) };   // my Cyber sales, even before the next sale sends them
+  if (r.me && S.season && !past) r = { ...r, cy: Math.max(r.cy || 0, S.season.cy || 0), sp: Math.max(r.sp || 0, S.season.sp || 0) };   // my Cyber and Space sales, even before the next sale sends them
   const el = document.createElement('div');
   el.className = 'lbrow' + (r.me ? ' me' : '');
   el.innerHTML = '<div class="lbr"></div><div class="lbn"><b></b><small></small></div><div class="lbp"></div>';
@@ -4240,7 +4333,7 @@ function lbRow(rank, r, past) {
   const tl = r.me ? titleLv() : Math.max(0, Math.min(7, Math.round(Number(r.tl) || 0)));
   if (tl) { const ti = document.createElement('span'); ti.className = 'lbtitle'; ti.textContent = titleTxt(tl); el.querySelector('.lbn').insertBefore(ti, el.querySelector('small')); }
   el.querySelector('small').textContent = t('lbRowStats', { s: lbNum(r.sales), b: money(r.best || 0),
-    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' }) + (r.cy > 0 ? ' · ' + t('lbRowCy', { n: lbNum(r.cy) }) : '');
+    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' }) + (r.cy > 0 ? ' · ' + t('lbRowCy', { n: lbNum(r.cy) }) : '') + (r.sp > 0 ? ' · ' + t('lbRowSp', { n: lbNum(r.sp) }) : '');
   el.querySelector('.lbp').textContent = lbNum(r.score);
   return el;
 }
