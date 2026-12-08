@@ -800,7 +800,7 @@
 
   <section class="actions">
     <button id="tapBtn" class="tap" data-i18n-aria="shipAria"><span class="ic"><svg class="ic"><use href="#i-code"/></svg></span><span data-i18n="ship"></span><small id="tapValue"></small></button>
-    <button id="boostBtn" class="boost"><span class="bi"><svg class="ic"><use href="#i-play"/></svg></span><span data-i18n="boostTitle"></span><small id="boostText"></small></button>
+    <button id="boostBtn" class="boost"><span class="bi"><svg class="ic"><use href="#i-play"/></svg></span><span id="boostTitle"></span><small id="boostText"></small></button>
   </section>
   <button id="launchBtn" class="warp launch" hidden><span class="wi">🚀</span><span><b data-i18n="launchTitle"></b><small id="launchText"></small><span class="fuel"><i id="fuelFill"></i></span></span></button>
   <button id="piggyBtn" class="piggy" hidden><span class="pi"><svg class="ic"><use href="#i-piggy"/></svg></span><span class="pm"><span class="pt"><span data-i18n="piggyTitle"></span><b id="piggyAmt"></b></span><span class="pbar"><i id="piggyFill"></i></span><small id="piggyStatus"></small></span></button>
@@ -1476,7 +1476,7 @@ const STR = {
     docTitle:'The Crazy Exit — Idle Startup Game',
     gameName:'The Crazy Exit',
     ship:'Write code', shipAria:'Write code', perTap:'{v} per tap',
-    boostTitle:'Double income',
+    boostTitle:'Double income', boostTitleX2:'Another ×2 (×4 in total)', boostIdleX2:'Watch a short ad: another ×2 on top of the ×2 you bought, for 30 minutes', boostIdleFree:'Tap: ×2 all income for 30 minutes', boostIdleFreeX2:'Tap: another ×2 on top of the ×2 you bought, for 30 minutes', boostActiveFree:'Active · {t} left · tap again to add 30 minutes',
     boostIdle:'Watch a short ad: ×2 all income for 30 minutes',
     boostActive:'Active · {t} left · watch again to add 30 minutes',
     boostMax:'Active · {t} left (4 hour maximum)',
@@ -1538,7 +1538,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.0', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.2', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1638,7 +1638,7 @@ const STR = {
     worldMoved:'Welcome to {name}!',
     bal2Gift:'Game balance update: the experience bonus now grows more gently at high levels. As a thank-you: a manager card of each kind!',
     noAdsBtn:'🚫 No ads', noAdsHub:'No ads', noAdsHubSub:'forever', naLink:'🚫 Or: no ads, forever',
-    setAria:'Settings', setTitle:'Settings', setLang:'Language', setSound:'Sound and vibration', setShare:'Share the game', acctIn:'Sign in with Google', acctInSub:'Your title will count the sales from all your devices', acctOn:'Signed in: {n}', acctOnSub:'Your title counts {n} sales from all your devices · tap to manage', acctBusy:'Signing in…', acctOk:'Signed in! Your title counts {n} sales from all your devices', acctFail:'Sign-in did not work. Try again', acctCanceled:'Sign-in was not completed', rivalNext:'🏆 #{r} this week · {p} more points to pass {n}', rivalTop:'👑 You are #1 this week!', rivalJoin:'🏆 Sell a company to join the weekly competition', passWeek:'You passed {n}! You are now #{r} this week', passAll:'You passed {n} on the all-time board! Now #{r}', acctOff:'No internet. Try again later', acctOutTitle:'Sign out?', acctOutText:'Your title will count only the sales on this device. Your sales stay saved in your Google account.', acctOutYes:'Sign out', acctOutDone:'Signed out. Your title counts this device only', acctOfTitle:'{n} sales already! 🚀', acctOfText:'Also playing on another phone or on the website? Sign in with Google, and your title counts the sales from all your devices. The game never sees your password.', acctOfNo:'Not now', acctMgrTitle:'Google account', acctMgrText:'Signed in: {n}. Your title counts {s} sales from all your devices.', acctDelete:'Delete the sales saved in the account', acctDelTitle:'Delete?', acctDelText:'The sales saved from all your devices are deleted, and the sign-in is removed. Your game on this device stays. Google asks you to pick the account again to confirm.', acctDelYes:'Delete', acctDeleted:'The saved sales were deleted and the account was removed', acctDelFail:'Deleting did not work. Try again', setRestore:'Restore purchase', setClose:'Close', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
+    setAria:'Settings', setTitle:'Settings', setLang:'Language', setSound:'Sound and vibration', setShare:'Share the game', acctIn:'Sign in with Google', acctInSub:'Your title will count the sales from all your devices', acctOn:'Signed in: {n}', acctOnSub:'Your title counts {n} sales from all your devices · tap to manage', acctBusy:'Signing in…', acctOk:'Signed in! Your title counts {n} sales from all your devices', acctFail:'Sign-in did not work. Try again', acctCanceled:'Sign-in was not completed', acctInPg:'Sign in with Google Play Games', acctOnPg:'Google Play Games: {n}', acctPgNo:'Google Play Games did not sign in', rivalNext:'🏆 #{r} this week · {p} more points to pass {n}', rivalTop:'👑 You are #1 this week!', rivalJoin:'🏆 Sell a company to join the weekly competition', passWeek:'You passed {n}! You are now #{r} this week', passAll:'You passed {n} on the all-time board! Now #{r}', acctOff:'No internet. Try again later', acctOutTitle:'Sign out?', acctOutText:'Your title will count only the sales on this device. Your sales stay saved in your Google account.', acctOutYes:'Sign out', acctOutDone:'Signed out. Your title counts this device only', acctOfTitle:'{n} sales already! 🚀', acctOfText:'Also playing on another phone or on the website? Sign in with Google, and your title counts the sales from all your devices. The game never sees your password.', acctOfNo:'Not now', acctMgrTitle:'Google account', acctMgrText:'Signed in: {n}. Your title counts {s} sales from all your devices.', acctDelete:'Delete the sales saved in the account', acctDelTitle:'Delete?', acctDelText:'The sales saved from all your devices are deleted, and the sign-in is removed. Your game on this device stays. Google asks you to pick the account again to confirm.', acctDelYes:'Delete', acctDeleted:'The saved sales were deleted and the account was removed', acctDelFail:'Deleting did not work. Try again', setRestore:'Restore purchase', setClose:'Close', noAdsTitle:'No ads', noAdsText:'One purchase, forever. Every 📺 button gives its prize right away, without a video.',
     noAds1:'All the prizes stay: double income, time jump, double bonus and the rest', noAds2:'No videos at all, never', noAds3:'Stays with you on a new phone too (same Google account)',
     noAdsBuy:'Buy for {p}', noAdsBuyNoPrice:'Buy', noAdsRestore:'I already bought it: restore', noAdsLater:'Not now',
     noAdsOwned:'✓ You have No ads. Thank you!', noAdsThanks:'No ads is on! Thank you for supporting the game',
@@ -1660,7 +1660,7 @@ const STR = {
     docTitle:'האקזיט המטורף — משחק סטארטאפ',
     gameName:'האקזיט המטורף',
     ship:'כתוב קוד', shipAria:'כתוב קוד', perTap:'{v} לכל לחיצה',
-    boostTitle:'הכנסה כפולה',
+    boostTitle:'הכנסה כפולה', boostTitleX2:'עוד פי 2 (סה״כ פי 4)', boostIdleX2:'צפה בפרסומת קצרה: עוד פי 2 על ההכפלה שקנית, ל-30 דקות', boostIdleFree:'לחץ: פי 2 לכל ההכנסה ל-30 דקות', boostIdleFreeX2:'לחץ: עוד פי 2 על ההכפלה שקנית, ל-30 דקות', boostActiveFree:'פעילה · נשארו {t} · לחץ שוב כדי להוסיף 30 דקות',
     boostIdle:'צפה בפרסומת קצרה: פי 2 לכל ההכנסה ל-30 דקות',
     boostActive:'פעילה · נשארו {t} · צפה שוב כדי להוסיף 30 דקות',
     boostMax:'פעילה · נשארו {t} (מקסימום 4 שעות)',
@@ -1722,7 +1722,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.0', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.2', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1822,7 +1822,7 @@ const STR = {
     worldMoved:'ברוך הבא ל{name}!',
     bal2Gift:'עדכון איזון: בונוס הניסיון גדל עכשיו בעדינות ברמות גבוהות. כתודה: קלף מנהל מכל סוג!',
     noAdsBtn:'🚫 בלי פרסומות', noAdsHub:'בלי פרסומות', noAdsHubSub:'לתמיד', naLink:'🚫 או: בלי פרסומות לתמיד',
-    setAria:'הגדרות', setTitle:'הגדרות', setLang:'שפה', setSound:'צליל ורטט', setShare:'שתף את המשחק', acctIn:'התחבר עם Google', acctInSub:'הדרגה תספור את המכירות מכל המכשירים שלך', acctOn:'מחובר: {n}', acctOnSub:'הדרגה סופרת {n} מכירות מכל המכשירים · לחיצה לניהול', acctBusy:'מתחבר…', acctOk:'התחברת! הדרגה סופרת {n} מכירות מכל המכשירים', acctFail:'ההתחברות לא הצליחה. נסה שוב', acctCanceled:'ההתחברות לא הושלמה', rivalNext:'🏆 מקום {r} השבוע · עוד {p} נק׳ כדי לעקוף את {n}', rivalTop:'👑 אתה במקום 1 השבוע!', rivalJoin:'🏆 מכור חברה כדי להיכנס לתחרות השבועית', passWeek:'עקפת את {n}! אתה עכשיו במקום {r} השבוע', passAll:'עקפת את {n} בלוח כל הזמנים! מקום {r}', acctOff:'אין אינטרנט. נסה שוב מאוחר יותר', acctOutTitle:'להתנתק?', acctOutText:'הדרגה תספור רק את המכירות במכשיר הזה. המכירות נשארות שמורות בחשבון Google שלך.', acctOutYes:'התנתק', acctOutDone:'התנתקת. הדרגה סופרת רק את המכשיר הזה', acctOfTitle:'יש לך כבר {n} מכירות! 🚀', acctOfText:'משחק גם בטלפון אחר או באתר? התחבר עם Google, והדרגה שלך תספור את המכירות מכל המכשירים. המשחק לא רואה את הסיסמה שלך.', acctOfNo:'לא עכשיו', acctMgrTitle:'חשבון Google', acctMgrText:'מחובר: {n}. הדרגה סופרת {s} מכירות מכל המכשירים שלך.', acctDelete:'מחק את המכירות השמורות בחשבון', acctDelTitle:'למחוק?', acctDelText:'המכירות שנשמרו מכל המכשירים יימחקו, וההתחברות תבוטל. המשחק במכשיר הזה נשאר. Google תבקש לבחור שוב את החשבון כדי לאשר.', acctDelYes:'מחק', acctDeleted:'המכירות השמורות נמחקו והחשבון הוסר', acctDelFail:'המחיקה לא הצליחה. נסה שוב', setRestore:'שחזור רכישה', setClose:'סגור', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
+    setAria:'הגדרות', setTitle:'הגדרות', setLang:'שפה', setSound:'צליל ורטט', setShare:'שתף את המשחק', acctIn:'התחבר עם Google', acctInSub:'הדרגה תספור את המכירות מכל המכשירים שלך', acctOn:'מחובר: {n}', acctOnSub:'הדרגה סופרת {n} מכירות מכל המכשירים · לחיצה לניהול', acctBusy:'מתחבר…', acctOk:'התחברת! הדרגה סופרת {n} מכירות מכל המכשירים', acctFail:'ההתחברות לא הצליחה. נסה שוב', acctCanceled:'ההתחברות לא הושלמה', acctInPg:'התחבר עם Google Play Games', acctOnPg:'Google Play Games: {n}', acctPgNo:'Google Play Games לא התחבר', rivalNext:'🏆 מקום {r} השבוע · עוד {p} נק׳ כדי לעקוף את {n}', rivalTop:'👑 אתה במקום 1 השבוע!', rivalJoin:'🏆 מכור חברה כדי להיכנס לתחרות השבועית', passWeek:'עקפת את {n}! אתה עכשיו במקום {r} השבוע', passAll:'עקפת את {n} בלוח כל הזמנים! מקום {r}', acctOff:'אין אינטרנט. נסה שוב מאוחר יותר', acctOutTitle:'להתנתק?', acctOutText:'הדרגה תספור רק את המכירות במכשיר הזה. המכירות נשארות שמורות בחשבון Google שלך.', acctOutYes:'התנתק', acctOutDone:'התנתקת. הדרגה סופרת רק את המכשיר הזה', acctOfTitle:'יש לך כבר {n} מכירות! 🚀', acctOfText:'משחק גם בטלפון אחר או באתר? התחבר עם Google, והדרגה שלך תספור את המכירות מכל המכשירים. המשחק לא רואה את הסיסמה שלך.', acctOfNo:'לא עכשיו', acctMgrTitle:'חשבון Google', acctMgrText:'מחובר: {n}. הדרגה סופרת {s} מכירות מכל המכשירים שלך.', acctDelete:'מחק את המכירות השמורות בחשבון', acctDelTitle:'למחוק?', acctDelText:'המכירות שנשמרו מכל המכשירים יימחקו, וההתחברות תבוטל. המשחק במכשיר הזה נשאר. Google תבקש לבחור שוב את החשבון כדי לאשר.', acctDelYes:'מחק', acctDeleted:'המכירות השמורות נמחקו והחשבון הוסר', acctDelFail:'המחיקה לא הצליחה. נסה שוב', setRestore:'שחזור רכישה', setClose:'סגור', noAdsTitle:'בלי פרסומות', noAdsText:'קנייה אחת, לתמיד. כל כפתור 📺 נותן את הפרס מיד, בלי סרטון.',
     noAds1:'כל הפרסים נשארים: הכנסה כפולה, קפיצה בזמן, בונוס כפול ועוד', noAds2:'אף סרטון, אף פעם', noAds3:'נשאר איתך גם בטלפון חדש (אותו חשבון Google)',
     noAdsBuy:'לקנות ב-{p}', noAdsBuyNoPrice:'לקנות', noAdsRestore:'כבר קניתי: שחזור רכישה', noAdsLater:'לא עכשיו',
     noAdsOwned:'✓ יש לך "בלי פרסומות". תודה!', noAdsThanks:'"בלי פרסומות" הופעל! תודה שאתה תומך במשחק',
@@ -2407,12 +2407,13 @@ function render(force) {
 
   // Double income
   const left = S.boostUntil - Date.now(), bb = $('boostBtn');
+  setTxt($('boostTitle'), t(S.permX2 ? 'boostTitleX2' : 'boostTitle'));   // 1.9.2: with the bought ×2 the ad doubles again (×4 in total)
   bb.classList.toggle('active', left > 0);
   if (left > 0) {
     const atMax = left > BOOST_MAX_MS - BOOST_STEP_MS;
-    $('boostText').textContent = t(atMax ? 'boostMax' : 'boostActive', { t: clock(left) });
+    $('boostText').textContent = t(atMax ? 'boostMax' : S.noAds ? 'boostActiveFree' : 'boostActive', { t: clock(left) });   // 1.9.2: no ads bought: no video, just a tap
     bb.disabled = atMax;
-  } else { $('boostText').textContent = t('boostIdle'); bb.disabled = false; }
+  } else { $('boostText').textContent = t((S.noAds ? 'boostIdleFree' : 'boostIdle') + (S.permX2 ? 'X2' : '')); bb.disabled = false; }
   renderPiggy();
   renderHub();
   renderMgr(); renderEvBar(); renderWarp(); renderLaunch();
@@ -3310,9 +3311,12 @@ function switchWorld(id) {
   if (id === S.world || !WORLDS.some(w => w.id === id) || !worldIsOpen(id)) return false;
   updatePiggy();
   const mine = {}; WORLD_KEYS.forEach(k => { mine[k] = S[k] === undefined ? undefined : JSON.parse(JSON.stringify(S[k])); });
+  mine.leftAt = Date.now();   // 1.9.2: a world's clock stops while the player is in another world
   S.worldSave[S.world] = mine;
   const next = S.worldSave[id] || freshWorld();
   WORLD_KEYS.forEach(k => { S[k] = next[k]; });
+  { const away = next.leftAt > 0 ? Math.max(0, Date.now() - next.leftAt) : 0;   // worlds saved before 1.9.2 have no leftAt
+    if (away) { S.runStartedAt += away; if (S.hold && S.holdAt > 0) S.holdAt += away; } }
   if (!isFinite(S.fuel)) S.fuel = 0;   // worlds saved before 1.8.16
   delete S.worldSave[id];
   const from = S.world; S.world = id;
@@ -3834,13 +3838,15 @@ const LB = {
 // 7.12.2026: a step that never answers ends with a message naming the step, instead of waiting forever in silence.
 const withTimeout = (p, ms, step) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout: ' + step)), ms))]);
 const GOOGLE_WEB_CLIENT = '66565522025-ib3p4qvgg7v46a2601ssajetar99vfcs.apps.googleusercontent.com';
+// 1.9.1: in the Android app the account is Google Play Games (automatic, no picker): PGM() is true there.
+const PGM = () => NATIVE && !!(window.G2ENative && window.G2ENative.playGames);
 const ACCT = {
-  busy: false,
+  busy: false, pg: null,   // pg: the Play Games answer { idToken, uid, name } while signed in
   render() {
     const b = $('acctBtn'); if (!b) return;
     b.hidden = !LB.connected();
     const on = !!S.acct;
-    $('acctT').textContent = this.busy ? t('acctBusy') : on ? t('acctOn', { n: S.acct.name || 'Google' }) : t('acctIn');
+    $('acctT').textContent = this.busy ? t('acctBusy') : on ? t(PGM() ? 'acctOnPg' : 'acctOn', { n: S.acct.name || 'Google' }) : t(PGM() ? 'acctInPg' : 'acctIn');
     $('acctSub').textContent = on ? t('acctOnSub', { n: iso(String(titleSales())) }) : t('acctInSub');
     b.disabled = this.busy;
   },
@@ -3851,6 +3857,22 @@ const ACCT = {
     try {
       const api = await this.api().catch(() => null);
       if (!api) { toast(t('acctOff')); return; }
+      if (PGM()) {   // 1.9.1: the app: Google Play Games (may show its own screen once)
+        const r = await withTimeout(window.G2ENative.playGames.connect(true), 120e3, 'play-games');
+        if (!r || !r.signedIn) {
+          const why = String((r && r.why) || '').slice(0, 80);
+          toast(t('acctPgNo') + (why ? ' (' + why + ')' : ''), null, 9000); track('acct_pg_no', { why }); return;
+        }
+        this.pg = r;
+        S.acct = { name: String(r.name || '').trim().split(/\s+/)[0].slice(0, 20), other: 0, via: 'pg' }; save();
+        await withTimeout(this.sync(), 30e3, 'save-sales');
+        if (!S.acct) throw new Error('signed-in-but-lost (' + (this.lastErr || 'no account after sync') + ')');
+        toast(t('acctOk', { n: iso(String(titleSales())) }));
+        track('acct_signed_in', { total: titleSales(), via: 'pg' });
+        const lv = titleLv();
+        if (lv > (S.titleSeen || 0)) { S.titleSeen = lv; save(); setTimeout(() => party(t('titleUp', { t: titleTxt(lv) }), TITLE_ICON[lv - 1]), 1200); }
+        return;
+      }
       let tok = null, name = '';
       if (NATIVE) {   // the app: Google's own account picker on the phone
         const N = window.G2ENative; if (!N || !N.googleSignIn) throw new Error('no native sign-in');
@@ -3875,6 +3897,21 @@ const ACCT = {
       else { toast(t('acctFail') + ' (' + m.slice(0, 70) + ')', null, 9000); track('acct_sign_in_failed', { error: m.slice(0, 80) }); }   // 7.12.2026: the reason shows, to find what failed on a phone
     } finally { this.busy = false; this.render(); }
   },
+  // 1.9.1: at start in the app: Play Games signs the player in by itself; then the account is used without a tap.
+  async auto() {
+    if (!PGM() || !LB.connected() || this.busy) return false;
+    try {
+      if (await isLab()) return false;
+      const r = await withTimeout(window.G2ENative.playGames.connect(false), 30e3, 'play-games-auto');
+      if (!r || !r.signedIn) { track('acct_pg_auto_no', { why: String((r && r.why) || '').slice(0, 60) }); return false; }
+      this.pg = r;
+      const first = !S.acct;
+      S.acct = { ...(S.acct || {}), name: String(r.name || '').trim().split(/\s+/)[0].slice(0, 20), via: 'pg', other: (S.acct && S.acct.other) || 0 }; save();
+      await this.sync();
+      if (first && S.acct) track('acct_signed_in', { total: titleSales(), via: 'pg-auto' });
+      this.render(); return !!S.acct;
+    } catch (e) { track('acct_pg_auto_failed', { error: String(e && (e.code || e.message) || e).slice(0, 80) }); return false; }
+  },
   async signOut() {
     S.acct = null; save(); this.render(); track('acct_signed_out');
     try { const api = await this.api(); if (api) await api.profileSignOut(); } catch (_) {}
@@ -3886,7 +3923,14 @@ const ACCT = {
     this.busy = true; this.render(); track('acct_delete_started');
     try {
       const api = await this.api().catch(() => null);
-      if (!api || !api.profileDelete) { toast(t('acctOff')); return; }
+      if (!api || !(PGM() ? api.profileDeleteRest : api.profileDelete)) { toast(t('acctOff')); return; }
+      if (PGM()) {   // 1.9.1: delete the saved sales, then the Firebase account (Play Games itself stays)
+        const k = await window.G2ENative.playGames.refresh();
+        if (k && k.signedIn) await api.profileDeleteRest(k.idToken, k.uid);
+        await window.G2ENative.playGames.deleteAccount();
+        S.acct = null; this.pg = null; save();
+        toast(t('acctDeleted')); track('acct_deleted', { via: 'pg' }); return;
+      }
       let tok = null;
       if (NATIVE) {
         const N = window.G2ENative; if (!N || !N.googleSignIn) throw new Error('no native sign-in');
@@ -3910,7 +3954,11 @@ const ACCT = {
     try {
       if (await isLab()) return false;
       const api = await this.api(); if (!api) return false;
-      const r = await api.profileSync(totalSales());
+      let r;
+      if (PGM() && S.acct.via === 'pg') {   // 1.9.1: a fresh token from the phone, then the Firestore REST API
+        const k = await window.G2ENative.playGames.refresh();
+        r = k && k.signedIn && api.profileSyncRest ? await api.profileSyncRest(k.idToken, k.uid, totalSales()) : null;
+      } else r = await api.profileSync(totalSales());
       if (!S.acct) return false;
       if (!r) { this.lastErr = 'no-google-user-or-device-id'; S.acct = null; save(); this.render(); return false; }   // signed out (for example the account was removed)
       S.acct.other = Math.max(0, (Number(r.total) || 0) - totalSales()); save(); this.render();
@@ -3927,6 +3975,7 @@ function offerAcct() {
   if (document.querySelector('.modal.show, #cele.show') || (typeof Scene !== 'undefined' && Scene.isFull())) return false;
   S.acctAsked = 1; save();
   $('acctOfT').textContent = t('acctOfTitle', { n: iso(String(titleSales())) });
+  $('acctOfYes').textContent = t(PGM() ? 'acctInPg' : 'acctIn');   // 1.9.1
   $('acctModal').classList.add('show'); track('acct_offer_shown', { sales: titleSales() });
   return true;
 }
@@ -3978,12 +4027,13 @@ async function logInstall(why = 'manual') {
 // 1.8.11: the combined ×N tag on the income line, a chip with a timer for each active boost, and the breakdown window.
 let lastTm = 1;
 function renderBoosts() {
-  const list = tempBoosts(), tm = list.reduce((m, b) => m * b.m, 1);
+  const tl = tempBoosts(), pm = paidMult(), tm = tl.reduce((m, b) => m * b.m, pm);   // 1.9.2: the bought ×2 shows here too, not only in the breakdown
+  const list = (pm > 1 ? [{ k: 'paid', e: '💎', m: pm }] : []).concat(tl);
   if (tm > 1) { const x = document.createElement('span'); x.className = 'boostx' + (tm !== lastTm ? ' pop' : ''); x.textContent = multTxt(tm); $('income').appendChild(x); }
   lastTm = tm;
   const row = $('boostRow');
   row.hidden = !list.length;
-  const html = list.map(b => `<span class="bchip">${b.e} ${multTxt(b.m)} ${iso(shortClock(b.left))}</span>`).join('');
+  const html = list.map(b => `<span class="bchip">${b.e} ${multTxt(b.m)} ${b.k === 'paid' ? esc(t('x2HubSub')) : iso(shortClock(b.left))}</span>`).join('');
   if (row.innerHTML !== html) row.innerHTML = html;
   if ($('incModal').classList.contains('show')) renderInc();
   if (typeof renderX2 === 'function') renderX2();   // 1.8.12: the 'Income ×2 forever' button appears after the first hire
@@ -5552,6 +5602,7 @@ $('acctBtn').addEventListener('click', () => {
   if (!S.acct) { ACCT.signIn(); return; }
   $('setModal').classList.remove('show');
   $('acctMgrText').textContent = t('acctMgrText', { n: S.acct.name || 'Google', s: iso(String(titleSales())) });
+  $('acctMgrOut').hidden = PGM();   // 1.9.1: Google Play Games has no sign-out (the player signs out in the Play Games app)
   $('acctMgrModal').classList.add('show'); track('acct_manage_opened');
 });
 $('acctMgrClose').addEventListener('click', () => $('acctMgrModal').classList.remove('show'));
@@ -5677,7 +5728,7 @@ if (S.seenIntro) { const n = mgrCatchUp(); if (n) { save(); setTimeout(() => { p
 startLoop();
 currentSeason();
 setTimeout(() => LB.sync(), 3000);
-setTimeout(() => ACCT.sync().finally(() => playerSync()), 4500);   // 1.8.19: the title from all the player's devices
+setTimeout(() => (PGM() ? ACCT.auto() : ACCT.sync()).finally(() => playerSync()), 4500);   // 1.9.1: Play Games in the app   // 1.8.19: the title from all the player's devices
 setInterval(() => { if (!document.hidden && !paused) { save(); checkDaily(); weekResult(); } }, 5000);
 if (NATIVE) cancelReminders();
 document.addEventListener('visibilitychange', () => {
