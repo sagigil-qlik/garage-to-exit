@@ -221,8 +221,11 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fx .lines{inset:0;background:repeating-linear-gradient(0deg,rgba(60,224,201,.08) 0 1px,transparent 1px 3px)}
   .buy .bx .ok{color:#fff}.buy .bx .x{color:#8FDCD2;opacity:.8}
   .fx .granted{inset:0;z-index:5;display:none;place-items:center;font-size:10.5px;font-weight:900;letter-spacing:1px;color:#0A1430;background:#3CE0C9;font-family:"Rubik",sans-serif}
-  .buy.ready .fx .granted{display:grid;animation:fxGranted 1.2s ease-out both}
-  @keyframes fxGranted{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+  .buy.ready .fx .granted{display:grid;animation:fxGranted 1.2s linear both}
+  @keyframes fxGranted{0%,69%{opacity:1}70%,100%{opacity:0}}
+  /* 1.9.4: ACCESS GRANTED replaces the label and price for 0.8 s, with no fade (on phones the two showed through each other) */
+  .buy[data-fx=cy].ready .bn,.buy[data-fx=cy].ready .bc{animation:fxTxtAway 1.2s linear both}
+  @keyframes fxTxtAway{0%,69%{opacity:0}70%,100%{opacity:1}}
   .buy[data-fx=sp]{background:#2A1A7A;box-shadow:inset 0 0 0 1.5px #FFE58A,0 4px 0 #150C45}
   .buy[data-fx=sp].cant{background:#0C0830;color:#C9C3F0;box-shadow:inset 0 0 0 1.5px #3B2A86,0 4px 0 #050318;text-shadow:0 1px 2px #000}
   .fx svg{inset:0;width:100%;height:100%}
@@ -1609,7 +1612,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.4', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.5', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1801,7 +1804,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.4', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.5', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
