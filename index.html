@@ -6,7 +6,7 @@
 // 8.12.2026: the website game is closed for now (Sagi: players sign in and play only in the Android app). On the
 // website (github.io) the page sends visitors to closed.html, which points to Google Play. The app, tests and local
 // copies are not affected. To open the website again: WEB_CLOSED = false.
-var WEB_CLOSED = true;
+var WEB_CLOSED = false;   // 9.12.2026: open again (Sagi)
 if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace('closed.html');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -219,8 +219,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fx .scan{inset:0;background:linear-gradient(90deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
   [dir="rtl"] .fx .scan{background:linear-gradient(270deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
   .fx .lines{inset:0;background:repeating-linear-gradient(0deg,rgba(60,224,201,.08) 0 1px,transparent 1px 3px)}
-  .fx .lock{top:2px;inset-inline-end:4px;font-size:10px;line-height:1;font-family:"Noto Color Emoji",sans-serif}
-  .buy .bx .ok{color:#fff}.buy .bx .x{color:#3AA89E}
+  .buy .bx .ok{color:#fff}.buy .bx .x{color:#8FDCD2;opacity:.8}
   .fx .granted{inset:0;z-index:5;display:none;place-items:center;font-size:10.5px;font-weight:900;letter-spacing:1px;color:#0A1430;background:#3CE0C9;font-family:"Rubik",sans-serif}
   .buy.ready .fx .granted{display:grid;animation:fxGranted 1.2s ease-out both}
   @keyframes fxGranted{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
@@ -251,7 +250,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   a.small{text-decoration:none}
   #adLoading{z-index:65}
   #holdModal{z-index:38}                      /* under every other window: after a sale, the celebration comes first */
-  #holdModal .hicon,#confirmModal .hicon{font-size:46px;line-height:1;margin:4px 0 6px}
+  #holdModal .hicon,#confirmModal .hicon,#pitchModal .hicon{font-size:46px;line-height:1;margin:4px 0 6px}
   #confirmModal{z-index:45}
   .holdreset{display:block;margin:14px auto 0;background:none;color:var(--muted);font-weight:800;font-size:13px;text-decoration:underline;padding:6px 10px}
   .holdreset[hidden]{display:none}
@@ -695,16 +694,27 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .wcard .wlock{font-size:12px;color:var(--muted);font-weight:700;max-width:120px;text-align:center}
   /* the Space world (1.8.16): a deep purple night-sky header, team icons in warm colors */
   body.w-space .top{background:linear-gradient(150deg,#2A1460 0%,#120A3A 50%,#3D1C7A 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #0B0628,0 14px 30px rgba(40,10,90,.4)}
-  body.w-space .gen .ico svg,body.w-space #tbIco svg{filter:hue-rotate(250deg) saturate(1.2) drop-shadow(0 3px 0 rgba(30,20,110,.16))}
+  /* 1.9.4: the world's own team icons (gIco), no hue shift */
   body.w-space{background:radial-gradient(900px 460px at 50% -150px,#D9C8FF 0%,rgba(217,200,255,0) 62%),radial-gradient(700px 420px at 100% 105%,#FFD9C2 0%,rgba(255,217,194,0) 60%),linear-gradient(180deg,#EEE8FF 0%,#FFF0E8 100%) fixed}
   .warp.launch{margin-top:0}   /* right under the action buttons */
   .warp.launch .fuel{display:block;height:7px;border-radius:99px;background:#E7E1FF;overflow:hidden;margin-top:4px}
   .warp.launch .fuel i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FF9A1F,#FF4D4D);transition:width .3s}
   .warp.launch.ready{background:linear-gradient(180deg,#FFE27A,#FFB22E);animation:pulse 1.4s infinite}
   .warp.launch:disabled{opacity:1}
+  body.w-cyber .warp.launch .fuel i{background:linear-gradient(90deg,#2BFF9A,#14B89A)}   /* 1.9.4: each world's bonus meter */
+  body:not(.w-cyber):not(.w-space) .warp.launch .fuel i{background:linear-gradient(90deg,#5CCBFF,#6C4DFF)}
+  .pbar{position:relative;height:30px;border-radius:99px;background:#EEE9FF;margin:16px 4px 4px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(30,20,110,.08)}
+  .pbar .pz{position:absolute;top:0;bottom:0;left:38%;width:24%;background:linear-gradient(180deg,#5BE89A,#17B865)}
+  .pbar .pn{position:absolute;top:-2px;bottom:-2px;left:0;width:6px;margin-left:-3px;border-radius:3px;background:#1A1446;box-shadow:0 0 0 2px #fff}
+  .harea{position:relative;height:230px;border-radius:18px;margin-top:10px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#173A8C,#08113A);
+    box-shadow:inset 0 0 0 2px rgba(43,255,154,.35)}
+  .harea .hk{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border:0;border-radius:50%;font-size:32px;line-height:54px;padding:0;
+    background:rgba(255,59,92,.25);box-shadow:0 0 0 2px #FF3B5C;animation:hkIn .18s ease-out;cursor:pointer}
+  .harea .hk.got{background:rgba(43,255,154,.3);box-shadow:0 0 0 2px #2BFF9A;pointer-events:none}
+  @keyframes hkIn{from{transform:scale(.3)}to{transform:scale(1)}}
   /* the Cyber world: a dark teal header, team icons in other colors */
   body.w-cyber .top{background:linear-gradient(150deg,#1C2A66 0%,#18245A 45%,#0B7A78 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #0F1A4A,0 14px 30px rgba(10,60,90,.35)}
-  body.w-cyber .gen .ico svg,body.w-cyber #tbIco svg{filter:hue-rotate(150deg) saturate(1.15) drop-shadow(0 3px 0 rgba(30,20,110,.16))}
+  /* 1.9.4: the world's own team icons (gIco), no hue shift */
   body.w-cyber{background:radial-gradient(900px 460px at 50% -150px,#A9E8E2 0%,rgba(169,232,226,0) 62%),radial-gradient(700px 420px at 100% 105%,#CADDFF 0%,rgba(202,221,255,0) 60%),linear-gradient(180deg,#E3F3F2 0%,#E1EBFF 100%) fixed}
   .shophub{flex-direction:column;margin:10px 0 4px}
   .shophub button{padding:14px 10px}
@@ -765,7 +775,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><filter id="ids" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="0.6" flood-color="#000" flood-opacity=".22"/></filter><linearGradient id="gt-intern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CCBFF"/><stop offset="1" stop-color="#2D7BFF"/></linearGradient><linearGradient id="gt-junior" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A68BFF"/><stop offset="1" stop-color="#6C4DFF"/></linearGradient><linearGradient id="gt-senior" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77DFF"/><stop offset="1" stop-color="#8B3DFF"/></linearGradient><linearGradient id="gt-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4BE3FF"/><stop offset="1" stop-color="#12A6E6"/></linearGradient><linearGradient id="gt-sales" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE89A"/><stop offset="1" stop-color="#17B865"/></linearGradient><linearGradient id="gt-mkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC04D"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient><linearGradient id="gt-ai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8CC6"/><stop offset="1" stop-color="#F23A86"/></linearGradient><linearGradient id="gt-global" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40E0C6"/><stop offset="1" stop-color="#0EA5A0"/></linearGradient><linearGradient id="gs-garage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C4DC"/><stop offset="1" stop-color="#7B8BAE"/></linearGradient><linearGradient id="gs-preseed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F27C"/><stop offset="1" stop-color="#5CCB2E"/></linearGradient><linearGradient id="gs-seed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7A0"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="gs-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC3FF"/><stop offset="1" stop-color="#2F80FF"/></linearGradient><linearGradient id="gs-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset="1" stop-color="#FF6A2B"/></linearGradient><linearGradient id="gs-unicorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9BE1"/><stop offset="1" stop-color="#B45CFF"/></linearGradient><linearGradient id="gs-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#4453D9"/></linearGradient><linearGradient id="gs-ipo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE36B"/><stop offset="1" stop-color="#FFB000"/></linearGradient><linearGradient id="gs-mega" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CD4FF"/><stop offset="1" stop-color="#2F8BFF"/></linearGradient><linearGradient id="gs-world" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE89A"/><stop offset="1" stop-color="#14A35A"/></linearGradient><linearGradient id="gs-moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4DBF5"/><stop offset="1" stop-color="#7380B8"/></linearGradient><linearGradient id="gs-mars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAA7A"/><stop offset="1" stop-color="#E0482A"/></linearGradient><linearGradient id="gs-galaxy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C49CFF"/><stop offset="1" stop-color="#5B2FD6"/></linearGradient><linearGradient id="appbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6FFF"/><stop offset=".55" stop-color="#5B4BFF"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><symbol id="g-intern" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-intern)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M24 11.5 41 19l-17 7.5L7 19z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><filter id="ids" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="0.6" flood-color="#000" flood-opacity=".22"/></filter><linearGradient id="gt-intern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CCBFF"/><stop offset="1" stop-color="#2D7BFF"/></linearGradient><linearGradient id="gt-junior" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A68BFF"/><stop offset="1" stop-color="#6C4DFF"/></linearGradient><linearGradient id="gt-senior" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77DFF"/><stop offset="1" stop-color="#8B3DFF"/></linearGradient><linearGradient id="gt-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4BE3FF"/><stop offset="1" stop-color="#12A6E6"/></linearGradient><linearGradient id="gt-sales" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE89A"/><stop offset="1" stop-color="#17B865"/></linearGradient><linearGradient id="gt-mkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC04D"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient><linearGradient id="gt-ai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8CC6"/><stop offset="1" stop-color="#F23A86"/></linearGradient><linearGradient id="gt-global" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40E0C6"/><stop offset="1" stop-color="#0EA5A0"/></linearGradient><linearGradient id="gt-intern-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE6C0"/><stop offset="1" stop-color="#0E9C82"/></linearGradient><linearGradient id="gt-junior-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE38C"/><stop offset="1" stop-color="#16883F"/></linearGradient><linearGradient id="gt-senior-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AA2"/><stop offset="1" stop-color="#D4326A"/></linearGradient><linearGradient id="gt-cloud-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAA55"/><stop offset="1" stop-color="#F0531F"/></linearGradient><linearGradient id="gt-sales-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB1FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gt-mkt-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98BFF"/><stop offset="1" stop-color="#8B2FE0"/></linearGradient><linearGradient id="gt-ai-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7B7B"/><stop offset="1" stop-color="#D42020"/></linearGradient><linearGradient id="gt-global-cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FDCF2"/><stop offset="1" stop-color="#0A7FA0"/></linearGradient><linearGradient id="gt-intern-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45A"/><stop offset="1" stop-color="#F2700F"/></linearGradient><linearGradient id="gt-junior-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#D99500"/></linearGradient><linearGradient id="gt-senior-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB0FF"/><stop offset="1" stop-color="#2E63E0"/></linearGradient><linearGradient id="gt-cloud-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset="1" stop-color="#D8432F"/></linearGradient><linearGradient id="gt-sales-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AE93FF"/><stop offset="1" stop-color="#6A3FE8"/></linearGradient><linearGradient id="gt-mkt-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9AC8"/><stop offset="1" stop-color="#F03A8C"/></linearGradient><linearGradient id="gt-ai-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C451"/><stop offset="1" stop-color="#A8691A"/></linearGradient><linearGradient id="gt-global-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D0E6"/><stop offset="1" stop-color="#6C76A0"/></linearGradient><linearGradient id="gs-garage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C4DC"/><stop offset="1" stop-color="#7B8BAE"/></linearGradient><linearGradient id="gs-preseed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F27C"/><stop offset="1" stop-color="#5CCB2E"/></linearGradient><linearGradient id="gs-seed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7A0"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="gs-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC3FF"/><stop offset="1" stop-color="#2F80FF"/></linearGradient><linearGradient id="gs-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset="1" stop-color="#FF6A2B"/></linearGradient><linearGradient id="gs-unicorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9BE1"/><stop offset="1" stop-color="#B45CFF"/></linearGradient><linearGradient id="gs-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#4453D9"/></linearGradient><linearGradient id="gs-ipo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE36B"/><stop offset="1" stop-color="#FFB000"/></linearGradient><linearGradient id="gs-mega" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CD4FF"/><stop offset="1" stop-color="#2F8BFF"/></linearGradient><linearGradient id="gs-world" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE89A"/><stop offset="1" stop-color="#14A35A"/></linearGradient><linearGradient id="gs-moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4DBF5"/><stop offset="1" stop-color="#7380B8"/></linearGradient><linearGradient id="gs-mars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAA7A"/><stop offset="1" stop-color="#E0482A"/></linearGradient><linearGradient id="gs-galaxy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C49CFF"/><stop offset="1" stop-color="#5B2FD6"/></linearGradient><linearGradient id="appbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6FFF"/><stop offset=".55" stop-color="#5B4BFF"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><symbol id="g-intern" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-intern)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M24 11.5 41 19l-17 7.5L7 19z" fill="#fff"/>
    <path d="M14 23v6.2c0 3 4.5 5.3 10 5.3s10-2.3 10-5.3V23l-10 4.4z" fill="#fff" opacity=".92"/>
    <path d="M38.6 20.2v8.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="38.6" cy="30.3" r="2.3" fill="#FFD23F"/></g></symbol><symbol id="g-junior" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-junior)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="10.5" y="11" width="27" height="19" rx="3.5" fill="#fff"/>
    <rect x="13.5" y="14" width="21" height="13" rx="1.8" fill="#4B2FD6" opacity=".9"/>
@@ -784,7 +794,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
    <circle cx="19" cy="22.6" r="2.8" fill="#C71F66"/><circle cx="29" cy="22.6" r="2.8" fill="#C71F66"/>
    <rect x="19" y="28" width="10" height="2.4" rx="1.2" fill="#C71F66" opacity=".8"/>
    <path d="M17 36.5h14l-1.5 3.5h-11z" fill="#fff" opacity=".9"/></g></symbol><symbol id="g-global" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-global)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><circle cx="24" cy="24" r="13" fill="#fff"/>
-   <g stroke="#0B7F7B" stroke-width="1.8" fill="none" opacity=".85"><ellipse cx="24" cy="24" rx="5.6" ry="13"/><path d="M11.4 20h25.2M11.4 28h25.2M24 11v26"/></g></g></symbol><symbol id="s-garage" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#gs-garage)"/><path d="M5 18a20 20 0 0 1 38 0z" fill="#fff" opacity=".15"/><g filter="url(#ids)"><path d="M10 22.5 24 12l14 10.5V36H10z" fill="#fff"/>
+   <g stroke="#0B7F7B" stroke-width="1.8" fill="none" opacity=".85"><ellipse cx="24" cy="24" rx="5.6" ry="13"/><path d="M11.4 20h25.2M11.4 28h25.2M24 11v26"/></g></g></symbol><!-- 1.9.4: the Cyber and Space teams have their own icons (gIco) --><symbol id="g-intern-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-intern-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="14" y="21" width="20" height="16" rx="3.5" fill="#fff"/><path d="M18.5 21v-3.6a5.5 5.5 0 0 1 11 0V21" stroke="#fff" stroke-width="3.2" fill="none"/><circle cx="19.5" cy="29" r="1.7" fill="#0E9C82"/><circle cx="24" cy="29" r="1.7" fill="#0E9C82"/><circle cx="28.5" cy="29" r="1.7" fill="#0E9C82"/></g></symbol><symbol id="g-junior-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-junior-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="10.5" y="11" width="27" height="19" rx="3.5" fill="#fff"/><rect x="13.5" y="14" width="21" height="13" rx="1.8" fill="#0B2E1A"/><path d="m17 17.5 3.4 3-3.4 3M22.5 24h6" stroke="#2BFF9A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 32h35l-2.6 4.2a2 2 0 0 1-1.7 1H10.8a2 2 0 0 1-1.7-1z" fill="#fff"/></g></symbol><symbol id="g-senior-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-senior-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M27.3 27.3 36 36" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="21" cy="21" r="10" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="3.4"/><ellipse cx="21" cy="21.5" rx="3" ry="4" fill="#fff"/><path d="M17 19h-2m2 3h-2.4m2 3H15m10-6h2m-2 3h2.4M25 25h2M21 17.5v-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></symbol><symbol id="g-cloud-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-cloud-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M24 7c4.5 5 7.5 8 7.5 12a7.5 7.5 0 0 1-15 0c0-2.7 1.5-4.8 3-6.4.6 2 1.6 3.3 3 3.6-.3-3.5.3-6.6 1.5-9.2z" fill="#FFE066"/><g fill="#fff"><rect x="8" y="25" width="15" height="5" rx="1"/><rect x="25" y="25" width="15" height="5" rx="1"/><rect x="8" y="32" width="7" height="5" rx="1"/><rect x="17" y="32" width="14" height="5" rx="1"/><rect x="33" y="32" width="7" height="5" rx="1"/></g></g></symbol><symbol id="g-sales-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-sales-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M19 17v-3.2a1.8 1.8 0 0 1 1.8-1.8h6.4a1.8 1.8 0 0 1 1.8 1.8V17" stroke="#fff" stroke-width="2.8" fill="none"/><rect x="9" y="17" width="30" height="20" rx="3.5" fill="#fff"/><path d="M24 20.5l5.5 2.2v4.4c0 3.4-2.6 5.6-5.5 6.6-2.9-1-5.5-3.2-5.5-6.6v-4.4z" fill="#2563EB"/></g></symbol><symbol id="g-mkt-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-mkt-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="8" y="8" width="32" height="18" rx="2.5" fill="#fff"/><path d="M24 11l6.5 11.5h-13z" fill="#E11D48"/><path d="M24 15v3.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="20.6" r="1" fill="#fff"/><path d="M18 29h12l-1.8 10h-8.4z" fill="#fff"/></g></symbol><symbol id="g-ai-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-ai-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><circle cx="24" cy="24" r="14" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M24 24 35 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="29" r="2.6" fill="#FFE066"/><circle cx="16.5" cy="19" r="2" fill="#FFE066"/></g></symbol><symbol id="g-global-cy" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-global-cy)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="7" y="9" width="16" height="12" rx="2" fill="#fff"/><rect x="25" y="9" width="16" height="12" rx="2" fill="#fff"/><rect x="7" y="23" width="16" height="12" rx="2" fill="#fff"/><rect x="25" y="23" width="16" height="12" rx="2" fill="#fff"/><circle cx="15" cy="15" r="2.4" fill="#E11D48"/><path d="M28 30l3-3 3 2 4-4" stroke="#0A7FA0" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10 28h10M10 31h6M28 13h10M28 16h7" stroke="#0A7FA0" stroke-width="1.6" stroke-linecap="round"/><path d="M19 39h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></symbol><symbol id="g-intern-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-intern-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><circle cx="24" cy="21" r="12.5" fill="#fff"/><rect x="14.5" y="15.5" width="19" height="11.5" rx="5.7" fill="#2B1A66"/><path d="M18 18.5a4 4 0 0 1 4-2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/><rect x="15" y="33" width="18" height="5.5" rx="2.2" fill="#fff"/></g></symbol><symbol id="g-junior-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-junior-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="17" y="8" width="14" height="5" rx="1.6" fill="#fff"/><path d="M19.5 13h9l5.5 19H14z" fill="#fff"/><path d="M19 32h10l-5 8z" fill="#FF6B2C"/><path d="M17.5 20h13M16.5 25h15" stroke="#D99500" stroke-width="1.6"/></g></symbol><symbol id="g-senior-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-senior-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="8" y="10" width="32" height="21" rx="3" fill="#fff"/><rect x="11" y="13" width="26" height="15" rx="1.6" fill="#16307A"/><ellipse cx="24" cy="20.5" rx="10" ry="4.6" fill="none" stroke="#FFD23F" stroke-width="1.5" stroke-dasharray="2.2 1.8"/><circle cx="21" cy="20.5" r="2.8" fill="#5CCBFF"/><circle cx="33.5" cy="19" r="1.7" fill="#fff"/><path d="M20 31h8l2 6H18z" fill="#fff"/></g></symbol><symbol id="g-cloud-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-cloud-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M24 7c4.4 4.2 6.5 9.4 6.5 15.4V32h-13v-9.6C17.5 16.4 19.6 11.2 24 7z" fill="#fff"/><path d="M17.5 25l-5 6.5V35h5zM30.5 25l5 6.5V35h-5z" fill="#fff"/><circle cx="24" cy="19" r="2.8" fill="#D8432F"/><path d="M20.5 32h7l-3.5 8.5z" fill="#FFD23F"/></g></symbol><symbol id="g-sales-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-sales-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><rect x="20" y="20" width="8" height="8" rx="1.4" fill="#fff"/><rect x="6" y="20.5" width="12" height="7" rx="1" fill="#fff"/><rect x="30" y="20.5" width="12" height="7" rx="1" fill="#fff"/><path d="M10 20.5v7M14 20.5v7M34 20.5v7M38 20.5v7" stroke="#6A3FE8" stroke-width="1.2"/><path d="M24 20v-5" stroke="#fff" stroke-width="2"/><path d="M18 13a8 8 0 0 1 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 36a12 12 0 0 0 18 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-dasharray="2 2.4" stroke-linecap="round"/></g></symbol><symbol id="g-mkt-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-mkt-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M10 14h28a2 2 0 0 1 2 2v4.5a3.5 3.5 0 0 0 0 7V32a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-4.5a3.5 3.5 0 0 0 0-7V16a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="20" cy="24" r="5.6" fill="#F4C542"/><circle cx="22.6" cy="22" r="4.8" fill="#fff"/><path d="M30 19.5l.9 2 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z" fill="#F03A8C"/><path d="M27 29h7" stroke="#F03A8C" stroke-width="1.6" stroke-linecap="round"/></g></symbol><symbol id="g-ai-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-ai-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M14 18l7-6 9 1 6 7-1 9-7 6-10-1-5-7z" fill="#fff"/><circle cx="20" cy="20" r="2.4" fill="#A8691A" opacity=".45"/><circle cx="27" cy="28" r="1.8" fill="#A8691A" opacity=".45"/><path d="M26 17l2.4 2.4M23 26l1.6 1.6" stroke="#F2B705" stroke-width="2.6" stroke-linecap="round"/><path d="M33 33l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M30 30.5l4.5-4.5 4 2-4 7.5z" fill="#fff"/></g></symbol><symbol id="g-global-sp" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#gt-global-sp)"/><path d="M14 0h20a14 14 0 0 1 14 14v4H0v-4A14 14 0 0 1 14 0z" fill="#fff" opacity=".16"/><g filter="url(#ids)"><path d="M8 34a16 16 0 0 1 32 0z" fill="#fff" fill-opacity=".85"/><path d="M8 34a16 16 0 0 1 32 0M24 18v16M12.5 26h23" stroke="#6C76A0" stroke-width="1.4" fill="none"/><rect x="5" y="34" width="38" height="4.5" rx="2" fill="#fff"/><path d="M36 22V9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M36 9h7l-2 2.6 2 2.6h-7z" fill="#FF5A5F"/></g></symbol><symbol id="s-garage" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#gs-garage)"/><path d="M5 18a20 20 0 0 1 38 0z" fill="#fff" opacity=".15"/><g filter="url(#ids)"><path d="M10 22.5 24 12l14 10.5V36H10z" fill="#fff"/>
    <rect x="15" y="24.5" width="18" height="11.5" rx="1.2" fill="#5A6A8C" opacity=".85"/>
    <path d="M15 28.3h18M15 32.1h18" stroke="#fff" stroke-width="1.4" opacity=".6"/></g></symbol><symbol id="s-preseed" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#gs-preseed)"/><path d="M5 18a20 20 0 0 1 38 0z" fill="#fff" opacity=".15"/><g filter="url(#ids)"><path d="M24 37V25.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
    <path d="M24 27c-.2-5.6-3.8-9-10-9 .1 5.8 3.9 9.1 10 9z" fill="#fff"/><path d="M24 24.3c.2-5.6 3.8-9 10-9-.1 5.8-3.9 9.1-10 9z" fill="#fff" opacity=".9"/>
@@ -900,6 +910,16 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   <p id="holdText"></p>
   <div class="btns"><button class="b-gold" id="holdGo"></button></div>
   <button class="holdreset" id="holdReset"></button>
+</div></div>
+<!-- 1.9.4: each world's own bonus: a pitch to an investor (startup) and a hacker hunt (cyber) -->
+<div class="modal" id="pitchModal"><div class="sheet" style="text-align:center">
+  <div class="hicon">🧑‍💼</div><h2 id="pitchHead" style="justify-content:center"></h2><p id="pitchHow"></p>
+  <div class="pbar" aria-hidden="true"><i class="pz"></i><i class="pn" id="pitchNeedle"></i></div>
+  <div class="btns"><button class="b-gold" id="pitchGo"></button></div>
+</div></div>
+<div class="modal" id="huntModal"><div class="sheet" style="text-align:center">
+  <h2 id="huntHead" style="justify-content:center"></h2><p id="huntHow"></p>
+  <div class="harea" id="huntArea"></div>
 </div></div>
 <div class="modal" id="offlineModal"><div class="sheet">
   <h2 data-i18n="offTitle"></h2>
@@ -1589,7 +1609,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.3', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.4', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1628,6 +1648,7 @@ const STR = {
     toastBoost:'×2 all income for 30 minutes! Multiplies with your other boosts', toastCollected:'Collected {v}',
     toastExit:'Company sold! You got {r} experience points',
     toastNeed:'You need {v} more. Tap "Write code" or wait for your team to earn it.',
+    toastNewTeam:'New team for hire: {name}. Tap it in the office to choose it.',
     tipGear:'Tip: you can buy office equipment now. Tap "Equipment": each item makes a team earn 3 times more.',
     tipMgr:'You have a manager! Tap 👔 "Management" in the shortcuts, then the manager\'s button, for a strong boost. Then wait for it to be ready again.',
     tipEvent:'A weekend event is on! Tap the purple banner: one team earns 3 times more, and goals give prizes.',
@@ -1652,7 +1673,7 @@ const STR = {
     lbTabWeek:'This week', lbTabHall:'🏛️ Hall of fame', lbTabAll:'🎖️ All time', atHowT:'How is the title decided?', atHow:'Every company you have ever sold counts, in every world. The title never goes down and never resets at the end of the week. Signed in with Google? The sales from all your devices count.', atSales:'{n} sales', atSale1:'1 sale', atMineT:'Your title: {t}', atMineNone:'No title yet: sell your first company to become 🌱 Beginner founder', atTotal:'Your sales, all time: {n}', atOther:'(including {n} from your other devices)', atTop:'You reached the highest title! 👑', atNoNick:'Pick a nickname to appear in the list', atListT:'All players by sales', atEmpty:'No players in the list yet.', atRowS:'{n} sales in total', atSalesCol:'sales', lbHallSub:'The top 3 of every week that ended. Winners stay here forever.',
     lbHallWeek:'Week of {a}–{b}', lbHallEmpty:'No week has ended yet. This week\'s winners will be the first here!',
     lbError:'Could not load the leaderboard. Check the internet connection and try again.', lbYou:' (you)',
-    lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowCy:'🛡️ {n} in Cyber', lbRowSp:'🚀 {n} in Space', competeTitle:'The weekly competition',
+    lbRowStats:'{s} sold · biggest {b} · fastest {m}', lbRowSt:'💡 {n} in Startup', lbRowCy:'🛡️ {n} in Cyber', lbRowSp:'🚀 {n} in Space', competeTitle:'The weekly competition',
     nickTitle:'Choose a nickname', nickText:'This name appears on the global leaderboard next to your score. No sign-up and no email.',
     nickSave:'Save', nickLater:'Later', nickErr:'A nickname needs 2 to 16 characters.',
     tDH:'{d}d {h}h', tDH1:'1d {h}h', tHM:'{h}h {m}m',
@@ -1681,6 +1702,13 @@ const STR = {
     worldNewSpace:'Space Company is open! It starts from zero in the garage, with rockets, satellites and a moon base. A new thing: the fuel tank fills while you play, and a full tank launches a rocket for 15 minutes of income at once.',
     launchTitle:'Rocket launch', launchFill:'Fuel {p} · ready in {t}', launchReady:'Ready! Launch for {v} (15 minutes of income)', launchToast:'Liftoff! +{v}',
     tipLaunch:'In the Space world the fuel tank fills while you play. When it is full, launch the rocket for 15 minutes of income at once.',
+    pitchTitle:'Convince the investor', pitchFill:'Getting ready {p} · the investor comes in {t}', pitchReady:'The investor is here! Convince them for {v}',
+    pitchHead:'An investor is here!', pitchHow:'Tap when the needle is in the green to convince the investor.', pitchGo:'Convince!',
+    pitchWin:'You convinced the investor! +{v}', pitchMiss:'Almost! The investor still put in +{v}',
+    huntTitle:'Hacker hunt', huntFill:'Scanning for threats {p} · attack in {t}', huntReady:'Attack! Block the hackers for up to {v}',
+    huntHead:'Attack! Block the hackers', huntHow:'Tap every hacker before it gets in. {s} seconds left.', huntDone:'Blocked {n} of {m} hackers! +{v}',
+    tipPitch:'In the startup world the meeting meter fills while you play. When it is full, an investor comes: convince them for 8 minutes of income.',
+    tipHunt:'In the Cyber world the threat scan fills while you play. When it is full, an attack starts: block the hackers for up to 12 minutes of income.',
     worldText:'Each world is a new business that starts from zero in the garage: its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Every sale in Cyber adds income to all worlds. Switch whenever you like: every world waits for you where you left it.',
     worldHere:'You are here', worldGo:'Go here', worldLocked:'Opens after {n} sales in the first world ({h}/{n})',
     worldStats:'Experience points: {x} · Sales: {n}', worldBonusLine:'Bonus for all worlds: every sale in the Cyber or Space world adds 2% income everywhere. Now: {p}',
@@ -1773,7 +1801,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.3', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.4', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1812,6 +1840,7 @@ const STR = {
     toastBoost:'פי 2 לכל ההכנסה ל-30 דקות! מוכפל עם שאר הבונוסים', toastCollected:'אספת {v}',
     toastExit:'מכרת את החברה! קיבלת {r} נקודות ניסיון',
     toastNeed:'חסרים לך {v}. לחץ על "כתוב קוד" או חכה שהצוות ירוויח.',
+    toastNewTeam:'צוות חדש לגיוס: {name}. הקש עליו במשרד כדי לבחור בו.',
     tipGear:'טיפ: אפשר לקנות עכשיו ציוד למשרד. לחץ על "ציוד": כל פריט מגדיל את ההכנסה של צוות פי 3.',
     tipMgr:'יש לך מנהל! לחץ על 👔 "הנהלה" בשורת הקיצורים, ואז על הכפתור של המנהל, לקבלת בוסט חזק. אחר כך מחכים עד שיהיה מוכן שוב.',
     tipEvent:'יש אירוע סוף שבוע! לחץ על הבאנר הסגול: צוות אחד מרוויח פי 3, ויעדים נותנים פרסים.',
@@ -1836,7 +1865,7 @@ const STR = {
     lbTabWeek:'השבוע', lbTabHall:'🏛️ היכל התהילה', lbTabAll:'🎖️ כל הזמנים', atHowT:'איך נקבעת הדרגה?', atHow:'כל חברה שמכרת אי פעם נספרת, בכל העולמות. הדרגה לא יורדת ולא מתאפסת בסוף השבוע. התחברת עם Google? נספרות המכירות מכל המכשירים שלך.', atSales:'{n} מכירות', atSale1:'מכירה אחת', atMineT:'הדרגה שלך: {t}', atMineNone:'עוד אין לך דרגה: מכור חברה ראשונה כדי להיות 🌱 יזם מתחיל', atTotal:'סך כל המכירות שלך: {n}', atOther:'(כולל {n} ממכשירים אחרים)', atTop:'הגעת לדרגה הגבוהה ביותר! 👑', atNoNick:'בחר כינוי כדי להופיע ברשימה', atListT:'כל השחקנים לפי מכירות', atEmpty:'עוד אין שחקנים ברשימה.', atRowS:'{n} מכירות בסך הכול', atSalesCol:'מכירות', lbHallSub:'3 המקומות הראשונים של כל שבוע שנגמר. מי שזכה נשאר כאן לתמיד.',
     lbHallWeek:'שבוע {a}–{b}', lbHallEmpty:'עוד לא נגמר אף שבוע. הזוכים של השבוע יהיו הראשונים כאן!',
     lbError:'לא הצלחנו לטעון את לוח התוצאות. בדוק את החיבור לאינטרנט ונסה שוב.', lbYou:' (אתה)',
-    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowCy:'🛡️ {n} בסייבר', lbRowSp:'🚀 {n} בחלל', competeTitle:'התחרות השבועית',
+    lbRowStats:'{s} מכירות · הגדולה {b} · הכי מהירה {m}', lbRowSt:'💡 {n} בסטארט-אפ', lbRowCy:'🛡️ {n} בסייבר', lbRowSp:'🚀 {n} בחלל', competeTitle:'התחרות השבועית',
     nickTitle:'בחר כינוי', nickText:'השם הזה יופיע בלוח התוצאות העולמי ליד הציון שלך. בלי הרשמה ובלי אימייל.',
     nickSave:'שמור', nickLater:'אחר כך', nickErr:'כינוי צריך להיות באורך 2 עד 16 תווים.',
     tDH:'{d} ימים ו-{h} שעות', tDH1:'יום ו-{h} שעות', tHM:'{h} שעות ו-{m} דקות',
@@ -1865,6 +1894,13 @@ const STR = {
     worldNewSpace:'חברת החלל נפתחה! היא מתחילה מאפס במוסך, עם טילים, לוויינים ובסיס על הירח. חדש: מכל הדלק מתמלא בזמן שאתה משחק, ומכל מלא משגר טיל שנותן 15 דקות של הכנסה בבת אחת.',
     launchTitle:'שיגור טיל', launchFill:'דלק {p} · מוכן בעוד {t}', launchReady:'מוכן! שגר וקבל {v} (15 דקות הכנסה)', launchToast:'המראה! +{v}',
     tipLaunch:'בעולם החלל מכל הדלק מתמלא בזמן שאתה משחק. כשהוא מלא, שגר את הטיל וקבל 15 דקות של הכנסה בבת אחת.',
+    pitchTitle:'שכנע את המשקיע', pitchFill:'מתכונן לפגישה {p} · המשקיע מגיע בעוד {t}', pitchReady:'המשקיע הגיע! שכנע אותו וקבל {v}',
+    pitchHead:'משקיע הגיע!', pitchHow:'לחץ כשהמחוג בירוק כדי לשכנע את המשקיע.', pitchGo:'שכנע!',
+    pitchWin:'שכנעת את המשקיע! +{v}', pitchMiss:'כמעט! המשקיע בכל זאת השקיע +{v}',
+    huntTitle:'ציד האקרים', huntFill:'סורק איומים {p} · מתקפה בעוד {t}', huntReady:'מתקפה! חסום את ההאקרים וקבל עד {v}',
+    huntHead:'מתקפה! חסום את ההאקרים', huntHow:'הקש על כל האקר לפני שהוא נכנס. נשארו {s} שניות.', huntDone:'חסמת {n} מתוך {m} האקרים! +{v}',
+    tipPitch:'בעולם הסטארט-אפ מד הפגישה מתמלא בזמן שאתה משחק. כשהוא מלא מגיע משקיע: שכנע אותו וקבל 8 דקות של הכנסה.',
+    tipHunt:'בעולם הסייבר סריקת האיומים מתמלאת בזמן שאתה משחק. כשהיא מלאה מתחילה מתקפה: חסום האקרים וקבל עד 12 דקות של הכנסה.',
     worldText:'כל עולם הוא עסק חדש שמתחיל מאפס במוסך: צוות, כסף ונקודות ניסיון משלו. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. כל מכירה בסייבר מוסיפה הכנסה לכל העולמות. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
     worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
     worldStats:'נקודות ניסיון: {x} · מכירות: {n}', worldBonusLine:'בונוס לכל העולמות: כל מכירה בעולם הסייבר או החלל מוסיפה 2% הכנסה בכל מקום. עכשיו: {p}',
@@ -2319,6 +2355,11 @@ function tip(id, key) {
 }
 
 /* ================= Actions on the economy ================= */
+// 1.9.4: a new team can be hired, but you chose another one yourself: say so instead of switching (from the office scene)
+// 1.9.4: a team's icon in the current world (Cyber and Space have their own)
+const gIco = i => 'g-' + GENS[i].id + (S.world === 'cyber' ? '-cy' : S.world === 'space' ? '-sp' : '');
+function newTeamToast(i) { toast(t('toastNewTeam', { name: genName(i) }), null, 3500, [gIco(i)]); }
+
 let lastNeedToast = 0;
 function buy(i, btn) {
   const n = buyCount(i), c = costN(i, n);
@@ -2340,7 +2381,7 @@ function buy(i, btn) {
   const gained = milestoneCount(S.owned[i]) - milestoneCount(before);
   if (gained === 0 && btn) { FX.play('buy'); FX.buzz('light'); }
   if (gained > 0) {
-    party(t('toastMilestone', { name: genName(i), m: prevMilestone(S.owned[i]), k: Math.pow(2, gained) }), ['g-' + GENS[i].id]);
+    party(t('toastMilestone', { name: genName(i), m: prevMilestone(S.owned[i]), k: Math.pow(2, gained) }), [gIco(i)]);
     FX.kaching();
     track('milestone', { gen: GENS[i].id, owned: S.owned[i] });
     progress('milestone', gained);
@@ -2397,7 +2438,7 @@ function buildCards() {
       <div><div class="name"><span class="nm"></span> <span class="own"></span><span class="tmx" hidden></span></div>
       <div class="desc"></div><div class="stat"></div><div class="mbar"><div></div></div><div class="bl"></div></div>
       <button class="buy"><span class="bn"></span><span class="bc"></span></button>`;
-    el.querySelector('.ico').innerHTML = svgIcon('g-' + GENS[i].id);
+    el.querySelector('.ico').innerHTML = svgIcon(gIco(i));
     el.querySelector('.nm').textContent = genName(i);
     el.querySelector('.desc').textContent = genDesc(i);
     const btn = el.querySelector('.buy');
@@ -2411,7 +2452,7 @@ function buildCards() {
     const el = document.createElement('div');
     el.className = 'gen locked';
     el.innerHTML = '<div class="ico"></div><div><div class="name"></div><div class="desc"></div></div>';
-    el.querySelector('.ico').innerHTML = svgIcon('g-' + GENS[shown].id);
+    el.querySelector('.ico').innerHTML = svgIcon(gIco(shown));
     el.querySelector('.name').textContent = t('lockedName');
     el.querySelector('.desc').textContent = t('lockedDesc', { v: money(GENS[shown].cost * 0.25) });
     wrap.appendChild(el);
@@ -2421,8 +2462,8 @@ function buildCards() {
 
 // 1.9.3: the hire button fills in its own world's way. Sets 'cant' and --p as before (the fill), and draws the world's
 // decoration: ink over a pencil sketch (startup), a password cracked digit by digit (cyber), stars joined one by one (space).
-// The real price stays in .bc (screen readers, tests); the scrambled price is a separate .bx, hidden from screen readers.
-const FX_GLYPHS = '#$%&@*?!0123456789ABCDEF';
+// The real price stays in .bc (screen readers, tests); the cyber price is a separate .bx (hidden from screen readers): the
+// same digits, the cracked ones white and the rest dim, so the price is always readable (1.9.4: no random symbols).
 const FX_STARS = [[52,5],[78,7],[97,12],[99,30],[94,46],[68,47],[40,45],[12,47],[5,30],[8,10],[28,6],[52,5]];
 function fillBtn(btn, cost) {
   const cant = cost > S.cash, p = cant ? Math.max(0, Math.min(100, S.cash / cost * 100)) : 100;
@@ -2435,7 +2476,7 @@ function fillBtn(btn, cost) {
   if (btn.dataset.fx !== fx) {
     btn.dataset.fx = fx; btn.dataset.k = '';
     box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="nib">✒️</span><span class="shine"></span>'
-      : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span><span class="lock"></span><span class="granted">ACCESS GRANTED</span>'
+      : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span><span class="granted">ACCESS GRANTED</span>'
       : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg><span class="flame">🔥</span>';
   }
   const was = btn.classList.contains('cant');
@@ -2448,12 +2489,12 @@ function fillBtn(btn, cost) {
   btn.dataset.seen = '1';
   btn.classList.toggle('inked', fx === 'ink' && cant && p >= 55);   // the ink reached the words: white text
   if (fx === 'cy') {
-    box.querySelector('.lock').textContent = cant ? '🔒' : '🔓';
+    // 1.9.4: no padlock on the button (Sagi): the scan lines and ACCESS GRANTED are enough
     if (cant) {
       const ch = [...btn.querySelector('.bc').textContent.replace(/[\u2066-\u2069]/g, '')], open = Math.floor(p / 100 * ch.length + 1e-9);
       const safe = c => c.replace(/[<>&"]/g, '');
       btn.querySelector('.bx').innerHTML = ch.map((c, i) => i < open ? `<span class="ok">${safe(c)}</span>`
-        : `<span class="x">${FX_GLYPHS[Math.floor(Math.random() * FX_GLYPHS.length)]}</span>`).join('');
+        : `<span class="x">${safe(c)}</span>`).join('');   // 1.9.4: every digit readable; the cracked ones turn white
       btn.querySelector('.bx').dir = 'ltr';
     }
   }
@@ -2528,7 +2569,7 @@ function render(force) {
   // The selected team in the office (bar under the office)
   if (typeof Scene !== 'undefined') {
     const i = Scene.sel(), id = GENS[i].id, n = buyCount(i), cost = costN(i, n), tb = $('tbBuy');
-    if ($('tbIco').dataset.id !== id) { $('tbIco').innerHTML = svgIcon('g-' + id); $('tbIco').dataset.id = id; tb.setAttribute('aria-label', t('hireAria', { name: genName(i) })); }
+    if ($('tbIco').dataset.id !== gIco(i)) { $('tbIco').innerHTML = svgIcon(gIco(i)); $('tbIco').dataset.id = gIco(i); tb.setAttribute('aria-label', t('hireAria', { name: genName(i) })); }
     $('tbName').textContent = genName(i);
     const nm = nextMilestone(S.owned[i]), pm = prevMilestone(S.owned[i]);   // the same lines as the team's card in the list
     $('tbOwn').textContent = S.owned[i] ? t('owned', { n: S.owned[i] }) : ''; setTeamMult($('tbMult'), i);
@@ -3299,7 +3340,7 @@ function renderGoal() {
     if (was !== 'goalSell') track('goal_done', { goal: was });
     // a new stage and a sale have their own celebration: only the beginner goals get one here
     if (G && /^goal(Interns|Junior|Senior|Juniors|Gear)$/.test(was)) party(t('goalDone', { t: goalText(G) }), '🎯');
-    if (G && G.g != null && typeof Scene !== 'undefined' && Scene.sel() !== G.g && cardEls[G.g]) Scene.select(G.g);   // 14: the green button under the office hires for the goal
+    if (G && G.g != null && !S.selPicked && typeof Scene !== 'undefined' && Scene.sel() !== G.g && cardEls[G.g]) Scene.select(G.g);   // 14: the green button under the office hires for the goal
     if (G) { bar.classList.remove('done'); void bar.offsetWidth; bar.classList.add('done'); }
   }
   goalShown = goalId(G);
@@ -3473,24 +3514,96 @@ function balanceGift() {
 
 // Time jump
 function warpLeft() { return !S.warp || S.warp.day !== todayKey() ? WARP_PER_DAY : Math.max(0, WARP_PER_DAY - S.warp.n); }
-// 1.8.16: Space world: the fuel tank fills in 10 minutes of play; a full tank launches a rocket (15 minutes of income)
-const launchReady = () => S.world === 'space' && S.fuel >= LAUNCH_FILL_SEC;
+// 1.8.16: Space world: the fuel tank fills in 10 minutes of play; a full tank launches a rocket (15 minutes of income).
+// 1.9.4: every world has its own bonus on the same meter (S.fuel, per world), and each world pays more than the one
+// before: the startup pitches to an investor (timing: 8 minutes of income, 4 on a miss; after the first sale, so the
+// first company stays simple), Cyber hunts hackers (speed: 6 to 12 minutes by how many you block), Space launches (15).
+const PITCH_MIN = [4, 8], HUNT_MIN = [6, 12], HUNT_SEC = 10;
+const BONUS = { soft: { ic: '💼', title: 'pitchTitle', fill: 'pitchFill', ready: 'pitchReady', tip: 'tipPitch', min: PITCH_MIN[1] },
+  cyber: { ic: '🛡️', title: 'huntTitle', fill: 'huntFill', ready: 'huntReady', tip: 'tipHunt', min: HUNT_MIN[1] },
+  space: { ic: '🚀', title: 'launchTitle', fill: 'launchFill', ready: 'launchReady', tip: 'tipLaunch', min: LAUNCH_MIN } };
+const bonusOn = () => !!BONUS[S.world] && (S.world !== 'soft' || S.exits > 0);
+const launchReady = () => bonusOn() && S.fuel >= LAUNCH_FILL_SEC;
 function renderLaunch() {
-  const b = $('launchBtn'), inc = baseIncome();
-  b.hidden = S.world !== 'space' || !S.seenIntro || S.hold || !(inc > 0); if (b.hidden) return;
-  tip('launch', 'tipLaunch');
-  const ready = launchReady(), f = Math.min(1, (S.fuel || 0) / LAUNCH_FILL_SEC);
-  setTxt($('launchText'), ready ? t('launchReady', { v: money(inc * 60 * LAUNCH_MIN) }) : t('launchFill', { p: iso(Math.floor(f * 100) + '%'), t: clock((LAUNCH_FILL_SEC - (S.fuel || 0)) * 1000) }));
+  const b = $('launchBtn'), inc = baseIncome(), B = BONUS[S.world];
+  b.hidden = !bonusOn() || !S.seenIntro || S.hold || !(inc > 0); if (b.hidden) return;
+  tip(S.world === 'space' ? 'launch' : 'bonus_' + S.world, B.tip);
+  const ready = launchReady(), f = Math.min(1, (S.fuel || 0) / LAUNCH_FILL_SEC), ttl = b.querySelector('b');
+  setTxt(b.querySelector('.wi'), B.ic); ttl.dataset.i18n = B.title; setTxt(ttl, t(B.title));
+  setTxt($('launchText'), ready ? t(B.ready, { v: money(inc * 60 * B.min) }) : t(B.fill, { p: iso(Math.floor(f * 100) + '%'), t: clock((LAUNCH_FILL_SEC - (S.fuel || 0)) * 1000) }));
   $('fuelFill').style.width = (f * 100).toFixed(1) + '%';
   b.classList.toggle('ready', ready); b.disabled = !ready;
 }
+function bonusPay(min, key, emo, extra) {   // the reward of a world's bonus: the meter empties, the income comes in
+  const v = baseIncome() * 60 * min;
+  S.fuel = 0; earn(v); rewardFx(v, $('launchBtn'), 16); FX.kaching();
+  party(t(key, { v: money(v), ...extra }), emo, true);
+  save(); render(true);
+  return v;
+}
 function launch() {
   if (!launchReady() || S.hold) return false;
-  const v = baseIncome() * 60 * LAUNCH_MIN;
-  S.fuel = 0; earn(v); rewardFx(v, $('launchBtn'), 16); FX.kaching();
-  party(t('launchToast', { v: money(v) }), '🚀', true);
-  track('rocket_launch', { v: Math.round(v) }); save(); render(true);
+  if (S.world === 'soft') return openPitch();
+  if (S.world === 'cyber') return openHunt();
+  const v = bonusPay(LAUNCH_MIN, 'launchToast', '🚀');
+  track('rocket_launch', { v: Math.round(v) });
   return true;
+}
+// The startup's pitch: a needle runs along a bar; tap while it is in the green (the middle quarter) to close the deal.
+let pitchRaf = 0, pitchT0 = 0;
+const pitchPos = () => { const q = ((performance.now() - pitchT0) / 1600) % 2; return q < 1 ? q : 2 - q; };   // 0..1..0, 3.2 s a round
+function openPitch() {
+  if (!launchReady() || S.hold) return false;   // never before the meter is full
+  setTxt($('pitchHead'), t('pitchHead')); setTxt($('pitchHow'), t('pitchHow')); setTxt($('pitchGo'), t('pitchGo'));
+  $('pitchGo').disabled = false; $('pitchModal').classList.add('show'); pitchT0 = performance.now();
+  const step = () => { $('pitchNeedle').style.left = (pitchPos() * 100).toFixed(2) + '%'; pitchRaf = requestAnimationFrame(step); };
+  cancelAnimationFrame(pitchRaf); step();
+  return true;
+}
+function pitchClose() {
+  if (!$('pitchModal').classList.contains('show') || !launchReady()) return;
+  cancelAnimationFrame(pitchRaf); $('pitchGo').disabled = true;
+  const p = pitchPos(), win = p >= .38 && p <= .62;
+  $('pitchNeedle').style.left = (p * 100).toFixed(2) + '%';
+  setTimeout(() => {
+    $('pitchModal').classList.remove('show');
+    const v = bonusPay(PITCH_MIN[win ? 1 : 0], win ? 'pitchWin' : 'pitchMiss', '🧑‍💼');
+    track('investor_pitch', { win: win ? 1 : 0, v: Math.round(v) });
+  }, 450);
+}
+$('pitchGo').addEventListener('click', pitchClose);
+// Cyber's hacker hunt: for 10 seconds hackers pop up in the window; each one tapped is blocked. Pays 6 to 12 minutes.
+let hunt = null;
+function openHunt() {
+  if (!launchReady() || S.hold || hunt) return false;   // never before the meter is full, never twice
+  const area = $('huntArea'); area.replaceChildren();
+  hunt = { hits: 0, made: 0, end: performance.now() + HUNT_SEC * 1000 };
+  setTxt($('huntHead'), t('huntHead')); setTxt($('huntHow'), t('huntHow', { s: HUNT_SEC }));
+  $('huntModal').classList.add('show');
+  const spawn = () => {
+    if (!hunt) return;
+    const left = Math.ceil((hunt.end - performance.now()) / 1000);
+    setTxt($('huntHow'), t('huntHow', { s: Math.max(0, left) }));
+    if (left <= 0) return huntEnd();
+    const b = document.createElement('button'); b.className = 'hk'; b.textContent = '👾'; b.setAttribute('aria-label', t('huntHead'));
+    b.style.left = (12 + Math.random() * 76) + '%'; b.style.top = (16 + Math.random() * 68) + '%';
+    b.addEventListener('click', () => { if (!hunt || b.classList.contains('got')) return; hunt.hits++; b.classList.add('got'); b.textContent = '🛡️'; FX.play('buy');
+      setTimeout(() => b.remove(), 300); });
+    area.appendChild(b); hunt.made++;
+    setTimeout(() => { if (!b.classList.contains('got')) b.remove(); }, 1100);
+    hunt.timer = setTimeout(spawn, 650);
+  };
+  spawn();
+  return true;
+}
+function huntEnd() {
+  if (!hunt) return;
+  const { hits, made } = hunt; clearTimeout(hunt.timer); hunt = null;
+  $('huntModal').classList.remove('show'); $('huntArea').replaceChildren();
+  if (!launchReady()) return;
+  const share = made ? Math.min(1, hits / made) : 0, min = HUNT_MIN[0] + (HUNT_MIN[1] - HUNT_MIN[0]) * share;
+  const v = bonusPay(min, 'huntDone', '🛡️', { n: hits, m: made });
+  track('hacker_hunt', { hits, made, v: Math.round(v) });
 }
 $('launchBtn').addEventListener('click', launch);
 function renderWarp() {
@@ -4326,6 +4439,8 @@ async function lbRank(api, id, score) {
   return Math.max(1, r);
 }
 let lbPrevTop = [];   // 1.8.18: last week's top 3 ('me' for this player): a crown or a medal next to their name this week
+// 1.9.4: the startup sales on a leaderboard row: every sale that was not in Cyber or in Space (💡)
+const lbSt = r => Math.max(0, (Number(r.sales) || 0) - (Number(r.cy) || 0) - (Number(r.sp) || 0));
 function lbRow(rank, r, past) {
   if (r.me && S.season && !past) r = { ...r, cy: Math.max(r.cy || 0, S.season.cy || 0), sp: Math.max(r.sp || 0, S.season.sp || 0) };   // my Cyber and Space sales, even before the next sale sends them
   const el = document.createElement('div');
@@ -4340,7 +4455,7 @@ function lbRow(rank, r, past) {
   const tl = r.me ? titleLv() : Math.max(0, Math.min(7, Math.round(Number(r.tl) || 0)));
   if (tl) { const ti = document.createElement('span'); ti.className = 'lbtitle'; ti.textContent = titleTxt(tl); el.querySelector('.lbn').insertBefore(ti, el.querySelector('small')); }
   el.querySelector('small').textContent = t('lbRowStats', { s: lbNum(r.sales), b: money(r.best || 0),
-    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' }) + (r.cy > 0 ? ' · ' + t('lbRowCy', { n: lbNum(r.cy) }) : '') + (r.sp > 0 ? ' · ' + t('lbRowSp', { n: lbNum(r.sp) }) : '');
+    m: r.fastestMin ? lbMins(Number(r.fastestMin)) : '—' }) + (lbSt(r) > 0 ? ' · ' + t('lbRowSt', { n: lbNum(lbSt(r)) }) : '') + (r.cy > 0 ? ' · ' + t('lbRowCy', { n: lbNum(r.cy) }) : '') + (r.sp > 0 ? ' · ' + t('lbRowSp', { n: lbNum(r.sp) }) : '');
   el.querySelector('.lbp').textContent = lbNum(r.score);
   return el;
 }
@@ -4840,7 +4955,12 @@ const Scene = (() => {
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
   const O = 'rgba(20,16,60,.55)', INK = '#1A1446';
   const ENV_OF = [0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3];   // stage -> place (the new top stages stay in the tower)
-  const COL = { intern: '#2D7BFF', junior: '#6C4DFF', senior: '#8B3DFF', cloud: '#12A6E6', sales: '#17B865', mkt: '#FF7A1A', ai: '#F23A86', global: '#0EA5A0' };
+  const COL_SOFT = { intern: '#2D7BFF', junior: '#6C4DFF', senior: '#8B3DFF', cloud: '#12A6E6', sales: '#17B865', mkt: '#FF7A1A', ai: '#F23A86', global: '#0EA5A0' };
+  // 1.9.4: each world has its own team colors: Cyber neon greens and reds, Space suit oranges, golds and metals
+  const COL_CY = { intern: '#14B89A', junior: '#22A855', senior: '#E0457B', cloud: '#FF6A2B', sales: '#3B82F6', mkt: '#A855F7', ai: '#EF4444', global: '#0891B2' };
+  const COL_SP = { intern: '#FF8A1F', junior: '#E0A100', senior: '#3D7BFF', cloud: '#E0503C', sales: '#7C5CFF', mkt: '#FF4FA0', ai: '#B7791F', global: '#7A84A8' };
+  let COL = COL_SOFT;
+  const worldCols = () => { COL = S.world === 'cyber' ? COL_CY : S.world === 'space' ? COL_SP : COL_SOFT; };
   const SHORT = {
     he: { intern: 'מתמחים', junior: 'מפתחים מתחילים', senior: 'מפתחים בכירים', cloud: 'חדר שרתים', sales: 'מכירות', mkt: 'שיווק', ai: 'מעבדת AI', global: 'סניפים בעולם' },
     en: { intern: 'Interns', junior: 'Junior Devs', senior: 'Senior Devs', cloud: 'Server Room', sales: 'Sales', mkt: 'Marketing', ai: 'AI Lab', global: 'Global' } };
@@ -5035,6 +5155,7 @@ const Scene = (() => {
     if (o.stand) { g.strokeStyle = INK; g.lineWidth = 2 * k; g.beginPath(); g.moveTo(x - 1.6 * k, y); g.lineTo(x - 1.6 * k, by); g.moveTo(x + 1.6 * k, y); g.lineTo(x + 1.6 * k, by); g.stroke(); }
     rr(x - 5 * k, by - 10 * k, 10 * k, 11 * k, [5 * k, 5 * k, 2 * k, 2 * k], lin(g, 0, by - 10 * k, 0, by, [[0, o.shirt], [1, shade(o.shirt)]]));
     if (o.tie) { g.fillStyle = '#FFD23F'; g.fillRect(x - .8 * k, by - 9 * k, 1.6 * k, 6 * k); }
+    if (o.band) { g.fillStyle = o.band; g.fillRect(x - 5 * k, by - 6.5 * k, 10 * k, 1.8 * k); }   // 1.9.4: a suit's color stripe
     const hy = by - 15 * k, r = 4.6 * k * (o.head || 1);
     if (o.robot) {
       rr(x - 5 * k, hy - 4.5 * k, 10 * k, 8.5 * k, 3 * k, '#E3ECFF');
@@ -5044,8 +5165,10 @@ const Scene = (() => {
       circ(x, hy - 7.5 * k, 1.3 * k, Math.sin(t * 6 + seed) > 0 ? '#FF4D6D' : '#B02A44', null);
       return hy - 9 * k;
     }
+    if (o.hood) circ(x, hy - .2 * k, r + 1.7 * k, o.hood);                // 1.9.4: a hoodie's hood behind the head
     circ(x, hy, r, o.skin);
     g.fillStyle = o.grey ? '#D3D6E2' : o.hair; g.beginPath(); g.arc(x, hy - .4 * k, r, Math.PI * .95, Math.PI * 2.05); g.fill();
+    if (o.hood) { g.strokeStyle = o.hood; g.lineWidth = 1.8 * k; g.beginPath(); g.arc(x, hy - .2 * k, r + .5 * k, Math.PI * .88, Math.PI * 2.12); g.stroke(); }
     if (o.cap) { g.fillStyle = o.cap; g.beginPath(); g.arc(x, hy - .8 * k, r, Math.PI, 0); g.fill(); g.fillRect(x - r - 1.6 * k, hy - 1.6 * k, 3 * k, 1.4 * k); }
     if (o.crown) { g.fillStyle = '#FFC83D'; g.beginPath(); const cy = hy - r - .5 * k; g.moveTo(x - 3.5 * k, cy + 2 * k); g.lineTo(x - 3.5 * k, cy - 2 * k); g.lineTo(x - 1.5 * k, cy); g.lineTo(x, cy - 3 * k); g.lineTo(x + 1.5 * k, cy); g.lineTo(x + 3.5 * k, cy - 2 * k); g.lineTo(x + 3.5 * k, cy + 2 * k); g.closePath(); g.fill(); g.strokeStyle = INK; g.lineWidth = .7; g.stroke(); }
     const blink = (t * .5 + seed * .37) % 4 < .07;
@@ -5054,11 +5177,13 @@ const Scene = (() => {
     else { g.fillRect(x + .2 * k, hy - .1 * k, 1.1 * k, 1.3 * k); g.fillRect(x + 2.4 * k, hy - .1 * k, 1.1 * k, 1.3 * k); }
     if (o.glasses) { g.strokeStyle = INK; g.lineWidth = .6 * k; g.strokeRect(x - .3 * k, hy - .7 * k, 2 * k, 2 * k); g.strokeRect(x + 2 * k, hy - .7 * k, 2 * k, 2 * k); }
     if (o.headset) { g.strokeStyle = INK; g.lineWidth = 1 * k; g.beginPath(); g.arc(x, hy, r + .6 * k, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); circ(x - r, hy + .6 * k, 1.3 * k, '#3A3A5C', null); }
-    return hy - r - (o.crown ? 3 : 0) * k;
+    if (o.helmet) { circ(x, hy, r + 2.4 * k, 'rgba(200,230,255,.3)', '#FFFFFF', 1.3 * k);   // 1.9.4: a space helmet
+      g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = .8 * k; g.beginPath(); g.arc(x, hy, r + 1 * k, Math.PI * 1.15, Math.PI * 1.45); g.stroke(); }
+    return hy - r - (o.crown ? 3 : o.helmet ? 2.4 : 0) * k;
   }
   const look = (i, k) => ({ skin: SKIN[(i * 3 + k * 5) % 8], hair: HAIR[(i * 5 + k * 3) % 8] });
-  function desk(u, v, col, h = 9, du = .5, dv = .9) {                    // desk in front (lower right) of the person
-    box(g, u + .22, v - dv / 2, 0, du, dv, h * TH / 18, '#E9DCC4', '#FFF4E0');
+  function desk(u, v, col, h = 9, du = .5, dv = .9, wood = ['#E9DCC4', '#FFF4E0']) {   // desk in front (lower right) of the person
+    box(g, u + .22, v - dv / 2, 0, du, dv, h * TH / 18, wood[0], wood[1]);
     g.fillStyle = col; const a = P(u + .22 + du, v - dv / 2, h * TH / 18 * .45), b2 = P(u + .22 + du, v + dv / 2, h * TH / 18 * .45);
     g.strokeStyle = col; g.lineWidth = 1.6 * TH / 18; g.beginPath(); g.moveTo(...a); g.lineTo(...b2); g.stroke();
   }
@@ -5077,8 +5202,230 @@ const Scene = (() => {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out.push([u0 + .45 + c * (du - .9) / Math.max(1, cols - 1), v0 + .55 + r * (dv - 1.1) / Math.max(1, rows - 1)]);
     return out.slice(0, 6);
   }
+  // 1.9.4: each world furnishes its teams its own way (Sagi: "a clear difference in look between the worlds").
+  // Cyber: hoodies, dark desks, green screens, a burning firewall, a conference stage, a radar, a SOC wall.
+  // Space: jumpsuits and helmets, rocket engines, mission consoles, the launch pad, satellite dishes, a ticket booth,
+  // an asteroid mine, a moon dome. Each returns true when it drew the seat (drawSeat then stops).
+  const DARK = ['#2A3050', '#3C4470'], METAL = ['#AEB6CC', '#E1E6F0'];
+  function padlock(x, y, s, c, open) {
+    rr(x - 3 * s, y - 2 * s, 6 * s, 5 * s, 1 * s, c);
+    g.strokeStyle = c; g.lineWidth = 1.2 * s; g.beginPath(); g.arc(x + (open ? 1.3 * s : 0), y - 2 * s, 1.9 * s, Math.PI, 0); g.stroke();
+  }
+  function wallScreen(u, v, z, h) { box(g, u, v - .5, z, .06, 1, h, '#0E1430', '#2A3060'); return P(u + .06, v, z + h / 2); }
+  function seatCy(i, id, u, v, t, sn, lk, col, k) {
+    if (id === 'intern') {                                                // security interns: hoodies, a padlock that clicks open
+      floorShadow(u + .3, v, 1.4, 1.1);
+      person(u, v, { shirt: col, hood: shade(col, .75), speed: 6, ...lk }, t, i + sn);
+      desk(u, v, col, 9, .5, .9, DARK);
+      monitor(u + .4, v, 9 * k, '#2BFF9A', t);
+      const [x, y] = P(u + .45, v, 25 * k), open = (t * .5 + sn * .3) % 3 < .6;
+      padlock(x, y + Math.sin(t * 2 + sn) * k, k, open ? '#2BFF9A' : '#FFD23F', open);
+    } else if (id === 'junior') {                                         // white-hat hackers: dark hoodie, white cap, green code
+      floorShadow(u + .3, v, 1.4, 1.1);
+      person(u, v, { shirt: '#1E2338', hood: '#2A3150', cap: '#FFFFFF', speed: 12, ...lk }, t, i + sn);
+      desk(u, v, col, 9, .5, .9, DARK);
+      monitor(u + .4, v, 9 * k, '#2BFF9A', t);
+      if (!reduce) { const q = (t * .6 + sn * .37) % 1, [x, y] = P(u + .45, v, 20 * k);
+        g.globalAlpha = 1 - q; g.fillStyle = '#2BFF9A'; g.font = `800 ${5.5 * k}px Consolas,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(sn % 2 ? '1010' : '0x1F', x, y - q * 12 * k); g.globalAlpha = 1; }
+    } else if (id === 'senior') {                                         // researchers: a magnifier over a red bug
+      floorShadow(u + .3, v, 1.4, 1.1);
+      person(u, v, { shirt: col, stand: 1, grey: 1, glasses: 1, speed: 3, ...lk }, t, i + sn);
+      desk(u, v, col, 15, .5, 1, DARK);
+      monitor(u + .4, v - .25, 15 * k, '#FF4D6D', t, 'bug'); monitor(u + .4, v + .25, 15 * k, '#FF4D6D', t);
+      const [x0, y] = P(u + .45, v, 36 * k), x = x0 + Math.sin(t * 1.5 + sn) * 3 * k;
+      circ(x, y, 1.6 * k, Math.sin(t * 6) > 0 ? '#FF3B3B' : '#8A1C2C', null);
+      circ(x, y, 4.2 * k, 'rgba(190,235,255,.3)', '#FFFFFF', 1.4 * k);
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.9 * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 3 * k, y + 3 * k); g.lineTo(x + 6.5 * k, y + 6.5 * k); g.stroke(); g.lineCap = 'butt';
+    } else if (id === 'cloud') {                                          // the firewall: a brick wall on fire; packets stop at it
+      floorShadow(u, v, 1.3, 1);
+      const wh = 22 * k;
+      box(g, u - .1, v - .4, 0, .2, .8, wh, '#B4472E', '#E0673F');
+      g.strokeStyle = 'rgba(60,15,5,.5)'; g.lineWidth = .7;
+      for (let r = 1; r < 5; r++) {
+        const z = r * wh / 5; g.beginPath(); g.moveTo(...P(u + .1, v - .4, z)); g.lineTo(...P(u + .1, v + .4, z)); g.stroke();
+        for (let c = 0; c < 3; c++) { const vv = v - .4 + .8 * (c + (r % 2 ? .5 : .25)) / 3; if (vv > v + .38) continue;
+          g.beginPath(); g.moveTo(...P(u + .1, vv, z - wh / 5)); g.lineTo(...P(u + .1, vv, z)); g.stroke(); }
+      }
+      for (let q = 0; q < 3; q++) { const [fx, fy] = P(u, v - .27 + q * .27, wh), h = (6 + 3 * Math.sin(t * 8 + q * 2 + sn)) * k;
+        g.fillStyle = '#FF8A1F'; g.beginPath(); g.moveTo(fx - 3.4 * k, fy); g.quadraticCurveTo(fx - 2 * k, fy - h * .6, fx, fy - h); g.quadraticCurveTo(fx + 2 * k, fy - h * .6, fx + 3.4 * k, fy); g.closePath(); g.fill();
+        g.fillStyle = '#FFE066'; g.beginPath(); g.moveTo(fx - 1.6 * k, fy); g.quadraticCurveTo(fx, fy - h * .85, fx + 1.6 * k, fy); g.closePath(); g.fill(); }
+      const [sx, sy] = P(u + .1, v, wh * .55);                            // a shield on the wall
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(sx, sy - 5 * k); g.lineTo(sx + 4 * k, sy - 3.5 * k); g.lineTo(sx + 4 * k, sy);
+      g.quadraticCurveTo(sx + 3.5 * k, sy + 4 * k, sx, sy + 5.5 * k); g.quadraticCurveTo(sx - 3.5 * k, sy + 4 * k, sx - 4 * k, sy); g.lineTo(sx - 4 * k, sy - 3.5 * k); g.closePath();
+      g.fill(); g.strokeStyle = O; g.lineWidth = 1; g.stroke();
+      const q = (t * .8 + sn * .29) % 1, [px, py] = P(u + 1.05 - q * .9, v + .15, 8 * k);   // a data packet flies at the wall and is stopped
+      circ(px, py, 1.7 * k, q > .85 ? '#FF3B3B' : '#7FE3FF', null);
+    } else if (id === 'sales') {                                          // suits, a briefcase, a hologram padlock over the table
+      floorShadow(u + .3, v, 1.2, 1);
+      box(g, u - .3, v + .28, 0, .3, .1, 6 * k, '#5A3A22', '#7A5232');
+      person(u, v, { shirt: '#26324F', stand: 1, tie: 1, headset: 1, speed: 5, ...lk }, t, i + sn);
+      const [x, y] = P(u + .5, v); g.strokeStyle = INK; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 13 * k); g.stroke();
+      g.beginPath(); g.ellipse(x, y - 13 * k, 7 * k, 3.5 * k, 0, 0, 7); g.fillStyle = '#2A3050'; g.fill(); g.strokeStyle = col; g.lineWidth = 1.2 * k; g.stroke();
+      const hy = y - 23 * k + Math.sin(t * 2 + sn) * 1.2 * k;
+      g.fillStyle = 'rgba(127,227,255,.22)'; g.beginPath(); g.moveTo(x - 6 * k, y - 13 * k); g.lineTo(x + 6 * k, y - 13 * k); g.lineTo(x + 3.5 * k, hy + 3 * k); g.lineTo(x - 3.5 * k, hy + 3 * k); g.closePath(); g.fill();
+      padlock(x, hy, k, '#7FE3FF', false);
+    } else if (id === 'mkt') {                                            // the conference: a stage and a screen, an audience with badges
+      if (sn === 0) {
+        floorShadow(u, v, 1.6, 1.3);
+        const [sx, sy] = wallScreen(u - .55, v, 3 * k, 22 * k);
+        box(g, u - .5, v - .5, 0, .95, 1, 3 * k, '#3B2A6B', '#5B44A0');
+        const on = Math.sin(t * 4) > 0;                                   // the screen: a warning sign that blinks
+        g.fillStyle = on ? '#FF3B5C' : '#B0263F'; g.beginPath(); g.moveTo(sx, sy - 6 * k); g.lineTo(sx + 6 * k, sy + 4.5 * k); g.lineTo(sx - 6 * k, sy + 4.5 * k); g.closePath(); g.fill();
+        g.fillStyle = '#FFFFFF'; g.fillRect(sx - .7 * k, sy - 2.5 * k, 1.4 * k, 4 * k); g.fillRect(sx - .7 * k, sy + 2.2 * k, 1.4 * k, 1.3 * k);
+        person(u - .05, v + .38, { shirt: col, stand: 1, speed: 2, ...lk }, t, i + sn);
+        box(g, u + .12, v - .12, 0, .28, .28, 14 * k, '#5B44A0', '#8C74D8');   // the podium
+        const [mx, my] = P(u + .26, v, 14 * k); circ(mx, my - 2 * k, 1.3 * k, '#2A2350', null);
+      } else {
+        floorShadow(u, v, .9, .9);
+        person(u, v, { shirt: col, speed: 4, ...lk }, t, i + sn);
+        const [x, y] = P(u, v); rr(x - 1.6 * k, y - 15 * k, 3.2 * k, 3.6 * k, .6 * k, '#FFFFFF', null);
+        g.fillStyle = col; g.fillRect(x - 1 * k, y - 14.2 * k, 2 * k, .9 * k);
+      }
+    } else if (id === 'ai') {                                             // threat AI: a radar with red blips, an analyst robot
+      if (sn % 2 === 0) {
+        floorShadow(u, v, 1, .9);
+        box(g, u - .25, v - .25, 0, .5, .5, 8 * k, DARK[0], DARK[1]);
+        const [x, y0] = P(u, v, 8 * k), y = y0 - 1 * k, R = 9 * k, a = t * 2 + sn;
+        g.beginPath(); g.ellipse(x, y, R, R * .55, 0, 0, 7); g.fillStyle = '#0C2A22'; g.fill(); g.strokeStyle = '#2BFF9A'; g.lineWidth = 1; g.stroke();
+        g.beginPath(); g.ellipse(x, y, R * .55, R * .3, 0, 0, 7); g.stroke();
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * R, y + Math.sin(a) * R * .55); g.stroke();
+        [[.4, 1.1], [.75, 3.6], [.6, 5.2]].forEach(([d, an], q) => { if (Math.sin(t * 3 + q * 2 + sn) > 0) circ(x + Math.cos(an) * R * d, y + Math.sin(an) * R * .55 * d, 1.4 * k, '#FF3B3B', null); });
+      } else {
+        floorShadow(u + .3, v, 1.4, 1.1);
+        person(u, v, { shirt: '#A9B7DA', robot: 1, speed: 4 }, t, i + sn);
+        desk(u, v, col, 9, .5, .9, DARK);
+        monitor(u + .4, v, 9 * k, '#FF4D6D', t);
+      }
+    } else if (id === 'global') {                                         // the SOC: a wall map with alerts, two screens each
+      floorShadow(u + .3, v, 1.4, 1.1);
+      if (sn === 0) {
+        const [sx, sy] = wallScreen(u - .55, v, 2 * k, 24 * k);
+        g.fillStyle = '#1FA37A'; [[-5, -3, 3, 2], [0, -4, 2.5, 2], [4, -1, 3, 2.4], [-2, 3, 2, 2.6], [5, 4, 1.6, 1.4]].forEach(([dx, dy, rx, ry]) => { g.beginPath(); g.ellipse(sx + dx * k, sy + dy * k, rx * k, ry * k, 0, 0, 7); g.fill(); });
+        [[-4, -3], [4, -1], [-2, 3]].forEach(([dx, dy], q) => { if (Math.sin(t * 4 + q * 2.1) > 0) circ(sx + dx * k, sy + dy * k, 1.2 * k, '#FF3B3B', null); });
+      }
+      person(u, v, { shirt: col, headset: 1, ...lk }, t, i + sn);
+      desk(u, v, col, 9, .5, .9, DARK);
+      monitor(u + .4, v - .2, 9 * k, '#7FE3FF', t); monitor(u + .4, v + .2, 9 * k, '#FF4D6D', t);
+    } else return false;
+    return true;
+  }
+  function seatSp(i, id, u, v, t, sn, lk, col, k) {
+    if (id === 'intern') {                                                // cadets: orange jumpsuits, a helmet under the arm, a telescope
+      floorShadow(u + .2, v, 1.2, 1);
+      if (sn % 2 === 0) { const [tx, ty] = P(u + .5, v + .3);
+        g.strokeStyle = INK; g.lineWidth = 1 * k; g.beginPath(); g.moveTo(tx, ty - 9 * k); g.lineTo(tx - 3.5 * k, ty); g.moveTo(tx, ty - 9 * k); g.lineTo(tx + 3.5 * k, ty); g.moveTo(tx, ty - 9 * k); g.lineTo(tx, ty + 1.5 * k); g.stroke();
+        g.save(); g.translate(tx, ty - 10 * k); g.rotate(-.7); rr(-3 * k, -1.6 * k, 12 * k, 3.4 * k, 1.2 * k, '#E8ECF6'); g.fillStyle = col; g.fillRect(6 * k, -1.6 * k, 1.6 * k, 3.4 * k); g.restore(); }
+      person(u, v, { shirt: col, stand: 1, speed: 4, ...lk }, t, i + sn);
+      const [x, y] = P(u, v), hy = y - 20 * k;
+      circ(x + 6 * k, hy, 3.4 * k, '#F1F4FB'); rr(x + 4.2 * k, hy - 1.6 * k, 3.8 * k, 2.6 * k, 1.2 * k, '#2B1A66', null);
+    } else if (id === 'junior') {                                         // rocket engineers: a bench with an engine, sparks
+      floorShadow(u + .3, v, 1.4, 1.1);
+      person(u, v, { shirt: '#E8ECF6', band: col, cap: '#F2B705', speed: 9, ...lk }, t, i + sn);
+      desk(u, v, col, 9, .5, .9, METAL);
+      const [x, y] = P(u + .47, v, 9 * k);
+      rr(x - 2.5 * k, y - 14 * k, 5 * k, 3 * k, 1 * k, '#5A6078');
+      g.fillStyle = lin(g, x - 4.5 * k, 0, x + 4.5 * k, 0, [[0, '#7A8299'], [.5, '#E6EAF2'], [1, '#6E7690']]);
+      g.beginPath(); g.moveTo(x - 1.8 * k, y - 11 * k); g.lineTo(x + 1.8 * k, y - 11 * k); g.lineTo(x + 4.5 * k, y - 1 * k); g.lineTo(x - 4.5 * k, y - 1 * k); g.closePath(); g.fill(); g.strokeStyle = O; g.lineWidth = 1; g.stroke();
+      if (!reduce && (t * 1.3 + sn) % 3 < .5) { g.strokeStyle = '#FFD23F'; g.lineWidth = .9 * k; g.beginPath();
+        for (let q = 0; q < 5; q++) { const a = q * 1.25 + t * 3; g.moveTo(x - 4 * k, y - 6 * k); g.lineTo(x - 4 * k + Math.cos(a) * 4 * k, y - 6 * k + Math.sin(a) * 3 * k); } g.stroke(); }
+    } else if (id === 'senior') {                                         // mission control: consoles, headsets, an orbit on the big screen
+      floorShadow(u + .3, v, 1.4, 1.1);
+      if (sn === 0) {
+        const [sx, sy] = wallScreen(u - .55, v, 4 * k, 22 * k), a = t * .9;
+        g.setLineDash([2 * k, 1.6 * k]); g.strokeStyle = '#FFD23F'; g.lineWidth = .9 * k; g.beginPath(); g.ellipse(sx, sy, 8 * k, 4 * k, 0, 0, 7); g.stroke(); g.setLineDash([]);
+        circ(sx - 2.5 * k, sy, 2.6 * k, '#5CCBFF', null); circ(sx + Math.cos(a) * 8 * k, sy + Math.sin(a) * 4 * k, 1.4 * k, '#FFFFFF', null);
+      }
+      person(u, v, { shirt: '#E8ECF6', band: col, headset: 1, speed: 3, ...lk }, t, i + sn);
+      box(g, u + .22, v - .45, 0, .5, .9, 9 * k, DARK[0], DARK[1]);
+      ['#2BFF9A', '#FFD23F', '#5CCBFF'].forEach((c, q) => { const [cx, cy] = P(u + .47, v - .3 + q * .3, 9 * k);
+        rr(cx - 2.2 * k, cy - 2.8 * k, 4.4 * k, 2.6 * k, .5 * k, Math.sin(t * 2 + q + sn) > -.6 ? c : '#1C2140', null); });
+    } else if (id === 'cloud') {                                          // the launch pad: a rocket by its tower
+      floorShadow(u, v, 1.3, 1.1);
+      box(g, u - .38, v - .38, 0, .76, .76, 4 * k, '#4A5070', '#6E7698');
+      box(g, u + .26, v - .34, 4 * k, .1, .1, 30 * k, '#E0503C', '#FF7A63');
+      const [x, y] = P(u - .02, v - .02, 4 * k), w = 4.6 * k, h = 24 * k, f = Math.sin(t * 9 + sn * 2);
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath();
+      for (let q = 0; q < 3; q++) g.arc(x + (q - 1) * 6 * k, y + 1 * k, (3.2 + .8 * Math.sin(t * 3 + q + sn)) * k, 0, 7); g.fill();
+      g.fillStyle = '#FFB020'; g.beginPath(); g.moveTo(x - 2.6 * k, y - 2 * k); g.lineTo(x + 2.6 * k, y - 2 * k); g.lineTo(x, y + (4 + 2 * f) * k); g.closePath(); g.fill();
+      g.fillStyle = '#FF4D5E'; g.strokeStyle = O; g.lineWidth = 1;
+      [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(x + sd * w, y - 9 * k); g.lineTo(x + sd * (w + 4 * k), y - 1 * k); g.lineTo(x + sd * w, y - 2 * k); g.closePath(); g.fill(); g.stroke(); });
+      g.fillStyle = lin(g, x - w, 0, x + w, 0, [[0, '#B8C2DA'], [.45, '#FFFFFF'], [1, '#9AA6C4']]);
+      g.fillRect(x - w, y - h, 2 * w, h - 2 * k); g.strokeRect(x - w, y - h, 2 * w, h - 2 * k);
+      g.fillStyle = '#FF4D5E'; g.beginPath(); g.moveTo(x - w, y - h); g.lineTo(x + w, y - h); g.lineTo(x, y - h - 9 * k); g.closePath(); g.fill(); g.stroke();
+      circ(x, y - h * .62, 2.1 * k, '#7FE3FF', O, 1);
+    } else if (id === 'sales') {                                          // satellites: dishes that turn, an operator with a model satellite
+      if (sn % 2 === 0) {
+        floorShadow(u, v, 1, .9);
+        box(g, u - .2, v - .2, 0, .4, .4, 6 * k, METAL[0], METAL[1]);
+        const [x, y] = P(u, v, 6 * k); g.strokeStyle = INK; g.lineWidth = 1.4 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 9 * k); g.stroke();
+        g.save(); g.translate(x, y - 12 * k); g.rotate(-.5 + .3 * Math.sin(t * .6 + sn));
+        g.beginPath(); g.ellipse(0, 0, 9 * k, 3.6 * k, 0, 0, 7); g.fillStyle = '#F1F4FB'; g.fill(); g.strokeStyle = O; g.lineWidth = 1; g.stroke();
+        g.strokeStyle = INK; g.lineWidth = .9 * k; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -7 * k); g.stroke(); circ(0, -7.5 * k, 1.3 * k, col, null); g.restore();
+      } else {
+        floorShadow(u + .3, v, 1.4, 1.1);
+        person(u, v, { shirt: '#E8ECF6', band: col, headset: 1, ...lk }, t, i + sn);
+        desk(u, v, col, 9, .5, .9, METAL);
+        monitor(u + .4, v, 9 * k, '#B9A2FF', t);
+        const [mx, my0] = P(u + .47, v, 22 * k), my = my0 + Math.sin(t * 2 + sn) * 1.2 * k;
+        rr(mx - 7.5 * k, my - 1.2 * k, 5 * k, 2.4 * k, .4 * k, '#3D7BFF', null); rr(mx + 2.5 * k, my - 1.2 * k, 5 * k, 2.4 * k, .4 * k, '#3D7BFF', null);
+        rr(mx - 2 * k, my - 2 * k, 4 * k, 4 * k, .8 * k, '#F2B705');
+      }
+    } else if (id === 'mkt') {                                            // space tourism: a ticket booth with a moon, tourists in suits
+      if (sn === 0) {
+        floorShadow(u, v, 1.3, 1.1);
+        box(g, u - .3, v - .4, 0, .6, .8, 13 * k, '#FFFFFF', '#FFE0EF');
+        for (let q = 0; q < 4; q++) poly(g, [P(u - .32, v - .42 + q * .21, 13 * k), P(u - .32, v - .42 + (q + 1) * .21, 13 * k), P(u + .34, v - .42 + (q + 1) * .21, 13 * k), P(u + .34, v - .42 + q * .21, 13 * k)], q % 2 ? '#FFFFFF' : col, O, .6);
+        const [x, y] = P(u, v, 13 * k); g.strokeStyle = INK; g.lineWidth = 1 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 7 * k); g.stroke();
+        circ(x, y - 12 * k, 5 * k, '#F4EFD9'); circ(x - 1.6 * k, y - 13 * k, 1.1 * k, '#D8D0B2', null); circ(x + 1.8 * k, y - 10.6 * k, .9 * k, '#D8D0B2', null);
+      } else {
+        floorShadow(u, v, .9, .9);
+        person(u, v, { shirt: '#F1F4FB', band: col, stand: 1, helmet: 1, speed: 3, ...lk }, t, i + sn);
+        const [x, y] = P(u, v); rr(x + 2.5 * k, y - 22 * k, 4.5 * k, 3.4 * k, .8 * k, '#2A2350', null);
+        if ((t + sn * .7) % 4 < .12) circ(x + 4.8 * k, y - 20.3 * k, 4 * k, 'rgba(255,255,255,.85)', null);
+      }
+    } else if (id === 'ai') {                                             // asteroid mining: a rock with gold, a robot arm drilling
+      if (sn % 2 === 0) {
+        floorShadow(u, v, 1.2, 1);
+        const [x, y0] = P(u - .05, v - .05), y = y0 - 9 * k, R = 11 * k;
+        g.beginPath(); [0, .9, 1.7, 2.6, 3.4, 4.3, 5.2].forEach((a, q) => { const rr2 = R * [1, .85, 1.05, .9, 1, .8, .95][q]; const px = x + Math.cos(a) * rr2, py = y + Math.sin(a) * rr2 * .8; q ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath();
+        g.fillStyle = lin(g, 0, y - R, 0, y + R, [[0, '#9A8E80'], [1, '#5C5348']]); g.fill(); g.strokeStyle = O; g.lineWidth = 1; g.stroke();
+        circ(x - 3 * k, y - 2 * k, 1.5 * k, 'rgba(40,30,20,.35)', null);
+        [[2, -3], [-2, 3], [4, 2]].forEach(([dx, dy], q) => circ(x + dx * k, y + dy * k, (Math.sin(t * 3 + q * 2) > .6 ? 1.6 : 1.1) * k, '#FFD23F', null));
+        const [ax, ay] = P(u + .45, v + .4, 0), ex = ax + 1 * k, ey = ay - 14 * k, tx = x + 8 * k, ty = y - 1 * k + Math.sin(t * 6 + sn) * 1 * k;
+        box(g, u + .38, v + .33, 0, .16, .16, 4 * k, '#5A6078', '#7A82A0');
+        g.strokeStyle = '#F2B705'; g.lineWidth = 2 * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay - 4 * k); g.lineTo(ex, ey); g.lineTo(tx, ty); g.stroke(); g.lineCap = 'butt';
+        circ(ex, ey, 1.5 * k, '#5A6078', null);
+        if (!reduce && Math.sin(t * 6 + sn) > .3) circ(tx - 1 * k, ty, 1.2 * k, '#FFE066', null);
+      } else {
+        floorShadow(u + .3, v, 1.4, 1.1);
+        person(u, v, { shirt: '#A9B7DA', robot: 1, speed: 4 }, t, i + sn);
+        desk(u, v, col, 9, .5, .9, METAL);
+        monitor(u + .4, v, 9 * k, '#FFD23F', t);
+      }
+    } else if (id === 'global') {                                         // the moon base: a glass dome with a flag, astronauts
+      if (sn === 0) {
+        floorShadow(u, v, 1.6, 1.3);
+        box(g, u - .45, v - .45, 0, .9, .9, 3 * k, METAL[0], METAL[1]);
+        const [x, y] = P(u, v, 3 * k);
+        circ(x - 2 * k, y - 4 * k, 3 * k, '#2FD07A', null);
+        g.beginPath(); g.ellipse(x, y, 12 * k, 14 * k, 0, Math.PI, 0); g.closePath(); g.fillStyle = 'rgba(190,225,255,.35)'; g.fill(); g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.2 * k; g.stroke();
+        g.lineWidth = .7 * k; g.beginPath(); g.ellipse(x, y, 6 * k, 14 * k, 0, Math.PI, 0); g.stroke(); g.beginPath(); g.ellipse(x, y - 7 * k, 10.4 * k, 1.8 * k, 0, 0, 7); g.stroke();
+        g.strokeStyle = INK; g.lineWidth = 1 * k; g.beginPath(); g.moveTo(x + 11 * k, y + 1 * k); g.lineTo(x + 11 * k, y - 20 * k); g.stroke();
+        g.fillStyle = '#FF5A5F'; g.fillRect(x + 11 * k, y - 20 * k, 6 * k, 4 * k);
+      } else {
+        floorShadow(u + .3, v, 1.4, 1.1);
+        person(u, v, { shirt: '#F1F4FB', band: col, helmet: 1, ...lk }, t, i + sn);
+        desk(u, v, col, 9, .5, .9, METAL);
+        monitor(u + .4, v, 9 * k, '#7FE3C6', t);
+      }
+    } else return false;
+    return true;
+  }
   function drawSeat(i, id, u, v, t, sn) {
     const lk = look(i, sn), col = COL[id], k = TH / 18;
+    if (S.world === 'cyber' && seatCy(i, id, u, v, t, sn, lk, col, k)) return;
+    if (S.world === 'space' && seatSp(i, id, u, v, t, sn, lk, col, k)) return;
     if (id === 'intern') {                                                // beanbag, laptop on the lap, pizza
       floorShadow(u, v, .9, .9);
       const [x, y] = P(u, v); g.beginPath(); g.ellipse(x, y - 3 * k, 9 * k, 6 * k, 0, 0, 7); g.fillStyle = lin(g, 0, y - 9 * k, 0, y + 3 * k, [[0, '#FFC15E'], [1, '#F28C28']]); g.fill(); g.strokeStyle = O; g.stroke();
@@ -5151,11 +5498,11 @@ const Scene = (() => {
       for (let q = -1; q < 2; q++) { const cx = x - r * 2 + off + q * r * 4; g.beginPath(); g.ellipse(cx, y - 23 * k, 4 * k, 3 * k, .4, 0, 7); g.ellipse(cx + 6 * k, y - 17 * k, 3 * k, 4 * k, 0, 0, 7); g.ellipse(cx + r * 2, y - 21 * k, 3.5 * k, 5 * k, 0, 0, 7); g.fill(); }
       g.restore(); circ(x, y - 21 * k, r, null, INK, 1);
       const a = t * 1.6; circ(x + Math.cos(a) * 13 * k, y - 21 * k + Math.sin(a) * 5 * k, 1.5 * k, '#FFD23F', null);
-    } else if (id === 'mkt') {                                            // a billboard with a growing chart
+    } else if (id === 'mkt' && S.world === 'soft') {                     // a billboard with a growing chart (1.9.4: the startup only)
       const u = u0 + .2, v = v0 + dv - .3;
       box(g, u, v - .9, 0, .08, 1.8, 26 * k, '#FFFFFF');
       [.4, .65, .9].forEach((hv, q) => { const h2 = (hv + .08 * Math.sin(t * 2 + q)) * 14 * k; box(g, u + .08, v - .7 + q * .5, 5 * k, .02, .3, h2, ['#FFC04D', '#FF9A3D', COL.mkt][q]); });
-    } else if (id === 'ai' && n > 0) {                                    // a small neural network glowing above the lab
+    } else if (id === 'ai' && n > 0 && S.world === 'soft') {              // a small neural network glowing above the lab (1.9.4: the startup only)
       const [cx, cy] = P(u0 + du / 2, v0 + dv / 2, 40 * k), nodes = [[-8, 0], [0, -4], [8, 0], [-4, 5], [5, 5]];
       g.strokeStyle = alpha(COL.ai, .5); g.lineWidth = .8; g.beginPath();
       [[0, 1], [1, 2], [0, 3], [3, 4], [4, 2], [1, 4]].forEach(([a, b2]) => { g.moveTo(cx + nodes[a][0] * k, cy + nodes[a][1] * k); g.lineTo(cx + nodes[b2][0] * k, cy + nodes[b2][1] * k); });
@@ -5402,18 +5749,24 @@ const Scene = (() => {
       }
       prev[i] = n;
     });
-    ready = true;
+    const wasReady = ready; ready = true;
     walkers = walkers.filter(w => { if (t - w.t0 >= 1.8) { shown[w.i] = true; seatsPrev[w.i] = Math.min(seatsFor(S.owned[w.i]), seatSpots(GENS[w.i].id).length); drops[`${w.i}:0`] = t;
       const [x, y] = P(w.to[0], w.to[1], 10); burst(x, y, 14); return false; } return true; });
     rings = rings.filter(r => t - r.t0 < 1.2);
     floats = floats.filter(f => t - f.t0 < 1.4);
-    // The selected team: the next team is picked for you once, the first time you can afford it.
+    // The selected team: the next team is picked for you once, the first time you can afford it. 1.9.4: not after you
+    // chose a team yourself (S.selPicked): the green button keeps hiring your choice, and a toast names the new team.
     const nx = GENS.findIndex((_, i) => !S.owned[i]);
-    if (nx >= 0 && !autoSel[nx] && nx < visibleGens() && S.cash >= GENS[nx].cost) { autoSel[nx] = 1; sel = nx; }
+    if (nx >= 0 && !autoSel[nx] && nx < visibleGens() && S.cash >= GENS[nx].cost) {
+      autoSel[nx] = 1;
+      if (!S.selPicked) sel = nx;
+      else if (wasReady && S.owned[sel] > 0) newTeamToast(nx);
+    }
     if (!(S.owned[sel] > 0) && sel !== nx) sel = S.owned.some(n => n > 0) ? GENS.findIndex((_, i) => S.owned[i] > 0) : 0;
   }
 
   function draw(tm) {
+    worldCols();
     resize(); if (!W) return;
     now = tm; frames++;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.direction = 'ltr';
@@ -5550,7 +5903,7 @@ const Scene = (() => {
     if (i < 0) i = zoneAt(x, y);
     if (i < 0) return;
     if (i === sel) { track('scene_hire_tap', { gen: GENS[i].id }); buy(i); }                   // tap the selected team again: hire
-    else { sel = i; focus(i); track('scene_select', { gen: GENS[i].id }); render(true); }
+    else { sel = i; S.selPicked = 1; focus(i); track('scene_select', { gen: GENS[i].id }); render(true); }   // 1.9.4: your choice stays
   }
   const at = e => { const r = cv.getBoundingClientRect();                 // screen point -> point on the office drawing
     return turned() ? [e.clientY - r.top, r.right - e.clientX] : [e.clientX - r.left, e.clientY - r.top]; };
@@ -5608,7 +5961,7 @@ function tick() {
   S.playSec += dt;
   if (speed > 1) S.runTainted = true;   // developer speed: this company does not count in the competition
   earn(income() * dt * speed);
-  if (S.world === 'space' && S.fuel < LAUNCH_FILL_SEC && baseIncome() > 0) S.fuel = Math.min(LAUNCH_FILL_SEC, (S.fuel || 0) + dt * speed);   // 1.8.16
+  if (bonusOn() && S.fuel < LAUNCH_FILL_SEC && baseIncome() > 0) S.fuel = Math.min(LAUNCH_FILL_SEC, (S.fuel || 0) + dt * speed);   // 1.8.16; 1.9.4: every world
   updatePiggy();
   checkStage();
   render();
@@ -5844,7 +6197,7 @@ window.__g2e = { get S() { return S; }, RIVAL, LB, topSnap, playerSync, renderAl
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, openTm, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, pitchClose, pitchPos, openHunt, huntEnd, bonusOn, lbSt, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, reminderList, lbDot, weekResult, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
