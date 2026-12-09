@@ -206,8 +206,6 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fx .hatch{inset:0;background:repeating-linear-gradient(-35deg,rgba(120,115,95,.13) 0 2px,transparent 2px 7px)}
   .fx .wet{inset:0;z-index:1;background:linear-gradient(180deg,#14955A,#0B7340);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .3s}
   [dir="rtl"] .fx .wet{clip-path:inset(0 0 0 calc(100% - var(--p,0%)))}
-  .fx .nib{bottom:-3px;left:calc(var(--p,0%) - 8px);z-index:3;font-size:14px;line-height:1;transform:rotate(-25deg);font-family:"Noto Color Emoji",sans-serif;transition:left .3s}
-  [dir="rtl"] .fx .nib{left:auto;right:calc(var(--p,0%) - 8px);transition:right .3s}
   .buy[data-fx=ink].cant.inked{color:#fff;text-shadow:0 1px 0 rgba(0,60,30,.35)}
   .fx .shine{inset:0;z-index:4;display:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)}
   .buy.ready .fx .shine{display:block;animation:fxShine 1.4s ease-out both}
@@ -215,17 +213,14 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .buy[data-fx=cy]{background:#0E6B66;box-shadow:inset 0 0 0 1.5px #3CE0C9,0 4px 0 #064844;text-shadow:0 1px 0 rgba(0,40,40,.4)}
   .buy[data-fx=cy].cant{background:#0A1430;color:#3CE0C9;box-shadow:inset 0 0 0 1.5px #1E8C88,0 4px 0 #050B1E;text-shadow:none}
   .buy[data-fx=cy].cant .bn{color:#8FB6D3}
-  .buy[data-fx=cy].cant .bc{display:none}.buy[data-fx=cy].cant .bx{display:block}
+  .buy[data-fx=cy].cant .bc{color:#fff}   /* 1.9.5: the real price, always, in the button's own font (Sagi: the scrambled price was unclear) */
   .fx .scan{inset:0;background:linear-gradient(90deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
   [dir="rtl"] .fx .scan{background:linear-gradient(270deg,rgba(47,184,176,.3) var(--p,0%),transparent var(--p,0%))}
   .fx .lines{inset:0;background:repeating-linear-gradient(0deg,rgba(60,224,201,.08) 0 1px,transparent 1px 3px)}
   .buy .bx .ok{color:#fff}.buy .bx .x{color:#8FDCD2;opacity:.8}
-  .fx .granted{inset:0;z-index:5;display:none;place-items:center;font-size:10.5px;font-weight:900;letter-spacing:1px;color:#0A1430;background:#3CE0C9;font-family:"Rubik",sans-serif}
-  .buy.ready .fx .granted{display:grid;animation:fxGranted 1.2s linear both}
-  @keyframes fxGranted{0%,69%{opacity:1}70%,100%{opacity:0}}
-  /* 1.9.4: ACCESS GRANTED replaces the label and price for 0.8 s, with no fade (on phones the two showed through each other) */
-  .buy[data-fx=cy].ready .bn,.buy[data-fx=cy].ready .bc{animation:fxTxtAway 1.2s linear both}
-  @keyframes fxTxtAway{0%,69%{opacity:0}70%,100%{opacity:1}}
+  /* 1.9.5: no ACCESS GRANTED text over the button (Sagi: unclear on phones); it glows green once when it can hire */
+  .buy[data-fx=cy].ready{animation:cyOk 1.2s ease-out}
+  @keyframes cyOk{0%{box-shadow:inset 0 0 0 1.5px #3CE0C9,0 0 0 0 rgba(43,255,154,.9),0 4px 0 #064844}100%{box-shadow:inset 0 0 0 1.5px #3CE0C9,0 0 0 12px rgba(43,255,154,0),0 4px 0 #064844}}
   .buy[data-fx=sp]{background:#2A1A7A;box-shadow:inset 0 0 0 1.5px #FFE58A,0 4px 0 #150C45}
   .buy[data-fx=sp].cant{background:#0C0830;color:#C9C3F0;box-shadow:inset 0 0 0 1.5px #3B2A86,0 4px 0 #050318;text-shadow:0 1px 2px #000}
   .fx svg{inset:0;width:100%;height:100%}
@@ -233,12 +228,11 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fx svg circle{fill:#6E64B8}.fx svg circle.lit{fill:#FFE58A}
   .buy[data-fx=sp]:not(.cant) .fx svg line{stroke:#fff;opacity:1}
   .buy[data-fx=sp]:not(.cant) .fx svg circle{fill:#fff}
-  .fx .flame{bottom:-7px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;display:none;font-family:"Noto Color Emoji",sans-serif}
-  .buy[data-fx=sp]:not(.cant) .fx .flame{display:block;animation:fxFlick .25s infinite alternate}
   .buy[data-fx=sp].ready{animation:fxLift 1.2s ease-out}
   @keyframes fxFlick{from{transform:translateX(-50%) scaleY(.85)}to{transform:translateX(-50%) scaleY(1.15)}}
   @keyframes fxLift{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}}
-  @media (prefers-reduced-motion:reduce){.fx .wet,.fx .nib{transition:none}.buy .fx .flame,.buy.ready,.buy.ready .fx *{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){.fx .wet{transition:none}.buy.ready,.buy.ready .fx *{animation:none!important}}
+  .gen:not(.locked)>.ico,.gen:not(.locked)>.buy{align-self:start;margin-top:4px}   /* 1.9.6: the icon and the hire button sit at the top of the card, at the same height in every world (a longer name made the card taller and pushed them down) */
   .gen.locked{grid-template-columns:54px 1fr;background:rgba(255,255,255,.55);box-shadow:none;border:2px dashed #DCD3F5}
   .gen.locked .ico svg{filter:grayscale(1) opacity(.45)}
   .gen.locked .name{color:var(--muted)}
@@ -1478,9 +1472,9 @@ const TERMS = {
     album:['🏅','Stickers','Stickers for things you did in the game. Each new sticker gives an upgrade point ⬆️.'],
     upgrades:['⬆️','Upgrades','Bought with upgrade points ⬆️: one for every experience point (in all worlds), plus stickers and surprise chests. Kept forever and shared by all worlds: more money per tap, faster and richer surprises, longer pizza, a bigger piggy bank and starting money. Buying does not lower your experience points or your income bonus. The button opens after the first sale.'],
     daily:['🎁','Daily bonus','From your second day, a daily bonus waits for you once a day when you open the game. It grows every day in a row, for 7 days: days 3 and 5 also give a manager card, and day 7 also gives 30 minutes of double income. Missed a day? The streak starts again from day 1. A short ad gives the bonus 2 times bigger.'],
-    piggy:['🐷','Piggy bank','The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full and stops filling until you collect it, so come back often. A short ad gives 2 times more.'],
+    piggy:['🐷','Piggy bank','The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full: only then can you collect it, and it stops filling until you do, so come back often. A short ad gives 2 times more.'],
     pause:['⏸️','Pause','The pause button next to the company clock stops everything: money, income and the company clock. Time away is not counted either, and double income waits for you. In the pause window you can also start the company again from the garage: you keep the experience you earned and get it on your next sale.'],
-    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 7 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend. It is never lost, and everyone sees it next to your nickname on the leaderboard. Play on more than one device? Sign in with Google in the settings, and the title counts the sales from all of them. The titles of all players: the trophy 🏆 > All time.'],
+    titles:['🎖️','Titles','A title for all the companies you have ever sold, in every world: 10 titles: 1 sale 🌱 Beginner founder, 5 🚀 Founder, 15 💼 Serial entrepreneur, 30 🤝 Deal maker, 60 🦄 Unicorn, 120 🏛️ Tycoon, 250 👑 Tech legend, 500 🌍 Global mogul, 1,000 🌌 Galactic emperor, 2,500 💎 The Crazy Exit. It is never lost, and everyone sees it next to your nickname on the leaderboard. Play on more than one device? Sign in with Google in the settings, and the title counts the sales from all of them. The titles of all players: the trophy 🏆 > All time.'],
     nick:['🏷️','Nickname','Every player gets an automatic nickname in English for the leaderboard. To choose your own, tap "Choose your own name" on the sale screen, or the ✏️ button on the leaderboard. No sign-up and no email.'],
     notif:['🔔','Phone notifications','In the Android app the game can remind you when the till is full, when the daily bonus is ready (19:00), when the piggy bank or a manager is ready, when the weekend event starts, and 4 hours before the week ends. Never two within 3 hours. You can turn them off in the phone settings.'],
     weekScore:['📊','Weekly score','Your weekly score is the sum of points from all the companies you sold this week. The leaderboard also shows how many you sold, your biggest sale and your fastest company.'],
@@ -1513,9 +1507,9 @@ const TERMS = {
     album:['🏅','מדבקות','מדבקות על דברים שעשית במשחק. כל מדבקה חדשה נותנת נקודת שדרוג ⬆️.'],
     upgrades:['⬆️','שדרוגים','קונים בנקודות שדרוג ⬆️: אחת על כל נקודת ניסיון (בכל העולמות), ועוד מדבקות ותיבות הפתעה. השדרוגים נשארים לתמיד ומשותפים לכל העולמות: יותר כסף לכל לחיצה, הפתעות מהירות ושוות יותר, פיצה ארוכה, קופה גדולה וכסף פתיחה. הקנייה לא מורידה את נקודות הניסיון ואת הבונוס להכנסה. הכפתור נפתח אחרי המכירה הראשונה.'],
     daily:['🎁','בונוס יומי','מהיום השני שלך במשחק, בונוס יומי מחכה לך פעם ביום כשאתה נכנס למשחק. הוא גדל בכל יום ברצף, במשך 7 ימים: הימים 3 ו-5 נותנים גם קלף מנהל, ויום 7 נותן גם 30 דקות של הכנסה כפולה. פספסת יום? הרצף מתחיל שוב מיום 1. פרסומת קצרה נותנת את הבונוס פי 2.'],
-    piggy:['🐷','קופת חיסכון','הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה ומפסיקה להתמלא עד שתאסוף אותה, אז כדאי לחזור לעתים קרובות. פרסומת קצרה נותנת פי 2.'],
+    piggy:['🐷','קופת חיסכון','הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה: רק אז אפשר לאסוף אותה, והיא מפסיקה להתמלא עד שתאסוף, אז כדאי לחזור לעתים קרובות. פרסומת קצרה נותנת פי 2.'],
     pause:['⏸️','עצירה','כפתור העצירה שליד שעון החברה עוצר הכול: הכסף, ההכנסה ושעון החברה. גם הזמן שלא תהיה במשחק לא נספר, וההכנסה הכפולה מחכה לך. בחלון העצירה אפשר גם להתחיל את החברה מחדש מהמוסך: נקודות הניסיון שצברת לא הולכות לאיבוד, ותקבל אותן במכירה הבאה.'],
-    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 7 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה. משחק ביותר ממכשיר אחד? התחבר עם Google בהגדרות, והדרגה תספור את המכירות מכולם. הדרגות של כולם: בגביע 🏆 ← כל הזמנים.'],
+    titles:['🎖️','דרגות','דרגה לפי כל החברות שמכרת אי פעם, בכל העולמות. יש 10 דרגות: מכירה 1 🌱 יזם מתחיל, 5 🚀 מייסד, 15 💼 יזם סדרתי, 30 🤝 מלך העסקאות, 60 🦄 יוניקורן, 120 🏛️ טייקון, 250 👑 אגדת ההייטק, 500 🌍 מוגול עולמי, 1,000 🌌 קיסר גלקטי, 2,500 💎 האקזיט המטורף. הדרגה לא נמחקת לעולם, וכולם רואים אותה ליד הכינוי שלך בטבלה. משחק ביותר ממכשיר אחד? התחבר עם Google בהגדרות, והדרגה תספור את המכירות מכולם. הדרגות של כולם: בגביע 🏆 ← כל הזמנים.'],
     nick:['🏷️','כינוי','כל שחקן מקבל כינוי אוטומטי באנגלית לטבלה השבועית. כדי לבחור כינוי משלך, לחץ על "בחר שם משלך" במסך המכירה, או על כפתור ✏️ בטבלה. בלי הרשמה ובלי אימייל.'],
     notif:['🔔','התראות בטלפון','באפליקציה לאנדרואיד המשחק יכול להזכיר לך כשהקופה מלאה, כשהבונוס היומי מחכה (19:00), כשקופת החיסכון או מנהל מוכנים, כשאירוע סוף השבוע מתחיל, ו-4 שעות לפני סוף השבוע. אף פעם לא שתיים בהפרש של פחות מ-3 שעות. אפשר לכבות אותן בהגדרות הטלפון.'],
     weekScore:['📊','ציון שבועי','הציון השבועי הוא סכום הנקודות מכל החברות שמכרת השבוע. בלוח רואים גם כמה חברות מכרת, את המכירה הגדולה ואת החברה הכי מהירה.'],
@@ -1604,7 +1598,7 @@ const STR = {
     soldLb:'🏆 See your weekly rank',
     tipCompete:'Every sale adds to your weekly score 🏆. Tap the trophy at the top to see the weekly leaderboard. At the end of the week there are prizes: money for everyone who sold, and manager cards for the top 10.',
     weekRank:'Last week you finished #{r} on the weekly leaderboard, with {p} points!', weekNoRank:'Last week: {p} weekly points from {s} sales. A new week has started!',
-    title1:'Beginner founder', title2:'Founder', title3:'Serial entrepreneur', title4:'Deal maker', title5:'Unicorn', title6:'Tycoon', title7:'Tech legend',
+    title1:'Beginner founder', title2:'Founder', title3:'Serial entrepreneur', title4:'Deal maker', title5:'Unicorn', title6:'Tycoon', title7:'Tech legend', title8:'Global mogul', title9:'Galactic emperor', title10:'The Crazy Exit',
     titleUp:'New title: {t}!', titleMine:'Your title: {t}', titleNone:'No title yet: sell your first company', titleNext:'{n} more sales to {t}', titleNext1:'one more sale to {t}', titleOf:'({n} of {m})',
     weekTitle:'Weekly competition results', weekWon:'You won last week\'s competition, with {p} points! 👑', weekCollect:'Collect the prize',
     weekPrizeMoney:'+ {v}', weekPrizeCards:'+ manager cards: {n}', weekPrizeCrown:'+ a crown 👑 next to your nickname on the leaderboard all this week',
@@ -1612,7 +1606,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.5', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v1.9.6', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1640,7 +1634,7 @@ const STR = {
     dailyStreak:'{n} days in a row! Keep the streak going.', dailyBroken:'You missed a day, so the streak starts again from day 1.',
     dailyBig:'Big bonus', dailyBoost:'+ double income for 30 minutes', toastDaily:'Daily bonus: {v}',
     sceneAria:'Your company office', fullOpen:'Full-screen office', fullClose:'Close the full-screen office', fullHint:'Turn your phone sideways', piggyTitle:'Piggy bank', piggyFillIn:'Full in {t}', piggyFull:'Full! Tap to collect',
-    piggyText:'The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full and stops filling until you collect it.',
+    piggyText:'The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full, and only then can you collect it.',
     piggyTextFull:'Your piggy bank is full and has stopped filling. Collect it so it starts filling again.',
     piggyLater:'Later', toastPiggy:'Collected {v} from the piggy bank!', kvPiggy:'Piggy bank (collected now)',
     notifPiggy:'Your piggy bank is full: {v} is waiting for you',
@@ -1796,7 +1790,7 @@ const STR = {
     soldLb:'🏆 המקום שלך בטבלה השבועית',
     tipCompete:'כל מכירה מוסיפה לציון השבועי שלך 🏆. לחץ על הגביע למעלה כדי לראות את הטבלה השבועית. בסוף השבוע יש פרסים: כסף לכל מי שמכר, וקלפי מנהלים לעשרת הראשונים.',
     weekRank:'בשבוע שעבר סיימת במקום {r} בטבלה השבועית, עם {p} נקודות!', weekNoRank:'בשבוע שעבר: {p} נקודות בציון השבועי מ-{s} מכירות. שבוע חדש התחיל!',
-    title1:'יזם מתחיל', title2:'מייסד', title3:'יזם סדרתי', title4:'מלך העסקאות', title5:'יוניקורן', title6:'טייקון', title7:'אגדת ההייטק',
+    title1:'יזם מתחיל', title2:'מייסד', title3:'יזם סדרתי', title4:'מלך העסקאות', title5:'יוניקורן', title6:'טייקון', title7:'אגדת ההייטק', title8:'מוגול עולמי', title9:'קיסר גלקטי', title10:'האקזיט המטורף',
     titleUp:'עלית לדרגה חדשה: {t}!', titleMine:'הדרגה שלך: {t}', titleNone:'עוד אין לך דרגה: מכור את החברה הראשונה', titleNext:'עוד {n} מכירות לדרגת {t}', titleNext1:'עוד מכירה אחת לדרגת {t}', titleOf:'({n} מתוך {m})',
     weekTitle:'תוצאות התחרות השבועית', weekWon:'ניצחת בתחרות של השבוע שעבר, עם {p} נקודות! 👑', weekCollect:'אסוף את הפרס',
     weekPrizeMoney:'+ {v}', weekPrizeCards:'+ קלפי מנהלים: {n}', weekPrizeCrown:'+ כתר 👑 ליד הכינוי שלך בטבלה כל השבוע',
@@ -1804,7 +1798,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.5', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 1.9.6', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -1832,7 +1826,7 @@ const STR = {
     dailyStreak:'{n} ימים ברצף! תמשיך כך.', dailyBroken:'פספסת יום, ולכן הרצף מתחיל שוב מיום 1.',
     dailyBig:'בונוס גדול', dailyBoost:'+ הכנסה כפולה ל-30 דקות', toastDaily:'בונוס יומי: {v}',
     sceneAria:'המשרד של החברה שלך', fullOpen:'משרד במסך מלא', fullClose:'סגור את המשרד במסך מלא', fullHint:'סובב את הטלפון לרוחב', piggyTitle:'קופת חיסכון', piggyFillIn:'מלאה בעוד {t}', piggyFull:'מלאה! לחץ לאיסוף',
-    piggyText:'הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה ומפסיקה להתמלא עד שתאסוף אותה.',
+    piggyText:'הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה, ורק אז אפשר לאסוף אותה.',
     piggyTextFull:'הקופה מלאה ולא מתמלאת יותר. אסוף אותה כדי שתתחיל להתמלא שוב.',
     piggyLater:'אחר כך', toastPiggy:'אספת {v} מהקופה!', kvPiggy:'קופת החיסכון (נאספת עכשיו)',
     notifPiggy:'קופת החיסכון מלאה: {v} מחכים לך',
@@ -2225,7 +2219,7 @@ function renderTm(i) {
   const m = teamMult(i), nm = nextMilestone(S.owned[i]);
   setTxt($('tmTitle'), t('tmTitle', { name: genName(i), m: multTxt(m) }));
   setTxt($('tmIntro'), t('tmIntro', { name: genName(i), m: multTxt(m) }));
-  const items = GEAR.filter(x => S.gear[x.id] && (x.g === i || x.g === -1)).map(x => GEAR_TXT.icon[x.id] + ' ⁨' + pick(GEAR_TXT)[x.id] + '⁩ ' + multTxt(x.m));   // FSI: an English name (Slack Premium) stays whole in a Hebrew line   // 1.8.15: the items by name
+  const items = GEAR.filter(x => S.gear[x.id] && (x.g === i || x.g === -1)).map(x => gearIcon(x.id) + ' ⁨' + gearName(x.id) + '⁩ ' + multTxt(x.m));   // FSI: an English name (Slack Premium) stays whole in a Hebrew line   // 1.8.15: the items by name
   const sub = { tmSize: nm ? t('tmSizeSub', { n: iso(String(nm)) }) : t('tmSizeMax'), tmGear: t('tmGearSub'), tmEvent: t('tmEventSub') };
   const head = { tmSize: t('tmSizeN', { n: iso(fmt(S.owned[i])) }) };
   $('tmRows').innerHTML = teamMultParts(i).map(([k, v]) => `<div class="irow"><span class="ie">${TM_ICON[k]}</span><span class="it"><b>${esc(head[k] || t(k))}</b><small>${k === 'tmGear' && items.length ? items.map(x => `<span class="tmi">${esc(x)}</span>`).join('') : esc(sub[k])}</small></span><span class="iv">${esc(multTxt(v))}</span></div>`).join('');
@@ -2478,9 +2472,9 @@ function fillBtn(btn, cost) {
   }
   if (btn.dataset.fx !== fx) {
     btn.dataset.fx = fx; btn.dataset.k = '';
-    box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="nib">✒️</span><span class="shine"></span>'
-      : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span><span class="granted">ACCESS GRANTED</span>'
-      : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg><span class="flame">🔥</span>';
+    box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="shine"></span>'   /* 1.9.6: no pen (Sagi) */
+      : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span>'
+      : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg>'   /* 1.9.6: no flame (Sagi) */;
   }
   const was = btn.classList.contains('cant');
   btn.classList.toggle('cant', cant);
@@ -3105,6 +3099,19 @@ const GEAR_TXT = {
     senior2: 'כנס בחו״ל', cloud1: 'שרתים מהירים', cloud2: 'חוות שרתים לגיבוי', sales1: 'מערכת CRM', sales2: 'רכבי חברה', mkt1: 'אולפן וידאו',
     mkt2: 'קמפיין בטלוויזיה', ai1: 'אשכול GPU', ai2: 'מחשב קוונטי', global1: 'מטוס פרטי', global2: 'מגדל מטה', all1: 'Slack Premium', all2: 'נופש חברה' },
 };
+// 1.9.6: each world names its equipment its own way (Sagi): same prices and bonuses, other names and icons
+const GEAR_TXT_CY = {
+  icon: { intern1: "🔑", intern2: "🍕", junior1: "💻", junior2: "🎯", senior1: "🔬", senior2: "✈️", cloud1: "🧱", cloud2: "💾", sales1: "📜", sales2: "🤝", mkt1: "🎤", mkt2: "🏟️", ai1: "🧠", ai2: "⚛️", global1: "🛰️", global2: "🏰", all1: "📡", all2: "🏝️" },
+  en: { intern1: "Password manager", intern2: "Night-shift pizza", junior1: "Powerful hacking rigs", junior2: "CTF competition", senior1: "Vulnerability lab", senior2: "DEF CON in Las Vegas", cloud1: "Next-gen firewall", cloud2: "Encrypted backup", sales1: "Security certifications (ISO)", sales2: "Partnership with banks", mkt1: "Famous keynote speaker", mkt2: "Conference in a huge hall", ai1: "Global threat database", ai2: "Quantum computer", global1: "Sensors around the world", global2: "Main SOC center", all1: "Encrypted team channel", all2: "Company retreat" },
+  he: { intern1: "מנהל סיסמאות", intern2: "פיצה למשמרת לילה", junior1: "מחשבי פריצה חזקים", junior2: "תחרות CTF", senior1: "מעבדת חולשות", senior2: "כנס DEF CON בלאס וגאס", cloud1: "חומת אש מהדור הבא", cloud2: "גיבוי מוצפן", sales1: "תקני אבטחה (ISO)", sales2: "שותפות עם בנקים", mkt1: "נואם מפורסם", mkt2: "כנס באולם ענק", ai1: "מאגר איומים עולמי", ai2: "מחשב קוונטי", global1: "חיישנים בכל העולם", global2: "מרכז SOC ראשי", all1: "ערוץ מוצפן לצוות", all2: "נופש חברה" },
+};
+const GEAR_TXT_SP = {
+  icon: { intern1: "🧪", intern2: "🎢", junior1: "🔧", junior2: "🖨️", senior1: "🖥️", senior2: "📡", cloud1: "⛽", cloud2: "♻️", sales1: "🛰️", sales2: "🌐", mkt1: "🎥", mkt2: "🏨", ai1: "🤖", ai2: "🪐", global1: "🌙", global2: "🏙️", all1: "📡", all2: "🌌" },
+  en: { intern1: "Astronaut food", intern2: "Zero-gravity simulator", junior1: "Engine workshop", junior2: "3D printer for parts", senior1: "New control consoles", senior2: "Giant radio antenna", cloud1: "Stronger fuel", cloud2: "Rockets that land back", sales1: "Mini satellites", sales2: "Coverage of the whole Earth", mkt1: "Live broadcast from space", mkt2: "Hotel in orbit", ai1: "Mining robots", ai2: "Towing an asteroid", global1: "Moon lander", global2: "City on the Moon", all1: "Link with Earth", all2: "Trip to the space station" },
+  he: { intern1: "אוכל אסטרונאוטים", intern2: "סימולטור חוסר משקל", junior1: "סדנת מנועים", junior2: "מדפסת תלת-ממד לחלקים", senior1: "קונסולות בקרה חדשות", senior2: "אנטנת תקשורת ענקית", cloud1: "דלק חזק יותר", cloud2: "טילים שנוחתים חזרה", sales1: "מיני-לוויינים", sales2: "כיסוי לכל כדור הארץ", mkt1: "שידור חי מהחלל", mkt2: "מלון במסלול", ai1: "רובוטי כרייה", ai2: "גרירת אסטרואיד", global1: "נחתת ירח", global2: "עיר על הירח", all1: "קשר עם כדור הארץ", all2: "טיול לתחנת החלל" },
+};
+const gearTab = () => S.world === 'cyber' ? GEAR_TXT_CY : S.world === 'space' ? GEAR_TXT_SP : GEAR_TXT;
+const gearName = id => pick(gearTab())[id], gearIcon = id => gearTab().icon[id];
 const MGR_TXT = { en: { cto: 'CTO', cfo: 'CFO', cmo: 'CMO' }, he: { cto: 'מנהלת טכנולוגיה (CTO)', cfo: 'מנהל כספים (CFO)', cmo: 'מנהלת שיווק (CMO)' } };
 const mgrName = id => pick(MGR_TXT)[id];
 const mgrShowLv = id => Math.max(1, mgrLv(id));   // 1.8.13: not joined yet: show what level 1 does
@@ -3116,7 +3123,7 @@ function buyGear(id) {
   if (!x || S.gear[id] || S.hold || S.cash < x.cost) return false;
   S.cash -= x.cost; S.gear[id] = 1; progress('gear', 1);
   track('gear_bought', { id, cost: Math.round(x.cost) });
-  party(t('gearToast', { name: pick(GEAR_TXT)[id], what: gearWhat(x) }), GEAR_TXT.icon[id]);
+  party(t('gearToast', { name: gearName(id), what: gearWhat(x) }), gearIcon(id));
   save(); renderGear(); render(true);
   return true;
 }
@@ -3126,7 +3133,7 @@ function renderGear() {
   $('gearList').innerHTML = list.map(x => {
     const got = S.gear[x.id], right = got ? '<span class="ok">✓</span>'
       : `<button class="b-gold claim" data-gear="${x.id}" data-c="${x.cost}"${S.hold || x.cost > S.cash ? ' disabled' : ''}>${esc(money(x.cost))}</button>`;
-    return `<div class="mis${got ? ' claimed' : ''}"><div class="mi">${GEAR_TXT.icon[x.id]}</div><div><b>${esc(pick(GEAR_TXT)[x.id])}</b><small>${esc(gearWhat(x))}</small></div>${right}</div>`;
+    return `<div class="mis${got ? ' claimed' : ''}"><div class="mi">${gearIcon(x.id)}</div><div><b>${esc(gearName(x.id))}</b><small>${esc(gearWhat(x))}</small></div>${right}</div>`;
   }).join('') || `<div class="none">${esc(t('gearNone'))}</div>`;
 }
 // Managers
@@ -3436,11 +3443,13 @@ const worldIcon = id => WORLDS.find(w => w.id === id).icon;
 function worldOf(id) { return id === S.world ? S : (S.worldSave && S.worldSave[id]) || null; }
 const worldExits = id => { const w = worldOf(id); return w ? (w.exits || 0) : 0; };
 // 1.8.18: honor titles by all the companies ever sold, in every world. Shown next to the nickname on the leaderboard.
-const TITLE_AT = [1, 5, 15, 30, 60, 120, 250], TITLE_ICON = ['🌱', '🚀', '💼', '🤝', '🦄', '🏛️', '👑'];
+// 1.9.6: 10 titles (Sagi): the first 7 as before, and 3 above them
+const TITLE_AT = [1, 5, 15, 30, 60, 120, 250, 500, 1000, 2500], TITLE_ICON = ['🌱', '🚀', '💼', '🤝', '🦄', '🏛️', '👑', '🌍', '🌌', '💎'];
+const TOP_TL = TITLE_AT.length;
 const totalSales = () => WORLDS.reduce((a, w) => a + worldExits(w.id), 0);
 // 1.8.19: signed in with Google, the title also counts the player's sales on their other devices (S.acct.other)
 const titleSales = () => totalSales() + ((S.acct && S.acct.other) || 0);
-const titleLv = (n = titleSales()) => TITLE_AT.filter(x => n >= x).length;   // 0 = no title yet, 1-7
+const titleLv = (n = titleSales()) => TITLE_AT.filter(x => n >= x).length;   // 0 = no title yet, 1-10
 const titleTxt = lv => lv ? TITLE_ICON[lv - 1] + ' ' + t('title' + lv) + ' ' + t('titleOf', { n: iso(String(lv)), m: iso(String(TITLE_AT.length)) }) : '';   // '(1 of 7)'
 function worldMult() { return 1 + WORLD_BONUS * (worldExits('cyber') + worldExits('space')); }
 function freshWorld() {
@@ -4357,7 +4366,7 @@ async function renderLB() {
     c.firstChild.textContent = a; c.lastChild.textContent = b; mine.appendChild(c); });
   $('lbMine').appendChild(mine);
   { const lv = titleLv(), n = titleSales(), tt = document.createElement('div'); tt.className = 'lbmytitle'; tt.id = 'lbMyTitle';
-    tt.textContent = (lv ? t('titleMine', { t: titleTxt(lv) }) : t('titleNone')) + (lv < 7 ? ' · ' + t(TITLE_AT[lv] - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(TITLE_AT[lv] - n)), t: titleTxt(lv + 1) }) : '');
+    tt.textContent = (lv ? t('titleMine', { t: titleTxt(lv) }) : t('titleNone')) + (lv < TOP_TL ? ' · ' + t(TITLE_AT[lv] - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(TITLE_AT[lv] - n)), t: titleTxt(lv + 1) }) : '');
     $('lbMine').appendChild(tt); }
   renderSales(s);
   $('lbNick').textContent = S.nick ? t(S.nickAuto ? 'lbNickAuto' : 'lbNickIs', { n: S.nick }) : t('lbNickNone');
@@ -4505,23 +4514,23 @@ function lbTab(v) {   // false / 'week': this week; true / 'hall': hall of fame;
   if (k === 'hall') { track('hall_of_fame_opened'); renderHall(); }
   if (k === 'all') { track('all_time_opened'); renderAllTime(); }
 }
-// 1.8.19: all-time board. Makes the honor titles clear: the ladder of the 7 titles, the player's own title and progress,
+// 1.8.19: all-time board. Makes the honor titles clear: the ladder of the titles (10 since 1.9.6), the player's own title and progress,
 // and every player by all the companies they ever sold (players/{id} in Firebase, written by playerSync()).
 const salesTxt = n => n === 1 ? t('atSale1') : t('atSales', { n: iso(String(n)) });
 function renderAllMine() {
   const n = titleSales(), lv = titleLv(n), other = (S.acct && S.acct.other) || 0, box = $('atMine');
-  const from = lv ? TITLE_AT[lv - 1] : 0, to = lv < 7 ? TITLE_AT[lv] : n, p = lv >= 7 ? 100 : Math.round((n - from) / Math.max(1, to - from) * 100);
+  const from = lv ? TITLE_AT[lv - 1] : 0, to = lv < TOP_TL ? TITLE_AT[lv] : n, p = lv >= TOP_TL ? 100 : Math.round((n - from) / Math.max(1, to - from) * 100);
   box.innerHTML = '<div class="att"></div><div class="ats"></div><div class="atbar"><i></i></div><div class="atn"></div>';
   box.querySelector('.att').textContent = lv ? t('atMineT', { t: titleTxt(lv) }) : t('atMineNone');
   box.querySelector('.ats').textContent = t('atTotal', { n: iso(String(n)) }) + (other ? ' ' + t('atOther', { n: iso(String(other)) }) : '');
   box.querySelector('.atbar i').style.width = Math.max(0, Math.min(100, p)) + '%';
-  box.querySelector('.atn').textContent = lv >= 7 ? t('atTop') : t(to - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(to - n)), t: titleTxt(lv + 1) });
+  box.querySelector('.atn').textContent = lv >= TOP_TL ? t('atTop') : t(to - n === 1 ? 'titleNext1' : 'titleNext', { n: iso(String(to - n)), t: titleTxt(lv + 1) });
   $('atLadder').innerHTML = '';
   TITLE_AT.forEach((at, i) => {
     const el = document.createElement('div'); el.className = 'atstep' + (lv > i ? ' got' : '') + (lv === i + 1 ? ' cur' : '');
     el.innerHTML = '<span class="ati"></span><span></span><small></small><span class="atok"></span>';
     el.children[0].textContent = TITLE_ICON[i];
-    el.children[1].textContent = t('title' + (i + 1)) + ' ' + t('titleOf', { n: iso(String(i + 1)), m: iso('7') });
+    el.children[1].textContent = t('title' + (i + 1)) + ' ' + t('titleOf', { n: iso(String(i + 1)), m: iso(String(TOP_TL)) });
     el.children[2].textContent = salesTxt(at);
     el.children[3].textContent = lv > i ? '✓' : '';
     $('atLadder').appendChild(el);
@@ -4535,7 +4544,7 @@ function atRow(rank, r) {
   if (rank <= 3) el.querySelector('.lbr').innerHTML = svgIcon(['m-gold', 'm-silver', 'm-bronze'][rank - 1]);
   else el.querySelector('.lbr').textContent = iso(String(rank));
   el.querySelector('b').textContent = (tl ? TITLE_ICON[tl - 1] + ' ' : '') + r.name + (r.me ? t('lbYou') : '');
-  if (tl) { const ti = document.createElement('span'); ti.className = 'lbtitle'; ti.textContent = t('title' + tl) + ' ' + t('titleOf', { n: iso(String(tl)), m: iso('7') }); el.querySelector('.lbn').insertBefore(ti, el.querySelector('small')); }
+  if (tl) { const ti = document.createElement('span'); ti.className = 'lbtitle'; ti.textContent = t('title' + tl) + ' ' + t('titleOf', { n: iso(String(tl)), m: iso(String(TOP_TL)) }); el.querySelector('.lbn').insertBefore(ti, el.querySelector('small')); }
   el.querySelector('small').textContent = t('atRowS', { n: lbNum(sales) });
   el.querySelector('.lbp').innerHTML = '<span></span><span class="lbpt"></span>';
   el.querySelector('.lbp span').textContent = lbNum(sales); el.querySelector('.lbpt').textContent = t('atSalesCol');
@@ -4838,11 +4847,12 @@ function renderPiggy() {
     $('piggyBig').textContent = money(p.amt);
     $('piggyFill2').style.width = w;
     $('piggyNote').textContent = full ? '' : t('piggyFillIn', { t: clock((PIGGY_CAP_SEC - p.sec) * 1000) });
-    $('piggyCollect').disabled = $('piggyDouble').disabled = !(p.amt > 0);
+    $('piggyCollect').disabled = $('piggyDouble').disabled = !(p.amt > 0) || !full;   // 1.9.5: only a full bank opens (Sagi)
   }
 }
 function collectPiggy(mult) {
   updatePiggy();
+  if (!piggyFull()) { renderPiggy(); return; }   // 1.9.5: the bank opens only when it is full (a sale still collects it)
   const v = S.piggy.amt * mult;
   if (v > 0) {
     earn(v); rewardFx(v, $('piggyBtn'), 12); FX.kaching();
@@ -6200,7 +6210,7 @@ window.__g2e = { get S() { return S; }, RIVAL, LB, topSnap, playerSync, renderAl
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, openTm, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, pitchClose, pitchPos, openHunt, huntEnd, bonusOn, lbSt, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, pitchClose, pitchPos, openHunt, huntEnd, bonusOn, lbSt, titleTxt, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, reminderList, lbDot, weekResult, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
