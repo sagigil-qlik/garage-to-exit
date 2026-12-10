@@ -254,7 +254,13 @@
 (() => {
   const $ = id => document.getElementById(id);
   const D = window.G2EDash;
-  const STAGES = ['מוסך', 'משקיע ראשון', 'גיוס ראשון', 'חברה צומחת', 'חברה מתרחבת', 'חברת מיליארד', 'ענקית טכנולוגיה', 'הנפקה בבורסה', 'תאגיד ענק', 'מובילה עולמית', 'בסיס על הירח', 'מושבה במאדים', 'אימפריה גלקטית'];   // as in the game (STAGE_TXT.he)
+  const STAGES = ['מוסך', 'משקיע ראשון', 'גיוס ראשון', 'חברה צומחת', 'חברה מתרחבת', 'חברת מיליארד', 'ענקית טכנולוגיה', 'הנפקה בבורסה', 'תאגיד ענק', 'מובילה עולמית', 'בסיס על הירח', 'מושבה במאדים', 'אימפריה גלקטית'];   // up to 1.9.6: 13 stages
+  // 2.0.3: from 1.9.7 the game has 16 stages (STAGE_TXT.he), so a record's stage number depends on its version; newer stages showed '—'
+  const STAGES16 = ['מוסך', 'משקיע ראשון', 'גיוס ראשון', 'חברה צומחת', 'חברה מתרחבת', 'חברה בינלאומית', 'חברת מיליארד', 'מובילת השוק', 'ענקית טכנולוגיה', 'קונה סטארט-אפים', 'הנפקה בבורסה', 'תאגיד ענק', 'מובילה עולמית', 'בסיס על הירח', 'מושבה במאדים', 'אימפריה גלקטית'];
+  const v16 = r => (r.version || '').localeCompare('1.9.7', 'en', { numeric: true }) >= 0;
+  const stageName = r => (v16(r) ? STAGES16 : STAGES)[r.stage] || '—';
+  // the stage chart groups by name, in the order of the 16 stages
+  const STAGE_ORDER = k => { const i = STAGES16.indexOf(k); return i < 0 ? 99 : i; };
   const SRC = { play: 'Google Play', apptester: 'App Tester', sideload: 'התקנה ידנית', other: 'אחר', web: 'אתר' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAY = 864e5;
@@ -285,7 +291,7 @@
   function detail(r) {
     const life = r.firstSeen && r.lastSeen ? Math.max(1, Math.round((r.lastSeen - r.firstSeen) / DAY) + 1) : 1;
     const F = [['כינוי', nickOf(r)], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['שמירה בענן', r.cloud ? 'פעילה ☁️' + (r.cloudAt ? ' · נשמר ' + dt(r.cloudAt) : '') : (r.version && r.version >= '2.0.1' ? 'כבויה' : 'אין בגרסה')], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
-      ['השלב הכי גבוה', STAGES[r.stage] || '—'], ['חברות שמכר', r.sales || 0], ['זמן משחק', hmin(r.playMin || 0)],
+      ['השלב הכי גבוה', stageName(r)], ['חברות שמכר', r.sales || 0], ['זמן משחק', hmin(r.playMin || 0)],
       ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / Math.max(1, r.days || 1)))], ['ימים שבהם שיחק', r.days || 1],
       ['תקופה מההתקנה', life + ' ימים'], ['צפה בפרסומות', r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
       ['הותקן לראשונה', dt(r.firstInstall || r.firstSeen)], ['נראה לאחרונה', dt(r.lastSeen)], ['מקור', SRC[r.source] || r.source || '?'],
@@ -324,7 +330,7 @@
   function funnel(list) {
     const n = list.length;
     const steps = [['התקינו', n], ['סיימו הדרכה', list.filter(r => r.tut).length], ['מכרו חברה', list.filter(r => r.sales > 0).length],
-      ['חברת מיליארד', list.filter(r => (r.stage || 0) >= 5).length], ['חזרו 3+ ימים', list.filter(r => (r.days || 1) >= 3).length]];
+      ['חברת מיליארד', list.filter(r => (r.stage || 0) >= (v16(r) ? 6 : 5)).length], ['חזרו 3+ ימים', list.filter(r => (r.days || 1) >= 3).length]];
     $('funnel').innerHTML = steps.map(([t, v], i) => `<div class="fstep"><div class="fbar" style="width:${Math.max(18, n ? v / n * 100 : 0) * (1 - i * .06)}%;opacity:${1 - i * .1}">${v}</div><div class="flab">${esc(t)} <b>${pct(v, n)}%</b></div></div>`).join('');
   }
 
@@ -344,7 +350,7 @@
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
       <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
-      <td>${esc(STAGES[r.stage] || '—')}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
+      <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
       <td><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source || '?')}</span></td><td>${esc(r.model || '')}${r.android ? ' · ' + esc(r.android) : ''}</td></tr>${openId === r.id ? detail(r) : ''}`).join('')
@@ -392,7 +398,7 @@
       .map(([t, v, p]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b><div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
     activity(rows); funnel(rows); donut(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
-    hbars($('byStage'), count(rows, r => r.stage), k => STAGES[k] || ('שלב ' + k), 'v', (a, b) => a[0] - b[0]);
+    hbars($('byStage'), count(rows, stageName), k => k, 'v', (a, b) => STAGE_ORDER(a[0]) - STAGE_ORDER(b[0]));
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
     [...$('byVersion').children].forEach((el, i) => { const k = vkeys[i]; if (!k) return; el.classList.add('pick'); el.classList.toggle('sel', k === verSel); el.title = 'הצג רק את מי שמשחק ב' + (/^\d/.test(k) ? 'גרסה ' + k : k);
       el.onclick = () => { verSel = verSel === k ? '' : k; render(); if (verSel) $('players').closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });

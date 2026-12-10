@@ -674,7 +674,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));width:min(240px,calc(100% - var(--pw) - var(--rw) - 150px));background:rgba(20,16,70,.78);color:#fff;border-radius:14px;padding:6px 10px;z-index:2;text-align:start}
   .fhgoal .gi{font-size:20px;line-height:1}
   .fhgoal .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .fhgoal b{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fhgoal b{font-size:11.5px;line-height:1.25;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* 2.0.3: two lines, not cut */
   .fhgoal .gb{height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
   .fhgoal .gb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2EE58A,#A6F5C8);transition:width .3s}
   .fhgoal.sell{box-shadow:0 0 0 2.5px #FFD23F}
@@ -685,17 +685,17 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .office.full .fullhint.show{display:flex;flex-direction:column;align-items:center;gap:8px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,16,70,.8);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;z-index:3;pointer-events:none}
   .fullhint svg{font-size:40px}
   .teambar{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px}
-  .office.full .teambar{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ico tbt" "buy buy" "modes modes";gap:6px 8px;padding:8px 10px}
+  .office.full .teambar{grid-template-columns:40px minmax(0,1fr) 88px;grid-template-areas:"ico tbt tbt" "modes modes buy";gap:6px 8px;padding:8px 10px}   /* 2.0.3: the hire button as big as on the upright screen (88x46), beside a 2x2 choice of how many */
   .office.full .teambar .ico{grid-area:ico;align-self:start}.office.full .teambar .ico svg{width:40px;height:40px}
   .office.full .teambar .tbt{grid-area:tbt}
-  .office.full .teambar .name{font-size:14px;display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
-  .office.full .teambar .name #tbName{flex:0 0 auto;max-width:70%;overflow:hidden;text-overflow:ellipsis}.office.full .teambar .name .own{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0}.office.full .teambar .name .tmx{flex:none;margin:0}
-  .office.full .teambar .desc{display:none}
-  .office.full .teambar .stat{font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .office.full .teambar .bl{font-size:10.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .office.full .teambar #tbBuy{grid-area:buy;flex-direction:row;justify-content:center;gap:8px;min-height:42px;padding:6px 10px}
-  .office.full .teambar #tbBuy .bn{font-size:13px}.office.full .teambar #tbBuy .bc{font-size:16px}
-  .office.full .tbmodes{grid-area:modes}.office.full .tbmodes button{max-width:none;padding:7px 2px;white-space:nowrap;font-size:11.5px}
+  .office.full .teambar .name{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;white-space:nowrap;min-width:0}
+  .office.full .teambar .name #tbName{flex:0 1 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}.office.full .teambar .name .own{flex:none;margin:0}.office.full .teambar .name .tmx{flex:none;margin:0}
+  .office.full .teambar .desc{font-size:11px;line-height:1.3;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* 2.0.3 (Sagi): all the hire info, as on the upright screen */
+  .office.full .teambar .stat{font-size:11.5px;margin-top:1px;white-space:normal}.office.full .teambar .stat .sr{white-space:nowrap}.office.full .teambar .stat .se{display:inline-block;white-space:nowrap}
+  .office.full .teambar .bl{font-size:10.5px;line-height:1.25;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* 2.0.3: two lines, not cut */
+  .office.full .teambar #tbBuy{grid-area:buy;flex-direction:column;justify-content:center;gap:1px;width:88px;height:46px;min-height:0;padding:4px 6px;align-self:center}
+  
+  .office.full .tbmodes{grid-area:modes;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-self:center}.office.full .tbmodes button{max-width:none;padding:3px 1px;white-space:nowrap;font-size:11px}
   .teambar .ico svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 0 rgba(30,20,110,.12))}
   .teambar .tbt{min-width:0}
   .teambar .name{font-weight:800;font-size:16px;line-height:1.25}
@@ -1761,7 +1761,7 @@ const STR = {
     holdAria:'Pause the game', holdTitle:'The game is paused', holdText:'Money, income and the company clock are stopped. Time away from the game is not counted either. Your double income waits for you too.',
     holdGo:'Continue playing', holdNewTitle:'Your new company is waiting', holdNewText:'The company clock starts when you tap Start, so only the time you really play is counted.', holdNewGo:'Start a new company', holdReset:'Restart this company from the garage', cfNo:'Cancel', hubGear:'Equipment', gearTitle:'Office equipment', gearText:'Bought with the company money. Each item multiplies income until the company is sold or restarted.',
     gearHave:'In the bank: {v}', gearTeam:'The "{name}" team earns ×{m}', gearAll:'All teams earn ×{m}', gearToast:'New equipment: {name}! {what}', gearNone:'Hire a first team to see equipment',
-    mgrTitle:'Management', mgrLv:'Level {n}', mgrCards:'cards {c}', mgrLocked:'Joins at "{s}"', mgrGo:'Activate', mgrOn:'Active {t}', mgrWait:'Ready in {t}', fsReady:'Ready!', fsAd:'Ad', fsHM:'{h}h {m}m', fsDH:'{d}d {h}h', fhIncS:'{v}/s', fhSell:'Sell {n}',
+    mgrTitle:'Management', mgrLv:'Level {n}', mgrCards:'cards {c}', mgrLocked:'Joins at "{s}"', mgrGo:'Activate', mgrOn:'Active {t}', mgrWait:'Ready in {t}', fsReady:'Ready!', fsAd:'Ad', fsH:'{h}h', fsHM:'{h}h {m}m', fsDH:'{d}d {h}h', fhIncS:'{v}/s', fhSell:'Sell {n}',
     mgrAb_cto_cy:'Counter-attack 🥷: all income ×{m} for a minute', mgrAb_cfo_cy:'Government contract: hiring {p} cheaper for a minute', mgrAb_cmo_cy:'TV interview: {n} minutes of income right now',
     mgrCtoDone_cy:'Counter-attack! ×{m} all income for a minute. Multiplies with your other boosts', mgrCfoDone_cy:'Government contract! Hiring {p} cheaper for a minute', mgrCmoDone_cy:'TV interview! +{v}',
     mgrAb_cto_ai:'Training run ⚡: all income ×{m} for a minute', mgrAb_cfo_ai:'Cheap chips: hiring {p} cheaper for a minute', mgrAb_cmo_ai:'Viral demo: {n} minutes of income right now',
@@ -1811,7 +1811,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.2', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.3', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1977,7 +1977,7 @@ const STR = {
     holdAria:'עצור את המשחק', holdTitle:'המשחק בהפסקה', holdText:'הכסף, ההכנסה ושעון החברה עצורים. גם הזמן שלא תהיה במשחק לא נספר. גם ההכנסה הכפולה מחכה לך.',
     holdGo:'המשך לשחק', holdNewTitle:'החברה החדשה מחכה לך', holdNewText:'שעון החברה יתחיל לרוץ כשתלחץ על "התחל", כך שנספר רק הזמן שאתה באמת משחק.', holdNewGo:'התחל חברה חדשה', holdReset:'התחל את החברה מחדש מהמוסך', cfNo:'ביטול', hubGear:'ציוד', gearTitle:'ציוד למשרד', gearText:'קונים בכסף של החברה. כל פריט מכפיל הכנסה עד שמוכרים את החברה או מתחילים אותה מחדש.',
     gearHave:'בקופה: {v}', gearTeam:'הצוות "{name}" מרוויח פי {m}', gearAll:'כל הצוותים מרוויחים פי {m}', gearToast:'ציוד חדש: {name}! {what}', gearNone:'גייס צוות ראשון כדי לראות ציוד',
-    mgrTitle:'הנהלה', mgrLv:'רמה {n}', mgrCards:'קלפים {c}', mgrLocked:'מצטרף/ת בשלב "{s}"', mgrGo:'הפעל', mgrOn:'פעיל {t}', mgrWait:'מוכן בעוד {t}', fsReady:'מוכן!', fsAd:'פרסומת', fsHM:'{h}ש׳ {m}ד׳', fsDH:'{d}י׳ {h}ש׳', fhIncS:'{v} לשנייה', fhSell:'מכור {n}',
+    mgrTitle:'הנהלה', mgrLv:'רמה {n}', mgrCards:'קלפים {c}', mgrLocked:'מצטרף/ת בשלב "{s}"', mgrGo:'הפעל', mgrOn:'פעיל {t}', mgrWait:'מוכן בעוד {t}', fsReady:'מוכן!', fsAd:'פרסומת', fsH:'{h} ש׳', fsHM:'{h}ש׳ {m}ד׳', fsDH:'{d}י׳ {h}ש׳', fhIncS:'{v} לשנייה', fhSell:'מכור {n}',
     mgrAb_cto_cy:'מתקפת נגד 🥷: כל ההכנסה גדלה פי {m} לדקה', mgrAb_cfo_cy:'חוזה ממשלתי: גיוס זול ב-{p} לדקה', mgrAb_cmo_cy:'ראיון בחדשות: {n} דקות של הכנסה מיד',
     mgrCtoDone_cy:'מתקפת נגד! פי {m} לכל ההכנסה לדקה. מוכפל עם שאר הבונוסים', mgrCfoDone_cy:'חוזה ממשלתי! גיוס זול ב-{p} לדקה', mgrCmoDone_cy:'ראיון בחדשות! +{v}',
     mgrAb_cto_ai:'ריצת אימון ⚡: כל ההכנסה גדלה פי {m} לדקה', mgrAb_cfo_ai:'שבבים בזול: גיוס זול ב-{p} לדקה', mgrAb_cmo_ai:'דמו ויראלי: {n} דקות של הכנסה מיד',
@@ -2027,7 +2027,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.2', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.3', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2793,7 +2793,7 @@ function fillBtn(btn, cost) {
 function setStat(el, i, b2) {
   const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');   // its own: render may run before the global one is set
   const h = S.owned[i]
-    ? '<span class="sr">' + esc(t('cardRate', { v: money(genIncome(i) * b2, true) })) + '</span> · <span class="se">' + esc(t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })) + '</span>'
+    ? '<span class="sr">' + esc(t('cardRate', { v: money(genIncome(i) * b2, true) })) + '</span><span class="se"> · ' + esc(t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })) + '</span>'
     : esc(t('cardRateEach', { v: money(GENS[i].inc * repMult() * b2, true) }));
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
 }
@@ -3472,11 +3472,14 @@ function renderGear() {
 // 1.9.7: the full view's row: one round button per manager (gold = ready, green = working, a clock = waiting) and one
 // for equipment (a red number = items you can buy now). The same actions as the managers box and the equipment window.
 let fsKey = '';
-const fsClock = ms => {   // 2.0.1: 4:56 under an hour, then 3h 59m, then 2d 4h; anything odd is a dash
+// 2.0.3: short enough for the rail's label (it was cut, '12h 2…'): 4:56 under an hour, 3:59:00 under 10 hours,
+// then whole hours (12h), then days and hours (2d 4h); anything odd is a dash
+const fsClock = ms => {
   if (!isFinite(ms) || ms < 0 || ms > 30 * 864e5) return '—';
-  const x = Math.ceil(ms / 1000), m = Math.floor(x / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
-  if (h < 1) return iso(m + ':' + String(x % 60).padStart(2, '0'));
-  return iso(d < 1 ? t('fsHM', { h, m: m % 60 }) : t('fsDH', { d, h: h % 24 }));
+  const x = Math.ceil(ms / 1000), m = Math.floor(x / 60), h = Math.floor(m / 60), d = Math.floor(h / 24), p2 = n => String(n).padStart(2, '0');
+  if (h < 1) return iso(m + ':' + p2(x % 60));
+  if (h < 10) return iso(h + ':' + p2(m % 60) + ':' + p2(x % 60));
+  return iso(d < 1 ? t('fsH', { h }) : t('fsDH', { d, h: h % 24 }));
 };
 function renderFullSide() {
   const box = $('fullSide'), now = Date.now(), mg = MGRS.filter(m => mgrSt(m.id).c > 0);
@@ -3786,6 +3789,7 @@ function sparkEnd() {
   render(true); if (!sparkShort) { rollCash(S.cash); bumpCash(); }
   if (!sparkShort) coachStart();
   else if (S.exits <= 2 && !S.owned.some(n => n > 0)) coachStart();   // as before: the first new companies get the tutorial
+  else $('introModal').classList.remove('show');   // 2.0.3: without the tutorial the card closes (it stayed: '✨ … is born!' and an empty button)
 }
 $('sparkGo').addEventListener('click', sparkEnd);
 $('coInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sparkEnd(); } });
