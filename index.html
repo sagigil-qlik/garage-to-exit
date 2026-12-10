@@ -1811,7 +1811,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.1', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.2', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2027,7 +2027,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.1', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.2', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -4890,7 +4890,8 @@ $('acctOfNo').addEventListener('click', () => { $('acctModal').classList.remove(
 const INST_GAP = 10.5 * 60e3;
 // 1.8.18: is this copy running on one of Google's test devices (pre-launch report)? Asked once and remembered.
 // 1.8.19: Google's test devices answer lab: false, so the model counts too (Google tests on the OnePlus 8 Pro)
-const LAB_MODEL = /OnePlus\s*OnePlus8Pro/i;
+// 10.12.2026: Google also tests on emulators (sdk_gphone) and on a Huawei HRY-LX1T (Android 11, abroad, one short session)
+const LAB_MODEL = /OnePlus\s*OnePlus8Pro|sdk_gphone|HRY-LX1T/i;
 const labOf = info => !!(info && (info.lab === true || LAB_MODEL.test(info.model || '')));
 async function isLab() {
   if (S.lab === true) return true;
@@ -4916,7 +4917,8 @@ async function logInstall(why = 'manual') {
     const sales = totalSales();   // 1.8.18: Space sales too
     await api.logInstall({ ...info, lang: S.lang, region, nick: S.nick || '', newDay,
       tut: !!S.seenIntro, stage: Math.max(S.stats.bestStage || 0, S.stageIdx), sales, ads: S.adsWatched || 0,
-      playMin: Math.round((S.playSec || 0) / 60), noAds: !!S.noAds, x2: !!S.permX2 });
+      playMin: Math.round((S.playSec || 0) / 60), noAds: !!S.noAds, x2: !!S.permX2,
+      cloud: !!S.cloud, cloudAt: S.cloud ? (S.cloudAt || 0) : 0 });   // 2.0.2: the dashboard shows who saves in the cloud
     S.instLog = todayKey(); S.instAt = Date.now(); save();
     track('install_logged', { source: info.source, why });
     return true;
@@ -6947,6 +6949,7 @@ const CLOUD = {
     let c = null; try { c = r.found ? JSON.parse(r.data) : null; } catch (_) {}
     const more = c && c.save && (c.sales > totalSales() || (c.sales === totalSales() && c.earned > this.earned() * 1.01));
     S.cloud = 1; save(); this.render(); track('cloud_enabled', { found: !!c, more: !!more });
+    S.instAt = 0; setTimeout(() => logInstall('cloud'), 5000);   // 2.0.2: tell the dashboard soon, not only tomorrow
     if (more) return this.offer(c);
     toast(t('cloudOnToast'), null, 3200, null, true);
     this.push('enable');

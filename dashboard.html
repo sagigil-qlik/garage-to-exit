@@ -222,7 +222,7 @@
     <div class="panel">
         <h2>שחקנים (<span id="nPlayers">0</span>) <small>לחיצה על כותרת ממיינת · לחיצה על שחקן פותחת את כל הפרטים</small></h2>
         <div class="tfil seg" id="filters" style="width:max-content;max-width:100%">
-          <button class="on" data-f="all">כולם</button><button data-f="today">היום</button><button data-f="week">7 ימים</button><button data-f="new">חדשים השבוע</button><button data-f="paid">קנו</button>
+          <button class="on" data-f="all">כולם</button><button data-f="today">היום</button><button data-f="week">7 ימים</button><button data-f="new">חדשים השבוע</button><button data-f="paid">קנו</button><button data-f="cloud">☁️ בענן</button>
         </div>
         <div class="twrap"><table>
           <thead><tr id="thead">
@@ -257,7 +257,8 @@
   let hiddenIds = new Set(JSON.parse(localStorage.getItem('g2eDashHidden') || '[]')), openId = '', all = [], rows = [], filter = 'all', showLab = false, nickSel = '', nickMode = 'only', sortK = 'lastSeen', sortUp = false;
   const nickOf = r => (r.nick || '').trim() || 'בלי כינוי';
   // Google's test devices (Play pre-launch report): marked lab: true from 1.8.18; they also answer lab: false, so the model decides too
-  const isLab = r => r.lab === true || /OnePlus\s*OnePlus8Pro/i.test(r.model || '') || hiddenIds.has(r.id);   // 7.12.2026: plus players the owner hid by hand
+  // 10.12.2026: also Google's emulators (sdk_gphone, on the day each version was in review) and a Huawei HRY-LX1T (EG/IE, one short session)
+  const isLab = r => r.lab === true || /OnePlus\s*OnePlus8Pro|sdk_gphone|HRY-LX1T/i.test(r.model || '') || hiddenIds.has(r.id);   // 7.12.2026: plus players the owner hid by hand
 
   const ilDate = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
   function seasonId() {
@@ -279,7 +280,7 @@
   // Everything we know about one player (the row opens when tapped)
   function detail(r) {
     const life = r.firstSeen && r.lastSeen ? Math.max(1, Math.round((r.lastSeen - r.firstSeen) / DAY) + 1) : 1;
-    const F = [['כינוי', nickOf(r)], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
+    const F = [['כינוי', nickOf(r)], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['שמירה בענן', r.cloud ? 'פעילה ☁️' + (r.cloudAt ? ' · נשמר ' + dt(r.cloudAt) : '') : (r.version && r.version >= '2.0.1' ? 'כבויה' : 'אין בגרסה')], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
       ['השלב הכי גבוה', STAGES[r.stage] || '—'], ['חברות שמכר', r.sales || 0], ['זמן משחק', hmin(r.playMin || 0)],
       ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / Math.max(1, r.days || 1)))], ['ימים שבהם שיחק', r.days || 1],
       ['תקופה מההתקנה', life + ' ימים'], ['צפה בפרסומות', r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
@@ -338,7 +339,7 @@
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
-      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
+      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
       <td>${esc(STAGES[r.stage] || '—')}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
@@ -372,11 +373,11 @@
     // Retention: of the players installed at least 1 / 7 days ago, how many came back on another day / are still playing this week
     const old1 = rows.filter(r => r.firstSeen && now - r.firstSeen >= DAY), d1 = old1.filter(r => (r.days || 1) >= 2).length;
     const old7 = rows.filter(r => r.firstSeen && now - r.firstSeen >= 7 * DAY), d7 = old7.filter(r => r.lastSeen && r.lastSeen - r.firstSeen >= 6 * DAY).length;
-    const ads = rows.reduce((a, r) => a + (r.ads || 0), 0), sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email || r.signed).length;
+    const ads = rows.reduce((a, r) => a + (r.ads || 0), 0), sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email || r.signed).length, clouds = rows.filter(r => r.cloud).length;
     $('mini').innerHTML = [['פעילים 7 ימים', rows.filter(week).length, pct(rows.filter(week).length, n)], ['חדשים השבוע', rows.filter(fresh).length, pct(rows.filter(fresh).length, n)],
       ['סיימו הדרכה', pct(tut, n) + '%', pct(tut, n)], ['מכרו חברה', pct(sold, n) + '%', pct(sold, n)],
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length)],
-      ['צפיות בפרסומות', ads, n ? Math.min(100, Math.round(ads / n * 10)) : 0], ['התחברו עם חשבון Google', mails, pct(mails, n)]]
+      ['צפיות בפרסומות', ads, n ? Math.min(100, Math.round(ads / n * 10)) : 0], ['התחברו עם חשבון Google', mails, pct(mails, n)], ['שומרים בענן ☁️', clouds, pct(clouds, n)]]
       .map(([t, v, p]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b><div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
     activity(rows); funnel(rows); donut(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
@@ -384,7 +385,7 @@
     hbars($('byVersion'), count(rows, r => r.version), k => 'גרסה ' + k, '', (a, b) => String(b[0]).localeCompare(String(a[0]), 'en', { numeric: true }));
     hbars($('byModel'), count(rows, r => r.model || '?'), k => k, 'v');
     hbars($('byLang'), count(rows, r => (r.lang === 'he' ? 'עברית' : 'אנגלית') + (r.region ? ' · ' + r.region : '')), k => k, 'v');
-    const F = { all: () => true, today: isToday, week, new: fresh, paid: r => r.noAds || r.x2 }[filter];
+    const F = { all: () => true, today: isToday, week, new: fresh, paid: r => r.noAds || r.x2, cloud: r => r.cloud }[filter];
     const list = rows.filter(F);
     $('nPlayers').textContent = list.length;
     table(list, isToday);
