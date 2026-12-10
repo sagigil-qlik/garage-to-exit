@@ -464,7 +464,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .sparkname{display:flex;flex-wrap:wrap;gap:8px;width:100%;align-items:center}
   .sparkname[hidden]{display:none}
   .sparkname input{flex:1;min-width:0;font:800 18px Rubik,system-ui,sans-serif;padding:8px 10px;border:2px solid var(--accent);border-radius:12px;color:#2A1F7A;background:#F6F3FF}
-  .sparkname #coDice{font-size:20px;padding:6px 12px;border-radius:12px}
+  .sparkname #coDice,.sparkname #rnDice{font-size:20px;padding:6px 12px;border-radius:12px}
   .sparkname #sparkGo{flex-basis:100%;padding:11px 14px;border-radius:14px;font-weight:900;font-size:17px}
   /* 1.9.7: the Space launch show (full screen): a red button, a countdown, liftoff into space, the reward */
   .rkfx{position:fixed;inset:0;z-index:60;overflow:hidden;display:none;background:#05061A;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -633,29 +633,34 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .office.full .fullbtn{display:none}
   body.fullmode #tipbox{display:none}   /* tips are not turned with the full view */
   .office.full #toasts{position:absolute;top:calc(12px + var(--st));width:min(calc(80% - var(--sl) - var(--sr)),440px)}   /* celebrations move inside the full view and turn with it */
-  .office.full .teambar{position:absolute;bottom:calc(12px + var(--sb));inset-inline-end:calc(12px + var(--se));width:min(340px,48%);border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(10,20,80,.35),0 10px 24px rgba(10,20,80,.3);z-index:2}
-  .office.full .fullhud{display:flex;align-items:center;gap:10px;position:absolute;top:calc(10px + var(--st));inset-inline-end:calc(12px + var(--se));background:rgba(20,16,70,.72);color:#fff;border-radius:999px;padding:5px 6px 5px 14px;font-variant-numeric:tabular-nums;z-index:2}
+  .office.full .teambar{position:absolute;bottom:calc(10px + var(--sb));inset-inline-end:calc(10px + var(--se));width:var(--pw);border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(10,20,80,.35),0 10px 24px rgba(10,20,80,.3);z-index:2}
+  .office.full .fullhud{display:flex;align-items:center;gap:8px;position:absolute;top:calc(8px + var(--st));inset-inline-end:calc(10px + var(--se));min-width:var(--pw);max-width:calc(var(--pw) + 110px);box-sizing:border-box;background:rgba(20,16,70,.72);color:#fff;border-radius:999px;padding:5px 6px 5px 14px;font-variant-numeric:tabular-nums;z-index:2}
   [dir="rtl"] .office.full .fullhud{padding:5px 14px 5px 6px}
-  .fullhud b{font-size:20px;font-weight:900}
+  .fullhud .fhm{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.1}
+  .fullhud b{font-size:18px;font-weight:900;white-space:nowrap}
   .fullhud b.bump{animation:fhbump .25s ease-out}
   @keyframes fhbump{50%{transform:scale(1.12)}}
   .fhboost{display:none}
-  .office.full .fhboost:not([hidden]){display:flex;flex-wrap:wrap;gap:5px;position:absolute;top:calc(58px + var(--st));inset-inline-end:calc(12px + var(--se));max-width:48%;justify-content:flex-end;z-index:2;pointer-events:none}
-  .office.full .fhboost .bchip{background:rgba(20,16,70,.72);font-size:12.5px;padding:2px 9px}
+  .office.full .fhboost:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;position:absolute;top:calc(58px + var(--st));inset-inline-end:calc(10px + var(--se));max-width:var(--pw);max-height:52px;overflow:hidden;justify-content:flex-end;z-index:2;pointer-events:none}
+  .office.full .fhboost .bchip{background:rgba(20,16,70,.72);font-size:12px;padding:2px 8px}
+  /* 2.0.1 (Sagi, a game-UI review): three columns. An action rail on the line's start edge, the office in the middle (the
+     hero), a panel column on the end edge: money, sell and close at the top, boost chips, a compact team card at the bottom.
+     The goal sits in the office's empty top corner by the rail, toasts over the office. Sizes follow the (turned) view. */
+  .office.full{container-type:size;--pw:clamp(220px,31%,280px);--rw:58px;--cs:min(48px,max(38px,calc((100cqh - 24px) / 7 - 10px)))}
+  .office.full #toasts{left:auto;right:auto;transform:none;width:auto;top:calc(58px + var(--st));inset-inline-start:calc(var(--rw) + 16px + var(--ss));inset-inline-end:calc(var(--pw) + 24px + var(--se))}
   /* 1.9.7: managers and equipment in the full view (Sagi): a row of round buttons under the money */
   .fullside{display:none}
-  .office.full .fullside:not([hidden]){display:flex;gap:8px;position:absolute;top:calc(60px + var(--st));inset-inline-end:calc(12px + var(--se));z-index:2}
-  .office.full .fullside:not([hidden]) ~ .fhboost{top:calc(138px + var(--st))}
-  .fsb{position:relative;width:58px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;color:#fff;box-shadow:none}
-  .fsb .c{width:50px;height:50px;border-radius:50%;background:rgba(20,16,70,.72);display:grid;place-items:center;font-size:25px;line-height:1;border:2px solid rgba(255,255,255,.28)}
-  .fsb small{font:800 11px Rubik,system-ui,sans-serif;background:rgba(20,16,70,.78);border-radius:99px;padding:1px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .office.full .fullside:not([hidden]){display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:2px;position:absolute;top:calc(8px + var(--st));bottom:calc(8px + var(--sb));inset-inline-start:calc(6px + var(--ss));width:var(--rw);z-index:2}
+  .fsb{position:relative;width:var(--rw,58px);display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:0;color:#fff;box-shadow:none}
+  .fsb .c{width:var(--cs,50px);height:var(--cs,50px);border-radius:50%;background:rgba(20,16,70,.72);display:grid;place-items:center;font-size:calc(var(--cs,50px) * .5);line-height:1;border:2px solid rgba(255,255,255,.28)}
+  .fsb small{position:relative;z-index:1;margin-top:-7px;max-width:var(--rw,58px);overflow:hidden;text-overflow:ellipsis;font:800 10.5px/14px Rubik,system-ui,sans-serif;background:rgba(20,16,70,.9);border-radius:99px;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fsb small:empty{display:none}
   .fsb.ready .c{background:linear-gradient(180deg,#FFD84D,#F0A000);border-color:#fff;box-shadow:0 0 16px rgba(255,200,60,.75);animation:rkPulse 1.1s ease-in-out infinite}
   .fsb.on .c{background:linear-gradient(180deg,#4BE38E,#14A35A);border-color:#fff}
   .fsb.wait .c{filter:saturate(.4);opacity:.8}
   .fsb .n{position:absolute;top:-4px;inset-inline-start:0;background:#FF3B5C;color:#fff;font:900 11px Rubik,system-ui,sans-serif;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
   .fsb .n:empty{display:none}
   @media (prefers-reduced-motion:reduce){.fsb.ready .c{animation:none}}
-  .office.full .fullside:not([hidden]){flex-wrap:wrap;max-width:256px}
   .fsb .c b{font:900 18px Rubik,system-ui,sans-serif}
   /* 1.9.7: the full view: hire 1/10/100/max in the team card, a 'sell' button by the money, the next goal at the bottom */
   .tbmodes{display:none}
@@ -663,23 +668,34 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .tbmodes button{flex:1;max-width:64px;padding:4px 0;border-radius:99px;background:#EEEAFE;color:#4A3FC0;font:800 12px Rubik,system-ui,sans-serif}
   .tbmodes button.on{background:var(--accent);color:#fff}
   .fhsell{display:none}
-  .office.full .fullhud .fhsell:not([hidden]){width:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:99px;background:linear-gradient(180deg,#FFD84D,#F0A000);color:#3A2200;font:900 14px Rubik,system-ui,sans-serif;white-space:nowrap}
+  .office.full .fullhud .fhsell:not([hidden]){width:auto;display:flex;align-items:center;gap:4px;height:38px;padding:0 11px;font-size:13px!important;border-radius:99px;background:linear-gradient(180deg,#FFD84D,#F0A000);color:#3A2200;font:900 14px Rubik,system-ui,sans-serif;white-space:nowrap}
   .office.full .fullhud .fhsell.hot{animation:rkPulse 1.1s ease-in-out infinite}
   .fhgoal{display:none}
-  .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;bottom:calc(12px + var(--sb));inset-inline-start:calc(12px + var(--ss));width:min(300px,38%);background:rgba(20,16,70,.78);color:#fff;border-radius:16px;padding:7px 11px;z-index:2;text-align:start}
+  .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));width:min(240px,calc(100% - var(--pw) - var(--rw) - 150px));background:rgba(20,16,70,.78);color:#fff;border-radius:14px;padding:6px 10px;z-index:2;text-align:start}
   .fhgoal .gi{font-size:20px;line-height:1}
   .fhgoal .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .fhgoal b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fhgoal .gb{height:6px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .fhgoal b{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fhgoal .gb{height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
   .fhgoal .gb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2EE58A,#A6F5C8);transition:width .3s}
   .fhgoal.sell{box-shadow:0 0 0 2.5px #FFD23F}
   .office.full .modal{position:absolute;z-index:6;padding:10px}   /* the equipment window inside the full view: sized to the (turned) office, not to the phone */
   .office.full .modal .sheet{max-height:100%;max-width:min(460px,70%)}
-  .fullhud span{font-size:13px;font-weight:700;color:#C9F7DD}
-  .fullhud button{width:36px;height:36px;border-radius:50%;background:#fff;color:#1A1446;font-size:18px;font-weight:900}
+  .fullhud span{font-size:11.5px;font-weight:700;color:#C9F7DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fullhud button{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:#1A1446;font-size:18px;font-weight:900}
   .office.full .fullhint.show{display:flex;flex-direction:column;align-items:center;gap:8px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,16,70,.8);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;z-index:3;pointer-events:none}
   .fullhint svg{font-size:40px}
   .teambar{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px}
+  .office.full .teambar{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"ico tbt" "buy buy" "modes modes";gap:6px 8px;padding:8px 10px}
+  .office.full .teambar .ico{grid-area:ico;align-self:start}.office.full .teambar .ico svg{width:40px;height:40px}
+  .office.full .teambar .tbt{grid-area:tbt}
+  .office.full .teambar .name{font-size:14px;display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
+  .office.full .teambar .name #tbName{flex:0 0 auto;max-width:70%;overflow:hidden;text-overflow:ellipsis}.office.full .teambar .name .own{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0}.office.full .teambar .name .tmx{flex:none;margin:0}
+  .office.full .teambar .desc{display:none}
+  .office.full .teambar .stat{font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .office.full .teambar .bl{font-size:10.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .office.full .teambar #tbBuy{grid-area:buy;flex-direction:row;justify-content:center;gap:8px;min-height:42px;padding:6px 10px}
+  .office.full .teambar #tbBuy .bn{font-size:13px}.office.full .teambar #tbBuy .bc{font-size:16px}
+  .office.full .tbmodes{grid-area:modes}.office.full .tbmodes button{max-width:none;padding:7px 2px;white-space:nowrap;font-size:11.5px}
   .teambar .ico svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 0 rgba(30,20,110,.12))}
   .teambar .tbt{min-width:0}
   .teambar .name{font-weight:800;font-size:16px;line-height:1.25}
@@ -732,7 +748,10 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .b-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#3BDC77,#1FAF55);color:#fff;box-shadow:0 4px 0 #128A3E}
   .b-wa svg.ic{font-size:20px}
   #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+    /* 2.0.1 (Sagi): the rocket show is the same on every phone, whatever its animation settings */
+    #rocketFx.rkfx.show{animation:partyIn .3s ease-out!important}#rocketFx .rkcount.pop{animation:rkPop .95s ease-out both!important}#rocketFx .rkcount.lift{animation:rkPop 1.6s ease-out both!important}
+    #rocketFx .rkcount.win{animation:partyIn .4s ease-out!important}#rocketFx .rkgo{animation:rkPulse 1.1s ease-in-out infinite!important}}
 
   /* ===== 1.7 look: a deeper lilac page, cards with an edge and a lit top, gold money, quieter info buttons ===== */
   :root{--bg:#ECE6FF;--bg2:#E1EBFF;--shadow:inset 0 2px 0 #fff,0 0 0 1.5px #E3DAFB,0 4px 0 #D2C6F3,0 10px 22px rgba(70,50,160,.12)}
@@ -774,9 +793,15 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   body.w-ai .warp.launch .fuel i{background:linear-gradient(90deg,#FF5CC8,#A855F7)}
   .buy[data-fx=ai]{background:#5A1A8C;box-shadow:inset 0 0 0 1.5px #FF9BE6,0 4px 0 #2E0A50}
   .buy[data-fx=ai].cant{background:#1E0A35;color:#E3C9F5;box-shadow:inset 0 0 0 1.5px #6A2A9A,0 4px 0 #0D0418;text-shadow:0 1px 2px #000}
-  .buy[data-fx=ai] .fx svg line{stroke:#FF8AD8}.buy[data-fx=ai] .fx svg circle{fill:#7A4AA8}.buy[data-fx=ai] .fx svg circle.lit{fill:#FFB8F2}
-  .buy[data-fx=ai]:not(.cant) .fx svg line{stroke:#FFB8F2;opacity:1}
-  .buy[data-fx=ai]:not(.cant) .fx svg circle{fill:#fff}
+  /* 2.0.1 (Sagi): the AI hire button writes like a chat model: 'generating…' token by token above the price, then 'ready ✓' */
+  .fx .tok{top:6px;left:0;right:0;z-index:3;text-align:center;direction:ltr;white-space:nowrap;font:700 10.5px/1.2 "Consolas","Courier New",monospace;color:#FFB8F2}
+  .fx .tok i{display:inline-block;width:5px;height:10px;margin-inline-start:1px;vertical-align:-1px;background:#FFB8F2;animation:tokBlink .8s steps(1) infinite}
+  @keyframes tokBlink{50%{opacity:0}}
+  .buy[data-fx=ai].cant .bn{visibility:hidden}
+  .buy[data-fx=ai]:not(.cant):not(.ready) .fx .tok{display:none}
+  .buy[data-fx=ai].ready .fx .tok{color:#fff;background:#5A1A8C}
+  .buy[data-fx=ai].ready .bn{visibility:hidden}
+  @media (prefers-reduced-motion:reduce){.fx .tok i{animation:none}}
   .buy[data-fx=ai].ready{animation:fxLift 1.2s ease-out}
   .tstate{font-weight:900;font-size:16px;color:var(--accent);margin:4px 0 10px;min-height:22px}
   .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
@@ -953,7 +978,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     <button class="surbar" id="surBar" hidden><span id="surBarT"></span><i></i></button>
     <button class="surx2" id="surX2" hidden></button>
     <button class="fullbtn" id="fullBtn" data-i18n-aria="fullOpen"><svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="fullhud"><b id="fhCash"></b><span id="fhInc"></span><button class="fhsell" id="fhSell" hidden></button><button id="fullClose" data-i18n-aria="fullClose">✕</button></div>
+    <div class="fullhud"><span class="fhm"><b id="fhCash"></b><span id="fhInc"></span></span><button class="fhsell" id="fhSell" hidden></button><button id="fullClose" data-i18n-aria="fullClose">✕</button></div>
     <button class="fhgoal" id="fhGoal" hidden><span class="gi">🎯</span><span class="gm"><b id="fhGoalT"></b><span class="gb"><i id="fhGoalF"></i></span></span></button>
     <div class="fullside" id="fullSide" hidden></div>
     <div class="fhboost" id="fhBoost" hidden></div>
@@ -1096,12 +1121,24 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   <button class="setdanger" id="acctMgrDel" data-i18n="acctDelete"></button>
 </div></div>
 
+<div class="modal" id="cloudModal"><div class="sheet" style="text-align:center">
+  <h2 style="justify-content:center"><span class="hemo">☁️</span><span id="clTitle"></span></h2><p id="clText"></p>
+  <div class="kv" id="clKv"></div>
+  <div class="btns"><button class="b-sec" id="clNo"></button><button class="b-pri" id="clYes"></button></div>
+</div></div>
+<div class="modal" id="renameModal"><div class="sheet" style="text-align:center">
+  <h2 style="justify-content:center"><span class="hemo">✏️</span><span data-i18n="coRename"></span></h2><p data-i18n="rnHint"></p>
+  <div class="sparkname"><input id="rnInput" maxlength="18" autocomplete="off" enterkeyhint="done" data-i18n-aria="coNameAria"><button class="b-sec" id="rnDice" data-i18n-aria="coDiceAria">🎲</button></div>
+  <div class="btns"><button class="b-sec" id="rnCancel" data-i18n="rnCancel"></button><button class="b-pri" id="rnSave" data-i18n="rnSave"></button></div>
+</div></div>
 <div class="modal" id="setModal"><div class="sheet setsheet">
   <h2><span class="seti">⚙️</span><span data-i18n="setTitle"></span></h2>
   <div class="setrow"><span data-i18n="setLang"></span><button class="small" id="langBtn"></button></div>
   <div class="setrow"><span data-i18n="setSound"></span><button class="small" id="soundBtn"></button></div>
   <div class="setlist">
     <button class="setbtn acctbtn" id="acctBtn" hidden><span>🔗</span><b><span id="acctT"></span><small id="acctSub"></small></b></button>
+    <button class="setbtn acctbtn" id="cloudBtn" hidden><span>☁️</span><b><span id="cloudT"></span><small id="cloudSub"></small></b></button>
+    <button class="setbtn" id="coNameBtn" hidden><span>✏️</span><b><span data-i18n="coRename"></span><small id="coNameSub"></small></b></button>
     <button class="setbtn" id="shareBtn"><span>📣</span><b data-i18n="setShare"></b></button>
     <button class="setbtn" id="installBtn" hidden><span>📲</span><b data-i18n="installBtn"></b></button>
     <button class="setbtn" id="setRestore" hidden><span>🔄</span><b data-i18n="setRestore"></b></button>
@@ -1724,7 +1761,7 @@ const STR = {
     holdAria:'Pause the game', holdTitle:'The game is paused', holdText:'Money, income and the company clock are stopped. Time away from the game is not counted either. Your double income waits for you too.',
     holdGo:'Continue playing', holdNewTitle:'Your new company is waiting', holdNewText:'The company clock starts when you tap Start, so only the time you really play is counted.', holdNewGo:'Start a new company', holdReset:'Restart this company from the garage', cfNo:'Cancel', hubGear:'Equipment', gearTitle:'Office equipment', gearText:'Bought with the company money. Each item multiplies income until the company is sold or restarted.',
     gearHave:'In the bank: {v}', gearTeam:'The "{name}" team earns ×{m}', gearAll:'All teams earn ×{m}', gearToast:'New equipment: {name}! {what}', gearNone:'Hire a first team to see equipment',
-    mgrTitle:'Management', mgrLv:'Level {n}', mgrCards:'cards {c}', mgrLocked:'Joins at "{s}"', mgrGo:'Activate', mgrOn:'Active {t}', mgrWait:'Ready in {t}', fsReady:'Ready!', fsAd:'Ad', fhSell:'Sell {n}',
+    mgrTitle:'Management', mgrLv:'Level {n}', mgrCards:'cards {c}', mgrLocked:'Joins at "{s}"', mgrGo:'Activate', mgrOn:'Active {t}', mgrWait:'Ready in {t}', fsReady:'Ready!', fsAd:'Ad', fsHM:'{h}h {m}m', fsDH:'{d}d {h}h', fhIncS:'{v}/s', fhSell:'Sell {n}',
     mgrAb_cto_cy:'Counter-attack 🥷: all income ×{m} for a minute', mgrAb_cfo_cy:'Government contract: hiring {p} cheaper for a minute', mgrAb_cmo_cy:'TV interview: {n} minutes of income right now',
     mgrCtoDone_cy:'Counter-attack! ×{m} all income for a minute. Multiplies with your other boosts', mgrCfoDone_cy:'Government contract! Hiring {p} cheaper for a minute', mgrCmoDone_cy:'TV interview! +{v}',
     mgrAb_cto_ai:'Training run ⚡: all income ×{m} for a minute', mgrAb_cfo_ai:'Cheap chips: hiring {p} cheaper for a minute', mgrAb_cmo_ai:'Viral demo: {n} minutes of income right now',
@@ -1774,7 +1811,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.0', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.1', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1854,7 +1891,13 @@ const STR = {
     introLang:'Language', introStart:'Let’s start', introHelp:'Explain the game',
     coach1:'Welcome to the garage! You have $10. Tap the green button and hire your first worker.',
     spark1:'2 AM. A garage. A crazy idea… Tap the laptop and start coding!', spark2:'Keep going! The code is flowing…', spark3:'Almost there… one more!',
-    sparkName:'Lights on! Your startup is born. What is it called?', sparkGo:'Let’s build it!', coNameAria:'Company name', coDiceAria:'Another name',
+    sparkName:'Lights on! Your startup is born. What is it called?', sparkName2:'Lights on! A new company is born. What is it called?', sparkBorn:'✨ {name} is born!',
+    cloudT:'Save progress to the cloud', cloudOff:'Off · keep your progress in your Google Play account', cloudOn:'On · last saved {t}', cloudNever:'On · saving…', cloudBusy:'Connecting to Google Play…',
+    cloudSaved:'Progress saved to the cloud ✓', cloudFail:'Could not reach Google Play. Try again later', cloudOnToast:'Cloud save is on: your progress is kept in your Google Play account',
+    cloudFoundT:'A saved game was found', cloudFoundText:'Your Google Play account has a saved game with more progress than this phone. Which one to keep?',
+    cloudKeepCloud:'Load the cloud game', cloudKeepHere:'Keep this phone', clCloud:'In the cloud', clHere:'On this phone', clSales:'{n} sales · {d}',
+    cloudOfT:'Keep your progress safe', cloudOfText:'Save your progress to your Google Play account, so a new phone or a reinstall never loses it.', cloudOfYes:'Save to the cloud', cloudOfNo:'Not now',
+    coRename:'Company name', rnHint:'It shows on the garage whiteboard, on the rocket and in the newspaper when you sell. Tap the whiteboard to change it any time.', rnSave:'Save', rnCancel:'Cancel', rnDone:'The company is now called {name}', sparkGo:'Let’s build it!', coNameAria:'Company name', coDiceAria:'Another name',
     coach1s:'{name} has $10! Tap the green button and hire your first worker.', firstHire:'{name} hired its first employee!',
     coach2:'Great! Now tap "Write code" 3 times to earn more money.',
     coach3:'Your team earns money every second, even when you are not playing. The goal: grow the company and sell it!',
@@ -1934,7 +1977,7 @@ const STR = {
     holdAria:'עצור את המשחק', holdTitle:'המשחק בהפסקה', holdText:'הכסף, ההכנסה ושעון החברה עצורים. גם הזמן שלא תהיה במשחק לא נספר. גם ההכנסה הכפולה מחכה לך.',
     holdGo:'המשך לשחק', holdNewTitle:'החברה החדשה מחכה לך', holdNewText:'שעון החברה יתחיל לרוץ כשתלחץ על "התחל", כך שנספר רק הזמן שאתה באמת משחק.', holdNewGo:'התחל חברה חדשה', holdReset:'התחל את החברה מחדש מהמוסך', cfNo:'ביטול', hubGear:'ציוד', gearTitle:'ציוד למשרד', gearText:'קונים בכסף של החברה. כל פריט מכפיל הכנסה עד שמוכרים את החברה או מתחילים אותה מחדש.',
     gearHave:'בקופה: {v}', gearTeam:'הצוות "{name}" מרוויח פי {m}', gearAll:'כל הצוותים מרוויחים פי {m}', gearToast:'ציוד חדש: {name}! {what}', gearNone:'גייס צוות ראשון כדי לראות ציוד',
-    mgrTitle:'הנהלה', mgrLv:'רמה {n}', mgrCards:'קלפים {c}', mgrLocked:'מצטרף/ת בשלב "{s}"', mgrGo:'הפעל', mgrOn:'פעיל {t}', mgrWait:'מוכן בעוד {t}', fsReady:'מוכן!', fsAd:'פרסומת', fhSell:'מכור {n}',
+    mgrTitle:'הנהלה', mgrLv:'רמה {n}', mgrCards:'קלפים {c}', mgrLocked:'מצטרף/ת בשלב "{s}"', mgrGo:'הפעל', mgrOn:'פעיל {t}', mgrWait:'מוכן בעוד {t}', fsReady:'מוכן!', fsAd:'פרסומת', fsHM:'{h}ש׳ {m}ד׳', fsDH:'{d}י׳ {h}ש׳', fhIncS:'{v} לשנייה', fhSell:'מכור {n}',
     mgrAb_cto_cy:'מתקפת נגד 🥷: כל ההכנסה גדלה פי {m} לדקה', mgrAb_cfo_cy:'חוזה ממשלתי: גיוס זול ב-{p} לדקה', mgrAb_cmo_cy:'ראיון בחדשות: {n} דקות של הכנסה מיד',
     mgrCtoDone_cy:'מתקפת נגד! פי {m} לכל ההכנסה לדקה. מוכפל עם שאר הבונוסים', mgrCfoDone_cy:'חוזה ממשלתי! גיוס זול ב-{p} לדקה', mgrCmoDone_cy:'ראיון בחדשות! +{v}',
     mgrAb_cto_ai:'ריצת אימון ⚡: כל ההכנסה גדלה פי {m} לדקה', mgrAb_cfo_ai:'שבבים בזול: גיוס זול ב-{p} לדקה', mgrAb_cmo_ai:'דמו ויראלי: {n} דקות של הכנסה מיד',
@@ -1984,7 +2027,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.0', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.1', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2064,7 +2107,13 @@ const STR = {
     introLang:'שפה', introStart:'יאללה, מתחילים', introHelp:'הסבר על המשחק',
     coach1:'ברוך הבא למוסך! יש לך ⁦$10⁩. לחץ על הכפתור הירוק וגייס את העובד הראשון.',
     spark1:'שתיים בלילה. מוסך. רעיון מטורף… הקש על המחשב והתחל לכתוב קוד!', spark2:'עוד! הקוד זורם…', spark3:'כמעט… עוד אחת!',
-    sparkName:'האורות נדלקו! הסטארט-אפ שלך נולד. איך קוראים לו?', sparkGo:'יאללה, בונים!', coNameAria:'שם החברה', coDiceAria:'שם אחר',
+    sparkName:'האורות נדלקו! הסטארט-אפ שלך נולד. איך קוראים לו?', sparkName2:'האורות נדלקו! חברה חדשה נולדה. איך קוראים לה?', sparkBorn:'✨ {name} נולדה!',
+    cloudT:'שמירת התקדמות בענן', cloudOff:'כבוי · שמור את ההתקדמות בחשבון Google Play שלך', cloudOn:'פעיל · נשמר לאחרונה {t}', cloudNever:'פעיל · שומר…', cloudBusy:'מתחבר ל-Google Play…',
+    cloudSaved:'ההתקדמות נשמרה בענן ✓', cloudFail:'אין חיבור ל-Google Play. נסה שוב מאוחר יותר', cloudOnToast:'השמירה בענן פעילה: ההתקדמות שלך נשמרת בחשבון Google Play',
+    cloudFoundT:'נמצא משחק שמור', cloudFoundText:'בחשבון Google Play שלך יש משחק שמור עם יותר התקדמות מאשר בטלפון הזה. איזה להשאיר?',
+    cloudKeepCloud:'טען את המשחק מהענן', cloudKeepHere:'השאר את הטלפון הזה', clCloud:'בענן', clHere:'בטלפון הזה', clSales:'{n} מכירות · {d}',
+    cloudOfT:'שמור על ההתקדמות שלך', cloudOfText:'שמור את ההתקדמות בחשבון Google Play שלך, כדי שטלפון חדש או התקנה מחדש לא ימחקו אותה.', cloudOfYes:'שמור בענן', cloudOfNo:'לא עכשיו',
+    coRename:'שם החברה', rnHint:'השם מופיע על הלוח במוסך, על הטיל ובעיתון כשמוכרים את החברה. אפשר לשנות אותו בכל רגע בהקשה על הלוח.', rnSave:'שמור', rnCancel:'ביטול', rnDone:'החברה נקראת עכשיו {name}', sparkGo:'יאללה, בונים!', coNameAria:'שם החברה', coDiceAria:'שם אחר',
     coach1s:'ל-{name} יש ⁦$10⁩! לחץ על הכפתור הירוק וגייס את העובד הראשון.', firstHire:'{name} גייסה את העובד הראשון!',
     coach2:'מעולה! עכשיו לחץ 3 פעמים על "כתוב קוד" כדי להרוויח עוד כסף.',
     coach3:'הצוות מכניס לך כסף בכל שנייה, גם כשאתה לא משחק. המטרה: להגדיל את החברה ולמכור אותה!',
@@ -2221,7 +2270,9 @@ function load() {
     return merged;
   } catch (_) { return null; }
 }
+var noSave = false;   // 2.0.1: set while the page reloads into a game restored from the cloud
 function save() {
+  if (noSave) return;
   S.lastSeen = Math.max(S.lastSeen || 0, Date.now());
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {}
 }
@@ -2255,7 +2306,7 @@ const Ads = {
   async showNative(placement) {
     if (this.busy) return false;
     const N = window.G2ENative;
-    if (!N) { toast(t('adNotReady')); return false; }
+    if (!N) { toast(t('adNotReady'), null, 2600, null, true); return false; }   // 2.0.1: answers to a tap show at once
     this.busy = true;
     track('ad_started', { placement, native: true });
     $('adLoading').classList.add('show');
@@ -2265,7 +2316,7 @@ const Ads = {
     this.busy = false;
     if (r && r.rewarded) { S.adsWatched++; track('ad_completed', { placement }); return true; }
     track('ad_not_rewarded', { placement, reason: r && r.reason, code: r && r.code });
-    toast(t(AD_MSG[r && r.reason] || 'adFailed'), null, 4000);
+    toast(t(AD_MSG[r && r.reason] || 'adFailed'), null, 4000, null, true);
     return false;
   },
   showRewarded(placement) {
@@ -2685,7 +2736,7 @@ function buildCards() {
 // The real price stays in .bc (screen readers, tests); the cyber price is a separate .bx (hidden from screen readers): the
 // same digits, the cracked ones white and the rest dim, so the price is always readable (1.9.4: no random symbols).
 const FX_STARS = [[52,5],[78,7],[97,12],[99,30],[94,46],[68,47],[40,45],[12,47],[5,30],[8,10],[28,6],[52,5]];
-const FX_NET = [[8,26],[24,10],[40,30],[56,12],[66,40],[80,18],[96,34],[84,46],[60,46],[36,46],[16,42],[8,26]];   // 1.9.7: AI: a network lit node by node
+const FX_TOK = ['gen', 'er', 'at', 'ing', '…'];   // 2.0.1: the AI button's answer, token by token
 function fillBtn(btn, cost) {
   const cant = cost > S.cash, p = cant ? Math.max(0, Math.min(100, S.cash / cost * 100)) : 100;
   const fx = S.world === 'cyber' ? 'cy' : S.world === 'space' ? 'sp' : S.world === 'ai' ? 'ai' : 'ink';
@@ -2698,6 +2749,7 @@ function fillBtn(btn, cost) {
     btn.dataset.fx = fx; btn.dataset.k = '';
     box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="shine"></span>'   /* 1.9.6: no pen (Sagi) */
       : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span>'
+      : fx === 'ai' ? '<span class="tok"></span>'
       : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg>'   /* 1.9.6: no flame (Sagi) */;
   }
   const was = btn.classList.contains('cant');
@@ -2719,8 +2771,13 @@ function fillBtn(btn, cost) {
       btn.querySelector('.bx').dir = 'ltr';
     }
   }
-  if (fx === 'sp' || fx === 'ai') {
-    const FX_STARS_ = fx === 'ai' ? FX_NET : FX_STARS;
+  if (fx === 'ai') {                                                     // 2.0.1: tokens appear as the money comes in
+    const n = FX_TOK.length, k = cant ? Math.floor(p / 100 * n + 1e-9) : n, key = cant ? 'g' + k : 'ok';
+    if (btn.dataset.k !== key) { btn.dataset.k = key;
+      box.querySelector('.tok').innerHTML = cant ? FX_TOK.slice(0, k).join('') + '<i></i>' : 'ready ✓'; }
+  }
+  if (fx === 'sp') {
+    const FX_STARS_ = FX_STARS;
     const n = FX_STARS_.length - 1, k = cant ? Math.floor(p / 100 * n + 1e-9) : n;
     if (btn.dataset.k !== String(k)) {
       btn.dataset.k = String(k);
@@ -2750,7 +2807,7 @@ function render(force) {
   const inc = income(), val = valuation(), b2 = tempMult();   // cards show team income with all active boosts (1.8.11)
   $('cash').textContent = money(shownCash());
   if (typeof Scene !== 'undefined' && Scene.isFull()) {
-    $('fhCash').textContent = money(S.cash); $('fhInc').textContent = t('incomeLine', { v: money(inc, true) }) + (tempMult() > 1 ? ' ' + iso(multTxt(tempMult())) : '');
+    $('fhCash').textContent = money(S.cash); $('fhInc').textContent = t('fhIncS', { v: iso('+' + money(inc, true)) }) + (tempMult() > 1 ? ' ' + iso(multTxt(tempMult())) : '');   // 2.0.1: short in the full view
     const fb = $('fhBoost'), bh = $('boostRow').hidden ? '' : $('boostRow').innerHTML;   // 1.8.13: the same boost chips (×2 from an ad, the CTO...) in the office
     if (fb.innerHTML !== bh) fb.innerHTML = bh; fb.hidden = !bh;
     renderFullSide();
@@ -2950,8 +3007,9 @@ function toast(text, cls, ms = 2600, icon, now) {   // now: an answer to the pla
   if (icon) { el.innerHTML = svgIcon(icon[0], icon[1]); const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); }
   else el.textContent = text;
   if (cls === 'tip') { tipQueue.push([el, ms, icon && icon.key]); nextTip(); return; }   // tips wait their turn at the bottom
-  if (now && toastCur && toastCur.el.isConnected && !toastCur.ending) {   // the message on screen steps back into the line
-    const c = toastCur; clearTimeout(c.t); c.el.remove(); toastQ.unshift([c.el, Math.max(1500, c.ms - (performance.now() - c.at))]); toastCur = null; }
+  if (now && toastCur && toastCur.el.isConnected) {   // the message on screen steps back into the line (or, if leaving, just goes)
+    const c = toastCur; clearTimeout(c.t); c.el.remove(); c.el.classList.remove('out'); c.ending = 1;
+    if (!c.out) toastQ.unshift([c.el, Math.max(1500, c.ms - (performance.now() - c.at))]); toastCur = null; }
   if (!toastCur || !toastCur.el.isConnected) { toastCur = null; toastShow(el, ms); }
   else { if (now) toastQ.unshift([el, ms]); else { toastQ.push([el, ms]); while (toastQ.length > 4) toastQ.shift(); } toastHurry(); }   // the one on screen is leaving: an answer goes first
   return el;
@@ -2967,9 +3025,9 @@ function toastShow(el, ms) {
   if (el._onShow) { const f = el._onShow; el._onShow = null; requestAnimationFrame(f); }
 }
 function toastEnd(cur) {
-  if (cur.ending) return; cur.ending = 1; clearTimeout(cur.t);
+  if (cur.ending) return; cur.ending = 1; cur.out = 1; clearTimeout(cur.t);
   cur.el.classList.add('out');
-  setTimeout(() => { cur.el.remove(); if (toastCur === cur) toastCur = null; toastNext(); }, 450);
+  setTimeout(() => { cur.el.remove(); if (toastCur === cur) { toastCur = null; toastNext(); } }, 450);
 }
 function toastNext() { if (toastCur || !toastQ.length) return; const [el, ms] = toastQ.shift(); toastShow(el, ms); toastHurry(); }
 function toastHurry() {
@@ -3414,7 +3472,12 @@ function renderGear() {
 // 1.9.7: the full view's row: one round button per manager (gold = ready, green = working, a clock = waiting) and one
 // for equipment (a red number = items you can buy now). The same actions as the managers box and the equipment window.
 let fsKey = '';
-const fsClock = ms => { const x = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(x / 60); return iso(m + ':' + String(x % 60).padStart(2, '0')); };   // 12:32, 0:40
+const fsClock = ms => {   // 2.0.1: 4:56 under an hour, then 3h 59m, then 2d 4h; anything odd is a dash
+  if (!isFinite(ms) || ms < 0 || ms > 30 * 864e5) return '—';
+  const x = Math.ceil(ms / 1000), m = Math.floor(x / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (h < 1) return iso(m + ':' + String(x % 60).padStart(2, '0'));
+  return iso(d < 1 ? t('fsHM', { h, m: m % 60 }) : t('fsDH', { d, h: h % 24 }));
+};
 function renderFullSide() {
   const box = $('fullSide'), now = Date.now(), mg = MGRS.filter(m => mgrSt(m.id).c > 0);
   const gv = gearVisible(), can = gv.filter(x => !S.gear[x.id] && x.cost <= S.cash).length, gear = !$('gearBtn').hidden;
@@ -3422,7 +3485,7 @@ function renderFullSide() {
   const key = mg.map(m => m.id).join() + (gear ? '+g' : '') + (bon ? '+b' : '') + (pig ? '+p' : '') + (x2 ? '+x' : '') + S.world + S.lang;
   if (key !== fsKey) { fsKey = key;
     box.innerHTML = mg.map(m => `<button class="fsb" data-fs="${m.id}" aria-label="${esc(mgrName(m.id))}"><span class="c">${mgrIcon(m.id)}</span><small></small></button>`).join('')
-      + (gear ? `<button class="fsb" data-fs="gear" aria-label="${esc(t('gearTitle'))}"><span class="c">🛋️</span><small>${esc(t('hubGear'))}</small><i class="n"></i></button>` : '')
+      + (gear ? `<button class="fsb" data-fs="gear" aria-label="${esc(t('gearTitle'))}"><span class="c">🛋️</span><small></small><i class="n"></i></button>` : '')   /* 2.0.1: the icon and the count say it */
       + (bon ? `<button class="fsb" data-fs="bonus" aria-label="${esc(t(BONUS[S.world].title))}"><span class="c">${S.world === 'soft' ? '🤝' : BONUS[S.world].ic}</span><small></small></button>` : '')
       + (pig ? `<button class="fsb" data-fs="piggy" aria-label="${esc(t('piggyTitle'))}"><span class="c">🐷</span><small></small></button>` : '')
       + (x2 ? `<button class="fsb" data-fs="x2" aria-label="${esc(t('boostTitle'))}"><span class="c"><b dir="ltr">×2</b></span><small></small></button>` : ''); }
@@ -3441,13 +3504,12 @@ function renderFullSide() {
   const xb = box.querySelector('[data-fs="x2"]');
   if (xb) { const left = S.boostUntil - now; xb.classList.toggle('on', left > 0);
     setTxt(xb.querySelector('small'), left > 0 ? fsClock(left) : S.noAds ? t('fsReady') : t('fsAd')); }
-  { const fb = $('fhBoost'); fb.style.top = box.hidden ? '' : (box.offsetTop + box.offsetHeight + 6) + 'px'; }   // the boost chips under the row
   // the 'sell' button by the money (only when a sale gives experience) and the next goal at the bottom
   const eg = exitGain(), sb = $('fhSell');
   sb.hidden = eg < 1 || document.body.classList.contains('early') || S.hold;
   if (!sb.hidden) { setTxt(sb, '🏁 ' + t('fhSell', { n: iso('+' + fmt(eg)) })); sb.classList.toggle('hot', $('exitBtn').classList.contains('hot')); }
   const gb = $('goalBar'), fg = $('fhGoal');
-  fg.hidden = gb.hidden || S.hold;
+  fg.hidden = gb.hidden || S.hold || (!sb.hidden && gb.classList.contains('sell'));   // 2.0.1: no second 'sell' when the button is there
   if (!fg.hidden) { setTxt($('fhGoalT'), $('goalT').textContent); $('fhGoalF').style.width = $('goalFill').style.width; fg.classList.toggle('sell', gb.classList.contains('sell')); }
 }
 $('fullSide').addEventListener('click', e => {
@@ -3465,7 +3527,7 @@ $('fullSide').addEventListener('click', e => {
 $('fhSell').addEventListener('click', () => $('exitBtn').click());
 $('fhGoal').addEventListener('click', () => { if ($('goalBar').classList.contains('sell')) $('exitBtn').click(); });
 // Windows that open inside the full view (turned with it): they move into the office while it is full, and back after.
-const FULL_WINS = ['gearModal', 'exitModal', 'piggyModal', 'pitchModal', 'huntModal', 'trainModal', 'rocketFx'];
+const FULL_WINS = ['gearModal', 'exitModal', 'piggyModal', 'pitchModal', 'huntModal', 'trainModal', 'renameModal', 'rocketFx'];
 function fullWins(on) {
   FULL_WINS.forEach(id => { const el = $(id);
     if (on) { if (!el._home) el._home = [el.parentNode, el.nextSibling]; $('office').appendChild(el); }
@@ -3659,15 +3721,19 @@ function coachTick() {
 /* 1.9.7: the spark. A new player starts in a dark garage. 5 taps on the laptop write the first code and earn the first $10,
    the lights come on, the startup gets a name (it goes on the whiteboard), and then the tutorial starts.
    Older tests (PLAIN) and G2E_NOSPARK skip it. A reload in the middle starts it again. */
-var sparkN = -1, sparkIv = 0;
-const SPARK_TAPS = 5;
+var sparkN = -1, sparkIv = 0, sparkShort = false;
+var SPARK_TAPS = 5;   // 2.0.1: 3 in the short spark of every later company
+const sparkPay = () => sparkShort ? tapValue() : 10 / SPARK_TAPS;   // the first company earns its first $10 with the taps
 function sparkOn() { return sparkN >= 0; }
 function sparkWanted() { return !S.seenIntro && !PLAIN && !window.G2E_NOSPARK && !S.spark && S.exits === 0 && !S.owned.some(n => n > 0); }
 const CO_A = ['Byte', 'Pixel', 'Rocket', 'Nimbus', 'Quantum', 'Banana', 'Turbo', 'Ninja', 'Cosmo', 'Unicorn', 'Mango', 'Falcon', 'Hyper', 'Laser', 'Panda', 'Zebra', 'Pickle', 'Waffle'];
 const CO_B = ['ly', 'ify', ' Labs', ' Hub', ' AI', '.io', ' Works', 'Stack', 'Loop', 'Bit'];
 function coRandom() { let n; do { n = CO_A[Math.floor(Math.random() * CO_A.length)] + CO_B[Math.floor(Math.random() * CO_B.length)]; } while (n === S.coName); return n; }
-function sparkStart() {
-  sparkN = 0; S.cash = 0;
+// 2.0.1 (Sagi): every new company starts with the spark too (after a sale, a restart, the first company in a new
+// world): short: 3 taps, the money it already has stays, and a new name for the new company.
+function sparkStart(short) {
+  sparkShort = !!short; SPARK_TAPS = sparkShort ? 3 : 5;
+  sparkN = 0; if (!sparkShort) S.cash = 0;
   document.body.classList.add('sparking');
   $('introModal').classList.add('show');
   sparkShow(); render(true);
@@ -3677,8 +3743,12 @@ function sparkStart() {
 function sparkShow() {
   if (!sparkOn()) return;
   const named = sparkN >= SPARK_TAPS;
+  if (named && sparkShort) {   // 2.0.1 (Sagi): later companies get a new name by themselves, shown for a moment, no stop
+    $('coachE').textContent = '✨'; $('coachText').textContent = t('sparkBorn', { name: '\u2068' + S.coName + '\u2069' });
+    $('sparkName').hidden = true; sparkTick(); return;
+  }
   $('coachE').textContent = named ? '💡' : '💻';
-  $('coachText').textContent = t(named ? 'sparkName' : sparkN >= SPARK_TAPS - 1 ? 'spark3' : sparkN >= 2 ? 'spark2' : 'spark1');
+  $('coachText').textContent = t(named ? (sparkShort ? 'sparkName2' : 'sparkName') : sparkN >= SPARK_TAPS - 1 ? 'spark3' : sparkN >= 2 ? 'spark2' : 'spark1');
   $('sparkName').hidden = !named;
   sparkTick();
 }
@@ -3691,20 +3761,21 @@ function sparkTick() {                                                   // the 
 }
 function sparkTap() {                                                    // a tap on the office while the garage is dark
   if (!sparkOn() || sparkN >= SPARK_TAPS) return false;
-  sparkN++; earn(10 / SPARK_TAPS);
+  sparkN++; earn(sparkPay());
   FX.play('tap'); FX.buzz('light');
   track('spark_step', { n: sparkN });
   if (sparkN >= SPARK_TAPS) {
-    if (!S.coName) S.coName = coRandom();
+    if (!S.coName || sparkShort) S.coName = coRandom();   // a new company, a new name
     $('coInput').value = S.coName; Scene.board();
     FX.kaching(); FX.buzz('medium'); save();
+    if (sparkShort) setTimeout(sparkEnd, 1600);   // the short spark goes on by itself
   }
   sparkShow();
   return true;
 }
 function sparkEnd() {
   if (!sparkOn() || sparkN < SPARK_TAPS) return;
-  const v = ($('coInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 18);
+  const v = sparkShort ? '' : ($('coInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 18);
   if (v) S.coName = v;
   S.spark = 1; sparkN = -1; clearInterval(sparkIv);
   $('sparkName').hidden = true; $('coachHand').hidden = true; try { $('coInput').blur(); } catch (_) {}
@@ -3712,8 +3783,9 @@ function sparkEnd() {
   setTimeout(() => document.body.classList.remove('sparkin'), 1400);
   Scene.board(); save();
   track('spark_done', { renamed: !!v && !CO_A.some(a => v.startsWith(a)) });
-  render(true); rollCash(S.cash); bumpCash();
-  coachStart();
+  render(true); if (!sparkShort) { rollCash(S.cash); bumpCash(); }
+  if (!sparkShort) coachStart();
+  else if (S.exits <= 2 && !S.owned.some(n => n > 0)) coachStart();   // as before: the first new companies get the tutorial
 }
 $('sparkGo').addEventListener('click', sparkEnd);
 $('coInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sparkEnd(); } });
@@ -3866,7 +3938,7 @@ function switchWorld(id) {
   const mine = {}; WORLD_KEYS.forEach(k => { mine[k] = S[k] === undefined ? undefined : JSON.parse(JSON.stringify(S[k])); });
   mine.leftAt = Date.now();   // 1.9.2: a world's clock stops while the player is in another world
   S.worldSave[S.world] = mine;
-  const next = S.worldSave[id] || freshWorld();
+  const fresh = !S.worldSave[id], next = S.worldSave[id] || freshWorld();
   WORLD_KEYS.forEach(k => { S[k] = next[k]; });
   { const away = next.leftAt > 0 ? Math.max(0, Date.now() - next.leftAt) : 0;   // worlds saved before 1.9.2 have no leftAt
     if (away) { S.runStartedAt += away; if (S.hold && S.holdAt > 0) S.holdAt += away; } }
@@ -3878,6 +3950,7 @@ function switchWorld(id) {
   track('world_switch', { from, to: id });
   applyWorld(); save(); render(true); renderWorld();
   party(t('worldMoved', { name: worldName(id) }), worldIcon(id), true);
+  if (fresh && !PLAIN && !window.G2E_NOSPARK && S.seenIntro && !S.owned.some(n => n > 0)) sparkStart(true);   // 2.0.1: the world's first company
   return true;
 }
 function worldCheck() {   // the second world opens after enough sales in the first one; the third after enough sales in Cyber (1.8.16)
@@ -3967,7 +4040,7 @@ function launch() {
   if (S.world === 'cyber') return openHunt();
   if (S.world === 'ai') return openTrain();   // 1.9.7
   if (rk) return false;
-  if (!PLAIN && !matchMedia('(prefers-reduced-motion: reduce)').matches) return rocketOpen();   // 1.9.7: the launch show
+  if (!PLAIN) return rocketOpen();   // 1.9.7: the launch show (2.0.1: on every phone, whatever its animation settings)
   const v = bonusPay(LAUNCH_MIN, 'launchToast', '🚀');
   track('rocket_launch', { v: Math.round(v) });
   return true;
@@ -4388,8 +4461,13 @@ const SITE_URL = 'https://sagigil-qlik.github.io/garage-to-exit/';
 const SHARE_URL = 'https://play.google.com/store/apps/details?id=com.sagigil.garagetoexit';
 const plain = s => String(s).replace(/[\u2066-\u2069]/g, '');
 const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const HEADLINES_CO = {   // 2.0.1: with the company's name (from the spark)
+  en: ['Exclusive: {b} buys {c} for {v}', 'Huge exit: {b} pays {v} for {c}, a company that started in a garage',
+    '{c} sold to {b} for {v}. The founders: "This is only the beginning"', 'From garage to {v}: {b} wins the bidding war for {c}'],
+  he: ['בלעדי: {b} רוכשת את {c} ב-{v}', 'אקזיט ענק: {b} משלמת {v} על {c}, חברה שהתחילה במוסך',
+    '{c} נמכרת ל-{b} ב-{v}. המייסדים: "זו רק ההתחלה"', 'מהמוסך ל-{v}: {b} ניצחה במכרז על {c}'] };
 function makeHeadline(val) {
-  const h = rnd(pick(HEADLINES)).replace('{b}', rnd(pick(BUYERS))).replace('{v}', money(val));
+  const h = rnd(pick(S.coName ? HEADLINES_CO : HEADLINES)).replace('{b}', rnd(pick(BUYERS))).replace('{v}', money(val)).replace('{c}', '\u2068' + (S.coName || '') + '\u2069');
   return S.lang === 'en' ? h.charAt(0).toUpperCase() + h.slice(1) : h;   // 1.8.12
 }
 let lastSold = null, reviewPending = false, pendingSaleCard = null;
@@ -4428,7 +4506,8 @@ function closeSold() {
   ACCT.sync();   // 1.8.19: this device's sales to the Google account (signed-in players only)
   RIVAL.flush();   // 1.9.0: 'You passed …' messages
   { const lv = titleLv(), up = lv > (S.titleSeen || 0); if (up) { S.titleSeen = lv; save(); setTimeout(() => party(t('titleUp', { t: titleTxt(lv) }), TITLE_ICON[lv - 1]), 2800); /* after the manager card, not over it */ track('title_up', { lv }); }
-    if (![1, 5, 15].includes(S.exits)) setTimeout(offerAcct, up ? 6500 : 4200); }   // 1.8.19: after the title party, not with the Play rating
+    if (![1, 5, 15].includes(S.exits)) setTimeout(() => { if (!offerCloud()) offerAcct(); }, up ? 6500 : 4200); }   // 2.0.1: cloud save first
+  if (S.cloud) setTimeout(() => CLOUD.push('sale'), 2500);   // 1.8.19: after the title party, not with the Play rating
   const d = lastSold;
   if (d && d.counted) setTimeout(() => tip('compete', 'tipCompete'), 1500);   // 1.8.15: say once that there is a weekly competition
   if (d && d.counted && !S.nick && S.exits >= 3 && !S.nickOffered) { S.nickOffered = 1; save(); reviewPending = true; setTimeout(() => openNick('third_sale'), 250); return; }   // 1.8.12: not at the first sale (3 windows at once)
@@ -5266,7 +5345,10 @@ function resumeGame() {
   S.hold = false; S.holdNew = false; S.holdAt = 0;
   last = performance.now();
   save(); render(true);
-  if (isNew && !PLAIN && S.seenIntro && !S.owned.some(n => n > 0) && S.exits <= 2) coachStart();   // the first new companies start with the tutorial (1.8.12: not forever)
+  if (isNew && !PLAIN && S.seenIntro && !S.owned.some(n => n > 0)) {
+    if (!window.G2E_NOSPARK) sparkStart(true);   // 2.0.1: every new company starts with the short spark (then the tutorial, as before)
+    else if (S.exits <= 2) coachStart();   // the first new companies start with the tutorial (1.8.12: not forever)
+  }
 }
 let holdShown = '';
 // 'Are you sure?' window: askConfirm({ icon, title, text, yes }, onYes). Cancel or the Android back button close it.
@@ -5643,15 +5725,18 @@ const Scene = (() => {
   function resize() {
     const w = Math.round(cv.clientWidth), h = Math.round(cv.clientHeight), d = Math.min(2, window.devicePixelRatio || 1);   // layout size (not affected by the rotation)
     // Full-screen office: the team panel covers one side (start of the line), so the office is fitted into the rest
-    const full = document.body.classList.contains('fullmode'), R = full ? Math.round(Math.min(340, w * .48)) + 12 : 0, barLeft = he(), key = R + (barLeft ? 'L' : 'R');
+    const full = document.body.classList.contains('fullmode'), barLeft = he();
+    // 2.0.1: the panel column (team card) on one side, the action rail on the other; the office fits between them
+    const R = full ? ($('teamBar').offsetWidth || Math.round(Math.min(280, w * .31))) + 18 : 0, Lr = full && !$('fullSide').hidden ? $('fullSide').offsetWidth + 14 : 0;
+    const key = R + ':' + Lr + (barLeft ? 'L' : 'R');
     if (!w || (w === W && h === H && d === dpr && key === fitKey)) return;
     W = w; H = h; dpr = d; fitKey = key; cv.width = w * d; cv.height = h * d; bg = {};
     // fit the floor and its walls to the height (big and readable); if it is wider than the screen, it can be dragged
     // The whole office, walls included, always fits inside the frame (nothing cut at the edges)
-    TW = Math.min((W - R - (R ? 40 : 14)) * 2 / (GU + GV), (H - 26) * 2 / ((GU + GV) * .5 + 2.6));
+    TW = Math.min((W - R - Lr - (R ? 24 : 14)) * 2 / (GU + GV), (H - 26) * 2 / ((GU + GV) * .5 + 2.6));
     TH = TW / 2; WH = TH * 2.5;
-    BW = Math.max(W, (GU + GV) * TW / 2 + (R ? 54 : 28) + R);
-    OXW = (BW - R - (GU + GV) * TW / 2) / 2 + GV * TW / 2 + (barLeft ? R : 0);
+    BW = Math.max(W, (GU + GV) * TW / 2 + (R ? 30 : 28) + R + Lr);
+    OXW = (BW - R - Lr - (GU + GV) * TW / 2) / 2 + GV * TW / 2 + (barLeft ? R : Lr);
     OY = (H - ((GU + GV) * TH / 2 + WH + 8)) / 2 + WH + 6;
     PAN = Math.max(-panMax(), Math.min(panMax(), PAN));
     OX = OXW - (BW - W) / 2 + PAN;
@@ -6554,8 +6639,10 @@ const Scene = (() => {
     boxes.push({ i: FOUNDER, x0: cp[0] - TW * .9, y0: ceoTop - 4, x1: cp[0] + TW * .9, y1: cp[1] + TH * .8, top: ceoTop });
     // ×2 / pizza pills: at the start of the line; in the full-screen office the money panel sits there, so they move to the other side
     const pillLeft = () => document.body.classList.contains('fullmode') ? !he() : he();
+    const pillsHere = !document.body.classList.contains('fullmode');   // 2.0.1: the full view shows them as chips by the money
     if (boostActive()) {
       g.fillStyle = 'rgba(255,190,80,.08)'; g.fillRect(0, 0, W, H);
+      if (pillsHere) {
       const z = UZ(), pw = 38 * z, px = pillLeft() ? 10 : W - pw - 10, pulse = 1 + Math.sin(tm * 4) * .04;
       g.save(); g.translate(px + pw / 2, 20 * z); g.scale(pulse, pulse); g.translate(-px - pw / 2, -20 * z);
       rr(px, 10 * z, pw, 20 * z, 10 * z, lin(g, 0, 10 * z, 0, 30 * z, [[0, '#4BE38E'], [1, '#14A35A']]), INK, 1.5);
@@ -6563,10 +6650,10 @@ const Scene = (() => {
       g.font = `900 ${12 * z}px Rubik,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = INK;
       g.strokeText('×2', px + pw / 2, 20.5 * z); g.fillStyle = '#fff'; g.fillText('×2', px + pw / 2, 20.5 * z);
       g.restore();
-    }
+    } }
     drawSurprise();                                                      // on top of the team badges, so it is always seen
     surBanner();
-    if (rushActive()) {                                                  // pizza: x3 pill with the seconds left
+    if (rushActive() && pillsHere) {                                     // pizza: x3 pill with the seconds left
       const z = UZ(), pw = 64 * z, px = pillLeft() ? (boostActive() ? 54 * z : 10) : W - pw - (boostActive() ? 54 * z : 10);
       rr(px, 10 * z, pw, 20 * z, 10 * z, lin(g, 0, 10 * z, 0, 30 * z, [[0, '#FF8A3D'], [1, '#E8402A']]), INK, 1.5);
       g.font = `900 ${11 * z}px Rubik,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = INK;
@@ -6632,10 +6719,19 @@ const Scene = (() => {
     }
     return -1;
   }
+  function boardAt(x, y) {                                                // 2.0.1: is the point on the garage whiteboard?
+    if (env !== 0 || !S.coName) return false;
+    const q = [P(0, 2.7, WH * .3), P(0, 6.1, WH * .3), P(0, 6.1, WH * .84), P(0, 2.7, WH * .84)];
+    let inside = false;
+    for (let i = 0, j = 3; i < 4; j = i++) { const [xi, yi] = q[i], [xj, yj] = q[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; }
+    return inside;
+  }
   function tapAt(x, y) {
+    if (!sparkOn() && boardAt(x, y)) { openRename('board'); return; }
     if (sparkOn()) {                                                      // 1.9.7: the spark: any tap on the office writes code
       if (sparkTap()) { tapUntil = now + .35; tapT = now; const b = boxes.find(q => q.i === FOUNDER);
-        if (b) { const cx = (b.x0 + b.x1) / 2; floats.push({ x: cx + (Math.random() - .5) * 14, y: b.top - 4, t0: now, code: 1 }); floats.push({ x: cx + 22, y: b.top + 6, t0: now, txt: '+' + plain(money(10 / SPARK_TAPS, true)) }); }
+        if (b) { const cx = (b.x0 + b.x1) / 2; floats.push({ x: cx + (Math.random() - .5) * 14, y: b.top - 4, t0: now, code: 1 }); floats.push({ x: cx + 22, y: b.top + 6, t0: now, txt: '+' + plain(money(sparkPay(), true)) }); }
         if (!sparkOn() || sparkN >= SPARK_TAPS) { lightsT = now; const [cx, cy] = P(CEO[0] + 1.4, CEO[1] + .75); burst(cx, cy - 30, 30, true); for (let q = 0; q < 4; q++) burst(W * (.15 + q * .23), H * .2, 10, false); } }
       kick(); return;
     }
@@ -6681,7 +6777,7 @@ const Scene = (() => {
   $('fullClose').addEventListener('click', () => setFull(false));
   window.addEventListener('resize', () => { if (document.body.classList.contains('fullmode')) { W = 0; resize(); } });
   kick();
-  return { kick, focus, board: () => { bg = {}; kick(); }, lightsAt: () => lightsT, full: on => setFull(on), hold: on => { held = !!on; kick(); }, held: () => held,
+  return { kick, focus, boardAt, boardXY: () => { const [x1, y1] = P(0, 4.4, WH * .57); return [x1, y1]; }, board: () => { bg = {}; kick(); }, lightsAt: () => lightsT, full: on => setFull(on), hold: on => { held = !!on; kick(); }, held: () => held,
     spawn: (kind, ttl) => { surSpawn(kind, ttl); kick(); },
     surprise: () => { if (!sur) return null; const b = surBox(); return { kind: sur.kind, x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, left: sur.taps - sur.hit, next: surNext - now }; },
     noSurprise: () => { sur = null; surNext = now + 1e6; },
@@ -6810,8 +6906,104 @@ $('acctMgrDel').addEventListener('click', () => {
   $('acctMgrModal').classList.remove('show');
   askConfirm({ icon: '🗑️', title: 'acctDelTitle', text: 'acctDelText', yes: 'acctDelYes' }, () => ACCT.deleteAll());
 });
-$('setBtn').addEventListener('click', () => { renderNoAds(); ACCT.render(); $('setModal').classList.add('show'); track('settings_opened'); });
+$('setBtn').addEventListener('click', () => { renderNoAds(); ACCT.render(); renderCoName(); CLOUD.render(); $('setModal').classList.add('show'); track('settings_opened'); });
 $('setClose').addEventListener('click', () => $('setModal').classList.remove('show'));
+// 2.0.1 (Sagi): cloud save through Google Play Games Saved Games (the app only). Never at game start: a settings button,
+// and one invitation after the second sale. Once on, the game saves every 3 minutes, after each sale and when the app
+// goes to the background. Turning it on finds a cloud copy with more progress (a new phone, a reinstall) and offers it.
+const CLOUD_EVERY = 3 * 60e3;
+const CLOUD = {
+  busy: false, lastPush: 0,
+  ok: () => !!(NATIVE && window.G2ENative && window.G2ENative.playGames && window.G2ENative.playGames.saveGame),
+  earned: () => (S.totalEarned || 0) + Object.values(S.worldSave || {}).reduce((a, w) => a + ((w && w.totalEarned) || 0), 0),
+  pack() { save(); return JSON.stringify({ v: 1, at: Date.now(), sales: totalSales(), earned: this.earned(), save: localStorage.getItem(KEY) }); },
+  desc() { return (S.coName ? S.coName + ' · ' : '') + t('clSales', { n: totalSales(), d: new Date().toLocaleDateString() }).replace(/[\u2066-\u2069]/g, ''); },
+  render() {
+    const b = $('cloudBtn'); if (!b) return;
+    b.hidden = !this.ok(); if (b.hidden) return;
+    setTxt($('cloudT'), this.busy ? t('cloudBusy') : t('cloudT'));
+    setTxt($('cloudSub'), !S.cloud ? t('cloudOff') : S.cloudAt ? t('cloudOn', { t: new Date(S.cloudAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }) : t('cloudNever'));
+    b.disabled = this.busy;
+  },
+  async push(why, loud) {
+    if (!S.cloud || !this.ok() || this.busy || S.lab === true) return false;
+    this.busy = true; this.lastPush = Date.now();
+    try {
+      const r = await withTimeout(window.G2ENative.playGames.saveGame(this.pack(), this.desc(), Math.round((S.playSec || 0) * 1000)), 60e3, 'cloud-save');
+      if (r && r.saved) { S.cloudAt = r.at || Date.now(); save(); if (loud) toast(t('cloudSaved'), null, 2200, null, true); track('cloud_saved', { why }); return true; }
+      track('cloud_save_failed', { why: String((r && r.why) || '').slice(0, 80) }); if (loud) toast(t('cloudFail'), null, 4000, null, true); return false;
+    } catch (e) { track('cloud_save_failed', { why: String(e && e.message || e).slice(0, 80) }); if (loud) toast(t('cloudFail'), null, 4000, null, true); return false; }
+    finally { this.busy = false; this.render(); }
+  },
+  async enable(from) {
+    if (this.busy || !this.ok()) return;
+    if (S.cloud) { this.push('button', true); return; }   // already on: save now
+    this.busy = true; this.render(); track('cloud_enable_started', { from });
+    let r;
+    try { r = await withTimeout(window.G2ENative.playGames.loadGame(), 120e3, 'cloud-load'); }
+    catch (e) { r = { why: String(e && e.message || e) }; }
+    this.busy = false;
+    if (!r || r.signedIn === false || (r.why && !r.found)) { this.render(); toast(t('cloudFail'), null, 4000, null, true); track('cloud_enable_failed', { why: String((r && r.why) || '').slice(0, 80) }); return; }
+    let c = null; try { c = r.found ? JSON.parse(r.data) : null; } catch (_) {}
+    const more = c && c.save && (c.sales > totalSales() || (c.sales === totalSales() && c.earned > this.earned() * 1.01));
+    S.cloud = 1; save(); this.render(); track('cloud_enabled', { found: !!c, more: !!more });
+    if (more) return this.offer(c);
+    toast(t('cloudOnToast'), null, 3200, null, true);
+    this.push('enable');
+  },
+  offer(c) {                                                            // a cloud copy with more progress: which to keep?
+    setTxt($('clTitle'), t('cloudFoundT')); setTxt($('clText'), t('cloudFoundText'));
+    const kv = $('clKv'); kv.innerHTML = '';
+    [[t('clCloud'), t('clSales', { n: iso(String(c.sales)), d: new Date(c.at).toLocaleString() })], [t('clHere'), t('clSales', { n: iso(String(totalSales())), d: new Date().toLocaleString() })]]
+      .forEach(([a, b]) => { const d1 = document.createElement('div'), d2 = document.createElement('div'); d1.textContent = a; d2.textContent = b; kv.append(d1, d2); });
+    setTxt($('clYes'), t('cloudKeepCloud')); setTxt($('clNo'), t('cloudKeepHere'));
+    $('clYes').onclick = () => { $('cloudModal').classList.remove('show'); this.restore(c); };
+    $('clNo').onclick = () => { $('cloudModal').classList.remove('show'); track('cloud_kept_here'); this.push('kept-here'); };
+    $('cloudModal').classList.add('show');
+  },
+  restore(c) {
+    let d; try { d = JSON.parse(c.save); } catch (_) { toast(t('cloudFail')); return; }
+    d.cloud = 1; d.cloudAt = Date.now(); d.lastSeen = Date.now();
+    track('cloud_restored', { sales: c.sales });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {}
+    noSave = true; CLOUD.reloading = true; location.reload();
+  },
+};
+function offerCloud() {   // once, from the second sale (the first sale asks for a Play rating)
+  if (S.cloud || S.cloudAsked || !CLOUD.ok() || S.lab === true || totalSales() < 2) return false;
+  if (document.querySelector('.modal.show, #cele.show') || (typeof Scene !== 'undefined' && Scene.isFull())) return false;
+  S.cloudAsked = 1; save();
+  setTxt($('clTitle'), t('cloudOfT')); setTxt($('clText'), t('cloudOfText')); $('clKv').innerHTML = '';
+  setTxt($('clYes'), t('cloudOfYes')); setTxt($('clNo'), t('cloudOfNo'));
+  $('clYes').onclick = () => { $('cloudModal').classList.remove('show'); track('cloud_offer_yes'); CLOUD.enable('offer'); };
+  $('clNo').onclick = () => { $('cloudModal').classList.remove('show'); track('cloud_offer_no'); };
+  $('cloudModal').classList.add('show'); track('cloud_offer_shown');
+  return true;
+}
+$('cloudBtn').addEventListener('click', () => CLOUD.enable('settings'));
+setInterval(() => { if (S.cloud && !document.hidden && Date.now() - CLOUD.lastPush > CLOUD_EVERY) CLOUD.push('timer'); }, 30e3);
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.cloud && !CLOUD.reloading && Date.now() - CLOUD.lastPush > 20e3) CLOUD.push('pause'); });
+// 2.0.1 (Sagi): rename the company any time: the settings, or a tap on the whiteboard in the garage
+function renderCoName() { $('coNameBtn').hidden = !S.coName; if (S.coName) setTxt($('coNameSub'), S.coName); }
+function openRename(from) {
+  if (sparkOn()) return;
+  $('rnInput').value = S.coName || ''; $('renameModal').classList.add('show');
+  track('rename_opened', { from });
+}
+function renameSave() {
+  const v = ($('rnInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 18);
+  $('renameModal').classList.remove('show');
+  if (!v || v === S.coName) return;
+  S.coName = v; Scene.board(); save(); renderCoName();
+  toast(t('rnDone', { name: '\u2068' + v + '\u2069' }), null, 2200, null, true);
+  track('company_renamed');
+}
+$('coNameBtn').addEventListener('click', () => openRename('settings'));
+$('rnSave').addEventListener('click', renameSave);
+$('rnCancel').addEventListener('click', () => $('renameModal').classList.remove('show'));
+$('rnInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); renameSave(); } });
+$('rnDice').addEventListener('click', () => { $('rnInput').value = coRandom(); FX.play('tap'); });
+
 $('setRestore').addEventListener('click', () => restoreNoAds('settings'));
 $('noAdsClose').addEventListener('click', () => $('noAdsModal').classList.remove('show'));
 $('noAdsBuy').addEventListener('click', async () => {
@@ -6878,7 +7070,7 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['vidModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'acctModal', 'acctMgrModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'cloudModal', 'renameModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'acctModal', 'acctMgrModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
@@ -6938,7 +7130,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 
 // Tiny debug handle for automated tests.
-window.__g2e = { get S() { return S; }, lbRow, renderWorlds, renderGear, get train() { return train; }, openTrain, trainTap, trainEnd, TRAIN_SYM, AI_UNLOCK, toastWaiting: () => toastQ.length, STAGES, mgrName, mgrIcon, mgrAbility, get rk() { return rk; }, rocketOpen, rkGoClick, rkCollect, rkClose, coachOn, sparkOn, sparkTap, sparkEnd, sparkWanted, coRandom, RIVAL, LB, topSnap, playerSync, renderAllTime, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
+window.__g2e = { get S() { return S; }, fsClock, CLOUD, offerCloud, openRename, renameSave, lbRow, renderWorlds, renderGear, get train() { return train; }, openTrain, trainTap, trainEnd, TRAIN_SYM, AI_UNLOCK, toastWaiting: () => toastQ.length, STAGES, mgrName, mgrIcon, mgrAbility, get rk() { return rk; }, rocketOpen, rkGoClick, rkCollect, rkClose, coachOn, sparkOn, sparkTap, sparkEnd, sparkWanted, coRandom, RIVAL, LB, topSnap, playerSync, renderAllTime, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
