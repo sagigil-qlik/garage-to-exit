@@ -169,9 +169,9 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 
   /* Cards */
   #gens{display:flex;flex-direction:column;gap:10px}
-  .gen{background:var(--card);border-radius:var(--r);padding:10px 10px 10px 10px;display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;box-shadow:var(--shadow)}
+  .gen{background:var(--card);border-radius:var(--r);padding:10px 10px 10px 10px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;box-shadow:var(--shadow)}   /* 2.0.4: the text column may shrink, the hire button never leaves the card */
   .gen .ico svg{width:54px;height:54px;display:block;filter:drop-shadow(0 3px 0 rgba(30,20,110,.12))}
-  .gen .name{font-weight:800;font-size:16px;line-height:1.25}
+  .gen .name{font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
   .tmx{display:inline-block;background:linear-gradient(#FFE27A,#FFC21F);color:#4A2600;font-weight:900;font-size:12px;border-radius:999px;padding:0 7px;margin-inline-start:4px;vertical-align:1px;box-shadow:0 1px 0 rgba(120,60,0,.3);white-space:nowrap}
   .tmx[hidden]{display:none}
   .tmx{cursor:pointer}   /* 1.8.14: tap the tag to see why the team earns more */
@@ -406,7 +406,8 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .b-sec{background:var(--card2);color:var(--accent-d);box-shadow:0 4px 0 #DDD3FA}
   .b-gold{background:linear-gradient(180deg,#FFD452,#FF9A1F);color:#4A2600;box-shadow:0 4px 0 #C96A00}
   .b-pri:disabled,.b-gold:disabled{opacity:.45}
-  .kv{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:14px;margin:8px 0;background:var(--card2);border-radius:14px;padding:10px 12px}
+  .kv{display:grid;grid-template-columns:minmax(48%,1fr) minmax(0,max-content);gap:6px 10px;font-size:14px;margin:8px 0;background:var(--card2);border-radius:14px;padding:10px 12px}
+  @media (max-width:340px){#exitModal p,#exitModal .kv{font-size:13px;line-height:1.4}#exitModal .kv{gap:4px 8px}}   /* 2.0.4: on a very narrow phone the sale buttons fit on screen */
   .kv div:nth-child(odd){color:var(--muted)}
   .kv div:nth-child(even){text-align:end;font-variant-numeric:tabular-nums;font-weight:800}
   .log{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:#1E2340;border-radius:12px;padding:8px;max-height:180px;overflow:auto;color:#C9CEF0;white-space:pre-wrap;user-select:text;direction:ltr;text-align:left}
@@ -427,6 +428,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .coach{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:36;width:min(92vw,420px);display:none}
   .coach.show{display:block;animation:partyIn .45s ease-out}
   .coach.attop{bottom:auto;top:calc(10px + env(safe-area-inset-top))}   /* the hand's target is low on a short screen: the card moves up */
+  @media (orientation:landscape){body.fullmode.sparking .coach,body.fullmode.sparking .coach.attop{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:auto;right:auto;inset-inline-end:calc(10px + env(safe-area-inset-right));transform:none;width:min(40vw,330px)}}   /* 2.0.4: in the dark garage the hand points at the desk in the middle */
   body.coaching{padding-bottom:170px}   /* the page bottom (language, sound) can scroll above the card */
   .coach .cbox{background:#fff;border-radius:18px;padding:12px 14px;border:2.5px solid var(--accent);box-shadow:0 6px 0 rgba(42,31,122,.25),0 12px 28px rgba(40,20,120,.28);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   .coach .ce{font-size:30px;line-height:1}
@@ -1138,7 +1140,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   <div class="setlist">
     <button class="setbtn acctbtn" id="acctBtn" hidden><span>🔗</span><b><span id="acctT"></span><small id="acctSub"></small></b></button>
     <button class="setbtn acctbtn" id="cloudBtn" hidden><span>☁️</span><b><span id="cloudT"></span><small id="cloudSub"></small></b></button>
-    <button class="setbtn" id="coNameBtn" hidden><span>✏️</span><b><span data-i18n="coRename"></span><small id="coNameSub"></small></b></button>
+    <button class="setbtn" id="coNameBtn" hidden><span>✏️</span><b><span data-i18n="coRename"></span><small id="coNameSub" style="display:block"></small></b></button>
     <button class="setbtn" id="shareBtn"><span>📣</span><b data-i18n="setShare"></b></button>
     <button class="setbtn" id="installBtn" hidden><span>📲</span><b data-i18n="installBtn"></b></button>
     <button class="setbtn" id="setRestore" hidden><span>🔄</span><b data-i18n="setRestore"></b></button>
@@ -1795,7 +1797,7 @@ const STR = {
     runTime:'Company time:', valueLbl:'Company value:', nextStage:'Next stage: {name}, at {v} value', topStage:'You reached the top stage',
     teamTitle:'Your team', modesLbl:'Hire per tap:', modeMax:'Max',
     owned:'You have {n}', perOne:'{v} each', cardRate:'{v} per second', cardRateEach:'Each one earns {v} per second',
-    cardBonus:'{n} more to a team doubling (×2)', cardAll:'All team doublings reached',
+    cardBonus:'{n} more to a team doubling (×2)', cardAll:'All team doublings reached',
     hireN:'Hire {n}', hireAria:'Hire {name}', lockedName:'Coming soon', lockedDesc:'Unlocks when this company has earned {v}',
     exitLocked:'Sell company', exitGain:'Sell company {n}', exitAria:'Sell the company',
     helpAria:'Terms and how to play', infoAria:'Explanation', stagesAria:'All company stages',
@@ -1811,7 +1813,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.3', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.0.4', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2011,7 +2013,7 @@ const STR = {
     runTime:'זמן החברה:', valueLbl:'שווי החברה:', nextStage:'השלב הבא: {name}, בשווי {v}', topStage:'הגעת לשלב הגבוה ביותר',
     teamTitle:'הצוות שלך', modesLbl:'כמה לגייס בכל לחיצה:', modeMax:'הכי הרבה',
     owned:'יש לך {n}', perOne:'{v} כל אחד', cardRate:'{v} לשנייה', cardRateEach:'כל אחד מכניס {v} לשנייה',
-    cardBonus:'עוד {n} עד הכפלת צוות (פי 2)', cardAll:'כל בונוסי הכמות הושגו',
+    cardBonus:'עוד {n} עד הכפלת צוות (פי 2)', cardAll:'כל בונוסי הכמות הושגו',
     hireN:'גייס {n}', hireAria:'גייס {name}', lockedName:'בקרוב', lockedDesc:'ייפתח כשהחברה הנוכחית תרוויח {v}',
     exitLocked:'מכור חברה', exitGain:'מכור חברה {n}', exitAria:'מכירת החברה',
     helpAria:'מונחים והסבר', infoAria:'הסבר', stagesAria:'כל שלבי החברה',
@@ -2027,7 +2029,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.3', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.0.4', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2793,7 +2795,7 @@ function fillBtn(btn, cost) {
 function setStat(el, i, b2) {
   const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');   // its own: render may run before the global one is set
   const h = S.owned[i]
-    ? '<span class="sr">' + esc(t('cardRate', { v: money(genIncome(i) * b2, true) })) + '</span><span class="se"> · ' + esc(t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })) + '</span>'
+    ? '<span class="sr">' + esc(t('cardRate', { v: money(genIncome(i) * b2, true) })) + '</span> <span class="se">· ' + esc(t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })) + '</span>'
     : esc(t('cardRateEach', { v: money(GENS[i].inc * repMult() * b2, true) }));
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
 }
