@@ -268,6 +268,18 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   #toasts{position:fixed;top:max(calc(10px + env(safe-area-inset-top)), var(--toastTop, 0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:60;width:min(92vw,440px);pointer-events:none}
   .toast{display:flex;align-items:center;gap:10px;background:#fff;color:var(--text);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 0 #E2D9FA,0 12px 28px rgba(40,30,110,.18);animation:tin .25s ease-out;line-height:1.45}
   .toast svg.ic{font-size:28px}
+  .wchip{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:4px 10px;border-radius:999px;font:800 13px/1.2 Rubik,system-ui,sans-serif;color:#fff;background:#7C5CFF;box-shadow:0 3px 0 rgba(30,20,110,.25);white-space:nowrap}   /* 2.1.1: which world you are in */
+  .wchip.w-cyber{background:#0E9F82}.wchip.w-space{background:#3D1C7A}.wchip.w-ai{background:#B21FC4}
+  .wchip.hw{font-size:13px;padding:4px 11px;margin-inline-start:auto;box-shadow:none;border:1.5px solid rgba(255,255,255,.6);align-self:center}
+  #wFloat{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px;z-index:55;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+  #wFloat.on{opacity:.96;transform:none}
+  body.fullmode #wFloat{display:none}
+  .fhw{display:none}
+  .office.full .fhw{display:inline-flex;position:absolute;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);z-index:3;font-size:12px;padding:3px 10px}
+
+  body.fullmode .toast{font-size:12px;padding:5px 10px;border-radius:12px;gap:6px;line-height:1.3;opacity:.95}
+  body.fullmode .toast svg.ic{font-size:18px}
+  body.fullmode #toasts .toast:nth-child(n+2){display:none}
   .needtip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);background:#2A1F7A;color:#fff;font:800 12px/1.2 Rubik,system-ui,sans-serif;padding:5px 9px;border-radius:10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:5}
   .needtip::after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#2A1F7A}
   .needtip.on{opacity:1;transform:translate(-50%,0)}
@@ -382,6 +394,18 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .pips{display:flex;gap:3px;margin-top:6px}
   .pips i{flex:1;max-width:22px;height:6px;border-radius:3px;background:#E4DDFB}
   .pips i.on{background:linear-gradient(90deg,#8366FF,#6C4DFF)}
+  .uplv{display:inline-block;font-size:11px;font-weight:800;color:#5B3FF0;background:#EEE9FF;border-radius:99px;padding:1px 7px;vertical-align:1px}   /* 2.1.1 */
+  .upbar{height:5px;border-radius:3px;background:#EEE9FF;margin-top:5px;overflow:hidden}.upbar i{display:block;height:100%;background:linear-gradient(90deg,#2BC48A,#17A86E)}
+  .uph{font-size:14px;margin:14px 2px 6px;color:#5B4FA0;font-weight:800}
+  .upboard{background:linear-gradient(160deg,#FFF6D9,#FFFFFF 60%);border:2px solid #F0B429;border-radius:18px;padding:12px 14px;margin-bottom:6px;box-shadow:0 4px 0 #F3DFA6}
+  .upboard.locked{background:#F6F3FF;border:2px dashed #C9BDF5;box-shadow:none;font-weight:700;font-size:13px;color:#5B4FA0}
+  .ubh{display:flex;align-items:center;gap:10px}.ubh>div{flex:1;min-width:0}.ubh small{display:block;font-size:12px;opacity:.8}
+  .ubi{font-size:30px;width:46px;height:46px;display:grid;place-items:center;background:#FFE9A8;border-radius:12px;flex:none}
+  .ublv{font-size:12px;font-weight:900;background:#2A1F7A;color:#FFE27A;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .ubbon{font-size:22px;font-weight:900;color:#11905C;margin:8px 0 4px}
+  .ubnext{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.8}
+  .ubmile{font-size:12px;font-weight:700;margin-top:6px;color:#8A5A00}
+  .ubbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ubbtns button{padding:9px 4px;font-size:13px;border-radius:12px;white-space:nowrap}
   .uphave,.albcount{text-align:center;font-weight:900;font-size:16px;color:var(--accent-d);background:var(--card2);border-radius:12px;padding:8px;margin-bottom:10px}
   .album{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .stk{background:var(--card2);border-radius:14px;padding:8px 5px;text-align:center}
@@ -479,6 +503,23 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;color:#fff;background:transparent;
     padding:calc(18px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));animation:partyIn .35s ease-out}
   .modal.bfx .sheet > :not(.bsc){position:relative;z-index:2}
+  /* 2.1.1 (Sagi): one language for all four world games, like the rocket: the title and one line at the top, score pills,
+     a big start button in the world's color, ✕ before the start, a 3-2-1 countdown, then the shared win screen */
+  .modal.bfx .sheet{justify-content:flex-start;padding-top:calc(18px + env(safe-area-inset-top))}
+  .modal.bfx .sheet>.cgo{position:absolute;left:50%;top:54%;translate:-50% -50%;z-index:4;white-space:nowrap;min-width:0;animation:rkPulse 1.1s ease-in-out infinite}
+  .modal.bfx .sheet>h2,.modal.bfx .sheet>p{padding-inline:52px;box-sizing:border-box;max-width:100%}
+  .modal.bfx .sheet>.rkx{position:absolute;z-index:5}
+  .modal.bfx .sheet>.bcd{position:absolute;z-index:5;top:34%}
+  .modal.bfx .chud{display:flex;gap:12px;justify-content:center;margin-top:8px;pointer-events:none}
+  .modal.bfx .bpill{background:rgba(10,6,40,.6);color:#fff;border-radius:99px;padding:6px 15px;font:900 20px/1.2 Rubik,system-ui,sans-serif;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+  .modal.bfx .bpill.sc{color:#FFE27A}
+  body:has(.modal.bfx.show) #toasts,body:has(#rocketFx.show) #toasts{visibility:hidden}   /* no message over a world game */
+  .modal.bfx.wait .harea,.modal.bfx.wait .tgrid{opacity:.4;filter:saturate(.5)}
+  .rkgo.cy{background:radial-gradient(circle at 50% 28%,#5CFFB5,#0E9F6E 70%);box-shadow:0 7px 0 #04402B,0 0 34px rgba(43,255,154,.6)}
+  .rkhead{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));padding:0 64px;text-align:center;color:#fff;pointer-events:none;z-index:2}
+  .rkhead h2{margin:0;font:900 clamp(24px,7vw,34px)/1.2 Rubik,system-ui,sans-serif;color:#FFE36B;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+  .rkhead p{margin:4px auto 0;max-width:420px;font:700 15px/1.4 Rubik,system-ui,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .rkhead[hidden]{display:none}
   .modal.bfx h2{font-size:clamp(24px,7vw,34px);font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.35);margin:0}
   .modal.bfx p{font-size:15px;font-weight:700;opacity:.95;margin:0;max-width:420px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
   .modal.bfx .bsc{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -498,6 +539,19 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .bpitch .inv .face{font-size:clamp(80px,24vw,120px);line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
   .bpitch .inv .bub{position:absolute;top:-18px;inset-inline-end:-46px;background:#fff;border-radius:22px;padding:6px 12px;font-size:34px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .15s}
   .bpitch .inv .bub.hot{transform:scale(1.25)}
+  .modal.bfx.bpitch .sheet>.carea{position:absolute;inset:0;touch-action:none;overflow:hidden;z-index:1;cursor:grab}
+  .bpitch .sheet>h2,.bpitch .sheet>p,.bpitch .chud{position:relative;z-index:2;pointer-events:none}
+  .modal.bfx.bpitch .sheet{justify-content:flex-start;padding-top:calc(18px + env(safe-area-inset-top))}
+  .bpitch .chud{display:flex;gap:12px;justify-content:center;margin-top:4px}
+  .bpitch .ccount,.bpitch .ctime{background:rgba(20,10,50,.55);color:#fff;border-radius:99px;padding:6px 14px;font:900 20px/1.2 Rubik,system-ui,sans-serif}
+  .bpitch .ccount{color:#FFE27A}
+  .bpitch .cbag{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;font-size:68px;line-height:1;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:transform .08s}
+  .bpitch .cbag.hit{transform:translateX(-50%) scale(1.18)}.bpitch .cbag.ouch{filter:drop-shadow(0 0 14px #FF3B3B) saturate(.4)}
+  .bpitch .cfall{position:absolute;top:0;left:0;font-size:44px;line-height:1;will-change:transform;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+  .bpitch .cfall.cbad{filter:drop-shadow(0 0 8px #FF3B3B)}
+  .bpitch .cpop{position:absolute;font:900 22px Rubik,system-ui,sans-serif;color:#FFE27A;text-shadow:0 2px 0 #5A2E14;animation:cpop .7s ease-out forwards;pointer-events:none}
+  .bpitch .cpop.neg{color:#FF6B6B}
+  @keyframes cpop{to{transform:translateY(-46px);opacity:0}}
   .bpitch .pbar{width:min(92vw,460px);height:46px;margin:6px 0;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5);border-radius:99px}
   .bpitch .pbar .pz{display:grid;place-items:center}.bpitch .pbar .pz b{font-size:13px;font-weight:900;color:#063D22;letter-spacing:.5px}
   .bpitch .pbar .pn{width:10px;margin-left:-5px;background:#fff;box-shadow:0 0 0 3px #1A1446,0 0 14px #fff}
@@ -526,7 +580,28 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .btrain .sheet{justify-content:center}
   .btrain h2{background:linear-gradient(90deg,#FF8AD8,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(255,138,216,.5))}
   .btrain .tstate{color:#FFD6F2;font-size:18px}
-  .btrain .tgrid{max-width:min(92vw,420px);gap:14px;width:100%}
+  .btrain .tgrid{display:block;position:relative;width:min(84vw,360px,52vh);max-width:none;aspect-ratio:1;margin:6px auto 0}
+  .btrain .tq[class*=tc]{position:absolute;width:28%;height:28%;aspect-ratio:auto;border-radius:50%!important;z-index:2;font-size:30px!important}
+  .btrain .tq.tc0{left:36%;top:1%}.btrain .tq.tc1{left:71%;top:36%}.btrain .tq.tc2{left:36%;top:71%}.btrain .tq.tc3{left:1%;top:36%}
+  .btrain .tlinks{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .btrain .tl{stroke:rgba(190,150,255,.35);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 3;animation:tlFlow 1.2s linear infinite}
+  @keyframes tlFlow{to{stroke-dashoffset:-14}}
+  .btrain .tgrid[data-lit="0"] .tl0{stroke:#4ADE80}.btrain .tgrid[data-lit="1"] .tl1{stroke:#F87171}.btrain .tgrid[data-lit="2"] .tl2{stroke:#FDE047}.btrain .tgrid[data-lit="3"] .tl3{stroke:#60A5FA}
+  .btrain .tgrid[data-lit] .tl{stroke-width:3.2;stroke-dasharray:none;filter:drop-shadow(0 0 2px #fff)}
+  .btrain .tgrid[data-lit] .tl:not(.tl0):not(.tl1):not(.tl2):not(.tl3){stroke-width:1.6}
+  .btrain .tcore{position:absolute;left:50%;top:50%;width:25%;height:25%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:clamp(34px,10vw,52px);z-index:1;
+    background:radial-gradient(circle,#5B21B6,#2E1065 70%);box-shadow:0 0 0 3px rgba(216,180,254,.5),0 0 30px rgba(236,72,153,.55);animation:corePulse 1.6s ease-in-out infinite}
+  @keyframes corePulse{50%{box-shadow:0 0 0 5px rgba(216,180,254,.7),0 0 46px rgba(236,72,153,.85)}}
+  .btrain .tgrid[data-lit] .tcore{box-shadow:0 0 0 6px #fff,0 0 56px rgba(255,255,255,.9)}
+  .btrain .tgrid.bad .tcore{background:radial-gradient(circle,#DC2626,#7F1D1D 70%);animation:coreBad .5s ease-in-out 2}
+  @keyframes coreBad{50%{transform:translate(-50%,-50%) scale(1.12)}}
+  .btrain .tq.tc0{background:#16A34A}.btrain .tq.tc1{background:#DC2626}.btrain .tq.tc2{background:#EAB308}.btrain .tq.tc3{background:#2563EB}
+  .btrain .tq[class*=tc]{filter:brightness(.55) saturate(.8);font-size:40px;color:rgba(255,255,255,.85);border-radius:28px;transition:filter .1s,transform .1s,box-shadow .1s}
+  .btrain .tq[class*=tc] span{filter:none}
+  .btrain .tq[class*=tc].lit,.btrain .tq[class*=tc].good,.btrain .tq[class*=tc]:active:not(:disabled){filter:brightness(1.3) saturate(1.2);transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 34px rgba(255,255,255,.75)}
+  .btrain .tq[class*=tc].bad{filter:none;background:#7F1D1D}
+  .btrain .tq[class*=tc]:not(:disabled){filter:brightness(.8) saturate(.95)}
+  .btrain .tstate{font-size:22px;font-weight:800}
   .btrain .tq{font-size:46px;border-radius:24px;box-shadow:0 0 0 2px rgba(176,124,255,.5),0 6px 0 #12052A}
   /* the win screen of a world bonus */
   .bwin{position:fixed;inset:0;z-index:61;display:none;place-items:center;background:rgba(5,6,26,.94);padding:20px}
@@ -547,8 +622,9 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     .bpitch .city{bottom:30%}.bpitch .table{height:30%}
     .bpitch .inv{margin-top:0;margin-bottom:auto}.bpitch .inv .face{font-size:84px}
     .bpitch .pbar{height:36px;margin:2px 0}
+    .bpitch .cbag{font-size:52px}.bpitch .cfall{font-size:36px}.bpitch .sheet{padding-top:8px}.bpitch .sheet>p{display:none}
     .modal.bfx .btns .b-gold{font-size:18px;padding:10px}
-    .btrain .tgrid{grid-template-columns:repeat(6,1fr);max-width:min(92vw,640px);gap:10px}.btrain .tq{font-size:32px;border-radius:18px}
+    .btrain .tgrid{width:min(62vh,300px)}.btrain .tq{font-size:24px}
     .btrain .tstate{font-size:15px;margin:2px 0 6px}
     .bwin .bw-e{font-size:64px}.bwin .bw-t{font-size:26px;margin-top:2px}.bwin .bw-v{font-size:34px;margin:4px 0 0}.bwin .bw-s{margin-bottom:10px}
     .bwin .bw-rays{top:40px}.bwin .b-gold{padding:10px 36px}
@@ -566,6 +642,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .rkgo{pointer-events:auto;min-width:230px;padding:17px 28px;border-radius:999px;border:3px solid #fff;font:900 26px Rubik,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 28%,#FF7A66,#D21F1F 70%);box-shadow:0 7px 0 #7A0F0F,0 0 34px rgba(255,60,40,.7);animation:rkPulse 1.1s ease-in-out infinite}
   .rkgo.gold{background:linear-gradient(180deg,#FFE066,#F0A000);color:#3A2200;box-shadow:0 7px 0 #9A6200,0 0 34px rgba(255,200,60,.7)}
   .rkgo[hidden],.rkx[hidden]{display:none}
+  .rkgo.ai{background:radial-gradient(circle at 50% 28%,#E879F9,#7E22CE 70%);box-shadow:0 7px 0 #3B0764,0 0 34px rgba(232,121,249,.7)}
   .rkx{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:900 20px Rubik,system-ui,sans-serif}
   @keyframes rkPulse{50%{transform:scale(1.06)}}
   /* before the first hire there is nothing to count yet: no '$0 per second', no '$0 value' */
@@ -736,6 +813,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
      The goal sits in the office's empty top corner by the rail, toasts over the office. Sizes follow the (turned) view. */
   .office.full{container-type:size;--pw:clamp(220px,31%,280px);--rw:58px;--cs:min(48px,max(38px,calc((100cqh - 24px) / 7 - 10px)))}
   .office.full #toasts{left:auto;right:auto;transform:none;width:auto;top:calc(58px + var(--st));inset-inline-start:calc(var(--rw) + 16px + var(--ss));inset-inline-end:calc(var(--pw) + 24px + var(--se))}
+  body.fullmode .office.full #toasts{top:auto;bottom:calc(8px + var(--sb, 0px));width:auto;max-width:min(44vw,340px);margin-inline:auto}   /* 2.1.1 (Sagi): messages covered the office: small, at the bottom */
   /* 1.9.7: managers and equipment in the full view (Sagi): a row of round buttons under the money */
   .fullside{display:none}
   .office.full .fullside:not([hidden]){display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:2px;position:absolute;top:calc(8px + var(--st));bottom:calc(8px + var(--sb));inset-inline-start:calc(6px + var(--ss));width:var(--rw);z-index:2}
@@ -796,7 +874,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   @keyframes genFlash{0%{box-shadow:0 0 0 4px var(--flash),var(--shadow);transform:scale(1.025)}60%{box-shadow:0 0 0 3px var(--flash),var(--shadow);transform:none}100%{box-shadow:var(--shadow)}}
 
   /* Piggy bank */
-  .piggy{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:var(--shadow);text-align:start;color:var(--text)}
+  .piggy{position:relative;overflow:visible;display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:var(--shadow);text-align:start;color:var(--text)}
   .piggy[hidden]{display:none}
   .piggy .pi{width:42px;height:42px;border-radius:13px;background:#FFE3EF;display:grid;place-items:center;flex:none}
   .piggy .pi svg.ic{font-size:30px}
@@ -838,6 +916,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .exviz .vr.af i{background:linear-gradient(90deg,#2EE58A,#14A35A)}
   .exviz .vr b{font-size:15px;font-variant-numeric:tabular-nums}
   .exviz .good{justify-self:center;background:#FFF1C2;color:#7A5200;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:900;box-shadow:0 0 0 2px #FFC83D}
+.nextact[hidden]{display:none!important}   /* 2.1.1 (Sagi): the card stayed up, out of date, after its step was done */
 .nextact{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,#FFF6D6,#FFE08A);color:#5C3D00;text-align:start;box-shadow:0 0 0 2.5px #FFB800,0 4px 0 #D98E00;animation:naIn .35s ease-out}
   .nextact .na-i{font-size:28px;line-height:1;flex:none}.nextact .na-t{flex:1;min-width:0;display:flex;flex-direction:column}.nextact b{font-size:15px;font-weight:900}.nextact small{font-size:12px;font-weight:700;opacity:.8}
   .nextact .na-go{font-size:26px;font-weight:900;flex:none}
@@ -1091,7 +1170,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     </div>
     <div class="lbl"><span data-i18n="cashLbl"></span><button class="ib" data-info="numbers" data-i18n-aria="infoAria">i</button>
       <div class="val runclock" id="runClock"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="runTime"></span><b id="runClockT"></b></div><button class="holdbtn" id="holdBtn" data-i18n-aria="holdAria"><i></i><i></i></button></div>
-    <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div></div>
+    <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div><span class="wchip hw" id="wChip"></span></div>
     <div class="incrow"><button class="income" id="income" data-i18n-aria="incAria"></button></div>
     <button class="rival" id="rivalBar" hidden></button>
     <div class="boostrow" id="boostRow" hidden></div>
@@ -1110,6 +1189,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     <button class="surbar" id="surBar" hidden><span id="surBarT"></span><i></i></button>
     <button class="surx2" id="surX2" hidden></button>
     <button class="fullbtn" id="fullBtn" data-i18n-aria="fullOpen"><svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="fhw wchip" id="fhWorld"></span>
     <div class="fullhud"><span class="fhm"><b id="fhCash"></b><span id="fhInc"></span><span id="fhVal" class="fhval"></span></span><button class="fhsell" id="fhSell" hidden></button><button id="fullClose" data-i18n-aria="fullClose">✕</button></div>
     <button class="fhgoal" id="fhGoal" hidden><span class="gi">🎯</span><span class="gm"><b id="fhGoalT"></b><span class="gb"><i id="fhGoalF"></i></span></span></button>
     <div class="fullside" id="fullSide" hidden></div>
@@ -1181,22 +1261,23 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 <!-- 1.9.4: each world's own bonus: a pitch to an investor (startup) and a hacker hunt (cyber) -->
 <div class="modal bfx bpitch" id="pitchModal"><div class="sheet" style="text-align:center">   <!-- 2.0.5 (Sagi): a full-screen show, like the rocket: a boardroom -->
   <div class="bsc" aria-hidden="true"><div class="sky"></div><div class="city"></div>
-    <div class="deck"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><polyline class="cl" points="4,54 22,46 38,48 56,30 74,26 96,6"/><polygon class="ca" points="4,54 22,46 38,48 56,30 74,26 96,6 96,60 4,60"/></svg><b>🚀 Series A</b></div>
     <div class="table"></div></div>
-  <div class="inv" aria-hidden="true"><span class="bub" id="pitchBub">🤔</span><span class="face">🧑‍💼</span></div>
+  <div class="carea" id="catchArea"><span class="cbag" id="catchBag">💼</span></div>   <!-- 2.1.1 (Sagi): catch the money -->
   <h2 id="pitchHead" style="justify-content:center"></h2><p id="pitchHow"></p>
-  <div class="pbar" aria-hidden="true"><i class="pz"><b>WOW!</b></i><i class="pn" id="pitchNeedle"></i></div>
-  <div class="btns"><button class="b-gold" id="pitchGo"></button></div>
+  <div class="chud"><span class="bpill sc" id="catchCount"></span><span class="bpill" id="catchTime"></span></div>
+  <button class="rkgo gold cgo" id="pitchGo"></button><button class="rkx" id="pitchX" data-i18n-aria="rkClose">✕</button><div class="rkcount bcd" id="pitchCd"></div>
 </div></div>
 <div class="modal bfx btrain" id="trainModal"><div class="sheet" style="text-align:center">   <!-- 2.0.5: a full-screen show: a glowing neural network -->
   <div class="bsc" aria-hidden="true"><svg class="nn" id="trainNet" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"></svg></div>
   <h2 id="trainHead" style="justify-content:center"></h2><p id="trainHow"></p>
-  <div class="tstate" id="trainState"></div><div class="tgrid" id="trainGrid"></div>
+  <div class="chud"><span class="bpill sc" id="trainRnd"></span><span class="bpill" id="trainStp"></span></div>
+  <div class="tstate" id="trainState"></div><div class="tgrid" id="trainGrid"></div><button class="rkgo ai cgo" id="trainGo"></button><button class="rkx" id="trainX" data-i18n-aria="rkClose">✕</button><div class="rkcount bcd" id="trainCd"></div>
 </div></div>
 <div class="modal bfx bhunt" id="huntModal"><div class="sheet" style="text-align:center">   <!-- 2.0.5: a full-screen show: a hacker terminal -->
   <div class="bsc" aria-hidden="true"><div class="rain" id="huntRain"></div><div class="scan"></div></div>
-  <h2 id="huntHead" style="justify-content:center"></h2><p id="huntHow"></p><div class="hcount" id="huntCount"></div>
-  <div class="harea" id="huntArea"></div>
+  <h2 id="huntHead" style="justify-content:center"></h2><p id="huntHow"></p>
+  <div class="chud"><span class="bpill sc" id="huntCount"></span><span class="bpill" id="huntTime"></span></div>
+  <div class="harea" id="huntArea"></div><button class="rkgo cy cgo" id="huntGo"></button><button class="rkx" id="huntX" data-i18n-aria="rkClose">✕</button><div class="rkcount bcd" id="huntCd"></div>
 </div></div>
 <div class="modal" id="offlineModal"><div class="sheet">
   <h2 data-i18n="offTitle"></h2>
@@ -1512,6 +1593,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 
 <div class="bwin" id="bonusWin" role="dialog" aria-live="polite"><div class="bw-in"><div class="bw-rays"></div><div class="bw-e" id="bwE"></div><div class="bw-t" id="bwT"></div><div class="bw-v" id="bwV"></div><div class="bw-s" id="bwS"></div><button class="b-gold" id="bwGo"></button></div></div>   <!-- 2.0.5: a world bonus' win screen -->
 <div class="rkfx" id="rocketFx" aria-live="polite"><canvas id="rkCv"></canvas>
+  <div class="rkhead" id="rkHeadBox"><h2 id="rkHead"></h2><p id="rkHow"></p></div>
   <div class="rkcount" id="rkCount"></div>
   <button class="rkx" id="rkX" data-i18n-aria="rkClose">✕</button>
   <div class="rkbot"><p id="rkMsg"></p><button class="rkgo" id="rkGo"></button></div></div>
@@ -1788,11 +1870,11 @@ const TERMS = {
     stage:['📈','Company stage','16 stages, from the Garage all the way to a Galactic Empire. The company moves up a stage as its value grows. The bar at the top shows how close the next stage is. Tap the stage badge to see all stages.'],
     double:['📺','Double income','Watch a short ad (up to 30 seconds): ×2 all income for 30 minutes. Each extra ad adds another 30 minutes, up to 4 hours. It multiplies with your other boosts: with pizza (×3) your income is ×6. It is optional: the game works without ads.'],
     boosts:['✖️','How boosts combine','All boosts multiply each other. Example: double income from an ad (×2) and pizza (×3) together make ×6, and with the CTO sprint (×4) on top, ×24. Equipment and the weekend event multiply only their team; experience points and sales in the Cyber and Space worlds multiply all income, all the time. Tap the income line to see what your income is made of.'],
-    offline:['🌙','Earnings while away','When you are not playing, your team keeps earning for up to 8 hours. When you come back you can collect, or watch an ad to get 2 times more.'],
+    offline:['🌙','Earnings while away','When you are not playing, your team keeps earning for up to 8 hours (up to 16 with the Night shift upgrade). When you come back you can collect, or watch an ad to get 2 times more.'],
     sell:['🏁','Selling the company','The first sale opens when you have earned about $200K in total, and gives at least 5 experience points. After that you can sell as soon as there is a new point to collect. You get experience points 🎓, points for your weekly score 🏆 and a manager card, and "Start a new company" starts the next one from the garage. Lost: employees, cash, stage and office equipment. Kept: experience points, upgrades, managers, stickers and active double income. Best time: when the button pulses. After the sale you can watch a short ad for up to 10 more upgrade points ⬆️.'],
     xp:['🎓','Experience points','Points that are never lost. Up to 100 points, each one adds 10% to all your income, forever (10 points = double income); after 100, each point adds 2% up to about 250 points, and a little less after that. You collect them when you sell a company, based on all the money you have ever earned; each new point needs more money than the one before. Examples, money earned in total: $25K = 1 point, $200K = 2, $25M = 10, $3.1B = 50, $25B = 100. The first sale gives at least 5 points (an advance: later sales count from your real total). The line at the bottom of the screen shows how much more you need for the next point.'],
     fullview:['📺','Full-screen office','Tap the frame button on the office to see it big; it is best with the phone held sideways. You can play everything from there: hire (1, 10, 100 or max), managers, equipment, the world bonus, the piggy bank, double income, the next goal and selling the company. ✕ goes back.'],
-    wbonus:['🎯','Each world\'s bonus','Every world has its own bonus on a meter that fills in 10 minutes of play, and each world pays more than the one before. Startup (after the first sale): convince an investor by tapping when the needle is in the green, 8 minutes of income (4 on a miss). Cyber: block the hackers for 10 seconds, 6 to 12 minutes. Space: launch a rocket, 15 minutes. AI: train the model in a memory game: tap the symbols in the order they lit up, 10 to 20 minutes.'],
+    wbonus:['🎯','Each world\'s bonus','Every world has its own bonus on a meter that fills in 10 minutes of play, and each world pays more than the one before. Startup (after the first sale): catch the money: drag a briefcase under the money rain for 12 seconds, 4 to 8 minutes of income. Cyber: block the hackers for 10 seconds, 6 to 12 minutes. Space: launch a rocket, 15 minutes. AI: train the model in a memory game: tap the four neurons in the order they lit up, 10 to 20 minutes.'],
     worlds:['🌍','Worlds','After 5 sales a second world opens: a Cyber Company that starts from zero in the garage, with its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Switch between worlds whenever you like. Every sale in the Cyber world adds 2% income in every world. After 5 sales in Cyber, a third world opens: a Space Company, where a fuel tank fills while you play and a full tank launches a rocket for 15 minutes of income. Space sales add 2% everywhere too. After 5 sales in Space, a fourth world opens: an AI Company, where a data meter fills while you play and a full meter lets you train the model, a memory game for 10 to 20 minutes of income. AI sales add 2% everywhere too.'],
     compete:['🏆','Weekly competition','Everyone competes on one global leaderboard: tap the trophy at the top. Every company you sell adds points to your weekly score. A week runs from Sunday 00:00 to Saturday night, Israel time. When it ends, everyone who sold a company gets a prize: money for everyone, manager cards for places 1–10 (3 for the winner, 2 for places 2–3, 1 for places 4–10), and a crown 👑 or a medal next to the nickname for the top 3 all the next week. The "Hall of fame" tab shows the top 3 of past weeks.'],
     points:['🎯','Points per sale','Every company you sell earns points by its sale value: $1M = 10, $10M = 20, $1B = 40. Every 10 times more value adds 10 points.'],
@@ -1805,7 +1887,7 @@ const TERMS = {
     warp:['⏩','Time jump','Watch a short ad and get one hour of your income right away. Twice a day. It is optional.'],
     missions:['🎯','Daily missions','Three new missions every day, each with a money prize. Finish all three to open the chest: more money, upgrade points and a manager card. A mission you do not like can be swapped for another with a short ad (3 a day), and a short ad opens the chest 2 times bigger.'],
     album:['🏅','Stickers','Stickers for things you did in the game. Each new sticker gives an upgrade point ⬆️.'],
-    upgrades:['⬆️','Upgrades','Bought with upgrade points ⬆️: one for every experience point (in all worlds), plus stickers and surprise chests. Kept forever and shared by all worlds: more money per tap, faster and richer surprises, longer pizza, a bigger piggy bank and starting money. Buying does not lower your experience points or your income bonus. The button opens after the first sale.'],
+    upgrades:['⬆️','Upgrades','Bought with upgrade points ⬆️: one for every experience point (in all worlds), plus stickers and surprise chests. Kept forever and shared by all worlds: more money per tap, faster and richer surprises, longer pizza, a bigger piggy bank and starting money. Advanced: a longer night shift, a recruiter, a coffee machine, a supplier deal and a bank vault. Once you spent 500 points, the board of directors opens: endless, +3% income in all worlds a level, with a manager card every 10 levels. Buying does not lower your experience points or your income bonus. The button opens after the first sale.'],
     daily:['🎁','Daily bonus','From your second day, a daily bonus waits for you once a day when you open the game. It grows every day in a row, for 7 days: days 3 and 5 also give a manager card, and day 7 also gives 30 minutes of double income. Missed a day? The streak starts again from day 1. A short ad gives the bonus 2 times bigger.'],
     piggy:['🐷','Piggy bank','The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full: only then can you collect it, and it stops filling until you do, so come back often. A short ad gives 2 times more.'],
     pause:['⏸️','Pause','The pause button next to the company clock stops everything: money, income and the company clock. Time away is not counted either, and double income waits for you. In the pause window you can also start the company again from the garage: you keep the experience you earned and get it on your next sale.'],
@@ -1825,11 +1907,11 @@ const TERMS = {
     stage:['📈','שלב החברה','16 שלבים, מהמוסך ועד אימפריה גלקטית. החברה עולה שלב כשהשווי שלה גדל. הפס למעלה מראה כמה נשאר לשלב הבא. לחץ על תג השלב כדי לראות את כל השלבים.'],
     double:['📺','הכנסה כפולה','צפה בפרסומת קצרה (עד 30 שניות): פי 2 לכל ההכנסה ל-30 דקות. כל פרסומת נוספת מוסיפה עוד 30 דקות, עד 4 שעות. זה מוכפל עם שאר הבונוסים: עם פיצה (פי 3) ההכנסה פי 6. זה לא חובה: המשחק עובד גם בלי פרסומות.'],
     boosts:['✖️','איך הבונוסים מתחברים','כל הבונוסים מוכפלים זה בזה. לדוגמה: הכנסה כפולה מפרסומת (פי 2) ופיצה (פי 3) ביחד נותנות פי 6, ועם ספרינט של ה-CTO (פי 4) מעליהן, פי 24. ציוד ואירוע סוף שבוע מכפילים רק את הצוות שלהם; נקודות ניסיון ומכירות בעולמות הסייבר והחלל מכפילים את כל ההכנסה, כל הזמן. לחץ על שורת ההכנסה כדי לראות ממה היא מורכבת.'],
-    offline:['🌙','רווח בזמן שלא היית','כשאתה לא במשחק, הצוות ממשיך להרוויח עד 8 שעות. כשתחזור תוכל לאסוף, או לצפות בפרסומת ולקבל פי 2.'],
+    offline:['🌙','רווח בזמן שלא היית','כשאתה לא במשחק, הצוות ממשיך להרוויח עד 8 שעות (ועד 16 עם השדרוג משמרת לילה). כשתחזור תוכל לאסוף, או לצפות בפרסומת ולקבל פי 2.'],
     sell:['🏁','מכירת החברה','המכירה הראשונה נפתחת כשהרווחת בסך הכול בערך ⁦$200K⁩, והיא נותנת לפחות 5 נקודות ניסיון. אחר כך אפשר למכור ברגע שיש נקודה חדשה לאסוף. מקבלים נקודות ניסיון 🎓, נקודות לציון השבועי 🏆 וקלף מנהל, ו"התחל חברה חדשה" מתחיל את הבאה מהמוסך. הולכים: העובדים, הכסף, השלב והציוד למשרד. נשארים: נקודות הניסיון, השדרוגים, המנהלים, המדבקות והכנסה כפולה פעילה. הזמן הכי טוב: כשהכפתור מהבהב. אחרי המכירה אפשר לצפות בפרסומת קצרה ולקבל עד 10 נקודות שדרוג ⬆️ נוספות.'],
     xp:['🎓','נקודות ניסיון','נקודות שלא נמחקות לעולם. עד 100 נקודות, כל נקודה מוסיפה 10% לכל ההכנסה, לתמיד (10 נקודות = הכנסה כפולה). אחרי 100, כל נקודה מוסיפה 2% עד בערך 250 נקודות, ומעט פחות אחרי זה. מקבלים אותן כשמוכרים חברה, לפי כל הכסף שהרווחת אי פעם. כל נקודה חדשה דורשת יותר כסף מהקודמת. דוגמאות, כל הכסף שהרווחת: ⁦$25K⁩ = נקודה אחת, ⁦$200K⁩ = 2, ⁦$25M⁩ = 10, ⁦$3.1B⁩ = 50, ⁦$25B⁩ = 100. המכירה הראשונה נותנת לפחות 5 נקודות (מקדמה: המכירות הבאות נספרות לפי הסכום האמיתי). השורה בתחתית המסך מראה כמה עוד חסר לנקודה הבאה.'],
     fullview:['📺','משרד במסך מלא','הקש על כפתור המסגרת במשרד כדי לראות אותו בגדול. הכי נוח להחזיק את הטלפון לרוחב. אפשר לשחק משם הכול: גיוס (1, 10, 100 או הכי הרבה), מנהלים, ציוד, הבונוס של העולם, קופת החיסכון, הכנסה כפולה, היעד הבא ומכירת החברה. ✕ חוזר למסך הרגיל.'],
-    wbonus:['🎯','הבונוס של כל עולם','לכל עולם בונוס משלו, על מד שמתמלא ב-10 דקות משחק, וכל עולם משלם יותר מהקודם. סטארט-אפ (אחרי המכירה הראשונה): שכנע משקיע בהקשה כשהמחוג בירוק, 8 דקות הכנסה (4 בפספוס). סייבר: חסום את ההאקרים במשך 10 שניות, 6 עד 12 דקות. חלל: שגר טיל, 15 דקות. AI: אמן את המודל במשחק זיכרון: הקש על הסמלים בסדר שבו נדלקו, 10 עד 20 דקות.'],
+    wbonus:['🎯','הבונוס של כל עולם','לכל עולם בונוס משלו, על מד שמתמלא ב-10 דקות משחק, וכל עולם משלם יותר מהקודם. סטארט-אפ (אחרי המכירה הראשונה): תפוס את הכסף: גרור תיק מתחת לגשם הכסף במשך 12 שניות, 4 עד 8 דקות הכנסה. סייבר: חסום את ההאקרים במשך 10 שניות, 6 עד 12 דקות. חלל: שגר טיל, 15 דקות. AI: אמן את המודל במשחק זיכרון: הקש על ארבעת הנוירונים בסדר שבו נדלקו, 10 עד 20 דקות.'],
     worlds:['🌍','עולמות','אחרי 5 מכירות נפתח עולם שני: חברת סייבר שמתחילה מאפס במוסך, עם צוות, כסף ונקודות ניסיון משלה. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. אפשר לעבור בין העולמות מתי שרוצים. כל מכירה בעולם הסייבר מוסיפה 2% הכנסה בכל העולמות. אחרי 5 מכירות בסייבר נפתח עולם שלישי: חברת חלל, שבה מכל דלק מתמלא בזמן המשחק, ומכל מלא משגר טיל שנותן 15 דקות של הכנסה. גם מכירות בחלל מוסיפות 2% בכל מקום. אחרי 5 מכירות בחלל נפתח עולם רביעי: חברת AI, שבה מד נתונים מתמלא בזמן המשחק, וכשהוא מלא מאמנים את המודל במשחק זיכרון שנותן 10 עד 20 דקות של הכנסה. גם מכירות ב-AI מוסיפות 2% בכל מקום.'],
     compete:['🏆','תחרות שבועית','כל השחקנים מתחרים בלוח תוצאות עולמי אחד: לחץ על הגביע למעלה. כל חברה שמכרת מוסיפה נקודות לציון השבועי שלך. שבוע מתחיל ביום ראשון בחצות ונגמר במוצאי שבת, לפי שעון ישראל. בסוף השבוע כל מי שמכר חברה מקבל פרס: כסף לכולם, קלפי מנהלים למקומות 1–10 (3 למנצח, 2 למקומות 2–3, 1 למקומות 4–10), וכתר 👑 או מדליה ליד הכינוי למקומות 1–3 לאורך כל השבוע הבא. בלשונית "היכל התהילה" רואים את שלושת הראשונים של השבועות הקודמים.'],
     points:['🎯','נקודות על מכירה','כל חברה שמכרת מזכה בנקודות לפי סכום המכירה: מכירה ב-$1M שווה 10 נקודות, ב-$10M שווה 20, וב-$1B שווה 40. כל הכפלה פי 10 בשווי מוסיפה 10 נקודות.'],
@@ -1842,7 +1924,7 @@ const TERMS = {
     warp:['⏩','קפיצה בזמן','צפה בפרסומת קצרה וקבל מיד שעה של הכנסה. פעמיים ביום. זה לא חובה.'],
     missions:['🎯','משימות יומיות','שלוש משימות חדשות בכל יום, לכל אחת פרס כספי. מסיימים את שלושתן ופותחים את התיבה: עוד כסף, נקודות שדרוג וקלף מנהל. משימה שלא מתאימה לך אפשר להחליף באחרת תמורת פרסומת קצרה (3 ביום), ופרסומת קצרה פותחת את התיבה פי 2.'],
     album:['🏅','מדבקות','מדבקות על דברים שעשית במשחק. כל מדבקה חדשה נותנת נקודת שדרוג ⬆️.'],
-    upgrades:['⬆️','שדרוגים','קונים בנקודות שדרוג ⬆️: אחת על כל נקודת ניסיון (בכל העולמות), ועוד מדבקות ותיבות הפתעה. השדרוגים נשארים לתמיד ומשותפים לכל העולמות: יותר כסף לכל לחיצה, הפתעות מהירות ושוות יותר, פיצה ארוכה, קופה גדולה וכסף פתיחה. הקנייה לא מורידה את נקודות הניסיון ואת הבונוס להכנסה. הכפתור נפתח אחרי המכירה הראשונה.'],
+    upgrades:['⬆️','שדרוגים','קונים בנקודות שדרוג ⬆️: אחת על כל נקודת ניסיון (בכל העולמות), ועוד מדבקות ותיבות הפתעה. השדרוגים נשארים לתמיד ומשותפים לכל העולמות: יותר כסף לכל לחיצה, הפתעות מהירות ושוות יותר, פיצה ארוכה, קופה גדולה וכסף פתיחה. מתקדם: משמרת לילה, מגייס, מכונת קפה, עסקת ספקים וכספת. אחרי שהוצאת 500 נקודות נפתח הדירקטוריון: בלי סוף, ‎+3%‎ הכנסה בכל העולמות לכל רמה, וקלף מנהל כל 10 רמות. הקנייה לא מורידה את נקודות הניסיון ואת הבונוס להכנסה. הכפתור נפתח אחרי המכירה הראשונה.'],
     daily:['🎁','בונוס יומי','מהיום השני שלך במשחק, בונוס יומי מחכה לך פעם ביום כשאתה נכנס למשחק. הוא גדל בכל יום ברצף, במשך 7 ימים: הימים 3 ו-5 נותנים גם קלף מנהל, ויום 7 נותן גם 30 דקות של הכנסה כפולה. פספסת יום? הרצף מתחיל שוב מיום 1. פרסומת קצרה נותנת את הבונוס פי 2.'],
     piggy:['🐷','קופת חיסכון','הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה: רק אז אפשר לאסוף אותה, והיא מפסיקה להתמלא עד שתאסוף, אז כדאי לחזור לעתים קרובות. פרסומת קצרה נותנת פי 2.'],
     pause:['⏸️','עצירה','כפתור העצירה שליד שעון החברה עוצר הכול: הכסף, ההכנסה ושעון החברה. גם הזמן שלא תהיה במשחק לא נספר, וההכנסה הכפולה מחכה לך. בחלון העצירה אפשר גם להתחיל את החברה מחדש מהמוסך: נקודות הניסיון שצברת לא הולכות לאיבוד, ותקבל אותן במכירה הבאה.'],
@@ -1954,7 +2036,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.1.0', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.2.0', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -1981,8 +2063,8 @@ const STR = {
     dailyTitle:'Daily bonus', dailyDay:'Day {d}', dailyText:'Come back every day: the bonus grows each day of your streak.',
     dailyStreak:'{n} days in a row! Keep the streak going.', dailyBroken:'You missed a day, so the streak starts again from day 1.',
     dailyBig:'Big bonus', dailyBoost:'+ double income for 30 minutes', toastDaily:'Daily bonus: {v}',
-    sceneAria:'Your company office', fullOpen:'Full-screen office', fullClose:'Close the full-screen office', fullHint:'Turn your phone sideways', piggyTitle:'Piggy bank', piggyFillIn:'Full in {t}', piggyFull:'Full! Tap to collect',
-    piggyText:'The piggy bank fills with 20% of your income, even while you are away. After 5 minutes it is full, and only then can you collect it.',
+    sceneAria:'Your company office', fullOpen:'Full-screen office', fullClose:'Close the full-screen office', fullHint:'Turn your phone sideways', piggyWait:'Wait for the bank to fill · {t} left', upBasic:'Basic', upAdv:'Advanced', upLv:'Level {a}/{b}', upLvOnly:'Level {a}', boardBonus:'{p} income in all worlds', boardNext:'Next level', boardMile:'Prize at level {n}: a manager card', boardMax:'Max · {n}', boardLocked:'Board of directors: opens once you spend {m} points ({n}/{m})', boardToast:'Board level {n}: {p} income!', boardMileT:'Board level {n}!', boardMileN:'{p} income in all worlds', boardMileX:'A prize for the milestone: a manager card', upNewT:'New upgrades!', upNewX:'You have {n} upgrade points saved. There are new levels, 5 new upgrades and an endless board of directors to spend them on.', upNewGo:'To the upgrades', incBoard:'Board of directors', incBoardSub:'Level {n}', trainGo:'▶ Start training', huntGo:'▶ Start defending', bfxGo:'GO!', rkHead:'Launch the rocket!', rkHow:'Press launch, count down and watch the rocket fly into space.', wsh_soft:'Startup', wsh_cyber:'Cyber', wsh_space:'Space', wsh_ai:'AI', wHere:'You are in the {w} world', piggyTitle:'Piggy bank', piggyFillIn:'Full in {t}', piggyFull:'Full! Tap to collect',
+    piggyText:'The piggy bank fills with 20% of your income, even while you are away. After {m} minutes it is full, and only then can you collect it.',
     piggyTextFull:'Your piggy bank is full and has stopped filling. Collect it so it starts filling again.',
     piggyLater:'Later', toastPiggy:'Collected {v} from the piggy bank!', kvPiggy:'Piggy bank (collected now)',
     notifPiggy:'Your piggy bank is full: {v} is waiting for you',
@@ -1992,7 +2074,7 @@ const STR = {
     toastStage:'New stage: {name}!',
     toastBoost:'×2 all income for 30 minutes! Multiplies with your other boosts', toastCollected:'Collected {v}',
     toastExit:'Company sold! You got {r} experience points',
-    toastNeed:'You need {v} more. Tap "Write code" or wait for your team to earn it.', needShort:'{v} short', bwDeal:'DEAL!', bwAlmost:'Almost!', bwSecure:'System secure!', bwTrained:'Model trained!', huntCount:'🛡️ Blocked: {n}', tlTitle:'Your timeline · {n} companies sold', tlNo:'#{n}', tlNext:'Next', tlBeat:'Beat {n}', tlBeatS:'{v} in {m}', ghostAhead:'Ahead of {n}: {p}% faster to {s}', ghostBehind:'Behind {n}: {p}% slower to {s}', gearAll:'Buy all {n} you can afford · {v}', gearAllToast:'{n} new items! Your team works faster', naMgr:'{n} is ready', naMgrS:'Tap to use the ability now', naPiggy:'The piggy bank is full', naPiggyS:'Collect it, so it fills again', naBonus:'{b} is ready', naBonusS:'Your world bonus pays big now', naMis:'A mission prize is waiting', naMisS:'Collect it in Missions',
+    toastNeed:'You need {v} more. Tap "Write code" or wait for your team to earn it.', needShort:'{v} short', bwDeal:'DEAL!', bwAlmost:'Almost!', bwSecure:'System secure!', bwTrained:'Model trained!', huntCount:'🛡️ {n}', tlTitle:'Your timeline · {n} companies sold', tlNo:'#{n}', tlNext:'Next', tlBeat:'Beat {n}', tlBeatS:'{v} in {m}', ghostAhead:'Ahead of {n}: {p}% faster to {s}', ghostBehind:'Behind {n}: {p}% slower to {s}', gearAll:'Buy all {n} you can afford · {v}', gearAllToast:'{n} new items! Your team works faster', naMgr:'{n} is ready', naMgrS:'Tap to use the ability now', naPiggy:'The piggy bank is full', naPiggyS:'Collect it, so it fills again', naBonus:'{b} is ready', naBonusS:'Your world bonus pays big now', naMis:'A mission prize is waiting', naMisS:'Collect it in Missions',
     toastNewTeam:'New team for hire: {name}. Tap it in the office to choose it.',
     tipGear:'Tip: you can buy office equipment now. Tap "Equipment": each item makes a team earn 3 times more.',
     tipMgr:'You have a manager! Tap 👔 "Management" in the shortcuts, then the manager\'s button, for a strong boost. Then wait for it to be ready again.',
@@ -2056,8 +2138,8 @@ const STR = {
     worldLockedAi:'Opens after {n} sales in the Space world ({h}/{n})', worldGoAi:'Go to AI',
     worldNewAi:'AI Company is open! It starts from zero in the garage, with data labelers, GPUs and a superintelligence lab. A new thing: the data meter fills while you play, and a full meter lets you train the model: a memory game for 10 to 20 minutes of income.',
     trainTitle:'Train the model', trainFill:'Data {p} · training ready in {t}', trainReady:'Ready! Train the model for up to {v} (20 minutes of income)',
-    trainHead:'Train the model!', trainHow:'Watch the order in which the symbols light up, then tap them in the same order. Every round adds one more.',
-    trainWatch:'Watch… round {r} of {m}', trainYour:'Your turn! {s}/{n}', trainScore:'The model learned {n} of {m} rounds', trainDone:'Model trained! {n} of {m} rounds: +{v}',
+    trainHead:'Train the model!', trainHow:'Watch the order in which the neurons light up, then tap them in the same order. Every round adds one more.',
+    trainWatch:'👀 Watch the order…', trainYour:'👆 Your turn! Repeat the order', trainScore:'The model learned {n} of {m} rounds', trainDone:'Model trained! {n} of {m} rounds: +{v}',
     tipTrain:'In the AI world the data meter fills while you play. When it is full, train the model: a memory game for 10 to 20 minutes of income.',
     lbRowAi:'🤖 {n} in AI',
     worldLockedSp:'Opens after {n} sales in the Cyber world ({h}/{n})', worldGoSpace:'Go to Space',
@@ -2065,12 +2147,12 @@ const STR = {
     launchTitle:'Rocket launch', launchFill:'Fuel {p} · ready in {t}', launchReady:'Ready! Launch for {v} (15 minutes of income)', launchToast:'Liftoff! +{v}',
     rkReady:'Fuel full. All systems go!', rkGo:'🔴 LAUNCH', rkLift:'LIFTOFF!', rkDone:'Mission complete! 15 minutes of income', rkCollect:'Collect', rkClose:'Close',
     tipLaunch:'In the Space world the fuel tank fills while you play. When it is full, launch the rocket for 15 minutes of income at once.',
-    pitchTitle:'Convince the investor', pitchFill:'Getting ready {p} · the investor comes in {t}', pitchReady:'The investor is here! Convince them for {v}',
-    pitchHead:'An investor is here!', pitchHow:'Tap when the needle is in the green to convince the investor.', pitchGo:'Convince!',
-    pitchWin:'You convinced the investor! +{v}', pitchMiss:'Almost! The investor still put in +{v}',
+    pitchTitle:'Catch the money', pitchFill:'Investors are getting ready {p} · money rain in {t}', pitchReady:'Money rain! Catch up to {v}',
+    pitchHead:'Catch the money!', pitchHow:'Drag the briefcase to catch the money. Dodge the red flags and the bugs!', pitchGo:'▶ Start catching',
+    pitchWin:'You caught {n}! +{v}', pitchMiss:'You caught {n}! +{v}', bwCaught:'Nice catch!',
     huntTitle:'Hacker hunt', huntFill:'Scanning for threats {p} · attack in {t}', huntReady:'Attack! Block the hackers for up to {v}',
-    huntHead:'Attack! Block the hackers', huntHow:'Tap every hacker before it gets in. {s} seconds left.', huntDone:'Blocked {n} of {m} hackers! +{v}',
-    tipPitch:'In the startup world the meeting meter fills while you play. When it is full, an investor comes: convince them for 8 minutes of income.',
+    huntHead:'Attack! Block the hackers', huntHow:'Tap every hacker before it gets in, for {s} seconds.', huntDone:'Blocked {n} of {m} hackers! +{v}',
+    tipPitch:'In the startup world the investors meter fills while you play. When it is full, money rains: catch it for up to 8 minutes of income.',
     tipHunt:'In the Cyber world the threat scan fills while you play. When it is full, an attack starts: block the hackers for up to 12 minutes of income.',
     worldText:'Each world is a new business that starts from zero in the garage: its own team, money and experience points. Coming with you: upgrades, managers, stickers, missions and the competition. Every sale in Cyber adds income to all worlds. Switch whenever you like: every world waits for you where you left it.',
     worldHere:'You are here', worldGo:'Go here', worldLocked:'Opens after {n} sales in the first world ({h}/{n})',
@@ -2170,7 +2252,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.1.0', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.2.0', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2197,8 +2279,8 @@ const STR = {
     dailyTitle:'בונוס יומי', dailyDay:'יום {d}', dailyText:'כדאי לחזור כל יום: הבונוס גדל בכל יום ברצף.',
     dailyStreak:'{n} ימים ברצף! תמשיך כך.', dailyBroken:'פספסת יום, ולכן הרצף מתחיל שוב מיום 1.',
     dailyBig:'בונוס גדול', dailyBoost:'+ הכנסה כפולה ל-30 דקות', toastDaily:'בונוס יומי: {v}',
-    sceneAria:'המשרד של החברה שלך', fullOpen:'משרד במסך מלא', fullClose:'סגור את המשרד במסך מלא', fullHint:'סובב את הטלפון לרוחב', piggyTitle:'קופת חיסכון', piggyFillIn:'מלאה בעוד {t}', piggyFull:'מלאה! לחץ לאיסוף',
-    piggyText:'הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי 5 דקות היא מלאה, ורק אז אפשר לאסוף אותה.',
+    sceneAria:'המשרד של החברה שלך', fullOpen:'משרד במסך מלא', fullClose:'סגור את המשרד במסך מלא', fullHint:'סובב את הטלפון לרוחב', piggyWait:'חכה שהקופה תתמלא · עוד {t}', upBasic:'בסיסי', upAdv:'מתקדם', upLv:'רמה {a}/{b}', upLvOnly:'רמה {a}', boardBonus:'{p} הכנסה בכל העולמות', boardNext:'הרמה הבאה', boardMile:'פרס ברמה {n}: קלף מנהל', boardMax:'מקס · {n}', boardLocked:'דירקטוריון: נפתח אחרי שתוציא {m} נקודות ({n}/{m})', boardToast:'דירקטוריון רמה {n}: {p} הכנסה!', boardMileT:'דירקטוריון רמה {n}!', boardMileN:'{p} הכנסה בכל העולמות', boardMileX:'פרס על אבן הדרך: קלף מנהל', upNewT:'שדרוגים חדשים!', upNewX:'יש לך {n} נקודות שדרוג שמורות. נוספו רמות, 5 שדרוגים חדשים ודירקטוריון בלי סוף.', upNewGo:'לשדרוגים', incBoard:'דירקטוריון', incBoardSub:'רמה {n}', trainGo:'▶ התחל אימון', huntGo:'▶ התחל הגנה', bfxGo:'יאללה!', rkHead:'שגר את הטיל!', rkHow:'לחץ על שיגור, ספור לאחור וצפה בטיל ממריא לחלל.', wsh_soft:'סטארטאפ', wsh_cyber:'סייבר', wsh_space:'חלל', wsh_ai:'AI', wHere:'אתה בעולם {w}', piggyTitle:'קופת חיסכון', piggyFillIn:'מלאה בעוד {t}', piggyFull:'מלאה! לחץ לאיסוף',
+    piggyText:'הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי {m} דקות היא מלאה, ורק אז אפשר לאסוף אותה.',
     piggyTextFull:'הקופה מלאה ולא מתמלאת יותר. אסוף אותה כדי שתתחיל להתמלא שוב.',
     piggyLater:'אחר כך', toastPiggy:'אספת {v} מהקופה!', kvPiggy:'קופת החיסכון (נאספת עכשיו)',
     notifPiggy:'קופת החיסכון מלאה: {v} מחכים לך',
@@ -2208,7 +2290,7 @@ const STR = {
     toastStage:'שלב חדש: {name}!',
     toastBoost:'פי 2 לכל ההכנסה ל-30 דקות! מוכפל עם שאר הבונוסים', toastCollected:'אספת {v}',
     toastExit:'מכרת את החברה! קיבלת {r} נקודות ניסיון',
-    toastNeed:'חסרים לך {v}. לחץ על "כתוב קוד" או חכה שהצוות ירוויח.', needShort:'חסרים {v}', bwDeal:'סגרנו עסקה!', bwAlmost:'כמעט!', bwSecure:'המערכת מוגנת!', bwTrained:'המודל אומן!', huntCount:'🛡️ נחסמו: {n}', tlTitle:'ציר הזמן שלך · {n} חברות נמכרו', tlNo:'#{n}', tlNext:'הבאה', tlBeat:'לנצח את {n}', tlBeatS:'{v} ב-{m}', ghostAhead:'מקדים את {n}: מהר ב-{p}% ל{s}', ghostBehind:'מאחר אחרי {n}: לאט ב-{p}% ל{s}', gearAll:'קנה את כל ה-{n} שאפשר · {v}', gearAllToast:'{n} פריטי ציוד חדשים! הצוות עובד מהר יותר', naMgr:'{n} מוכן/ה', naMgrS:'לחץ כדי להפעיל את היכולת עכשיו', naPiggy:'קופת החיסכון מלאה', naPiggyS:'אסוף אותה, כדי שתתמלא שוב', naBonus:'{b} מוכן', naBonusS:'בונוס העולם משלם הרבה עכשיו', naMis:'פרס משימה מחכה לך', naMisS:'אסוף אותו במשימות',
+    toastNeed:'חסרים לך {v}. לחץ על "כתוב קוד" או חכה שהצוות ירוויח.', needShort:'חסרים {v}', bwDeal:'סגרנו עסקה!', bwAlmost:'כמעט!', bwSecure:'המערכת מוגנת!', bwTrained:'המודל אומן!', huntCount:'🛡️ {n}', tlTitle:'ציר הזמן שלך · {n} חברות נמכרו', tlNo:'#{n}', tlNext:'הבאה', tlBeat:'לנצח את {n}', tlBeatS:'{v} ב-{m}', ghostAhead:'מקדים את {n}: מהר ב-{p}% ל{s}', ghostBehind:'מאחר אחרי {n}: לאט ב-{p}% ל{s}', gearAll:'קנה את כל ה-{n} שאפשר · {v}', gearAllToast:'{n} פריטי ציוד חדשים! הצוות עובד מהר יותר', naMgr:'{n} מוכן/ה', naMgrS:'לחץ כדי להפעיל את היכולת עכשיו', naPiggy:'קופת החיסכון מלאה', naPiggyS:'אסוף אותה, כדי שתתמלא שוב', naBonus:'{b} מוכן', naBonusS:'בונוס העולם משלם הרבה עכשיו', naMis:'פרס משימה מחכה לך', naMisS:'אסוף אותו במשימות',
     toastNewTeam:'צוות חדש לגיוס: {name}. הקש עליו במשרד כדי לבחור בו.',
     tipGear:'טיפ: אפשר לקנות עכשיו ציוד למשרד. לחץ על "ציוד": כל פריט מגדיל את ההכנסה של צוות פי 3.',
     tipMgr:'יש לך מנהל! לחץ על 👔 "הנהלה" בשורת הקיצורים, ואז על הכפתור של המנהל, לקבלת בוסט חזק. אחר כך מחכים עד שיהיה מוכן שוב.',
@@ -2272,8 +2354,8 @@ const STR = {
     worldLockedAi:'נפתח אחרי {n} מכירות בעולם החלל ({h}/{n})', worldGoAi:'עבור ל-AI',
     worldNewAi:'חברת ה-AI נפתחה! היא מתחילה מאפס במוסך, עם מתייגי נתונים, מעבדי GPU ומעבדת בינה על-אנושית. חדש: מד הנתונים מתמלא בזמן שאתה משחק, וכשהוא מלא אפשר לאמן את המודל: משחק זיכרון שנותן 10 עד 20 דקות של הכנסה.',
     trainTitle:'אימון המודל', trainFill:'נתונים {p} · האימון מוכן בעוד {t}', trainReady:'מוכן! אמן את המודל וקבל עד {v} (20 דקות הכנסה)',
-    trainHead:'אימון המודל!', trainHow:'שים לב לסדר שבו הסמלים נדלקים, ואז הקש עליהם באותו סדר. בכל סיבוב מתווסף עוד אחד.',
-    trainWatch:'שים לב… סיבוב {r} מתוך {m}', trainYour:'תורך! {s}/{n}', trainScore:'המודל למד {n} מתוך {m} סיבובים', trainDone:'המודל אומן! {n} מתוך {m} סיבובים: +{v}',
+    trainHead:'אימון המודל!', trainHow:'שים לב לסדר שבו הנוירונים נדלקים, ואז הקש עליהם באותו סדר. בכל סיבוב מתווסף עוד אחד.',
+    trainWatch:'👀 שים לב לסדר…', trainYour:'👆 תורך! חזור על הסדר', trainScore:'המודל למד {n} מתוך {m} סיבובים', trainDone:'המודל אומן! {n} מתוך {m} סיבובים: +{v}',
     tipTrain:'בעולם ה-AI מד הנתונים מתמלא בזמן שאתה משחק. כשהוא מלא, אמן את המודל: משחק זיכרון שנותן 10 עד 20 דקות של הכנסה.',
     lbRowAi:'🤖 {n} ב-AI',
     worldLockedSp:'נפתח אחרי {n} מכירות בעולם הסייבר ({h}/{n})', worldGoSpace:'עבור לחלל',
@@ -2281,12 +2363,12 @@ const STR = {
     launchTitle:'שיגור טיל', launchFill:'דלק {p} · מוכן בעוד {t}', launchReady:'מוכן! שגר וקבל {v} (15 דקות הכנסה)', launchToast:'המראה! +{v}',
     rkReady:'המיכל מלא. כל המערכות מוכנות!', rkGo:'🔴 שיגור', rkLift:'המראה!', rkDone:'המשימה הושלמה! 15 דקות הכנסה', rkCollect:'אסוף', rkClose:'סגור',
     tipLaunch:'בעולם החלל מכל הדלק מתמלא בזמן שאתה משחק. כשהוא מלא, שגר את הטיל וקבל 15 דקות של הכנסה בבת אחת.',
-    pitchTitle:'שכנע את המשקיע', pitchFill:'מתכונן לפגישה {p} · המשקיע מגיע בעוד {t}', pitchReady:'המשקיע הגיע! שכנע אותו וקבל {v}',
-    pitchHead:'משקיע הגיע!', pitchHow:'לחץ כשהמחוג בירוק כדי לשכנע את המשקיע.', pitchGo:'שכנע!',
-    pitchWin:'שכנעת את המשקיע! +{v}', pitchMiss:'כמעט! המשקיע בכל זאת השקיע +{v}',
+    pitchTitle:'תפוס את הכסף', pitchFill:'המשקיעים מתכוננים {p} · גשם כסף בעוד {t}', pitchReady:'גשם כסף! תפוס עד {v}',
+    pitchHead:'תפוס את הכסף!', pitchHow:'גרור את התיק ותפוס את הכסף. היזהר מהדגלים האדומים ומהבאגים!', pitchGo:'▶ התחל לתפוס',
+    pitchWin:'תפסת {n}! +{v}', pitchMiss:'תפסת {n}! +{v}', bwCaught:'תפיסה יפה!',
     huntTitle:'ציד האקרים', huntFill:'סורק איומים {p} · מתקפה בעוד {t}', huntReady:'מתקפה! חסום את ההאקרים וקבל עד {v}',
-    huntHead:'מתקפה! חסום את ההאקרים', huntHow:'הקש על כל האקר לפני שהוא נכנס. נשארו {s} שניות.', huntDone:'חסמת {n} מתוך {m} האקרים! +{v}',
-    tipPitch:'בעולם הסטארט-אפ מד הפגישה מתמלא בזמן שאתה משחק. כשהוא מלא מגיע משקיע: שכנע אותו וקבל 8 דקות של הכנסה.',
+    huntHead:'מתקפה! חסום את ההאקרים', huntHow:'הקש על כל האקר לפני שהוא נכנס, במשך {s} שניות.', huntDone:'חסמת {n} מתוך {m} האקרים! +{v}',
+    tipPitch:'בעולם הסטארט-אפ מד המשקיעים מתמלא בזמן שאתה משחק. כשהוא מלא יורד גשם כסף: תפוס אותו וקבל עד 8 דקות של הכנסה.',
     tipHunt:'בעולם הסייבר סריקת האיומים מתמלאת בזמן שאתה משחק. כשהיא מלאה מתחילה מתקפה: חסום האקרים וקבל עד 12 דקות של הכנסה.',
     worldText:'כל עולם הוא עסק חדש שמתחיל מאפס במוסך: צוות, כסף ונקודות ניסיון משלו. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. כל מכירה בסייבר מוסיפה הכנסה לכל העולמות. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
     worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
@@ -2543,6 +2625,7 @@ const FX = {
     this.tone(c, f, at + .16, dur * .8, vol * .22);
   },
   // 1.9.7: the rocket: a countdown beep and the engine's roar (looped low noise that swells and fades)
+  pad(i) { const c = this.audio(); if (!c) return; try { this.tone(c, [392, 330, 262, 523][i] || 440, 0, .32, .1, 'triangle'); } catch (_) {} },   // 2.1.1: one tone per color pad
   beep(hi) { const c = this.audio(); if (!c) return; try { this.tone(c, hi ? 1320 : 880, 0, hi ? .5 : .18, .08, 'triangle'); } catch (_) {} },
   rumble(dur) {
     const c = this.audio(); if (!c) return;
@@ -2606,7 +2689,7 @@ const ctoMult = () => 3 + mgrLv('cto');               // sprint: income ×4 to �
 const cfoCut = () => .3 + .1 * mgrLv('cfo');          // hiring sale: 40% to 80% cheaper
 const cmoMin = () => 5 + 5 * mgrLv('cmo');            // viral campaign: 10 to 30 minutes of income
 const paidMult = () => S.permX2 ? 2 : 1;   // 1.8.12: 'Double income forever' (one-time purchase)
-const genIncome = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i])) * repMult() * gearMult(i) * evMult(i) * paidMult();
+const genIncome = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i])) * repMult() * gearMult(i) * evMult(i) * paidMult() * boardMult();   // 2.1.1: the board, a factor of its own
 const baseIncome = () => GENS.reduce((sum, _, i) => sum + genIncome(i), 0);
 // 1.8.13: what multiplies only this team: the size bonus (×2 at 10, 25, 50...), its equipment (and equipment for all teams),
 // and the weekend event. Shown as 'פי N' on the team's card.
@@ -2664,7 +2747,7 @@ function incParts() {
   const team = i => GENS[i].inc * S.owned[i] * Math.pow(2, milestoneCount(S.owned[i]));
   let raw = 0, g = 0, ge = 0;
   GENS.forEach((_, i) => { const r = team(i); raw += r; g += r * gearMult(i); ge += r * gearMult(i) * evMult(i); });
-  return { raw, xp: repMultFor(S.rep), world: worldMult(), gear: raw ? g / raw : 1, ev: g ? ge / g : 1, paid: paidMult() };
+  return { raw, xp: repMultFor(S.rep), world: worldMult(), gear: raw ? g / raw : 1, ev: g ? ge / g : 1, paid: paidMult(), board: boardMult() };
 }
 // Weekend event now (or null). Worked out at most every 5 seconds: income asks for it many times a second.
 let evCache = { at: 0, v: null, f: null }, evForce = null;   // evForce: tests turn the event on or off
@@ -2715,7 +2798,7 @@ function seasonInfo(ms = Date.now()) {
 const tapValue = () => (1 + 0.15 * income()) * (1 + up('tap'));   // 1.8.12: 15% of a second of income (5% made taps worthless later on)
 const stageIndex = v => { let k = 0; STAGES.forEach((s, i) => { if (v >= s.v) k = i; }); return k; };
 
-function unitCost(i) { return GENS[i].cost * Math.pow(R, S.owned[i]) * (mgrOn('cfo') ? 1 - cfoCut() : 1); }   // CFO: hiring sale
+function unitCost(i) { return GENS[i].cost * Math.pow(R, S.owned[i]) * (mgrOn('cfo') ? 1 - cfoCut() : 1) * (1 - .03 * up('recruit')); }   // 2.1.1: the recruiter   // CFO: hiring sale
 function costN(i, n) { return unitCost(i) * (Math.pow(R, n) - 1) / (R - 1); }
 const canHire = i => costN(i, buyCount(i)) <= S.cash;   // the Hire button is green (1.8.11: also the office circles)
 function maxAffordable(i) {
@@ -2949,7 +3032,7 @@ function setStat(el, i, b2) {
   const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');   // its own: render may run before the global one is set
   const h = S.owned[i]
     ? '<span class="sr">' + esc(t('cardRate', { v: money(genIncome(i) * b2, true) })) + '</span> <span class="se">· ' + esc(t('perOne', { v: money(genIncome(i) / S.owned[i] * b2, true) })) + '</span>'
-    : esc(t('cardRateEach', { v: money(GENS[i].inc * repMult() * b2, true) }));
+    : esc(t('cardRateEach', { v: money(GENS[i].inc * repMult() * boardMult() * b2, true) }));
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
 }
 function render(force) {
@@ -2976,6 +3059,7 @@ function render(force) {
   const k = stageIndex(val), nx = STAGES[k + 1];
   if ($('stageIcon').dataset.k !== String(k)) { $('stageIcon').innerHTML = svgIcon('s-' + STAGES[k].id); $('stageIcon').dataset.k = k; }
   $('stageName').textContent = stageName(k);
+  worldBadge();
   if (nx) {
     const a = Math.log10(Math.max(STAGES[k].v, 1000) + 1), b = Math.log10(nx.v), c = Math.log10(val + 1);   // 1.8.13: from $1,000
     $('stageBar').style.width = Math.min(100, Math.max(0, (c - a) / (b - a) * 100)) + '%';
@@ -3151,6 +3235,15 @@ function setLang(lang) {
 function svgIcon(id, color) {
   return `<svg class="ic" aria-hidden="true"${color ? ` style="color:${color}"` : ''}><use href="#${id}"/></svg>`;
 }
+function worldBadge() {   // 2.1.1 (Sagi): it was hard to tell which world you are in (at the bottom of the page, at the top, in the full office)
+  const w = S.world || 'soft', txt = worldIcon(w) + ' ' + t('wsh_' + w), lab = t('wHere', { w: worldName(w) });
+  let f = $('wFloat'); if (!f) { f = document.createElement('span'); f.id = 'wFloat'; f.className = 'wchip'; document.body.appendChild(f); }
+  ['wChip', 'fhWorld', 'wFloat'].forEach(id => { const e = $(id); if (!e) return;
+    if (e.textContent !== txt) { e.textContent = txt; e.setAttribute('aria-label', lab); }
+    e.className = e.className.replace(/\bw-\w+/g, '').trim() + ' w-' + w; });
+  const hd = document.querySelector('header.top'); f.classList.toggle('on', !!hd && hd.getBoundingClientRect().bottom < 0);
+}
+addEventListener('scroll', () => { if ($('wFloat')) worldBadge(); }, { passive: true });
 function toastSpot() {   // 2.0.5 (a game-UX review): messages never cover the money: they show under the header card while it is on screen
   const hd = document.querySelector('header.top'), b = hd ? hd.getBoundingClientRect().bottom : 0;
   const v = b > 0 && b < innerHeight * 0.55 ? Math.round(b + 6) + 'px' : '0px';
@@ -3277,7 +3370,7 @@ function celebrate(o) {
 }
 function celeClose(force, all) {
   if (all) celeQ.length = 0;
-  if (!$('cele').classList.contains('show') || (!force && Date.now() - celeAt < 700)) return;
+  if (!$('cele') || !$('cele').classList.contains('show') || (!force && Date.now() - celeAt < 700)) return;   // 2.1.1: the 9-second timer can outlive the page
   clearTimeout(celeTm);
   const o = celeCur, br = $('celeBadge').getBoundingClientRect();
   $('cele').classList.remove('show'); document.body.classList.remove('celeOn'); celeCur = null;
@@ -3344,10 +3437,28 @@ function floatText(x, y, text) {
 // Upgrades are bought with experience points. Spending does not lower the income bonus: the bonus counts all points
 // ever earned (S.rep); the shop uses S.rep + gifts (stickers, chests) - points already spent.
 function up(id) { return (S.up && S.up[id]) || 0; }
-const START_BONUS = [0, 500, 25000, 1e6];              // upgrade 'cash': extra money for every new company (it still starts in the garage)
-const UPS = [ { id: 'tap', icon: '⌨️', cost: [3, 8, 20, 50, 120] }, { id: 'surFast', icon: '⏱️', cost: [5, 15, 40] },
-  { id: 'surRich', icon: '💰', cost: [5, 15, 40] }, { id: 'pizza', icon: '🍕', cost: [4, 12, 30] },
-  { id: 'piggy', icon: '🐷', cost: [4, 10, 25, 60] }, { id: 'cash', icon: '💵', cost: [6, 18, 45] } ];
+const START_BONUS = [0, 500, 25000, 1e6, 5e7, 1e9];              // upgrade 'cash': extra money for every new company (it still starts in the garage)
+/* 2.1.1 (a game-design review, Sagi): the upgrades ran out within a day (535 points for all) while the points keep coming.
+   The old levels keep their prices (append only: the 1.8.13 fix below rebuilds xpSpent from the first prices), the
+   basics get more levels, five 'advanced' upgrades come in, and the endless board of directors takes the rest. */
+const UPS = [ { id: 'tap', icon: '⌨️', cost: [3, 8, 20, 50, 120, 250, 500, 1000, 2000, 4000] }, { id: 'surFast', icon: '⏱️', cost: [5, 15, 40, 100] },
+  { id: 'surRich', icon: '💰', cost: [5, 15, 40, 90, 200, 450, 1000, 2200] }, { id: 'pizza', icon: '🍕', cost: [4, 12, 30, 70, 160, 360] },
+  { id: 'piggy', icon: '🐷', cost: [4, 10, 25, 60, 130, 300, 700, 1600] }, { id: 'cash', icon: '💵', cost: [6, 18, 45, 150, 600] },
+  { id: 'night', icon: '🌙', cost: [150, 400, 1000, 2500], adv: 1 }, { id: 'recruit', icon: '🤝', cost: [100, 250, 600, 1500, 3500], adv: 1 },
+  { id: 'coffee', icon: '☕', cost: [200, 600, 1800], adv: 1 }, { id: 'supplier', icon: '🛋️', cost: [150, 500, 1500], adv: 1 },
+  { id: 'vault', icon: '🏦', cost: [100, 300, 900], adv: 1 } ];
+GEAR.forEach(x => { const c0 = x.cost; Object.defineProperty(x, 'cost', { get: () => c0 * (1 - .1 * up('supplier')), configurable: true }); });   // supplier deal: equipment 10% cheaper a level
+const surCut = () => { const l = up('surFast'); return .15 * Math.min(3, l) + .1 * Math.max(0, l - 3); };   // 15% a level, the 4th 10% (55% at most)
+const offCap = () => OFFLINE_CAP_SEC + 7200 * up('night');                                          // night shift: +2 hours a level
+const piggyCap = () => PIGGY_CAP_SEC * [1, 1.5, 2, 3][up('vault')];                                // vault: 5, 7.5, 10, 15 minutes
+// The board of directors: endless, +3% income in all worlds a level, each level 14% dearer. Opens once 500 points were spent.
+const BOARD_UNLOCK = 500, BOARD_PCT = 3;
+const boardLv = () => up('board');
+const boardCost = (L = boardLv()) => Math.ceil(40 * Math.pow(1.14, L));                              // the price of level L + 1
+const boardMult = () => 1 + BOARD_PCT / 100 * boardLv();
+const boardOpen = () => boardLv() > 0 || (S.xpSpent || 0) >= BOARD_UNLOCK;
+function boardSum(n) { let s = 0; for (let k = 0; k < n; k++) s += boardCost(boardLv() + k); return s; }
+function boardMax() { const p = upAvail(); let n = 0, s = 0; while (n < 2000 && s + boardCost(boardLv() + n) <= p) { s += boardCost(boardLv() + n); n++; } return n; }
 // 1.8.13: saves from before shared upgrades: keep the best level of each upgrade from any world, and the points spent on them.
 if (S.worldSave && Object.keys(S.worldSave).length && !S.upShared) {
   const all = [S, ...Object.values(S.worldSave)], best = {};
@@ -3357,12 +3468,18 @@ if (S.worldSave && Object.keys(S.worldSave).length && !S.upShared) {
 }
 S.upShared = 1;
 const UP_TXT = {
-  en: { tap: ['Stronger code', 'Each level: +100% money for every tap'], surFast: ['Surprises come faster', 'Each level: 15% less waiting for an office surprise'],
+  en: { tap: ['Stronger code', 'Each level: +100% money for every tap'], surFast: ['Surprises come faster', 'Each level: less waiting for an office surprise (up to 55% less)'],
     surRich: ['Richer surprises', 'Each level: investors, bugs and clients bring +50% money'], pizza: ['Longer pizza', 'Each level: pizza lasts 10 seconds longer'],
-    piggy: ['Bigger piggy bank', 'Each level: +25% money in the piggy bank'], cash: ['Starting money', 'A new company starts with $500, then $25K, then $1M (always from the garage)'] },
-  he: { tap: ['קוד חזק יותר', 'בכל רמה: ⁦+100%⁩ כסף על כל לחיצה'], surFast: ['הפתעות מגיעות מהר יותר', 'בכל רמה: ⁦15%⁩ פחות זמן המתנה להפתעה'],
+    piggy: ['Bigger piggy bank', 'Each level: +25% money in the piggy bank'], cash: ['Starting money', 'A new company starts with $500, then $25K, $1M, $50M and $1B (always from the garage)'],
+    night: ['Night shift', 'Each level: 2 more hours of income while you are away (8 hours, up to 16)'], recruit: ['Recruiter', 'Each level: hiring costs 3% less'],
+    coffee: ['Coffee machine', 'Each level: managers are ready 10% sooner'], supplier: ['Supplier deal', 'Each level: equipment costs 10% less'],
+    vault: ['Bank vault', 'The piggy bank keeps filling longer: 7.5, then 10, then 15 minutes'], board: ['Board of directors', 'Each level: +3% income in all worlds. It never ends.'] },
+  he: { tap: ['קוד חזק יותר', 'בכל רמה: ⁦+100%⁩ כסף על כל לחיצה'], surFast: ['הפתעות מגיעות מהר יותר', 'בכל רמה: פחות זמן המתנה להפתעה (עד ⁦55%⁩ פחות)'],
     surRich: ['הפתעות שוות יותר', 'בכל רמה: משקיע, באג ולקוח מביאים ⁦+50%⁩ כסף'], pizza: ['פיצה ארוכה יותר', 'בכל רמה: הפיצה נמשכת עוד 10 שניות'],
-    piggy: ['קופה גדולה יותר', 'בכל רמה: ⁦+25%⁩ כסף בקופה'], cash: ['כסף פתיחה', 'חברה חדשה מתחילה עם $500, אחר כך $25K, ואז $1M (תמיד מהמוסך)'] },
+    piggy: ['קופה גדולה יותר', 'בכל רמה: ⁦+25%⁩ כסף בקופה'], cash: ['כסף פתיחה', 'חברה חדשה מתחילה עם $500, אחר כך $25K, $1M, $50M ו-$1B (תמיד מהמוסך)'],
+    night: ['משמרת לילה', 'בכל רמה: עוד שעתיים של הכנסה כשאתה לא במשחק (8 שעות, ועד 16)'], recruit: ['מגייס', 'בכל רמה: גיוס זול יותר ב-⁦3%⁩'],
+    coffee: ['מכונת קפה', 'בכל רמה: המנהלים מוכנים מהר יותר ב-⁦10%⁩'], supplier: ['עסקת ספקים', 'בכל רמה: ציוד זול יותר ב-⁦10%⁩'],
+    vault: ['כספת', 'הקופה ממשיכה להתמלא יותר זמן: 7.5, אחר כך 10 ואז 15 דקות'], board: ['דירקטוריון', 'בכל רמה: ⁦+3%⁩ הכנסה בכל העולמות. בלי סוף.'] },
 };
 // 1.8.13: upgrades are shared by all worlds, so the points count the experience of every world.
 const repAll = () => S.rep + Object.values(S.worldSave || {}).reduce((a, w) => a + ((w && w.rep) || 0), 0);
@@ -3376,6 +3493,23 @@ function buyUp(id) {
   track('upgrade_bought', { id, level: S.up[id], cost: c });
   party(t('upToast', { name: pick(UP_TXT)[id][0] }), u.icon);
   save(); renderUp(); render(); checkAch();
+  return true;
+}
+
+function buyBoard(n) {   // 2.1.1: one, ten or as many levels as the points buy
+  if (!boardOpen()) return false;
+  if (n === 'max') n = boardMax();
+  n = Math.floor(Number(n) || 0); if (n < 1) return false;
+  const c = boardSum(n); if (upAvail() < c) return false;
+  const L0 = boardLv(); S.up = S.up || {}; S.xpSpent = (S.xpSpent || 0) + c; S.up.board = L0 + n;
+  const m0 = Math.floor(L0 / 10), m1 = Math.floor(S.up.board / 10), p = iso('+' + BOARD_PCT * S.up.board + '%');
+  track('board_bought', { from: L0, to: S.up.board, cost: c });
+  if (m1 > m0) {   // every 10 levels: a milestone with a manager card
+    for (let k = m0; k < m1; k++) setTimeout(() => { giveCard(randMgr(), 'board'); save(); render(); }, 900 + 300 * (k - m0));
+    if (!celebrate({ icon: '🏛️', title: t('boardMileT', { n: iso(String(m1 * 10)) }), name: t('boardMileN', { p }), text: t('boardMileX'), kind: 'board' }))
+      party(t('boardMileT', { n: iso(String(m1 * 10)) }), '🏛️', true);
+  } else party(t('boardToast', { n: iso(String(S.up.board)), p }), '🏛️');
+  FX.kaching(); save(); renderUp(); render(); checkAch();
   return true;
 }
 
@@ -3509,7 +3643,7 @@ function renderHub() {
   const pts = upAvail();
   hubShow('upBtn', S.exits > 0);
   $('upSub').textContent = pts === 1 ? t('hubUpPt') : t('hubUpPts', { n: iso(fmt(pts)) });
-  $('upBtn').classList.toggle('has', UPS.some(u => upCost(u) != null && upCost(u) <= pts));
+  $('upBtn').classList.toggle('has', UPS.some(u => upCost(u) != null && upCost(u) <= pts) || (boardOpen() && boardCost() <= pts));
   const gv = gearVisible(), gb = gv.filter(x => S.gear[x.id]).length, can = gv.filter(x => !S.gear[x.id] && x.cost <= S.cash).length;
   hubShow('gearBtn', gv.length > 0 && (S.exits > 0 || can > 0 || gb > 0));
   $('gearSub').textContent = can ? t('gearToBuy', { n: iso(can) }) : gb ? iso('✓ ' + gb) : '';
@@ -3546,16 +3680,27 @@ function renderAlbum() {
     return `<div class="stk ${got ? 'got' : 'lock'}" data-ach="${a[0]}"><div class="se">${a[1]}</div><b>${esc(name)}</b><small>${esc(desc + prog)}</small></div>`;
   }).join('');
 }
-function renderUp() {
-  const pts = upAvail();
+function renderUp() {   // 2.1.1: the board on top, then the basic and the advanced upgrades, each with its level and the way to the next
+  const pts = upAvail(), bar = c => `<div class="upbar"><i style="width:${Math.min(100, 100 * pts / c).toFixed(0)}%"></i></div>`;
   $('upHave').textContent = t('upHave', { n: iso(fmt(pts)) });
-  $('upList').innerHTML = UPS.map(u => {
+  const card = u => {
     const [name, desc] = pick(UP_TXT)[u.id], lv = up(u.id), c = upCost(u);
     const pips = '<div class="pips">' + u.cost.map((_, k) => `<i class="${k < lv ? 'on' : ''}"></i>`).join('') + '</div>';
     const right = c == null ? `<span class="ok">${esc(t('upMax'))}</span>`
-      : `<button class="b-gold claim" data-up="${u.id}"${c > pts ? ' disabled' : ''}>${esc(t('upBuy', { n: iso(c) }))}</button>`;
-    return `<div class="mis${c == null ? ' claimed' : ''}"><div class="mi">${u.icon}</div><div><b>${esc(name)}</b><small>${esc(desc)}</small>${pips}</div>${right}</div>`;
-  }).join('');
+      : `<button class="b-gold claim" data-up="${u.id}"${c > pts ? ' disabled' : ''}>${esc(t('upBuy', { n: iso(fmt(c)) }))}</button>`;
+    return `<div class="mis${c == null ? ' claimed' : ''}"><div class="mi">${u.icon}</div><div><b>${esc(name)}</b> <span class="uplv">${esc(t('upLv', { a: iso(String(lv)), b: iso(String(u.cost.length)) }))}</span><small>${esc(desc)}</small>${pips}${c == null ? '' : bar(c)}</div>${right}</div>`;
+  };
+  let board;
+  if (boardOpen()) {
+    const [name, desc] = pick(UP_TXT).board, L = boardLv(), c = boardCost(), mx = boardMax(), s10 = boardSum(10);
+    board = `<div class="upboard"><div class="ubh"><span class="ubi">🏛️</span><div><b>${esc(name)}</b><small>${esc(desc)}</small></div><span class="ublv">${esc(t('upLvOnly', { a: iso(String(L)) }))}</span></div>
+      <div class="ubbon">${esc(t('boardBonus', { p: iso('+' + BOARD_PCT * L + '%') }))}</div>
+      <div class="ubnext"><span>${esc(t('boardNext'))}</span><span>${iso(fmt(Math.min(pts, c)) + ' / ' + fmt(c))}</span></div>${bar(c)}
+      <div class="ubmile">🎁 ${esc(t('boardMile', { n: iso(String((Math.floor(L / 10) + 1) * 10)) }))}</div>
+      <div class="ubbtns"><button class="b-gold" data-board="1"${c > pts ? ' disabled' : ''}>${iso('×1 · ' + fmt(c))}</button><button class="b-sec" data-board="10"${s10 > pts ? ' disabled' : ''}>${iso('×10 · ' + fmt(s10))}</button><button class="b-sec" data-board="max"${mx < 1 ? ' disabled' : ''}>${esc(t('boardMax', { n: iso(String(mx)) }))}</button></div></div>`;
+  } else board = `<div class="upboard locked">🏛️ ${esc(t('boardLocked', { n: iso(fmt(S.xpSpent || 0)), m: iso(String(BOARD_UNLOCK)) }))}${bar(BOARD_UNLOCK).replace(String(Math.min(100, 100 * pts / BOARD_UNLOCK).toFixed(0)) + '%', Math.min(100, 100 * (S.xpSpent || 0) / BOARD_UNLOCK).toFixed(0) + '%')}</div>`;
+  $('upList').innerHTML = board + `<h3 class="uph">${esc(t('upBasic'))}</h3>` + UPS.filter(u => !u.adv).map(card).join('')
+    + `<h3 class="uph">${esc(t('upAdv'))}</h3>` + UPS.filter(u => u.adv).map(card).join('');
 }
 $('misBtn').addEventListener('click', () => { renderMis(); $('misModal').classList.add('show'); track('missions_opened'); });
 $('albBtn').addEventListener('click', () => { renderAlbum(); $('albumModal').classList.add('show'); S.achNew = 0; save(); render(); track('album_opened'); });
@@ -3567,7 +3712,19 @@ $('misList').addEventListener('click', async e => {
   else if (b.dataset.rr) { if (await adFor('mission_reroll', 'reroll')) rerollMission(+b.dataset.rr); }
   else claimMission(+b.dataset.mis);
 });
-$('upList').addEventListener('click', e => { const b = e.target.closest('button[data-up]'); if (b && !b.disabled) buyUp(b.dataset.up); });
+$('upList').addEventListener('click', e => { const b = e.target.closest('button[data-up]'); if (b && !b.disabled) buyUp(b.dataset.up);
+  const d = e.target.closest('button[data-board]'); if (d && !d.disabled) buyBoard(d.dataset.board === 'max' ? 'max' : Number(d.dataset.board)); });
+/* 2.1.1: once, for players who bought upgrades before: there is something new to spend the saved points on */
+setTimeout(function upNews() {
+  if ((S.upV || 0) >= 2) return;
+  if (PLAIN || !(S.xpSpent > 0)) { S.upV = 2; return; }   // a new player meets it all as it comes
+  if (upAvail() < 50) return;
+  if (document.querySelector('.modal.show') || sparkOn() || coachOn() || $('cele').classList.contains('show') || document.body.classList.contains('fullmode')) return setTimeout(upNews, 5000);
+  S.upV = 2; save(); track('up_news', { pts: upAvail() });
+  const go = () => { renderUp(); $('upModal').classList.add('show'); };
+  if (!celebrate({ icon: '⬆️', title: t('upNewT'), name: iso(fmt(upAvail())), text: t('upNewX', { n: iso(fmt(upAvail())) }), kind: 'upnews', goKey: 'upNewGo', onGo: go }))
+    party(t('upNewX', { n: iso(fmt(upAvail())) }), '⬆️', true);
+}, 4000);
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.modal').classList.remove('show')));
 
 /* ================= Office equipment, managers, weekend event, time jump ================= */
@@ -3680,7 +3837,7 @@ function renderFullSide() {
     setTxt(bb.querySelector('small'), r ? t('fsReady') : iso(Math.floor(Math.min(1, (S.fuel || 0) / LAUNCH_FILL_SEC) * 100) + '%')); }
   const pb = box.querySelector('[data-fs="piggy"]');
   if (pb) { const f = piggyFull(); pb.classList.toggle('ready', f); pb.classList.toggle('wait', !f);
-    setTxt(pb.querySelector('small'), f ? t('fsReady') : fsClock((PIGGY_CAP_SEC - S.piggy.sec) * 1000)); }
+    setTxt(pb.querySelector('small'), f ? t('fsReady') : fsClock((piggyCap() - S.piggy.sec) * 1000)); }
   const xb = box.querySelector('[data-fs="x2"]');
   if (xb) { const left = S.boostUntil - now; xb.classList.toggle('on', left > 0);
     setTxt(xb.querySelector('small'), left > 0 ? fsClock(left) : S.noAds ? t('fsReady') : t('fsAd')); }
@@ -3756,7 +3913,7 @@ $('nextAct').addEventListener('click', () => { const f = $('nextAct')._go; if (f
 function useMgr(id) {
   const m = S.mgr[id], now = Date.now(), def = MGRS.find(x => x.id === id);
   if (!m || !m.c || S.hold || now < m.ready || now < m.until) return false;
-  m.ready = now + def.cd * 60e3;
+  m.ready = now + def.cd * 60e3 * (1 - .1 * up('coffee'));   // 2.1.1: the coffee machine
   if (id === 'cmo') { const v = baseIncome() * 60 * cmoMin(); earn(v); mgrPaid[id] = { until: now + 6000, v }; rewardFx(v, document.querySelector('button[data-mgr=cmo]'), 12); FX.kaching(); party(t(mgrKey('mgrCmoDone'), { v: money(v) }), mgrIcon(id)); }
   else { const before = income(); m.until = now + MGR_MS; party(t(mgrKey(id === 'cto' ? 'mgrCtoDone' : 'mgrCfoDone'), { m: ctoMult(), p: iso(Math.round(cfoCut() * 100) + '%') }), mgrIcon(id)); if (id === 'cto') boostFx(before, ctoMult()); }
   progress('mgr', 1); track('mgr_used', { id, lv: mgrLv(id) });
@@ -4260,6 +4417,17 @@ function renderLaunch() {
   $('fuelFill').style.width = (f * 100).toFixed(1) + '%';
   b.classList.toggle('ready', ready); b.disabled = !ready;
 }
+function bfxCount(id, done) {   // 2.1.1 (Sagi): the rocket's 3-2-1 for every world game (none in the plain test mode)
+  const c = $(id); if (PLAIN) { done(); return; }
+  let n = 3;
+  const step = () => {
+    c.className = 'rkcount bcd'; void c.offsetWidth;
+    if (n > 0) { c.textContent = iso(String(n)); c.className = 'rkcount bcd pop'; FX.beep(false); FX.buzz('light'); n--; setTimeout(step, 650); }
+    else { c.textContent = t('bfxGo'); c.className = 'rkcount bcd lift'; FX.beep(true); FX.buzz('medium'); setTimeout(() => { c.className = 'rkcount bcd'; c.textContent = ''; done(); }, 550); }
+  };
+  step();
+}
+function bfxWait(m, on) { const x = $(m + 'X'); if (x) x.hidden = !on; $(m + 'Modal').classList.toggle('wait', on); if (!on) return; const c = $(m + 'Cd'); c.textContent = ''; c.className = 'rkcount bcd'; }
 function bonusPay(min, key, emo, extra, win) {   // the reward of a world's bonus: the meter empties, the income comes in
   const v = baseIncome() * 60 * min;
   S.fuel = 0; earn(v); rewardFx(v, $('launchBtn'), 16); FX.kaching();
@@ -4288,46 +4456,101 @@ function launch() {
   track('rocket_launch', { v: Math.round(v) });
   return true;
 }
-// The startup's pitch: a needle runs along a bar; tap while it is in the green (the middle quarter) to close the deal.
-let pitchRaf = 0, pitchT0 = 0;
-const pitchPos = () => { const q = ((performance.now() - pitchT0) / 1600) % 2; return q < 1 ? q : 2 - q; };   // 0..1..0, 3.2 s a round
+/* 2.1.1 (Sagi): the startup's bonus is 'catch the money' (the needle pitch was not clear). For CATCH_SEC seconds money
+   rains from the investors; drag the briefcase under it. 💰 📈 = 1, 🤝 💎 = 2, a 🚩 or a 🐛 takes 2 away. Pays 4 minutes of
+   income, plus up to 4 more by the catch (CATCH_FULL or more = all 8). */
+const CATCH_SEC = 12, CATCH_FULL = 16, CATCH_GOOD = ['💰', '💰', '📈', '🤝', '💎'], CATCH_BAD = ['🚩', '🐛'];
+let pitchRaf = 0, ct = null;
+function catchBag() { const a = $('catchArea'); if (ct && a) $('catchBag').style.left = (ct.x * 100).toFixed(2) + '%'; }
+function catchHud() { if (!ct) return; setTxt($('catchCount'), '💰 ' + iso(String(ct.got))); setTxt($('catchTime'), '⏱ ' + iso(String(Math.max(0, Math.ceil(CATCH_SEC - ct.el))))); }
 function openPitch() {
-  if (!launchReady() || S.hold) return false;   // never before the meter is full
-  setTxt($('pitchHead'), t('pitchHead')); setTxt($('pitchHow'), t('pitchHow')); setTxt($('pitchGo'), t('pitchGo'));
-  $('pitchGo').disabled = false; $('pitchModal').classList.add('show'); pitchT0 = performance.now();
-  const step = () => { const p = pitchPos(), d = Math.abs(p - .5), bub = $('pitchBub'), f = d < .12 ? '😍' : d < .25 ? '🙂' : '🥱';   // 2.0.5: the investor reacts
-    $('pitchNeedle').style.left = (p * 100).toFixed(2) + '%'; if (bub.textContent !== f) { bub.textContent = f; bub.classList.toggle('hot', d < .12); }
-    pitchRaf = requestAnimationFrame(step); };
-  cancelAnimationFrame(pitchRaf); step();
+  if (!launchReady() || S.hold || ct) return false;   // never before the meter is full
+  setTxt($('pitchHead'), t('pitchHead')); setTxt($('pitchHow'), t('pitchHow'));
+  $('catchArea').querySelectorAll('.cfall,.cpop').forEach(e => e.remove());
+  ct = { t0: 0, last: 0, next: 0, items: [], x: .5, got: 0, el: 0, end: false, on: false };   // 2.1.1 (Sagi): starts on the button, like the rocket
+  setTxt($('pitchGo'), t('pitchGo')); $('pitchGo').hidden = false; bfxWait('pitch', true);
+  $('pitchModal').classList.add('show'); catchBag(); catchHud();
   return true;
 }
-function pitchClose() {
-  if (!$('pitchModal').classList.contains('show') || !launchReady()) return;
-  cancelAnimationFrame(pitchRaf); $('pitchGo').disabled = true;
-  const p = pitchPos(), win = p >= .38 && p <= .62;
-  $('pitchNeedle').style.left = (p * 100).toFixed(2) + '%'; setTxt($('pitchBub'), win ? '🤩' : '😐');
-  setTimeout(() => {
-    $('pitchModal').classList.remove('show');
-    const v = bonusPay(PITCH_MIN[win ? 1 : 0], win ? 'pitchWin' : 'pitchMiss', '🧑‍💼', null, win ? ['🤝', t('bwDeal')] : ['🤔', t('bwAlmost')]);
-    track('investor_pitch', { win: win ? 1 : 0, v: Math.round(v) });
-  }, 450);
+function catchGo() {
+  if (!ct || ct.go || ct.end) return;
+  ct.go = 1; $('pitchGo').hidden = true; bfxWait('pitch', false); FX.play('tap');
+  bfxCount('pitchCd', () => { if (!ct || ct.end) return;
+    const n = performance.now(); ct.on = true; ct.t0 = ct.last = n; ct.next = n + 300;
+    cancelAnimationFrame(pitchRaf); pitchRaf = requestAnimationFrame(catchStep); });
 }
-$('pitchGo').addEventListener('click', pitchClose);
+$('pitchGo').addEventListener('click', catchGo);
+$('pitchX').addEventListener('click', () => { if (!ct || ct.go) return; ct = null; $('pitchModal').classList.remove('show'); });   // later: the meter stays full
+function catchPop(x, y, txt, neg) { const p = document.createElement('span'); p.className = 'cpop' + (neg ? ' neg' : ''); p.textContent = txt;
+  p.style.left = x + 'px'; p.style.top = y + 'px'; $('catchArea').appendChild(p); setTimeout(() => p.remove(), 750); }
+function catchStep(now) {
+  if (!ct || ct.end) return;
+  const a = $('catchArea'), W = a.clientWidth, H = a.clientHeight, dt = Math.min(.05, (now - ct.last) / 1000); ct.last = now;
+  ct.el = (now - ct.t0) / 1000;
+  if (ct.el >= CATCH_SEC) return pitchClose();
+  const k = ct.el / CATCH_SEC;
+  if (now >= ct.next) {   // a new drop: faster and denser as the time runs out
+    const bad = Math.random() < .2, e = document.createElement('span'), L = bad ? CATCH_BAD : CATCH_GOOD, emo = L[Math.floor(Math.random() * L.length)];
+    e.className = 'cfall' + (bad ? ' cbad' : ''); e.textContent = emo; a.appendChild(e);
+    ct.items.push({ e, emo, bad, x: .08 + Math.random() * .84, y: -50, v: H * (.38 + .3 * k + Math.random() * .14) });
+    ct.next = now + 470 - 190 * k;
+  }
+  const bx = ct.x * W, top = H - 104, bot = H - 22, bag = $('catchBag');
+  ct.items.forEach(it => {
+    it.y += it.v * dt; it.e.style.transform = `translate(${(it.x * W - 22).toFixed(1)}px,${it.y.toFixed(1)}px)`;
+    if (!it.done && it.y + 40 > top && it.y < bot && Math.abs(it.x * W - bx) < 50) {
+      it.done = 1; it.e.remove();
+      if (it.bad) { ct.got = Math.max(0, ct.got - 2); bag.classList.add('ouch'); setTimeout(() => bag.classList.remove('ouch'), 300); FX.play('cant'); FX.buzz('medium'); catchPop(bx, top - 20, '−2', true); }
+      else { const n = (it.emo === '🤝' || it.emo === '💎') ? 2 : 1; ct.got += n; bag.classList.remove('hit'); void bag.offsetWidth; bag.classList.add('hit'); setTimeout(() => bag.classList.remove('hit'), 120); FX.play('tap'); FX.buzz('light'); catchPop(bx, top - 20, '+' + n); }
+    } else if (it.y > H + 10) { it.done = 1; it.e.remove(); }
+  });
+  ct.items = ct.items.filter(it => !it.done);
+  catchHud();
+  pitchRaf = requestAnimationFrame(catchStep);
+}
+function catchMove(e) { if (!ct || ct.end || !ct.on) return; const r = $('catchArea').getBoundingClientRect();
+  ct.x = Math.min(.94, Math.max(.06, (e.clientX - r.left) / r.width)); catchBag(); }
+$('catchArea').addEventListener('pointerdown', e => { catchMove(e); try { $('catchArea').setPointerCapture(e.pointerId); } catch (_) {} });
+$('catchArea').addEventListener('pointermove', catchMove);
+function pitchClose() {   // the time is up: the catch pays
+  if (!ct || ct.end || !ct.on) return;
+  ct.end = true; cancelAnimationFrame(pitchRaf); ct.el = CATCH_SEC; catchHud();
+  const got = ct.got;
+  setTimeout(() => {
+    ct = null; $('pitchModal').classList.remove('show'); $('catchArea').querySelectorAll('.cfall,.cpop').forEach(e => e.remove());
+    if (!launchReady()) return;
+    const f = Math.min(1, got / CATCH_FULL), min = PITCH_MIN[0] + (PITCH_MIN[1] - PITCH_MIN[0]) * f;
+    const v = bonusPay(min, 'pitchWin', '💼', { n: iso(String(got)) }, f >= .5 ? ['🤝', t('bwDeal')] : ['💰', t('bwCaught')]);
+    track('catch_money', { got, v: Math.round(v) });
+  }, 700);
+}
 // Cyber's hacker hunt: for 10 seconds hackers pop up in the window; each one tapped is blocked. Pays 6 to 12 minutes.
 let hunt = null;
 function openHunt() {
   if (!launchReady() || S.hold || hunt) return false;   // never before the meter is full, never twice
   const area = $('huntArea'); area.replaceChildren();
-  hunt = { hits: 0, made: 0, end: performance.now() + HUNT_SEC * 1000 };
+  hunt = { hits: 0, made: 0, end: 0, on: false };   // 2.1.1 (Sagi): it starts on its button, after a 3-2-1
   setTxt($('huntHead'), t('huntHead')); setTxt($('huntHow'), t('huntHow', { s: HUNT_SEC })); setTxt($('huntCount'), t('huntCount', { n: iso('0') }));
+  setTxt($('huntTime'), '⏱ ' + iso(String(HUNT_SEC))); setTxt($('huntGo'), t('huntGo')); $('huntGo').hidden = false; bfxWait('hunt', true);
   { const r = $('huntRain'); if (!r.children.length) for (let c = 0; c < 16; c++) {   // 2.0.5: the terminal's code rain
       const sp = document.createElement('span'); sp.textContent = Array.from({ length: 40 }, () => Math.random() < .5 ? '0' : '1').join('');
       sp.style.animationDuration = (4 + Math.random() * 6).toFixed(1) + 's'; sp.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's'; r.appendChild(sp); } }
   $('huntModal').classList.add('show');
+  return true;
+}
+function huntGo() {
+  if (!hunt || hunt.go) return;
+  hunt.go = 1; $('huntGo').hidden = true; bfxWait('hunt', false); FX.play('tap');
+  bfxCount('huntCd', () => { if (!hunt) return; hunt.on = true; hunt.end = performance.now() + HUNT_SEC * 1000; huntSpawn(); });
+}
+$('huntGo').addEventListener('click', huntGo);
+$('huntX').addEventListener('click', () => { if (!hunt || hunt.go) return; hunt = null; $('huntModal').classList.remove('show'); });
+function huntSpawn() {
+  const area = $('huntArea');
   const spawn = () => {
     if (!hunt) return;
     const left = Math.ceil((hunt.end - performance.now()) / 1000);
-    setTxt($('huntHow'), t('huntHow', { s: Math.max(0, left) }));
+    setTxt($('huntTime'), '⏱ ' + iso(String(Math.max(0, left))));
     if (left <= 0) return huntEnd();
     const b = document.createElement('button'); b.className = 'hk'; b.textContent = '👾'; b.setAttribute('aria-label', t('huntHead'));
     b.style.left = (12 + Math.random() * 76) + '%'; b.style.top = (16 + Math.random() * 68) + '%';
@@ -4338,7 +4561,6 @@ function openHunt() {
     hunt.timer = setTimeout(spawn, 650);
   };
   spawn();
-  return true;
 }
 function huntEnd() {
   if (!hunt) return;
@@ -4353,12 +4575,14 @@ $('launchBtn').addEventListener('click', launch);
 /* 1.9.7: the AI world's bonus, "train the model" (Sagi): a memory game. Symbols light up one by one; tap them in the same
    order. Each round adds one more (3 symbols, then 4 ... up to 8, TRAIN_ROUNDS rounds). A mistake ends the game. Pays
    10 minutes of income plus up to 10 more by the rounds remembered (all 6 = 20, more than Space's 15). */
-const TRAIN_SYM = ['🐱', '💬', '📊', '🖼️', '🎵', '🔢'];
+const TRAIN_SYM = ['▲', '●', '■', '◆'];   // 2.1.1 (Sagi): four big colored pads (green, red, yellow, blue), each with its own tone and a shape
 let train = null;
 function openTrain() {
   if (!launchReady() || S.hold || train) return false;
   train = { seq: [], round: 0, step: 0, phase: 'show', won: 0, timers: [] };
-  $('trainGrid').innerHTML = TRAIN_SYM.map((x, i) => `<button class="tq" data-q="${i}" disabled><span>${x}</span></button>`).join('');
+  $('trainGrid').innerHTML = TRAIN_SYM.map((x, i) => `<button class="tq tc${i}" data-q="${i}" disabled><span>${x}</span></button>`).join('')   // 2.1.1 (Sagi): 'the model core': four neurons around a brain
+    + '<svg class="tlinks" viewBox="0 0 100 100" aria-hidden="true">' + [[50, 15], [85, 50], [50, 85], [15, 50]].map(([x, y], i) => `<line class="tl tl${i}" x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('') + '</svg><div class="tcore" aria-hidden="true">🧠</div>';
+  $('trainGrid').classList.remove('bad'); delete $('trainGrid').dataset.lit;
   setTxt($('trainHead'), t('trainHead')); setTxt($('trainHow'), t('trainHow'));
   { const n = $('trainNet'); if (!n.children.length) {   // 2.0.5: a glowing neural network behind the game
       const pts = Array.from({ length: 28 }, () => [Math.random() * 100, Math.random() * 100]); let h = '';
@@ -4367,19 +4591,27 @@ function openTrain() {
       n.innerHTML = h; } }
   $('trainModal').classList.add('show');
   for (let q = 0; q < 2; q++) train.seq.push(Math.floor(Math.random() * TRAIN_SYM.length));
-  trainRound();
+  train.phase = 'ready'; setTxt($('trainGo'), t('trainGo')); $('trainGo').hidden = false; setTxt($('trainState'), ''); bfxWait('train', true); trainHud();   // 2.1.1 (Sagi): starts on the button
   return true;
+}
+function trainHud() { if (!train) return; setTxt($('trainRnd'), '🧠 ' + iso(Math.max(1, train.round) + '/' + TRAIN_ROUNDS)); setTxt($('trainStp'), '✔ ' + iso(train.step + '/' + Math.max(3, train.seq.length))); }
+$('trainGo').addEventListener('click', () => { if (!train || train.phase !== 'ready') return;
+  train.phase = 'count'; $('trainGo').hidden = true; bfxWait('train', false); FX.play('tap'); bfxCount('trainCd', () => { if (train) trainRound(); }); });
+$('trainX').addEventListener('click', () => { if (!train || train.phase !== 'ready') return; train.timers.forEach(clearTimeout); train = null; $('trainModal').classList.remove('show'); });
+function trainLit(q, on) {   // 2.1.1: a lit neuron sends a pulse along its link to the brain
+  const g = $('trainGrid'), b = g.children[q]; if (!b) return;
+  b.classList.toggle('lit', on); if (on) g.dataset.lit = q; else if (g.dataset.lit == q) delete g.dataset.lit;
 }
 function trainLater(f, ms) { if (train) train.timers.push(setTimeout(f, ms)); }
 function trainRound() {                                                  // one more symbol, then show the whole order
   if (!train) return;
   train.seq.push(Math.floor(Math.random() * TRAIN_SYM.length)); train.round++; train.step = 0; train.phase = 'show';
-  setTxt($('trainState'), t('trainWatch', { r: iso(String(train.round)), m: iso(String(TRAIN_ROUNDS)) }));
+  setTxt($('trainState'), t('trainWatch', { r: iso(String(train.round)), m: iso(String(TRAIN_ROUNDS)) })); trainHud();
   $('trainGrid').querySelectorAll('.tq').forEach(b => { b.disabled = true; });
   const on = 560, off = 220;
   train.seq.forEach((q, k) => {
-    trainLater(() => { const b = $('trainGrid').children[q]; b.classList.add('lit'); FX.beep(false); }, 500 + k * (on + off));
-    trainLater(() => { $('trainGrid').children[q].classList.remove('lit'); }, 500 + k * (on + off) + on);
+    trainLater(() => { trainLit(q, true); FX.pad(q); }, 500 + k * (on + off));
+    trainLater(() => { trainLit(q, false); }, 500 + k * (on + off) + on);
   });
   trainLater(() => { if (!train) return; train.phase = 'input';
     $('trainGrid').querySelectorAll('.tq').forEach(b => { b.disabled = false; });
@@ -4389,9 +4621,10 @@ function trainTap(q) {
   if (!train || train.phase !== 'input') return;
   const b = $('trainGrid').children[q], ok = train.seq[train.step] === q;
   b.classList.remove('good', 'bad'); void b.offsetWidth; b.classList.add(ok ? 'good' : 'bad');
-  if (!ok) { FX.play('cant'); FX.buzz('medium'); return trainEnd(); }
-  FX.play('tap'); FX.buzz('light'); train.step++;
-  setTxt($('trainState'), t('trainYour', { s: iso(String(train.step)), n: iso(String(train.seq.length)) }));
+  if (ok) { trainLit(q, true); setTimeout(() => trainLit(q, false), 260); }
+  if (!ok) { $('trainGrid').classList.add('bad'); FX.play('cant'); FX.buzz('medium'); return trainEnd(); }
+  FX.pad(q); FX.buzz('light'); train.step++;
+  setTxt($('trainState'), t('trainYour', { s: iso(String(train.step)), n: iso(String(train.seq.length)) })); trainHud();
   if (train.step < train.seq.length) return;
   train.won++; train.phase = 'wait'; FX.play('chime');
   if (train.won >= TRAIN_ROUNDS) return trainEnd();
@@ -4423,6 +4656,7 @@ function rocketOpen() {
   rk = { go: 0, t0: 0, last: 0, cd: 0, parts: [], v: baseIncome() * 60 * LAUNCH_MIN, done: 0,
     stars: Array.from({ length: 90 }, () => [Math.random(), Math.random(), .5 + Math.random() * 1.3]),
     clouds: Array.from({ length: 7 }, (_, k) => [Math.random(), .5 + k * .45 + Math.random() * .2, .25 + Math.random() * .25]) };
+  setTxt($('rkHead'), t('rkHead')); setTxt($('rkHow'), t('rkHow')); $('rkHeadBox').hidden = false;   // 2.1.1: the shared title line
   setTxt($('rkMsg'), t('rkReady')); setTxt($('rkGo'), t('rkGo')); $('rkGo').className = 'rkgo'; $('rkGo').hidden = false; $('rkX').hidden = false;
   $('rkCount').textContent = ''; $('rkCount').className = 'rkcount';
   $('rocketFx').classList.add('show');
@@ -4435,7 +4669,7 @@ function rkGoClick() {
   if (!rk) return;
   if (rk.done) return rkCollect();
   if (rk.go) return;
-  rk.go = 1; rk.t0 = performance.now(); $('rkGo').hidden = true; $('rkX').hidden = true; setTxt($('rkMsg'), '');
+  rk.go = 1; rk.t0 = performance.now(); $('rkGo').hidden = true; $('rkX').hidden = true; setTxt($('rkMsg'), ''); $('rkHeadBox').hidden = true;
   FX.rumble(RK_WIN + .6); FX.buzz('medium');
 }
 function rkCollect() {
@@ -5202,7 +5436,7 @@ function renderBoosts() {
   if (typeof renderX2 === 'function') renderX2();   // 1.8.12: the 'Income ×2 forever' button appears after the first hire
 }
 function renderInc() {
-  const p = incParts(), list = tempBoosts(), perm = p.xp * p.world * p.gear * p.ev * p.paid, all = perm * list.reduce((m, b) => m * b.m, 1);
+  const p = incParts(), list = tempBoosts(), perm = p.xp * p.world * p.gear * p.ev * p.paid * p.board, all = perm * list.reduce((m, b) => m * b.m, 1);
   const n = S.owned.reduce((a, b) => a + b, 0);
   const row = (e, title, sub, val, cls = '') => `<div class="irow ${cls}"><span class="ie">${e}</span><span class="it"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="iv">${val}</span></div>`;
   let h = row('👥', t('incTeams'), t('incTeamsSub', { n: iso(fmt(n)) }), t('incPerSec', { v: money(p.raw, true) }));
@@ -5212,6 +5446,7 @@ function renderInc() {
   if (p.gear > 1.0001) parts.push(row('🛋️', t('incGear'), t('incGearSub'), multTxt(p.gear), 'sub'));
   if (p.ev > 1.0001) parts.push(row('🎉', t('incEv'), t('incEvSub'), multTxt(p.ev), 'sub'));
   if (p.paid > 1) parts.push(row('💎', t('x2Title'), t('x2Short'), multTxt(p.paid), 'sub'));
+  if (p.board > 1) parts.push(row('🏛️', t('incBoard'), t('incBoardSub', { n: iso(String(boardLv())) }), multTxt(p.board), 'sub'));
   h += parts.length
     ? `<details class="iperm"><summary>${row('⭐', t('incPerm') + '<span class="chev">▼</span>', '', multTxt(perm))}</summary>${parts.join('')}</details>`
     : row('⭐', t('incPerm'), t('incPermNone'), '–', 'off');
@@ -5665,7 +5900,7 @@ function processOffline() {
   // Not collected yet (the app was closed or paused with the window open): it waits in the save and adds up.
   const po = S.pendingOffline;
   if (elapsed >= 30) {
-    const sec = Math.min(elapsed, OFFLINE_CAP_SEC);
+    const sec = Math.min(elapsed, offCap());
     const boostedSec = Math.max(0, Math.min(sec, (S.boostUntil - (now - elapsed * 1000)) / 1000));
     const amount = baseIncome() * (sec + boostedSec);
     if (amount > 0) { po.amt += amount; po.sec = Math.min(po.sec + elapsed, 1e9); track('offline_offer', { away_sec: Math.round(elapsed), amount: Math.round(amount) }); }
@@ -5676,7 +5911,7 @@ function processOffline() {
 }
 function showOffline() {
   const po = S.pendingOffline; if (!(po.amt > 0)) return;
-  $('offlineText').textContent = t('offText', { t: hms(po.sec), cap: po.sec > OFFLINE_CAP_SEC ? t('offCap') : '' });
+  $('offlineText').textContent = t('offText', { t: hms(po.sec), cap: po.sec > offCap() ? t('offCap') : '' });
   $('offlineAmount').textContent = money(po.amt);
   $('offlineModal').classList.add('show');
   save();
@@ -5760,7 +5995,7 @@ $('dailyDouble').addEventListener('click', async () => {
 /* ================= Piggy bank ================= */
 // Each moment adds 20% of that moment's income, so buying a big team just before collecting does not inflate it.
 const piggyRate = () => S.seenIntro ? Math.max(baseIncome() * PIGGY_RATE, PIGGY_FLOOR_RATE) * (1 + .25 * up('piggy')) : 0;
-const piggyFull = () => S.piggy.sec >= PIGGY_CAP_SEC - 0.5;
+const piggyFull = () => S.piggy.sec >= piggyCap() - 0.5;
 const piggyShown = () => S.seenIntro && (S.exits > 0 || (S.owned.some(n => n > 0) && stageIndex(valuation()) >= 1));   // 1.8.13: from the first investor
 function updatePiggy() {
   if (S.hold) return;                                // paused: the piggy bank waits too (resume restarts its clock)
@@ -5769,26 +6004,26 @@ function updatePiggy() {
   p.t = now;
   const r = piggyRate();
   if (r <= 0) return;
-  const use = Math.min(d, PIGGY_CAP_SEC - p.sec);   // real time, so the time away counts too
+  const use = Math.min(d, piggyCap() - p.sec);   // real time, so the time away counts too
   if (use > 0) { p.amt += r * use; p.sec += use; }
 }
 const resetPiggy = () => { S.piggy = { amt: 0, sec: 0, t: Date.now() }; };
 function renderPiggy() {
-  const p = S.piggy, full = piggyFull(), w = (100 * Math.min(1, p.sec / PIGGY_CAP_SEC)).toFixed(1) + '%';
+  const p = S.piggy, full = piggyFull(), w = (100 * Math.min(1, p.sec / piggyCap())).toFixed(1) + '%';
   const pb = $('piggyBtn');
   pb.hidden = !piggyShown();
   if (!pb.hidden) {
     $('piggyAmt').textContent = money(p.amt);
     $('piggyFill').style.width = w;
-    $('piggyStatus').textContent = full ? t('piggyFull') : t('piggyFillIn', { t: clock((PIGGY_CAP_SEC - p.sec) * 1000) });
+    $('piggyStatus').textContent = full ? t('piggyFull') : t('piggyFillIn', { t: clock((piggyCap() - p.sec) * 1000) });
     pb.classList.toggle('full', full);
   }
   if ($('piggyModal').classList.contains('show')) {
     $('piggyModal').classList.toggle('full', full);
-    $('piggyText').textContent = t(full ? 'piggyTextFull' : 'piggyText');
+    $('piggyText').textContent = t(full ? 'piggyTextFull' : 'piggyText', { m: piggyCap() / 60 });
     $('piggyBig').textContent = money(p.amt);
     $('piggyFill2').style.width = w;
-    $('piggyNote').textContent = full ? '' : t('piggyFillIn', { t: clock((PIGGY_CAP_SEC - p.sec) * 1000) });
+    $('piggyNote').textContent = full ? '' : t('piggyFillIn', { t: clock((piggyCap() - p.sec) * 1000) });
     $('piggyCollect').disabled = $('piggyDouble').disabled = !(p.amt > 0) || !full;   // 1.9.5: only a full bank opens (Sagi)
   }
 }
@@ -5809,6 +6044,11 @@ function collectPiggy(mult) {
 }
 $('piggyBtn').addEventListener('click', () => {
   updatePiggy();
+  if (!piggyFull()) {   // 2.1.1 (Sagi): a bank that is not full does not open: 'wait for it to fill'
+    const w = t('piggyWait', { t: clock((piggyCap() - S.piggy.sec) * 1000) });
+    if (document.body.classList.contains('fullmode')) toast(w, '', 2200, ['i-piggy'], true); else needTip($('piggyBtn'), w);
+    FX.play('cant'); track('piggy_wait', {}); return;
+  }
   $('piggyModal').classList.add('show');
   renderPiggy();
   track('piggy_opened', { full: piggyFull() });
@@ -5835,7 +6075,7 @@ function scheduleReminders() {
 }
 function reminderList() {   // 1.8.15: built apart from scheduling, so the web tests can check it
   const list = [], inc = S.hold ? 0 : baseIncome();
-  if (inc > 0) list.push({ id: 1, at: Date.now() + OFFLINE_CAP_SEC * 1000, body: plain(t('notifFull', { v: money(inc * OFFLINE_CAP_SEC) })) });
+  if (inc > 0) list.push({ id: 1, at: Date.now() + offCap() * 1000, body: plain(t('notifFull', { v: money(inc * offCap()) })) });
   if (S.seenIntro && (S.totalEarned >= 50 || S.exits > 0)) {   // first reminder can be for tomorrow, the first bonus day
     const now = new Date(), claimed = S.daily.last === todayKey();
     const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (claimed ? 1 : 0), 19, 0, 0);
@@ -5845,7 +6085,7 @@ function reminderList() {   // 1.8.15: built apart from scheduling, so the web t
     }
   }
   updatePiggy();
-  const pr = piggyRate(), pleft = PIGGY_CAP_SEC - S.piggy.sec;
+  const pr = piggyRate(), pleft = piggyCap() - S.piggy.sec;
   if (!S.hold && piggyShown() && pr > 0 && pleft > 600)
     list.push({ id: 3, at: Date.now() + pleft * 1000, body: plain(t('notifPiggy', { v: money(S.piggy.amt + pr * pleft) })) });
   // 1.8.15: a manager ready again, the weekend event, the last hours of the weekly competition (players who have sold a company)
@@ -5952,7 +6192,7 @@ const Scene = (() => {
   const SUR = { investor: { w: 45, sec: 30, icon: '💼', shirt: '#22264A', tie: 1 }, pizza: { w: 30, icon: '🍕', shirt: '#E8402A', cap: '#E8402A' },
     bug: { w: 20, sec: 45, taps: 3, icon: '🐛' }, client: { w: 5, sec: 180, ttl: 8, icon: '⭐', shirt: '#FFB800', crown: 1 } };
   let sur = null, surNext = -1, surN = 0;
-  const surGap = () => (70 + Math.random() * 90) * (1 - .15 * up('surFast'));                        // 70-160 seconds between surprises
+  const surGap = () => (70 + Math.random() * 90) * (1 - surCut());                        // 70-160 seconds between surprises
 
   /* ---------- helpers ---------- */
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -7050,7 +7290,7 @@ const Scene = (() => {
       if (!on && !mq.matches) auto = false;
     };
     mq.addEventListener ? mq.addEventListener('change', onTurn) : mq.addListener(onTurn);
-    setTimeout(onTurn, 1500); }
+    setTimeout(onTurn, 1500); setInterval(() => { if (mq.matches !== document.body.classList.contains('fullmode')) onTurn(); }, 1200); }   // 2.1.1: a window that was open when the phone turned
   kick();
   return { kick, focus, boardAt, boardXY: () => { const [x1, y1] = P(0, 4.4, WH * .57); return [x1, y1]; }, board: () => { bg = {}; kick(); }, lightsAt: () => lightsT, full: on => setFull(on), hold: on => { held = !!on; kick(); }, held: () => held,
     spawn: (kind, ttl) => { surSpawn(kind, ttl); kick(); },
@@ -7406,12 +7646,12 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => { if (!document.hidden) save(); });
 
 // Tiny debug handle for automated tests.
-window.__g2e = { get S() { return S; }, fsClock, toastClear, buyAllGear, renderTimeline, CLOUD, offerCloud, openRename, renameSave, lbRow, renderWorlds, renderGear, get train() { return train; }, openTrain, trainTap, trainEnd, TRAIN_SYM, AI_UNLOCK, toastWaiting: () => toastQ.length, STAGES, mgrName, mgrIcon, mgrAbility, get rk() { return rk; }, rocketOpen, rkGoClick, rkCollect, rkClose, coachOn, sparkOn, sparkTap, sparkEnd, sparkWanted, coRandom, RIVAL, LB, topSnap, playerSync, renderAllTime, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
+window.__g2e = { get S() { return S; }, fsClock, buyBoard, boardLv, boardCost, boardSum, boardMax, boardMult, boardOpen, offCap, piggyCap, buyUp, renderUp, UPS, toastClear, buyAllGear, renderTimeline, CLOUD, offerCloud, openRename, renameSave, lbRow, renderWorlds, renderGear, get train() { return train; }, openTrain, trainTap, trainEnd, TRAIN_SYM, AI_UNLOCK, toastWaiting: () => toastQ.length, STAGES, mgrName, mgrIcon, mgrAbility, get rk() { return rk; }, rocketOpen, rkGoClick, rkCollect, rkClose, coachOn, sparkOn, sparkTap, sparkEnd, sparkWanted, coRandom, RIVAL, LB, topSnap, playerSync, renderAllTime, ACCT, titleSales, offerAcct, closeSold, titleLv, totalSales, weekCards, claimWeek, renderHelp, openHelp, income, valuation, exitGain, costN, maxAffordable, buy, earn, EVENTS,
   processOffline, setLang, STR, GEN_TXT, STAGE_TXT, STAGE_DESC, TERMS, TERM_GROUPS, openHelp,
   party, toast, tip, makeHeadline, sparkCount: () => sparks.length, GEAR, MGRS, EV_GOALS, buyGear, giveCard, useMgr, mgrLv, mgrCatchUp, eventNow, claimEv, warpLeft, unitCost,
   forceEvent: on => { evForce = on; evCache.at = 0; render(true); },
   renderSales, recordSale, salePoints, seasonInfo, save, teamMult, teamMultParts, openTm, startOver, KEEP_ON_START_OVER, hallWeekIds, hallLabel, renderHall, lbTab, xpTotal, nextXpAt, render, currentSeason, LB, renderLB, makeCard, shareText, FX, checkDaily, todayKey, yesterdayKey, DAILY_MIN, DAILY_FLOOR, baseIncome, OFFLINE_CAP_SEC,
-  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, pitchClose, pitchPos, openHunt, huntEnd, bonusOn, lbSt, titleTxt, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
+  repMult, repMultFor, tapValue, progress, switchWorld, worldCheck, worldMult, worldExits, balanceGift, renderWorld, autoNick, ensureNick, WORLD_UNLOCK, SPACE_UNLOCK, LAUNCH_FILL_SEC, launch, pitchClose, get catchState() { return ct; }, openHunt, huntEnd, bonusOn, lbSt, titleTxt, genName, openNoAds, setNoAds, renderNoAds, celebrate, celeClose, coinsTo, shownCash, money, missionsToday, claimMission, openChest, adLeft, rerollMission, offerSurX2, coachEnd, coachStep: () => coachStep, AD_CAP, checkAch, buyUp, up, upAvail, ACHS, UPS, MIS, START_BONUS, resetXp, askConfirm,
   setX2, openX2, saleGain, genIncome, tempBoosts, tempMult, incParts, openInc, boostFx, canHire, logInstall, openHowTo, closeHowTo, holdGame, resumeGame, restartCompany, updatePiggy, collectPiggy, piggyRate, piggyFull, PIGGY_RATE, PIGGY_CAP_SEC, PIGGY_FLOOR_RATE, scheduleReminders, reminderList, lbDot, weekResult, Scene, quiet: () => quiet(), goalNow: () => (goalNow() || {}).key || null, goalTarget: () => (goalTarget() || {}).id || (goalTarget() ? 'card' : null), idleNow: () => { lastAct = 0; handUntil = 0; idleTick(); return !$('coachHand').hidden; } };
 })();
 </script>
