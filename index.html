@@ -270,12 +270,13 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .toast svg.ic{font-size:28px}
   .wchip{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:4px 10px;border-radius:999px;font:800 13px/1.2 Rubik,system-ui,sans-serif;color:#fff;background:#7C5CFF;box-shadow:0 3px 0 rgba(30,20,110,.25);white-space:nowrap}   /* 2.1.1: which world you are in */
   .wchip.w-cyber{background:#0E9F82}.wchip.w-space{background:#3D1C7A}.wchip.w-ai{background:#B21FC4}
-  .wchip.hw{font-size:13px;padding:4px 11px;margin-inline-start:auto;box-shadow:none;border:1.5px solid rgba(255,255,255,.6);align-self:center}
-  #wFloat{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px;z-index:55;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
-  #wFloat.on{opacity:.96;transform:none}
-  body.fullmode #wFloat{display:none}
+  .wchip.hw{display:none}   /* 2.2.1 (Sagi): it squeezed the money; the world shows in one fixed line at the bottom instead */
+  #wFloat{position:fixed;bottom:0;left:0;right:0;z-index:34;justify-content:center;border-radius:14px 14px 0 0;pointer-events:none;font-size:13px;padding:5px 14px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(30,20,110,.18)}   /* 2.2.1 (Sagi): always there, in one fixed place */
+  body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  #tipbox,.coach{margin-bottom:34px}
+    body.fullmode #wFloat{display:none}
   .fhw{display:none}
-  .office.full .fhw{display:inline-flex;position:absolute;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);z-index:3;font-size:12px;padding:3px 10px}
+  .office.full .fhw{display:inline-flex;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));z-index:3;font-size:12px;padding:3px 10px}   /* 2.2.1 (Sagi): it covered the money; a fixed place at the top by the rail */
 
   body.fullmode .toast{font-size:12px;padding:5px 10px;border-radius:12px;gap:6px;line-height:1.3;opacity:.95}
   body.fullmode .toast svg.ic{font-size:18px}
@@ -811,12 +812,12 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   /* 2.0.1 (Sagi, a game-UI review): three columns. An action rail on the line's start edge, the office in the middle (the
      hero), a panel column on the end edge: money, sell and close at the top, boost chips, a compact team card at the bottom.
      The goal sits in the office's empty top corner by the rail, toasts over the office. Sizes follow the (turned) view. */
-  .office.full{container-type:size;--pw:clamp(220px,31%,280px);--rw:58px;--cs:min(48px,max(38px,calc((100cqh - 24px) / 7 - 10px)))}
+  .office.full{container-type:size;--pw:clamp(220px,31%,280px);--rw:58px;--cs:clamp(26px,calc((100cqh - var(--st) - var(--sb) - 16px) / var(--rn,7) - 11px),48px)}   /* 2.2.1 (Sagi): all the buttons fit, whatever the phone's bars take */
   .office.full #toasts{left:auto;right:auto;transform:none;width:auto;top:calc(58px + var(--st));inset-inline-start:calc(var(--rw) + 16px + var(--ss));inset-inline-end:calc(var(--pw) + 24px + var(--se))}
   body.fullmode .office.full #toasts{top:auto;bottom:calc(8px + var(--sb, 0px));width:auto;max-width:min(44vw,340px);margin-inline:auto}   /* 2.1.1 (Sagi): messages covered the office: small, at the bottom */
   /* 1.9.7: managers and equipment in the full view (Sagi): a row of round buttons under the money */
   .fullside{display:none}
-  .office.full .fullside:not([hidden]){display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:2px;position:absolute;top:calc(8px + var(--st));bottom:calc(8px + var(--sb));inset-inline-start:calc(6px + var(--ss));width:var(--rw);z-index:2}
+  .office.full .fullside:not([hidden]){display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:safe center;gap:2px;position:absolute;top:calc(8px + var(--st));bottom:calc(8px + var(--sb));inset-inline-start:calc(6px + var(--ss));width:var(--rw);z-index:2}
   .fsb{position:relative;width:var(--rw,58px);display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:0;color:#fff;box-shadow:none}
   .fsb .c{width:var(--cs,50px);height:var(--cs,50px);border-radius:50%;background:rgba(20,16,70,.72);display:grid;place-items:center;font-size:calc(var(--cs,50px) * .5);line-height:1;border:2px solid rgba(255,255,255,.28)}
   .fsb small{position:relative;z-index:1;margin-top:-7px;max-width:var(--rw,58px);overflow:hidden;text-overflow:ellipsis;font:800 10.5px/14px Rubik,system-ui,sans-serif;background:rgba(20,16,70,.9);border-radius:99px;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -837,7 +838,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .office.full .fullhud .fhsell:not([hidden]){width:auto;display:flex;align-items:center;gap:4px;height:38px;padding:0 11px;font-size:13px!important;border-radius:99px;background:linear-gradient(180deg,#FFD84D,#F0A000);color:#3A2200;font:900 14px Rubik,system-ui,sans-serif;white-space:nowrap}
   .office.full .fullhud .fhsell.hot{animation:rkPulse 1.1s ease-in-out infinite}
   .fhgoal{display:none}
-  .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));width:min(240px,calc(100% - var(--pw) - var(--rw) - 150px));background:rgba(20,16,70,.78);color:#fff;border-radius:14px;padding:6px 10px;z-index:2;text-align:start}
+  .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:calc(40px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));width:min(240px,calc(100% - var(--pw) - var(--rw) - 150px));background:rgba(20,16,70,.78);color:#fff;border-radius:14px;padding:6px 10px;z-index:2;text-align:start}
   .fhgoal .gi{font-size:20px;line-height:1}
   .fhgoal .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
   .fhgoal b{font-size:11.5px;line-height:1.25;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* 2.0.3: two lines, not cut */
@@ -2036,7 +2037,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.2.0', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.2.1', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2252,7 +2253,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.2.0', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.2.1', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -3241,9 +3242,7 @@ function worldBadge() {   // 2.1.1 (Sagi): it was hard to tell which world you a
   ['wChip', 'fhWorld', 'wFloat'].forEach(id => { const e = $(id); if (!e) return;
     if (e.textContent !== txt) { e.textContent = txt; e.setAttribute('aria-label', lab); }
     e.className = e.className.replace(/\bw-\w+/g, '').trim() + ' w-' + w; });
-  const hd = document.querySelector('header.top'); f.classList.toggle('on', !!hd && hd.getBoundingClientRect().bottom < 0);
 }
-addEventListener('scroll', () => { if ($('wFloat')) worldBadge(); }, { passive: true });
 function toastSpot() {   // 2.0.5 (a game-UX review): messages never cover the money: they show under the header card while it is on screen
   const hd = document.querySelector('header.top'), b = hd ? hd.getBoundingClientRect().bottom : 0;
   const v = b > 0 && b < innerHeight * 0.55 ? Math.round(b + 6) + 'px' : '0px';
@@ -3827,6 +3826,7 @@ function renderFullSide() {
       + (pig ? `<button class="fsb" data-fs="piggy" aria-label="${esc(t('piggyTitle'))}"><span class="c">🐷</span><small></small></button>` : '')
       + (x2 ? `<button class="fsb" data-fs="x2" aria-label="${esc(t('boostTitle'))}"><span class="c"><b dir="ltr">×2</b></span><small></small></button>` : ''); }
   box.hidden = !box.children.length || S.hold;
+  if (box.children.length) $('office').style.setProperty('--rn', Math.max(5, box.children.length));   // 2.2.1: the buttons share the height
   mg.forEach(m => { const b = box.querySelector(`[data-fs="${m.id}"]`), st = S.mgr[m.id], on = now < st.until, wait = !on && now < st.ready;
     b.classList.toggle('on', on); b.classList.toggle('wait', wait); b.classList.toggle('ready', !on && !wait);
     setTxt(b.querySelector('small'), on ? fsClock(st.until - now) : wait ? fsClock(st.ready - now) : t('fsReady')); });
@@ -7273,13 +7273,17 @@ const Scene = (() => {
     document.body.classList.toggle('fullmode', on); $('office').classList.toggle('full', on);
     if (on) $('office').appendChild($('toasts')); else document.body.insertBefore($('toasts'), $('partyFx'));   // celebrations stay visible in the full view
     fullWins(on);   // 1.9.7: the equipment, sale, piggy bank and world bonus windows open inside the full view
-    W = 0; resize(); kick();
+    W = 0; resize(); kick(); barsSync();
     if (on) { track('office_full_open', { sideways: turned() });
       if (turned()) { const h = $('fullHint'); h.classList.add('show'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('show'), 2200); } }
   }
   $('fullBtn').addEventListener('click', () => setFull(true));
   $('fullClose').addEventListener('click', () => setFull(false));
-  window.addEventListener('resize', () => { if (document.body.classList.contains('fullmode')) { W = 0; resize(); } });
+  window.addEventListener('resize', () => { barsSync(); if (document.body.classList.contains('fullmode')) { W = 0; resize(); } });
+  // 2.2.1 (Sagi): held sideways, the full office pushed down under the status bar; like other games it hides the bars
+  let barsOff = false;
+  function barsSync() { const off = document.body.classList.contains('fullmode') && matchMedia('(orientation: landscape)').matches;
+    if (off === barsOff) return; barsOff = off; try { window.G2ENative && G2ENative.bars && G2ENative.bars(off); } catch (_) {} }
   // 2.0.5 (a game-UX review): on a phone, turning it on its side opens the full-screen office (the plain page wasted the
   // sides); turning it back closes it, if it opened that way. Not while a window, the garage intro or the tutorial is open.
   { let auto = false; const mq = matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)');
