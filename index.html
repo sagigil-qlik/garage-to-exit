@@ -25,13 +25,13 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 <meta property="og:title" content="The Crazy Exit: from a garage to a billion-dollar company">
 <meta property="og:description" content="Hire a team, build a billion-dollar company and sell it. How fast can you reach the exit? A free game in English and Hebrew.">
 <meta property="og:url" content="https://sagigil-qlik.github.io/garage-to-exit/">
-<meta property="og:image" content="https://sagigil-qlik.github.io/garage-to-exit/og-image.png?v=2">
+<meta property="og:image" content="https://sagigil-qlik.github.io/garage-to-exit/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <title>The Crazy Exit</title>
 <style>
   :root{
@@ -270,12 +270,11 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .toast svg.ic{font-size:28px}
   .wchip{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:4px 10px;border-radius:999px;font:800 13px/1.2 Rubik,system-ui,sans-serif;color:#fff;background:#7C5CFF;box-shadow:0 3px 0 rgba(30,20,110,.25);white-space:nowrap}   /* 2.1.1: which world you are in */
   .wchip.w-cyber{background:#0E9F82}.wchip.w-space{background:#3D1C7A}.wchip.w-ai{background:#B21FC4}
-  .wchip.hw{display:none}   /* 2.2.1 (Sagi): it squeezed the money; the world shows in one fixed line at the bottom instead */
-  #wFloat{position:fixed;bottom:0;left:0;right:0;z-index:34;justify-content:center;border-radius:14px 14px 0 0;pointer-events:none;font-size:13px;padding:5px 14px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(30,20,110,.18)}   /* 2.2.1 (Sagi): always there, in one fixed place */
-  body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-  #tipbox,.coach{margin-bottom:34px}
-    body.fullmode #wFloat{display:none}
+  .stagecol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;flex:0 1 auto}
+  .wkick[hidden]{display:none}
+  .wkick{border:0;font-size:13px;padding:3px 12px 3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.85);cursor:pointer;letter-spacing:.2px}   /* 2.2.2 (Sagi): the world sits over the stage; tap = the worlds window */
   .fhw{display:none}
+  @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#fullClose{display:none}}   /* 2.2.2 (Sagi): held sideways, turning the phone back closes it: no X needed */
   .office.full .fhw{display:inline-flex;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));z-index:3;font-size:12px;padding:3px 10px}   /* 2.2.1 (Sagi): it covered the money; a fixed place at the top by the rail */
 
   body.fullmode .toast{font-size:12px;padding:5px 10px;border-radius:12px;gap:6px;line-height:1.3;opacity:.95}
@@ -377,6 +376,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .hub .hi{font-size:24px;line-height:1.15}
   .hub b{font-size:13px;font-weight:900}
   .hub small{font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .hub button.can small{color:var(--green-d);font-weight:900}   /* 2.2.2: something to buy: a green line, not a red dot */
   .hub .dot{position:absolute;top:6px;inset-inline-end:8px;width:11px;height:11px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px #fff;display:none}
   .hub button.has .dot{display:block;animation:dotPulse 1.2s ease-in-out infinite}
   @keyframes dotPulse{50%{transform:scale(1.35)}}
@@ -424,6 +424,11 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .sheet{background:#fff;border-radius:26px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow:auto;box-shadow:0 6px 0 #E2D9FA,0 24px 60px rgba(30,20,90,.3);animation:pop .22s ease-out}
   @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
   .sheet h2{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900;margin-bottom:8px}
+  /* 2.2.2 (Sagi): a close X at the top of every window that ends in "Got it" / "Close": no scrolling down to leave */
+  .sheet>.mxw{position:sticky;top:-12px;height:0;z-index:6;margin:0}
+  .sheet>.mxw .mx{position:absolute;top:-10px;inset-inline-end:-10px;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:#EFEAFB;color:#3B3470;font:900 18px/38px Rubik,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #DCD2F5}
+  .sheet>.mxw .mx:active{transform:scale(.92)}
+  .sheet.hasx>h2{padding-inline-end:34px}
   .sheet h2 svg.ic{font-size:28px}
   .sheet p{color:#4A5072;font-size:14px;line-height:1.6;margin-bottom:10px}
   .sheet .big{font-size:32px;font-weight:900;color:var(--green-d);margin:6px 0 12px;font-variant-numeric:tabular-nums}
@@ -522,7 +527,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .rkhead p{margin:4px auto 0;max-width:420px;font:700 15px/1.4 Rubik,system-ui,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.6)}
   .rkhead[hidden]{display:none}
   .modal.bfx h2{font-size:clamp(24px,7vw,34px);font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.35);margin:0}
-  .modal.bfx p{font-size:15px;font-weight:700;opacity:.95;margin:0;max-width:420px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .modal.bfx p{color:#fff;font-size:15px;font-weight:700;opacity:1;margin:0;max-width:420px;text-shadow:0 2px 4px rgba(0,0,0,.75),0 0 12px rgba(0,0,0,.5)}   /* 2.2.2 (a pre-launch review): white, not the grey of .sheet p */
   .modal.bfx .bsc{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
   /* the startup: a boardroom at sunset, a pitch deck with a rising chart, the investor at the table */
   .bpitch .bsc{background:linear-gradient(180deg,#2A1458 0%,#7A3FD6 42%,#FF8A5C 70%,#FFC76B 100%)}
@@ -581,29 +586,22 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .btrain .sheet{justify-content:center}
   .btrain h2{background:linear-gradient(90deg,#FF8AD8,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(255,138,216,.5))}
   .btrain .tstate{color:#FFD6F2;font-size:18px}
-  .btrain .tgrid{display:block;position:relative;width:min(84vw,360px,52vh);max-width:none;aspect-ratio:1;margin:6px auto 0}
-  .btrain .tq[class*=tc]{position:absolute;width:28%;height:28%;aspect-ratio:auto;border-radius:50%!important;z-index:2;font-size:30px!important}
-  .btrain .tq.tc0{left:36%;top:1%}.btrain .tq.tc1{left:71%;top:36%}.btrain .tq.tc2{left:36%;top:71%}.btrain .tq.tc3{left:1%;top:36%}
-  .btrain .tlinks{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-  .btrain .tl{stroke:rgba(190,150,255,.35);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 3;animation:tlFlow 1.2s linear infinite}
-  @keyframes tlFlow{to{stroke-dashoffset:-14}}
-  .btrain .tgrid[data-lit="0"] .tl0{stroke:#4ADE80}.btrain .tgrid[data-lit="1"] .tl1{stroke:#F87171}.btrain .tgrid[data-lit="2"] .tl2{stroke:#FDE047}.btrain .tgrid[data-lit="3"] .tl3{stroke:#60A5FA}
-  .btrain .tgrid[data-lit] .tl{stroke-width:3.2;stroke-dasharray:none;filter:drop-shadow(0 0 2px #fff)}
-  .btrain .tgrid[data-lit] .tl:not(.tl0):not(.tl1):not(.tl2):not(.tl3){stroke-width:1.6}
-  .btrain .tcore{position:absolute;left:50%;top:50%;width:25%;height:25%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:clamp(34px,10vw,52px);z-index:1;
-    background:radial-gradient(circle,#5B21B6,#2E1065 70%);box-shadow:0 0 0 3px rgba(216,180,254,.5),0 0 30px rgba(236,72,153,.55);animation:corePulse 1.6s ease-in-out infinite}
-  @keyframes corePulse{50%{box-shadow:0 0 0 5px rgba(216,180,254,.7),0 0 46px rgba(236,72,153,.85)}}
-  .btrain .tgrid[data-lit] .tcore{box-shadow:0 0 0 6px #fff,0 0 56px rgba(255,255,255,.9)}
-  .btrain .tgrid.bad .tcore{background:radial-gradient(circle,#DC2626,#7F1D1D 70%);animation:coreBad .5s ease-in-out 2}
-  @keyframes coreBad{50%{transform:translate(-50%,-50%) scale(1.12)}}
-  .btrain .tq.tc0{background:#16A34A}.btrain .tq.tc1{background:#DC2626}.btrain .tq.tc2{background:#EAB308}.btrain .tq.tc3{background:#2563EB}
-  .btrain .tq[class*=tc]{filter:brightness(.55) saturate(.8);font-size:40px;color:rgba(255,255,255,.85);border-radius:28px;transition:filter .1s,transform .1s,box-shadow .1s}
-  .btrain .tq[class*=tc] span{filter:none}
-  .btrain .tq[class*=tc].lit,.btrain .tq[class*=tc].good,.btrain .tq[class*=tc]:active:not(:disabled){filter:brightness(1.3) saturate(1.2);transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 34px rgba(255,255,255,.75)}
-  .btrain .tq[class*=tc].bad{filter:none;background:#7F1D1D}
-  .btrain .tq[class*=tc]:not(:disabled){filter:brightness(.8) saturate(.95)}
-  .btrain .tstate{font-size:22px;font-weight:800}
-  .btrain .tq{font-size:46px;border-radius:24px;box-shadow:0 0 0 2px rgba(176,124,255,.5),0 6px 0 #12052A}
+  /* 2.2.2 (Sagi): four big pads in four very clear colors, 2 x 2, no brain; dim until lit, so a lit one is unmistakable */
+  .btrain .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(88vw,400px,56vh);max-width:none;aspect-ratio:1;margin:10px auto 0}
+  .btrain .tq{position:relative;border:0;border-radius:26px;font-size:clamp(40px,12vw,58px);color:rgba(255,255,255,.9);aspect-ratio:1;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),0 7px 0 rgba(0,0,0,.45);filter:brightness(.62) saturate(.9);transition:filter .12s,transform .12s,box-shadow .12s}
+  .btrain .tq.tc0{background:#22C55E}.btrain .tq.tc1{background:#EF4444}.btrain .tq.tc2{background:#FACC15;color:rgba(60,40,0,.8)}.btrain .tq.tc3{background:#3B82F6}
+  .btrain .tq:not(:disabled){filter:brightness(.85) saturate(1)}
+  .btrain .tq.lit,.btrain .tq.good,.btrain .tq:active:not(:disabled){filter:brightness(1.18) saturate(1.25);transform:scale(1.07);z-index:2;
+    box-shadow:inset 0 0 0 5px #fff,0 0 0 4px #fff,0 0 46px 6px rgba(255,255,255,.75)}
+  .btrain .tq.bad{filter:none;background:#7F1D1D!important}
+  .btrain .tgrid.bad{animation:coreBad .45s ease-in-out 2}
+  @keyframes coreBad{50%{transform:translateX(6px)}}
+  .modal.bfx.btrain.wait .tgrid{opacity:1;filter:none}
+  .modal.bfx.btrain.wait .tq{filter:brightness(1.05) saturate(1.1)}   /* before the start the four colors show at full strength */
+  .btrain .nn{opacity:.45}
+  .modal.bfx.btrain .sheet>.cgo{position:static;translate:none;margin:18px auto 0;order:9}   /* 2.2.2: the start button under the pads, so all four colors show before the game */
+  .btrain .tstate{font-size:22px;font-weight:800;min-height:1.4em}
   /* the win screen of a world bonus */
   .bwin{position:fixed;inset:0;z-index:61;display:none;place-items:center;background:rgba(5,6,26,.94);padding:20px}
   .bwin.show{display:grid;animation:partyIn .3s ease-out}
@@ -1162,7 +1160,8 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
 <div id="app">
   <header class="top">
     <div class="row">
-      <button class="stage" id="stageBtn" data-i18n-aria="stagesAria"><span id="stageIcon"></span><span id="stageName"></span></button>
+      <div class="stagecol"><button class="wchip wkick" id="wChip"></button>   <!-- 2.2.2 (Sagi): the world, as a small label over the stage: 'AI world · Unicorn' -->
+      <button class="stage" id="stageBtn" data-i18n-aria="stagesAria"><span id="stageIcon"></span><span id="stageName"></span></button></div>
       <div class="right">
         <button id="setBtn" class="help" data-i18n-aria="setAria"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
         <button id="lbBtn" class="help" data-i18n-aria="lbAria"><svg class="ic"><use href="#i-trophy"/></svg><i class="dot"></i></button>
@@ -1171,7 +1170,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     </div>
     <div class="lbl"><span data-i18n="cashLbl"></span><button class="ib" data-info="numbers" data-i18n-aria="infoAria">i</button>
       <div class="val runclock" id="runClock"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="runTime"></span><b id="runClockT"></b></div><button class="holdbtn" id="holdBtn" data-i18n-aria="holdAria"><i></i><i></i></button></div>
-    <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div><span class="wchip hw" id="wChip"></span></div>
+    <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div></div>
     <div class="incrow"><button class="income" id="income" data-i18n-aria="incAria"></button></div>
     <button class="rival" id="rivalBar" hidden></button>
     <div class="boostrow" id="boostRow" hidden></div>
@@ -2037,7 +2036,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.2.1', langBtn:'עברית',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v2.2.2', langBtn:'עברית',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2139,7 +2138,7 @@ const STR = {
     worldLockedAi:'Opens after {n} sales in the Space world ({h}/{n})', worldGoAi:'Go to AI',
     worldNewAi:'AI Company is open! It starts from zero in the garage, with data labelers, GPUs and a superintelligence lab. A new thing: the data meter fills while you play, and a full meter lets you train the model: a memory game for 10 to 20 minutes of income.',
     trainTitle:'Train the model', trainFill:'Data {p} · training ready in {t}', trainReady:'Ready! Train the model for up to {v} (20 minutes of income)',
-    trainHead:'Train the model!', trainHow:'Watch the order in which the neurons light up, then tap them in the same order. Every round adds one more.',
+    trainHead:'Train the model!', trainHow:'Watch the order in which the colors light up, then tap them in the same order. Every round adds one more.',
     trainWatch:'👀 Watch the order…', trainYour:'👆 Your turn! Repeat the order', trainScore:'The model learned {n} of {m} rounds', trainDone:'Model trained! {n} of {m} rounds: +{v}',
     tipTrain:'In the AI world the data meter fills while you play. When it is full, train the model: a memory game for 10 to 20 minutes of income.',
     lbRowAi:'🤖 {n} in AI',
@@ -2253,7 +2252,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.2.1', langBtn:'English',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 2.2.2', langBtn:'English',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2280,7 +2279,7 @@ const STR = {
     dailyTitle:'בונוס יומי', dailyDay:'יום {d}', dailyText:'כדאי לחזור כל יום: הבונוס גדל בכל יום ברצף.',
     dailyStreak:'{n} ימים ברצף! תמשיך כך.', dailyBroken:'פספסת יום, ולכן הרצף מתחיל שוב מיום 1.',
     dailyBig:'בונוס גדול', dailyBoost:'+ הכנסה כפולה ל-30 דקות', toastDaily:'בונוס יומי: {v}',
-    sceneAria:'המשרד של החברה שלך', fullOpen:'משרד במסך מלא', fullClose:'סגור את המשרד במסך מלא', fullHint:'סובב את הטלפון לרוחב', piggyWait:'חכה שהקופה תתמלא · עוד {t}', upBasic:'בסיסי', upAdv:'מתקדם', upLv:'רמה {a}/{b}', upLvOnly:'רמה {a}', boardBonus:'{p} הכנסה בכל העולמות', boardNext:'הרמה הבאה', boardMile:'פרס ברמה {n}: קלף מנהל', boardMax:'מקס · {n}', boardLocked:'דירקטוריון: נפתח אחרי שתוציא {m} נקודות ({n}/{m})', boardToast:'דירקטוריון רמה {n}: {p} הכנסה!', boardMileT:'דירקטוריון רמה {n}!', boardMileN:'{p} הכנסה בכל העולמות', boardMileX:'פרס על אבן הדרך: קלף מנהל', upNewT:'שדרוגים חדשים!', upNewX:'יש לך {n} נקודות שדרוג שמורות. נוספו רמות, 5 שדרוגים חדשים ודירקטוריון בלי סוף.', upNewGo:'לשדרוגים', incBoard:'דירקטוריון', incBoardSub:'רמה {n}', trainGo:'▶ התחל אימון', huntGo:'▶ התחל הגנה', bfxGo:'יאללה!', rkHead:'שגר את הטיל!', rkHow:'לחץ על שיגור, ספור לאחור וצפה בטיל ממריא לחלל.', wsh_soft:'סטארטאפ', wsh_cyber:'סייבר', wsh_space:'חלל', wsh_ai:'AI', wHere:'אתה בעולם {w}', piggyTitle:'קופת חיסכון', piggyFillIn:'מלאה בעוד {t}', piggyFull:'מלאה! לחץ לאיסוף',
+    sceneAria:'המשרד של החברה שלך', fullOpen:'משרד במסך מלא', fullClose:'סגור את המשרד במסך מלא', fullHint:'סובב את הטלפון לרוחב', piggyWait:'חכה שהקופה תתמלא · עוד {t}', upBasic:'בסיסי', upAdv:'מתקדם', upLv:'רמה ⁦{a}/{b}⁩', upLvOnly:'רמה {a}', boardBonus:'{p} הכנסה בכל העולמות', boardNext:'הרמה הבאה', boardMile:'פרס ברמה {n}: קלף מנהל', boardMax:'מקס · {n}', boardLocked:'דירקטוריון: נפתח אחרי שתוציא {m} נקודות (⁦{n}/{m}⁩)', boardToast:'דירקטוריון רמה {n}: {p} הכנסה!', boardMileT:'דירקטוריון רמה {n}!', boardMileN:'{p} הכנסה בכל העולמות', boardMileX:'פרס על אבן הדרך: קלף מנהל', upNewT:'שדרוגים חדשים!', upNewX:'יש לך {n} נקודות שדרוג שמורות. נוספו רמות, 5 שדרוגים חדשים ודירקטוריון בלי סוף.', upNewGo:'לשדרוגים', incBoard:'דירקטוריון', incBoardSub:'רמה {n}', trainGo:'▶ התחל אימון', huntGo:'▶ התחל הגנה', bfxGo:'יאללה!', rkHead:'שגר את הטיל!', rkHow:'לחץ על שיגור, ספור לאחור וצפה בטיל ממריא לחלל.', wsh_soft:'סטארטאפ', wsh_cyber:'סייבר', wsh_space:'חלל', wsh_ai:'AI', wHere:'אתה בעולם {w}', piggyTitle:'קופת חיסכון', piggyFillIn:'מלאה בעוד {t}', piggyFull:'מלאה! לחץ לאיסוף',
     piggyText:'הקופה מתמלאת ב-20% מההכנסה שלך, גם כשאתה לא במשחק. אחרי {m} דקות היא מלאה, ורק אז אפשר לאסוף אותה.',
     piggyTextFull:'הקופה מלאה ולא מתמלאת יותר. אסוף אותה כדי שתתחיל להתמלא שוב.',
     piggyLater:'אחר כך', toastPiggy:'אספת {v} מהקופה!', kvPiggy:'קופת החיסכון (נאספת עכשיו)',
@@ -2352,14 +2351,14 @@ const STR = {
     goalSenior:'גייס את המפתח הבכיר הראשון', goalJuniors:'גייס 10 מפתחים מתחילים: הכפלת צוות (פי 2)', goalGear:'קנה את הציוד הראשון (🛋️ ציוד)', goalPrize:'פרס על המטרה: +{v}',
     goalStage:'הגע לשווי חברה של {v}: {name}', goalDone:'המטרה הושגה! הבאה: {t}', goalSell:'מכור את החברה עכשיו: +{n} נקודות ניסיון',
     world_soft:'סטארטאפ תוכנה', world_cyber:'חברת סייבר', world_space:'חברת חלל', world_ai:'חברת AI', worldTitle:'עולמות',
-    worldLockedAi:'נפתח אחרי {n} מכירות בעולם החלל ({h}/{n})', worldGoAi:'עבור ל-AI',
+    worldLockedAi:'נפתח אחרי {n} מכירות בעולם החלל (⁦{h}/{n}⁩)', worldGoAi:'עבור ל-AI',
     worldNewAi:'חברת ה-AI נפתחה! היא מתחילה מאפס במוסך, עם מתייגי נתונים, מעבדי GPU ומעבדת בינה על-אנושית. חדש: מד הנתונים מתמלא בזמן שאתה משחק, וכשהוא מלא אפשר לאמן את המודל: משחק זיכרון שנותן 10 עד 20 דקות של הכנסה.',
     trainTitle:'אימון המודל', trainFill:'נתונים {p} · האימון מוכן בעוד {t}', trainReady:'מוכן! אמן את המודל וקבל עד {v} (20 דקות הכנסה)',
-    trainHead:'אימון המודל!', trainHow:'שים לב לסדר שבו הנוירונים נדלקים, ואז הקש עליהם באותו סדר. בכל סיבוב מתווסף עוד אחד.',
+    trainHead:'אימון המודל!', trainHow:'שים לב לסדר שבו הצבעים נדלקים, ואז הקש עליהם באותו סדר. בכל סיבוב מתווסף עוד אחד.',
     trainWatch:'👀 שים לב לסדר…', trainYour:'👆 תורך! חזור על הסדר', trainScore:'המודל למד {n} מתוך {m} סיבובים', trainDone:'המודל אומן! {n} מתוך {m} סיבובים: +{v}',
     tipTrain:'בעולם ה-AI מד הנתונים מתמלא בזמן שאתה משחק. כשהוא מלא, אמן את המודל: משחק זיכרון שנותן 10 עד 20 דקות של הכנסה.',
     lbRowAi:'🤖 {n} ב-AI',
-    worldLockedSp:'נפתח אחרי {n} מכירות בעולם הסייבר ({h}/{n})', worldGoSpace:'עבור לחלל',
+    worldLockedSp:'נפתח אחרי {n} מכירות בעולם הסייבר (⁦{h}/{n}⁩)', worldGoSpace:'עבור לחלל',
     worldNewSpace:'חברת החלל נפתחה! היא מתחילה מאפס במוסך, עם טילים, לוויינים ובסיס על הירח. חדש: מכל הדלק מתמלא בזמן שאתה משחק, ומכל מלא משגר טיל שנותן 15 דקות של הכנסה בבת אחת.',
     launchTitle:'שיגור טיל', launchFill:'דלק {p} · מוכן בעוד {t}', launchReady:'מוכן! שגר וקבל {v} (15 דקות הכנסה)', launchToast:'המראה! +{v}',
     rkReady:'המיכל מלא. כל המערכות מוכנות!', rkGo:'🔴 שיגור', rkLift:'המראה!', rkDone:'המשימה הושלמה! 15 דקות הכנסה', rkCollect:'אסוף', rkClose:'סגור',
@@ -2372,7 +2371,7 @@ const STR = {
     tipPitch:'בעולם הסטארט-אפ מד המשקיעים מתמלא בזמן שאתה משחק. כשהוא מלא יורד גשם כסף: תפוס אותו וקבל עד 8 דקות של הכנסה.',
     tipHunt:'בעולם הסייבר סריקת האיומים מתמלאת בזמן שאתה משחק. כשהיא מלאה מתחילה מתקפה: חסום האקרים וקבל עד 12 דקות של הכנסה.',
     worldText:'כל עולם הוא עסק חדש שמתחיל מאפס במוסך: צוות, כסף ונקודות ניסיון משלו. עוברים איתך: השדרוגים, המנהלים, המדבקות, המשימות והתחרות. כל מכירה בסייבר מוסיפה הכנסה לכל העולמות. אפשר לעבור מתי שרוצים: כל עולם מחכה לך בדיוק איפה שעזבת.',
-    worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון ({h}/{n})',
+    worldHere:'אתה כאן', worldGo:'עבור לכאן', worldLocked:'נפתח אחרי {n} מכירות בעולם הראשון (⁦{h}/{n}⁩)',
     worldStats:'נקודות ניסיון: {x} · מכירות: {n}', worldBonusLine:'בונוס לכל העולמות: כל מכירה בעולם הסייבר, החלל או ה-AI מוסיפה 2% הכנסה בכל מקום. עכשיו: {p}',
     worldBarT:'עולם: {name}', worldBarS:'לחץ כדי לעבור בין עולמות', worldBarNew:'נפתח עולם חדש: {name}!',
     worldNew:'עולם חדש!', worldNewText:'חברת הסייבר נפתחה. היא מתחילה מאפס במוסך (השדרוגים והמנהלים עוברים איתך), וכל מכירה שם מוסיפה הכנסה לכל העולמות.', worldGoCyber:'עבור לסייבר', celeLater:'אחר כך',
@@ -2409,7 +2408,7 @@ const HEADLINES = {
     '{b} סוגרת עסקה של {v}. המייסדים: "זו רק ההתחלה"', 'מהמוסך ל-{v}: {b} ניצחה במכרז על הסטארטאפ'],
 };
 const LANGS = Object.keys(STR);
-const DEFAULT_LANG = 'en';   // a new player starts in English; a language chosen in Settings is kept in the save (1.8.4)
+const DEFAULT_LANG = /^(he|iw)\b/i.test(navigator.language || '') ? 'he' : 'en';   // 2.2.2 (Sagi): a Hebrew phone starts in Hebrew, every other in English; a language chosen in Settings is kept in the save
 
 /* ================= Analytics hook ================= */
 // Later: replace the body with Firebase Analytics logEvent(name, params).
@@ -3117,7 +3116,7 @@ function render(force) {
 
   // Before the first hire: the hire button pulses, and 'double income' waits (there is no income to double yet)
   if (cardEls[0]) cardEls[0].btn.classList.toggle('nudge', !anyOwned && S.exits === 0);
-  { const solo = ((!anyOwned && S.exits === 0) || quiet()) && !boostActive(); $('boostBtn').hidden = solo; document.querySelector('.actions').classList.toggle('solo', solo); }
+  { const solo = ((!anyOwned && S.exits === 0) || quiet() || adsEarly()) && !boostActive(); $('boostBtn').hidden = solo; document.querySelector('.actions').classList.toggle('solo', solo); }
 
   // Modes
   document.querySelectorAll('#modes button, #tbModes button').forEach(b => b.classList.toggle('on', String(S.buyMode) === b.dataset.m));
@@ -3238,8 +3237,8 @@ function svgIcon(id, color) {
 }
 function worldBadge() {   // 2.1.1 (Sagi): it was hard to tell which world you are in (at the bottom of the page, at the top, in the full office)
   const w = S.world || 'soft', txt = worldIcon(w) + ' ' + t('wsh_' + w), lab = t('wHere', { w: worldName(w) });
-  let f = $('wFloat'); if (!f) { f = document.createElement('span'); f.id = 'wFloat'; f.className = 'wchip'; document.body.appendChild(f); }
-  ['wChip', 'fhWorld', 'wFloat'].forEach(id => { const e = $(id); if (!e) return;
+  $('wChip').hidden = !S.worldOpen;   // 2.2.2: only once there is a second world (a new player has one; it also kept 'Write code' on screen)
+  ['wChip', 'fhWorld'].forEach(id => { const e = $(id); if (!e) return;
     if (e.textContent !== txt) { e.textContent = txt; e.setAttribute('aria-label', lab); }
     e.className = e.className.replace(/\bw-\w+/g, '').trim() + ' w-' + w; });
 }
@@ -3642,12 +3641,12 @@ function renderHub() {
   const pts = upAvail();
   hubShow('upBtn', S.exits > 0);
   $('upSub').textContent = pts === 1 ? t('hubUpPt') : t('hubUpPts', { n: iso(fmt(pts)) });
-  $('upBtn').classList.toggle('has', UPS.some(u => upCost(u) != null && upCost(u) <= pts) || (boardOpen() && boardCost() <= pts));
+  $('upBtn').classList.remove('has'); $('upBtn').classList.toggle('can', UPS.some(u => upCost(u) != null && upCost(u) <= pts) || (boardOpen() && boardCost() <= pts));   // 2.2.2: a red dot only for a prize to collect
   const gv = gearVisible(), gb = gv.filter(x => S.gear[x.id]).length, can = gv.filter(x => !S.gear[x.id] && x.cost <= S.cash).length;
   hubShow('gearBtn', gv.length > 0 && (S.exits > 0 || can > 0 || gb > 0));
   $('gearSub').textContent = can ? t('gearToBuy', { n: iso(can) }) : gb ? iso('✓ ' + gb) : '';
-  $('gearBtn').classList.toggle('has', !S.hold && gv.some(x => !S.gear[x.id] && x.cost <= S.cash));
-  if ($('gearBtn').classList.contains('has')) tip('gear', 'tipGear');
+  $('gearBtn').classList.remove('has'); $('gearBtn').classList.toggle('can', !S.hold && gv.some(x => !S.gear[x.id] && x.cost <= S.cash));
+  if ($('gearBtn').classList.contains('can')) tip('gear', 'tipGear');
   $('hub').hidden = ![...$('hub').children].some(b => !b.hidden);
   if ($('gearModal').classList.contains('show')) {                       // prices turn on while the window is open
     $('gearHave').textContent = t('gearHave', { v: money(S.cash) });
@@ -3697,7 +3696,8 @@ function renderUp() {   // 2.1.1: the board on top, then the basic and the advan
       <div class="ubnext"><span>${esc(t('boardNext'))}</span><span>${iso(fmt(Math.min(pts, c)) + ' / ' + fmt(c))}</span></div>${bar(c)}
       <div class="ubmile">🎁 ${esc(t('boardMile', { n: iso(String((Math.floor(L / 10) + 1) * 10)) }))}</div>
       <div class="ubbtns"><button class="b-gold" data-board="1"${c > pts ? ' disabled' : ''}>${iso('×1 · ' + fmt(c))}</button><button class="b-sec" data-board="10"${s10 > pts ? ' disabled' : ''}>${iso('×10 · ' + fmt(s10))}</button><button class="b-sec" data-board="max"${mx < 1 ? ' disabled' : ''}>${esc(t('boardMax', { n: iso(String(mx)) }))}</button></div></div>`;
-  } else board = `<div class="upboard locked">🏛️ ${esc(t('boardLocked', { n: iso(fmt(S.xpSpent || 0)), m: iso(String(BOARD_UNLOCK)) }))}${bar(BOARD_UNLOCK).replace(String(Math.min(100, 100 * pts / BOARD_UNLOCK).toFixed(0)) + '%', Math.min(100, 100 * (S.xpSpent || 0) / BOARD_UNLOCK).toFixed(0) + '%')}</div>`;
+  } else if ((S.xpSpent || 0) < 100) board = '';   // 2.2.2 (a pre-launch review): 'opens after 500' for a player with 1 point was noise
+  else board = `<div class="upboard locked">🏛️ ${esc(t('boardLocked', { n: iso(fmt(S.xpSpent || 0)), m: iso(String(BOARD_UNLOCK)) }))}${bar(BOARD_UNLOCK).replace(String(Math.min(100, 100 * pts / BOARD_UNLOCK).toFixed(0)) + '%', Math.min(100, 100 * (S.xpSpent || 0) / BOARD_UNLOCK).toFixed(0) + '%')}</div>`;
   $('upList').innerHTML = board + `<h3 class="uph">${esc(t('upBasic'))}</h3>` + UPS.filter(u => !u.adv).map(card).join('')
     + `<h3 class="uph">${esc(t('upAdv'))}</h3>` + UPS.filter(u => u.adv).map(card).join('');
 }
@@ -3725,6 +3725,19 @@ setTimeout(function upNews() {
     party(t('upNewX', { n: iso(fmt(upAvail())) }), '⬆️', true);
 }, 4000);
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.modal').classList.remove('show')));
+/* 2.2.2 (Sagi): an X at the top of each window whose bottom button is "Got it" / "Close". The X presses that same button,
+   so everything the button does on close still happens. */
+const CLOSE_X = { worldModal: '#worldClose', acctMgrModal: '#acctMgrClose', setModal: '#setClose', stagesModal: '#stagesClose',
+  lbModal: '#lbClose', misModal: '[data-close]', albumModal: '[data-close]', upModal: '[data-close]', gearModal: '[data-close]',
+  evModal: '[data-close]', helpModal: '#helpClose', shopModal: '#shopClose', tmModal: '#tmClose', incModal: '#incClose', devModal: '#dClose' };
+Object.entries(CLOSE_X).forEach(([id, sel]) => {
+  const m = $(id), sh = m && m.querySelector('.sheet'), btn = sh && sh.querySelector(sel);
+  if (!btn) return;
+  const w = document.createElement('div'); w.className = 'mxw';
+  w.innerHTML = '<button class="mx" type="button" data-i18n-aria="setClose">✕</button>';
+  w.firstChild.addEventListener('click', () => btn.click());
+  sh.prepend(w); sh.classList.add('hasx');
+});
 
 /* ================= Office equipment, managers, weekend event, time jump ================= */
 const setTxt = (el, s) => { if (el.textContent !== s) el.textContent = s; };
@@ -4041,6 +4054,7 @@ function rerollMission(i) {
 var coachStep = -1, coachTaps = 0, coachIv = 0;   // var: tips and the language switch may ask before this line runs
 const QUIET_MS = 120000;   // after the tutorial's first hire: 2 minutes without events, tips, ads offers and extra buttons
 var PLAIN = !!window.G2E_PLAIN;   // older tests: no quiet start, no tutorial after a sale, no returning hand
+function adsEarly() { if (PLAIN) return false; try { return totalSales() === 0; } catch (_) { return false; } }   // 2.2.2 (a pre-launch review): 'double income' and the time jump open after the first sale: before it they skipped the best part
 function quiet() { return !PLAIN && S.exits === 0 && Date.now() < (S.quietUntil || 0); }   // a function: render may ask before this line runs
 const coachOn = () => coachStep >= 0;
 function coachStart() {
@@ -4383,6 +4397,7 @@ function renderWorlds() {
   $('worldBonus').textContent = t('worldBonusLine', { p: iso('+' + Math.round((worldMult() - 1) * 100) + '%') });
 }
 $('worldBar').addEventListener('click', () => { renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened'); });
+$('wChip').addEventListener('click', () => { renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened', { from: 'chip' }); });
 $('worldClose').addEventListener('click', () => $('worldModal').classList.remove('show'));
 $('worldList').addEventListener('click', e => { const b = e.target.closest('button[data-world]'); if (!b) return; $('worldModal').classList.remove('show'); switchWorld(b.dataset.world); });
 // 1.8.0 balance: players who were already past the point where the bonus changes get a manager card of each kind, once.
@@ -4581,8 +4596,8 @@ function openTrain() {
   if (!launchReady() || S.hold || train) return false;
   train = { seq: [], round: 0, step: 0, phase: 'show', won: 0, timers: [] };
   $('trainGrid').innerHTML = TRAIN_SYM.map((x, i) => `<button class="tq tc${i}" data-q="${i}" disabled><span>${x}</span></button>`).join('')   // 2.1.1 (Sagi): 'the model core': four neurons around a brain
-    + '<svg class="tlinks" viewBox="0 0 100 100" aria-hidden="true">' + [[50, 15], [85, 50], [50, 85], [15, 50]].map(([x, y], i) => `<line class="tl tl${i}" x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('') + '</svg><div class="tcore" aria-hidden="true">🧠</div>';
-  $('trainGrid').classList.remove('bad'); delete $('trainGrid').dataset.lit;
+    ;   // 2.2.2 (Sagi): no brain in the middle: four big pads in clear colors
+  $('trainGrid').classList.remove('bad');
   setTxt($('trainHead'), t('trainHead')); setTxt($('trainHow'), t('trainHow'));
   { const n = $('trainNet'); if (!n.children.length) {   // 2.0.5: a glowing neural network behind the game
       const pts = Array.from({ length: 28 }, () => [Math.random() * 100, Math.random() * 100]); let h = '';
@@ -4598,9 +4613,8 @@ function trainHud() { if (!train) return; setTxt($('trainRnd'), '🧠 ' + iso(Ma
 $('trainGo').addEventListener('click', () => { if (!train || train.phase !== 'ready') return;
   train.phase = 'count'; $('trainGo').hidden = true; bfxWait('train', false); FX.play('tap'); bfxCount('trainCd', () => { if (train) trainRound(); }); });
 $('trainX').addEventListener('click', () => { if (!train || train.phase !== 'ready') return; train.timers.forEach(clearTimeout); train = null; $('trainModal').classList.remove('show'); });
-function trainLit(q, on) {   // 2.1.1: a lit neuron sends a pulse along its link to the brain
-  const g = $('trainGrid'), b = g.children[q]; if (!b) return;
-  b.classList.toggle('lit', on); if (on) g.dataset.lit = q; else if (g.dataset.lit == q) delete g.dataset.lit;
+function trainLit(q, on) {
+  const b = $('trainGrid').children[q]; if (b) b.classList.toggle('lit', on);
 }
 function trainLater(f, ms) { if (train) train.timers.push(setTimeout(f, ms)); }
 function trainRound() {                                                  // one more symbol, then show the whole order
@@ -4608,14 +4622,14 @@ function trainRound() {                                                  // one 
   train.seq.push(Math.floor(Math.random() * TRAIN_SYM.length)); train.round++; train.step = 0; train.phase = 'show';
   setTxt($('trainState'), t('trainWatch', { r: iso(String(train.round)), m: iso(String(TRAIN_ROUNDS)) })); trainHud();
   $('trainGrid').querySelectorAll('.tq').forEach(b => { b.disabled = true; });
-  const on = 560, off = 220;
+  const on = Math.max(560, 820 - train.round * 40), off = 300, lead = train.round === 1 ? 1300 : 900;   // 2.2.2 (Sagi): slower, so each color is clearly seen; a longer pause before the first round
   train.seq.forEach((q, k) => {
-    trainLater(() => { trainLit(q, true); FX.pad(q); }, 500 + k * (on + off));
-    trainLater(() => { trainLit(q, false); }, 500 + k * (on + off) + on);
+    trainLater(() => { trainLit(q, true); FX.pad(q); }, lead + k * (on + off));
+    trainLater(() => { trainLit(q, false); }, lead + k * (on + off) + on);
   });
   trainLater(() => { if (!train) return; train.phase = 'input';
     $('trainGrid').querySelectorAll('.tq').forEach(b => { b.disabled = false; });
-    setTxt($('trainState'), t('trainYour', { s: iso('0'), n: iso(String(train.seq.length)) })); }, 500 + train.seq.length * (on + off));
+    setTxt($('trainState'), t('trainYour', { s: iso('0'), n: iso(String(train.seq.length)) })); }, lead + train.seq.length * (on + off));
 }
 function trainTap(q) {
   if (!train || train.phase !== 'input') return;
@@ -4775,7 +4789,7 @@ $('rkX').addEventListener('click', e => { e.stopPropagation(); rkClose(); });
 $('rocketFx').addEventListener('click', () => { if (!rk || !rk.go) return; if (rk.done) rkCollect(); else rk.t0 = performance.now() - RK_WIN * 1000; });   // a tap: skip to the reward
 function renderWarp() {
   const b = $('warpBtn'), inc = baseIncome();
-  b.hidden = !S.seenIntro || S.hold || !(inc > 0); if (b.hidden) return;
+  b.hidden = !S.seenIntro || S.hold || !(inc > 0) || adsEarly(); if (b.hidden) return;
   const n = warpLeft();
   if (S.stageIdx >= 1) tip('warp', 'tipWarp');
   setTxt($('warpText'), n > 0 ? t('warpText', { v: money(inc * WARP_SEC), n }) : t('warpNone'));
@@ -4854,6 +4868,7 @@ function finishIntro() {
 }
 $('introStart').addEventListener('click', () => {
   if (coachStep < 2) track('tutorial_skipped', { step: coachStep + 1 });
+  if (S.exits === 0 && totalSales() === 0 && !S.quietUntil) S.quietUntil = Date.now() + QUIET_MS;   // 2.2.2 (a pre-launch review): 'Skip' was a way around the quiet start: a crowded screen
   coachEnd();
 });
 $('introHelp').addEventListener('click', () => { coachEnd(); openHelp('all', 'helpTitle', 'intro'); });
@@ -7286,11 +7301,11 @@ const Scene = (() => {
     if (off === barsOff) return; barsOff = off; try { window.G2ENative && G2ENative.bars && G2ENative.bars(off); } catch (_) {} }
   // 2.0.5 (a game-UX review): on a phone, turning it on its side opens the full-screen office (the plain page wasted the
   // sides); turning it back closes it, if it opened that way. Not while a window, the garage intro or the tutorial is open.
-  { let auto = false; const mq = matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)');
+  { let auto = false, was = false; const mq = matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)');
     const onTurn = () => {
-      const on = document.body.classList.contains('fullmode');
+      const on = document.body.classList.contains('fullmode'), back = was && !mq.matches; was = mq.matches;   // 2.2.2: held sideways there is no X, so turning back always closes
       if (mq.matches && !on && !PLAIN && S.seenIntro && !sparkOn() && !coachOn() && !document.querySelector('.modal.show') && !document.querySelector('#cele.show')) { auto = true; setFull(true); track('full_auto', {}); }
-      else if (!mq.matches && on && auto) { auto = false; setFull(false); }
+      else if (!mq.matches && on && (auto || back)) { auto = false; setFull(false); }
       if (!on && !mq.matches) auto = false;
     };
     mq.addEventListener ? mq.addEventListener('change', onTurn) : mq.addListener(onTurn);
