@@ -64,7 +64,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .ib{position:relative;width:22px;height:22px;border-radius:50%;background:var(--accent-l);font-size:12px;font-weight:800;line-height:22px;text-align:center;color:var(--accent-t);vertical-align:middle;flex:none}
 
   /* Header */
-  .top{position:relative;overflow:hidden;background:linear-gradient(150deg,#7354FA 0%,#5B3FF0 48%,#2F6BEB 100%);border-radius:24px;padding:10px 14px 12px;color:#fff;
+  .top{position:relative;overflow:hidden;overflow:clip;background:linear-gradient(150deg,#7354FA 0%,#5B3FF0 48%,#2F6BEB 100%);border-radius:24px;padding:10px 14px 12px;color:#fff;
     box-shadow:0 5px 0 #4B2FD6,0 14px 30px rgba(76,52,214,.28)}
   .top::before,.top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
   .top::before{width:220px;height:220px;inset-inline-end:-70px;top:-90px}
@@ -492,6 +492,15 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .goal.done{animation:pop .35s ease-out}
   .goal.sell{background:#FFF4D1;box-shadow:0 0 0 2.5px #FFB800,var(--shadow)}
   .goal.sell .gb i{background:linear-gradient(90deg,#FFD452,#FF9A1F)}
+  /* 3.1.2 (Sagi: 'too many places tell me what to do'): one line in the top card instead of a card of its own */
+  .top .goal{align-self:stretch;width:auto;margin-top:6px;padding:6px 12px;gap:8px;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+  .top .goal .gi{font-size:18px}
+  .top .goal .gl{display:none}
+  .top .goal b{font-size:13px;font-weight:800}
+  .top .goal .gb{height:4px;background:rgba(255,255,255,.22)}
+  .top .goal .gn{color:rgba(255,255,255,.8)}
+  .top .goal.sell{background:rgba(255,212,82,.22);box-shadow:inset 0 0 0 1.5px rgba(255,212,82,.7)}
+  body.goalon #rivalBar{display:none}
   body.early #runClock,body.early #holdBtn,body.early #exitBtn{display:none}
   body.quiet #hub,body.quiet #piggyBtn,body.quiet #warpBtn,body.quiet #evBar{display:none!important}
   @keyframes hand{0%,100%{margin-top:0}50%{margin-top:12px}}
@@ -1186,6 +1195,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     <div class="cashrow"><svg class="ic coinic" aria-hidden="true"><use href="#i-coin"/></svg><div class="cash" id="cash">$0</div></div>
     <div class="incrow"><button class="income" id="income" data-i18n-aria="incAria"></button></div>
     <button class="rival" id="rivalBar" hidden></button>
+    <button class="goal" id="goalBar" hidden><span class="gi" id="goalI">🎯</span><span class="gm"><span class="gl" data-i18n="goalLbl"></span><b id="goalT"></b><span class="gb"><i id="goalFill"></i></span></span><span class="gn" id="goalN"></span></button>   <!-- 3.1.2 (Sagi): the next goal lives in the top card, one line; the weekly line steps aside while it shows -->
     <div class="boostrow" id="boostRow" hidden></div>
     <div class="vrow">
       <div class="vtxt"><button class="val vbtn" data-info="value" data-i18n-aria="infoAria"><span data-i18n="valueLbl"></span> <b id="valuation">$0</b></button>
@@ -1194,7 +1204,6 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     </div>
     <div class="bar"><div id="stageBar"></div></div>
   </header>
-  <button class="goal" id="goalBar" hidden><span class="gi" id="goalI">🎯</span><span class="gm"><span class="gl" data-i18n="goalLbl"></span><b id="goalT"></b><span class="gb"><i id="goalFill"></i></span></span><span class="gn" id="goalN"></span></button>
   <div class="ghost" id="ghostBar" hidden></div>   <!-- 2.0.5: the Founder's Timeline: this company against the last one -->
 
   <div class="office" id="office">
@@ -2123,7 +2132,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v3.1.1', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v3.1.2', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2339,7 +2348,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 3.1.1', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 3.1.2', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -4423,8 +4432,10 @@ function renderGoal() {
     }
   }
   bar.classList.toggle('sell', !!G && G.key === 'goalSell');
-  bar.classList.toggle('dup', !!G && G.key === 'goalStage');   // 3.1.1 (Sagi + game-UX review): the header already shows the next stage and its bar
-  document.body.classList.toggle('roomy', !!G && G.key === 'goalStage' && !newbie());   // not in the garage: there the hand still points at 'Write code'   // 3.1.1: the space of the hidden goal card goes to a bigger office (beginner goals keep 'Write code' on the first screen)
+  const dupSell = !!G && G.key === 'goalSell' && (S.exits || 0) > 0;   // 3.1.2 (Sagi): after the first sale the 'Sell now' card repeats the header's sell button; its room goes to the office
+  bar.classList.toggle('dup', !!G && G.key === 'goalStage' || dupSell);   // 3.1.1 (Sagi + game-UX review): the header already shows the next stage and its bar
+  document.body.classList.toggle('roomy', true);   // 3.1.2 (Sagi): the office is always the big one (the goal card moved into the top card)
+  document.body.classList.toggle('goalon', !!G && !bar.classList.contains('dup'));   // not in the garage: there the hand still points at 'Write code'   // 3.1.1: the space of the hidden goal card goes to a bigger office (beginner goals keep 'Write code' on the first screen)
   if (!G) return;
   let f, n;
   if (G.key === 'goalStage') {
@@ -4487,9 +4498,12 @@ const topSnap = (() => {
   addEventListener('touchcancel', () => { touching = false; later(); }, { passive: true });
   return { check, limit };
 })();
+// 3.1.2: scrollIntoView also scrolls the cards that clip their content (overflow:hidden, like the top card), so tapping
+// 'Sell now' pushed the cash card's top rows out of sight. Only the page scrolls here.
+function centerOnScreen(el) { const r = el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top + r.height / 2 - innerHeight / 2), behavior: 'smooth' }); }
 $('goalBar').addEventListener('click', () => {   // tapping the goal shows where to tap
   const el = goalTarget() || $('tapBtn');
-  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  centerOnScreen(el);
   setTimeout(() => { idleHand = pointAt(goalTarget() || el); handUntil = Date.now() + 3000; }, 450);
   track('goal_tap', { goal: (goalNow() || {}).key });
 });
@@ -7656,7 +7670,7 @@ $('noAdsBtn').addEventListener('click', () => { $('shopModal').classList.remove(
 $('shopBtn').addEventListener('click', () => { renderNoAds(); $('shopModal').classList.add('show'); track('shop_opened'); });
 $('shopClose').addEventListener('click', () => $('shopModal').classList.remove('show'));
 $('mgrHubBtn').addEventListener('click', () => {
-  const b = $('mgrBox'); b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); track('mgr_hub_opened'); });
+  const b = $('mgrBox'); centerOnScreen(b); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); track('mgr_hub_opened'); });
 // 1.8.12: Double income forever
 let x2PriceTxt = null, x2Busy = false;
 function renderX2() {
