@@ -286,6 +286,9 @@
   const dt = ms => ms ? new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)) : '—';
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const count = (list, f) => list.reduce((m, r) => { const k = f(r); if (k != null && k !== '') m[k] = (m[k] || 0) + 1; return m; }, {});
+  // 2.2.3: every language of the game
+  const LANG_HE = { he: 'עברית', en: 'אנגלית', ar: 'ערבית', es: 'ספרדית', pt: 'פורטוגזית', de: 'גרמנית', fr: 'צרפתית', it: 'איטלקית', ru: 'רוסית', id: 'אינדונזית' };
+  const langName = l => LANG_HE[l] || l || '?';
   const dShort = ms => ms ? new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric' }).format(new Date(ms)) : '—';
   // Everything we know about one player (the row opens when tapped)
   function detail(r) {
@@ -296,7 +299,7 @@
       ['תקופה מההתקנה', life + ' ימים'], ['צפה בפרסומות', r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
       ['הותקן לראשונה', dt(r.firstInstall || r.firstSeen)], ['נראה לאחרונה', dt(r.lastSeen)], ['מקור', SRC[r.source] || r.source || '?'],
       ['גרסה', r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?'], ['מכשיר', (r.model || '?') + (r.android ? ' · Android ' + r.android : '')],
-      ['שפה ומדינה', (r.lang === 'he' ? 'עברית' : 'אנגלית') + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
+      ['שפה ומדינה', langName(r.lang) + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
     const h = hiddenIds.has(r.id);
     return `<tr class="det"><td colspan="11"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
       <p style="margin-top:10px"><button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'}</small></p></td></tr>`;
@@ -403,7 +406,7 @@
     [...$('byVersion').children].forEach((el, i) => { const k = vkeys[i]; if (!k) return; el.classList.add('pick'); el.classList.toggle('sel', k === verSel); el.title = 'הצג רק את מי שמשחק ב' + (/^\d/.test(k) ? 'גרסה ' + k : k);
       el.onclick = () => { verSel = verSel === k ? '' : k; render(); if (verSel) $('players').closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     hbars($('byModel'), count(rows, r => r.model || '?'), k => k, 'v');
-    hbars($('byLang'), count(rows, r => (r.lang === 'he' ? 'עברית' : 'אנגלית') + (r.region ? ' · ' + r.region : '')), k => k, 'v');
+    hbars($('byLang'), count(rows, r => langName(r.lang) + (r.region ? ' · ' + r.region : '')), k => k, 'v');
     const F = { all: () => true, today: isToday, week, new: fresh, paid: r => r.noAds || r.x2, cloud: r => r.cloud }[filter];
     const list = rows.filter(F);
     $('nPlayers').textContent = list.length;
