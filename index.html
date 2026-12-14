@@ -481,7 +481,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   #coachHand[hidden]{display:none}
   /* 1.8.8: the first company has a 'next goal' line under the header, a quiet start and fewer numbers */
   .goal{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:0 0 0 2.5px var(--accent),var(--shadow);color:var(--text);text-align:start}
-  .goal[hidden]{display:none}
+  .goal[hidden],.goal.dup{display:none}
   .goal .gi{font-size:26px;line-height:1;flex:none;font-family:"Noto Color Emoji","Rubik",sans-serif}
   .goal .gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .goal .gl{font-size:11px;font-weight:800;color:var(--accent-t);text-transform:uppercase;letter-spacing:.3px}
@@ -516,7 +516,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .modal.bfx{padding:0;background:#05061A;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:58}
   .modal.bfx .sheet{position:relative;max-width:none;max-height:none;width:100%;height:100%;border-radius:0;box-shadow:none;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;color:#fff;background:transparent;
-    padding:calc(18px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));animation:partyIn .35s ease-out}
+    padding:calc(18px + env(safe-area-inset-top)) 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));animation:partyIn .35s ease-out}   /* 3.1.1: Capacitor's --safe-area-inset-* where the WebView gives no env() */
   .modal.bfx .sheet > :not(.bsc){position:relative;z-index:2}
   /* 2.1.1 (Sagi): one language for all four world games, like the rocket: the title and one line at the top, score pills,
      a big start button in the world's color, ✕ before the start, a 3-2-1 countdown, then the shared win screen */
@@ -597,7 +597,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .btrain .tstate{color:#FFD6F2;font-size:18px}
   /* 2.2.2 (Sagi): four big pads in four very clear colors, 2 x 2, no brain; dim until lit, so a lit one is unmistakable */
   .btrain .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(88vw,400px,56vh);max-width:none;aspect-ratio:1;margin:10px auto 0}
-  .btrain .tq{position:relative;border:0;border-radius:26px;font-size:clamp(40px,12vw,58px);color:rgba(255,255,255,.9);aspect-ratio:1;
+  .btrain .tq{position:relative;border:0;border-radius:15%;font-size:clamp(40px,12vw,58px);color:rgba(255,255,255,.9);aspect-ratio:1;
     box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),0 7px 0 rgba(0,0,0,.45);filter:brightness(.62) saturate(.9);transition:filter .12s,transform .12s,box-shadow .12s}
   .btrain .tq.tc0{background:#22C55E}.btrain .tq.tc1{background:#EF4444}.btrain .tq.tc2{background:#FACC15;color:rgba(60,40,0,.8)}.btrain .tq.tc3{background:#3B82F6}
   .btrain .tq:not(:disabled){filter:brightness(.85) saturate(1)}
@@ -624,7 +624,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.bhunt .rain span,.btrain .nn circle,.bwin .bw-rays{animation:none}}
   @media (max-height:540px){   /* a phone on its side */
-    .modal.bfx .sheet{gap:6px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+    .modal.bfx .sheet{gap:6px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(12px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))) calc(20px + env(safe-area-inset-left))}
     .modal.bfx h2{font-size:24px}.modal.bfx p{font-size:13px}
     .bpitch .deck{top:12px;left:4%;transform:none;width:26vw}
     .bpitch .city{bottom:30%}.bpitch .table{height:30%}
@@ -784,6 +784,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .scene{display:block;width:100%;height:auto;aspect-ratio:1.42/1;border-radius:0;background:#1F4FC9;touch-action:pan-y;box-shadow:0 5px 0 #2A1F7A,0 12px 26px rgba(40,20,120,.28);cursor:pointer}
   .office{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 5px 0 #2A1F7A,0 12px 26px rgba(40,20,120,.28)}
   .office .scene{box-shadow:none!important}
+  @media (max-width:600px){body.roomy .office:not(.full){margin-inline:-6px}body.roomy .office:not(.full) .scene{aspect-ratio:1.27/1}}   /* 3.1.1: a bigger office in portrait */
   .office{position:relative}
   .fullbtn{position:absolute;top:10px;inset-inline-start:10px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.92);color:#1F3FA8;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 rgba(10,20,80,.35);z-index:2}
   .fullhud,.fullhint{display:none}
@@ -1009,17 +1010,18 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   body.w-ai .top{background:linear-gradient(150deg,#4A0F6E 0%,#1A0833 50%,#6E1466 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #12052A,0 14px 30px rgba(110,20,120,.4)}
   body.w-ai{background:radial-gradient(900px 460px at 50% -150px,#F2C8FF 0%,rgba(242,200,255,0) 62%),radial-gradient(700px 420px at 100% 105%,#FFC8EC 0%,rgba(255,200,236,0) 60%),linear-gradient(180deg,#F5EAFF 0%,#FFEAF6 100%) fixed}
   body.w-ai .warp.launch .fuel i{background:linear-gradient(90deg,#FF5CC8,#A855F7)}
-  .buy[data-fx=ai]{background:#5A1A8C;box-shadow:inset 0 0 0 1.5px #FF9BE6,0 4px 0 #2E0A50}
-  .buy[data-fx=ai].cant{background:#1E0A35;color:#E3C9F5;box-shadow:inset 0 0 0 1.5px #6A2A9A,0 4px 0 #0D0418;text-shadow:0 1px 2px #000}
-  /* 2.0.1 (Sagi): the AI hire button writes like a chat model: 'generating…' token by token above the price, then 'ready ✓' */
-  .fx .tok{top:6px;left:0;right:0;z-index:3;text-align:center;direction:ltr;white-space:nowrap;font:700 10.5px/1.2 "Consolas","Courier New",monospace;color:#FFB8F2}
-  .fx .tok i{display:inline-block;width:5px;height:10px;margin-inline-start:1px;vertical-align:-1px;background:#FFB8F2;animation:tokBlink .8s steps(1) infinite}
-  @keyframes tokBlink{50%{opacity:0}}
+  /* 3.1.1 (Sagi): the AI hire button is a GPU: 48 cores light up one by one as the money comes in; when it is affordable
+     the whole chip glows. The price sits on a dark label, so it is readable over any number of lit cores. */
+  .buy[data-fx=ai]{background:linear-gradient(135deg,#A855F7,#EC4899);box-shadow:inset 0 0 0 1.5px #FBCFE8,0 4px 0 #4A0F6E}
+  .buy[data-fx=ai].cant{background:#1B1230;color:#F3E8FF;box-shadow:inset 0 0 0 1.5px #A855F7,0 4px 0 #0D0418;text-shadow:none}
+  .fx .cores{inset:4px 5px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(4,1fr);gap:2px}
+  .fx .cores i{border-radius:1.5px;background:#2E2050;transition:background .25s,box-shadow .25s}
+  .fx .cores i.on{background:linear-gradient(180deg,#F0ABFC,#A855F7);box-shadow:0 0 3px #E879F9}
+  .buy[data-fx=ai]:not(.cant) .fx .cores i{background:rgba(255,255,255,.2);box-shadow:none}
   .buy[data-fx=ai].cant .bn{visibility:hidden}
-  .buy[data-fx=ai]:not(.cant):not(.ready) .fx .tok{display:none}
-  .buy[data-fx=ai].ready .fx .tok{color:#fff;background:#5A1A8C}
-  .buy[data-fx=ai].ready .bn{visibility:hidden}
-  @media (prefers-reduced-motion:reduce){.fx .tok i{animation:none}}
+  .buy[data-fx=ai].cant .bc{background:rgba(20,8,40,.8);border-radius:6px;padding:0 5px;color:#fff}
+  .buy[data-fx=ai].ready .fx .cores{animation:gpuOn 1.2s ease-out both}
+  @keyframes gpuOn{0%{filter:brightness(2.2)}100%{filter:none}}
   .buy[data-fx=ai].ready{animation:fxLift 1.2s ease-out}
   .tstate{font-weight:900;font-size:16px;color:var(--accent);margin:4px 0 10px;min-height:22px}
   .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
@@ -2121,7 +2123,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v3.1.0', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v3.1.1', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2337,7 +2339,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 3.1.0', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 3.1.1', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -3098,7 +3100,7 @@ function buildCards() {
 // The real price stays in .bc (screen readers, tests); the cyber price is a separate .bx (hidden from screen readers): the
 // same digits, the cracked ones white and the rest dim, so the price is always readable (1.9.4: no random symbols).
 const FX_STARS = [[52,5],[78,7],[97,12],[99,30],[94,46],[68,47],[40,45],[12,47],[5,30],[8,10],[28,6],[52,5]];
-const FX_TOK = ['gen', 'er', 'at', 'ing', '…'];   // 2.0.1: the AI button's answer, token by token
+const FX_CORES = 48;   // 3.1.1: the AI button's GPU cores (12 x 4)
 function fillBtn(btn, cost) {
   const cant = cost > S.cash, p = cant ? Math.max(0, Math.min(100, S.cash / cost * 100)) : 100;
   const fx = S.world === 'cyber' ? 'cy' : S.world === 'space' ? 'sp' : S.world === 'ai' ? 'ai' : 'ink';
@@ -3111,7 +3113,7 @@ function fillBtn(btn, cost) {
     btn.dataset.fx = fx; btn.dataset.k = '';
     box.innerHTML = fx === 'ink' ? '<span class="hatch"></span><span class="wet"></span><span class="shine"></span>'   /* 1.9.6: no pen (Sagi) */
       : fx === 'cy' ? '<span class="scan"></span><span class="lines"></span>'
-      : fx === 'ai' ? '<span class="tok"></span>'
+      : fx === 'ai' ? '<span class="cores">' + '<i></i>'.repeat(FX_CORES) + '</span>'   /* 3.1.1 (Sagi): a GPU, core by core */
       : '<svg viewBox="0 0 104 52" preserveAspectRatio="none"></svg>'   /* 1.9.6: no flame (Sagi) */;
   }
   const was = btn.classList.contains('cant');
@@ -3133,11 +3135,11 @@ function fillBtn(btn, cost) {
       btn.querySelector('.bx').dir = 'ltr';
     }
   }
-  if (fx === 'ai') {                                                     // 2.0.1: tokens appear as the money comes in
-    const n = FX_TOK.length, k = cant ? Math.floor(p / 100 * n + 1e-9) : n, key = cant ? 'g' + k : 'ok';
-    if (btn.dataset.k !== key) { btn.dataset.k = key;
-      box.querySelector('.tok').innerHTML = cant ? FX_TOK.slice(0, k).join('') + '<i></i>' : 'ready ✓'; }
+  if (fx === 'ai') {                                                     // 3.1.1: one more core lights up as the money comes in
+    const k = cant ? Math.floor(p / 100 * FX_CORES + 1e-9) : FX_CORES;
+    if (btn.dataset.k !== String(k)) { btn.dataset.k = String(k); box.querySelectorAll('.cores i').forEach((c, i) => c.classList.toggle('on', i < k)); }
   }
+
   if (fx === 'sp') {
     const FX_STARS_ = FX_STARS;
     const n = FX_STARS_.length - 1, k = cant ? Math.floor(p / 100 * n + 1e-9) : n;
@@ -4421,6 +4423,8 @@ function renderGoal() {
     }
   }
   bar.classList.toggle('sell', !!G && G.key === 'goalSell');
+  bar.classList.toggle('dup', !!G && G.key === 'goalStage');   // 3.1.1 (Sagi + game-UX review): the header already shows the next stage and its bar
+  document.body.classList.toggle('roomy', !!G && G.key === 'goalStage' && !newbie());   // not in the garage: there the hand still points at 'Write code'   // 3.1.1: the space of the hidden goal card goes to a bigger office (beginner goals keep 'Write code' on the first screen)
   if (!G) return;
   let f, n;
   if (G.key === 'goalStage') {
@@ -4790,8 +4794,21 @@ function openTrain() {
   $('trainModal').classList.add('show');
   for (let q = 0; q < 2; q++) train.seq.push(Math.floor(Math.random() * TRAIN_SYM.length));
   train.phase = 'ready'; setTxt($('trainGo'), t('trainGo')); $('trainGo').hidden = false; setTxt($('trainState'), ''); bfxWait('train', true); trainHud();   // 2.1.1 (Sagi): starts on the button
+  fitTrain(); requestAnimationFrame(fitTrain);   // 3.1.1: once the texts are in
   return true;
 }
+// 3.1.1 (Sagi): on a short screen, or with a long text (German), 'Start' under the pads went below the screen, onto the
+// phone's back/home buttons. The pads shrink so the button ends above the bottom inset (at least 56px from the bottom).
+function fitTrain() {
+  const m = $('trainModal'); if (!m.classList.contains('show')) return;
+  const sh = m.querySelector('.sheet'), g = $('trainGrid'), go = $('trainGo');
+  g.style.width = '';
+  if (go.hidden) return;
+  const pb = parseFloat(getComputedStyle(sh).paddingBottom) || 0, bottom = go.offsetTop + go.offsetHeight + 8;
+  const extra = bottom - (sh.clientHeight - Math.max(pb, 56));
+  if (extra > 0) g.style.width = Math.max(120, g.offsetWidth - extra) + 'px';   // 120: four pads of about 55px still take a finger
+}
+addEventListener('resize', () => { if (train && train.phase === 'ready') fitTrain(); });
 function trainHud() { if (!train) return; setTxt($('trainRnd'), '🧠 ' + iso(Math.max(1, train.round) + '/' + TRAIN_ROUNDS)); setTxt($('trainStp'), '✔ ' + iso(train.step + '/' + Math.max(3, train.seq.length))); }
 $('trainGo').addEventListener('click', () => { if (!train || train.phase !== 'ready') return;
   train.phase = 'count'; $('trainGo').hidden = true; bfxWait('train', false); FX.play('tap'); bfxCount('trainCd', () => { if (train) trainRound(); }); });
@@ -6442,7 +6459,7 @@ const Scene = (() => {
   const SEAT_AT = [1, 3, 6, 10, 25, 50];          // head count at which each new desk appears
   let W = 0, H = 0, dpr = 1, TW = 36, TH = 18, OX = 0, OY = 0, WH = 46;
   let fitKey = '', BW = 0, OXW = 0, PAN = 0, PT = null, down = null, sel = 0, autoSel = {};   // the floor can be wider than the screen: drag sideways to look around
-  const UZ = () => Math.min(1.1, Math.max(.9, TH / 18));      // labels grow a little with the office, not as much as the people
+  const UZ = () => Math.min(1.2, Math.max(.9, TH / 18));   // 3.1.1: 1.1 -> 1.2, bigger badges on the bigger portrait office      // labels grow a little with the office, not as much as the people
   let env = -1, envFrom = -1, envT = -99, bg = {};
   let shown = GENS.map(() => false), prev = GENS.map(() => 0), seatsPrev = GENS.map(() => 0), ready = false;
   let walkers = [], floats = [], parts = [], rings = [], drops = {}, focusI = -1, focusT = -99;
@@ -6493,12 +6510,13 @@ const Scene = (() => {
     const full = document.body.classList.contains('fullmode'), barLeft = he();
     // 2.0.1: the panel column (team card) on one side, the action rail on the other; the office fits between them
     const R = full ? ($('teamBar').offsetWidth || Math.round(Math.min(280, w * .31))) + 18 : 0, Lr = full && !$('fullSide').hidden ? $('fullSide').offsetWidth + 14 : 0;
-    const key = R + ':' + Lr + (barLeft ? 'L' : 'R');
+    const key = R + ':' + Lr + (barLeft ? 'L' : 'R') + (document.body.classList.contains('roomy') ? 'Y' : '');
     if (!w || (w === W && h === H && d === dpr && key === fitKey)) return;
     W = w; H = h; dpr = d; fitKey = key; cv.width = w * d; cv.height = h * d; bg = {};
     // fit the floor and its walls to the height (big and readable); if it is wider than the screen, it can be dragged
     // The whole office, walls included, always fits inside the frame (nothing cut at the edges)
-    TW = Math.min((W - R - Lr - (R ? 24 : 14)) * 2 / (GU + GV), (H - 26) * 2 / ((GU + GV) * .5 + 2.6));
+    const OVER = !full && W < 600 && document.body.classList.contains('roomy') ? 1.15 : 1;   // 3.1.1: in portrait the floor is 15% wider than the screen (drag to see the sides)
+    TW = Math.min((W * OVER - R - Lr - (R ? 24 : 14)) * 2 / (GU + GV), (H - 26) * 2 / ((GU + GV) * .5 + 2.6));
     TH = TW / 2; WH = TH * 2.5;
     BW = Math.max(W, (GU + GV) * TW / 2 + (R ? 30 : 28) + R + Lr);
     OXW = (BW - R - Lr - (GU + GV) * TW / 2) / 2 + GV * TW / 2 + (barLeft ? R : Lr);
