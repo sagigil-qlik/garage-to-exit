@@ -97,6 +97,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   @keyframes nudge{0%,100%{outline:3px solid rgba(255,196,61,0);outline-offset:2px}50%{outline:3px solid rgba(255,196,61,.95);outline-offset:5px}}   /* a glow, the button itself stays still */
   #helpModal .btns{position:sticky;bottom:-20px;background:#fff;padding:10px 0 4px;margin-top:10px}
   #soldModal .sheet{position:relative;z-index:1}
+  @media (max-height:540px){#soldModal .btns{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 20px;background:#fff;z-index:2;box-shadow:0 -8px 12px -8px rgba(30,20,90,.18)}}   /* 4.0.5 (design review): held sideways, 'start a new company' was under the screen */
   #tipbox{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:35;width:min(92vw,440px);pointer-events:none}
   .cash{font-size:34px;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1;text-shadow:0 3px 0 rgba(40,20,140,.35)}
   .income{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;color:#E6FFF4;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
@@ -279,7 +280,8 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .wkick{border:0;font-size:13px;padding:3px 12px 3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.85);cursor:pointer;letter-spacing:.2px}   /* 2.2.2 (Sagi): the world sits over the stage; tap = the worlds window */
   .fhw{display:none}
   @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#fullClose{display:none}}   /* 2.2.2 (Sagi): held sideways, turning the phone back closes it: no X needed */
-  .office.full .fhw{display:inline-flex;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));z-index:3;font-size:12px;padding:3px 10px}   /* 2.2.1 (Sagi): it covered the money; a fixed place at the top by the rail */
+  .office.full .fhw{display:inline-flex;position:absolute;top:calc(8px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));z-index:3;font-size:12px;padding:3px 10px}
+.fhw{pointer-events:auto;cursor:pointer}.fhw::after{content:'\00a0⇄';opacity:.75;font-weight:900}.fhw.one{pointer-events:none;cursor:default}.fhw.one::after{content:none}   /* 4.0.5: a tap opens the worlds */   /* 2.2.1 (Sagi): it covered the money; a fixed place at the top by the rail */
 
   body.fullmode .toast{font-size:12px;padding:5px 10px;border-radius:12px;gap:6px;line-height:1.3;opacity:.95}
   body.fullmode .toast svg.ic{font-size:18px}
@@ -347,7 +349,8 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .surbar[hidden]{display:none}
   .surbar i{display:block;height:4px;width:100%;border-radius:2px;background:linear-gradient(90deg,#1FB868 var(--l,100%),rgba(0,0,0,.14) 0)}
   .surbar.late i{background:linear-gradient(90deg,#FF4D4D var(--l,100%),rgba(0,0,0,.14) 0)}
-  .office.full .surbar{top:64px}
+  .office.full .surbar{top:max(64px,var(--fhTop,64px));left:calc((var(--rw) + 14px + var(--ss) + 100% - var(--pw) - 20px - var(--se)) / 2);max-width:calc(100% - var(--pw) - var(--rw) - 60px - var(--ss) - var(--se))}   /* 4.0.5 (QA): under the world and goal boxes, centered between the rail and the panel (never over the stage box in the panel) */
+  [dir="rtl"] .office.full .surbar{left:calc((var(--pw) + 20px + var(--se) + 100% - var(--rw) - 14px - var(--ss)) / 2)}
   .surbar.at{bottom:auto}   /* 4.0.1: moved out of the way of a surprise (top set in surBannerSpot) */
   body.toastAway:not(.fullmode) #toasts{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}   /* 4.0.1: a message never sits on the office guest */
   body.fullmode.toastAway .office.full #toasts{bottom:auto;top:calc(58px + var(--st))}
@@ -520,6 +523,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   /* 1.9.7: the spark. A new player starts in a dark garage and lights it up with a few taps on the laptop */
   body.sparking{background:#0B0A1F !important}
   body.sparking #app > :not(#office), body.sparking #office .teambar, body.sparking #fullBtn{visibility:hidden}
+  @media (orientation:landscape) and (max-height:540px){body.sparking #app > :not(#office){display:none}body.sparking .coach,body.sparking .coach.attop{bottom:auto;top:calc(10px + env(safe-area-inset-top));left:auto;right:auto;inset-inline-end:calc(10px + env(safe-area-inset-right));transform:none;width:min(34vw,300px)}}   /* 4.0.5 (design review): held sideways, the hidden header took the whole screen and the laptop was under it; the card goes to the top corner, off the laptop */
   body.sparking .coach .cbtns{display:none}
   body.sparking .office{background:transparent;box-shadow:none}
   body.sparkin #app > :not(#office), body.sparkin #office .teambar{animation:sparkIn .7s ease-out both}
@@ -632,7 +636,9 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .modal.bfx.btrain.wait .tgrid{opacity:1;filter:none}
   .modal.bfx.btrain.wait .tq{filter:brightness(1.05) saturate(1.1)}   /* before the start the four colors show at full strength */
   .btrain .nn{opacity:.45}
-  .modal.bfx.btrain .sheet>.cgo{position:static;translate:none;margin:18px auto 0;order:9}   /* 2.2.2: the start button under the pads, so all four colors show before the game */
+  .modal.bfx.btrain .sheet>.cgo{position:static;translate:none;margin:18px auto 0;order:9}
+  @media (orientation:landscape) and (max-height:540px){.modal.bfx.btrain .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:26px;row-gap:6px;align-items:center;max-width:none}.modal.bfx.btrain .sheet>h2,.modal.bfx.btrain .sheet>p,.modal.bfx.btrain .chud,.modal.bfx.btrain .tstate{grid-column:1;margin:0}.modal.bfx.btrain .sheet>.cgo{grid-column:1;grid-row:5;position:static;translate:none;margin:0 auto;padding:12px 24px;font-size:22px}.modal.bfx.btrain .sheet>h2{font-size:clamp(18px,6.2vmin,26px);line-height:1.15}.modal.bfx.btrain .sheet>p{font-size:12.5px;line-height:1.35}.modal.bfx.btrain.wait .tstate{min-height:0}.modal.bfx.btrain .tgrid{grid-column:2;grid-row:1/-1;width:max(120px,min(calc(100vh - 110px),260px));gap:10px;margin:0;align-self:end}}   /* 4.0.5 (Sagi + QA): a low wide screen: two columns, the text and the start button beside the pads (it fell under the screen, then covered the pads) */
+  @container (max-height:540px){.office.full .modal.bfx.btrain .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:26px;row-gap:6px;align-items:center;max-width:none}.office.full .modal.bfx.btrain .sheet>h2,.office.full .modal.bfx.btrain .sheet>p,.office.full .modal.bfx.btrain .chud,.office.full .modal.bfx.btrain .tstate{grid-column:1;margin:0}.office.full .modal.bfx.btrain .sheet>.cgo{grid-column:1;grid-row:5;position:static;translate:none;margin:0 auto;padding:12px 24px;font-size:22px}.office.full .modal.bfx.btrain .sheet>h2{font-size:clamp(18px,6.2vmin,26px);line-height:1.15}.office.full .modal.bfx.btrain .sheet>p{font-size:12.5px;line-height:1.35}.office.full .modal.bfx.btrain.wait .tstate{min-height:0}.office.full .modal.bfx.btrain .tgrid{grid-column:2;grid-row:1/-1;width:max(120px,min(calc(100cqh - 110px),260px));gap:10px;margin:0;align-self:end}}   /* 4.0.5 (QA): inside the full view, the turned one on a portrait phone too, sized by the office */
   .btrain .tstate{font-size:22px;font-weight:800;min-height:1.4em}
   /* the win screen of a world bonus */
   .bwin{position:fixed;inset:0;z-index:61;display:none;place-items:center;background:rgba(5,6,26,.94);padding:20px}
@@ -840,7 +846,7 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fullhud b.bump{animation:fhbump .25s ease-out}
   @keyframes fhbump{50%{transform:scale(1.12)}}
   .fhboost{display:none}
-  .office.full .fhboost:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;position:absolute;top:calc(72px + var(--st));inset-inline-end:calc(10px + var(--se));max-width:var(--pw);max-height:52px;overflow:hidden;justify-content:flex-end;z-index:2;pointer-events:none}
+  .office.full .fhboost:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;position:absolute;top:var(--fhbT,calc(72px + var(--st)));inset-inline-end:calc(10px + var(--se));max-width:var(--pw);max-height:var(--fhbH,52px);overflow:hidden;justify-content:flex-end;z-index:2;pointer-events:none}
   .office.full .fhboost .bchip{background:rgba(20,16,70,.72);font-size:12px;padding:2px 8px}
   /* 2.0.1 (Sagi, a game-UI review): three columns. An action rail on the line's start edge, the office in the middle (the
      hero), a panel column on the end edge: money, sell and close at the top, boost chips, a compact team card at the bottom.
@@ -870,6 +876,16 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fhsell{display:none}
   .office.full .fullhud .fhsell:not([hidden]){width:auto;display:flex;align-items:center;gap:4px;height:38px;padding:0 11px;font-size:13px!important;border-radius:99px;background:linear-gradient(180deg,#FFD84D,#F0A000);color:#3A2200;font:900 14px Rubik,system-ui,sans-serif;white-space:nowrap}
   .office.full .fullhud .fhsell.hot{animation:rkPulse 1.1s ease-in-out infinite}
+  .fhstage{display:none}
+  .office.full .fhstage:not([hidden]){display:flex;align-items:center;gap:7px;position:absolute;top:calc(70px + var(--st));inset-inline-end:calc(10px + var(--se));width:var(--pw);box-sizing:border-box;background:rgba(20,16,70,.82);color:#fff;border-radius:14px;padding:5px 10px 6px 7px;z-index:2;text-align:start;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}   /* 4.0.5 (Sagi): the company stage in the wide view */
+  .fhstage .si{width:28px;height:28px;flex:none;display:grid;place-items:center}.fhstage .si svg{width:28px;height:28px}
+  .fhstage .sm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .fhstage .st{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .fhstage b{font-size:12.5px;font-weight:800;line-height:1.2;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}   /* QA: wraps, like the header ('Erste Finanzierungsrunde' takes 3 lines in a narrow panel) */
+  body.nozero .office.full #fhInc,body.nozero .office.full #fhVal{display:none}   /* 4.0.5 (design review): no '$0/sec · value $0' before the first hire, as in portrait */
+  .fhstage small{font-size:11px;font-weight:700;opacity:.75;flex:none}
+  .fhstage .gb{height:5px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .fhstage .gb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD84A,#FFB800);transition:width .3s}
   .fhgoal{display:none}
   .office.full .fhgoal:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:calc(40px + var(--st));inset-inline-start:calc(var(--rw) + 14px + var(--ss));width:min(240px,calc(100% - var(--pw) - var(--rw) - 150px));background:rgba(20,16,70,.78);color:#fff;border-radius:14px;padding:6px 10px;z-index:2;text-align:start}
   .fhgoal .gi{font-size:20px;line-height:1}
@@ -880,6 +896,14 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
   .fhgoal.sell{box-shadow:0 0 0 2.5px #FFD23F}
   .office.full .modal{position:absolute;z-index:6;padding:10px}   /* the equipment window inside the full view: sized to the (turned) office, not to the phone */
   .office.full .modal .sheet{max-height:100%;max-width:min(460px,70%)}
+  .office.full .modal [data-info],.office.full #exitXpHow{display:none}   /* 4.0.5 (design review): the help opens outside the full view and threw the player out of it */
+  /* 4.0.5 (Sagi): the worlds window in the wide view is as small as in portrait: no long text (it is in the help), no second close button, tighter rows */
+  .office.full #worldModal .sheet{max-width:min(360px,72%);padding-top:10px;padding-bottom:12px}
+  .office.full #worldModal .sheet>p,.office.full #worldModal #worldClose{display:none}
+  .office.full #worldModal h2{font-size:18px;margin-bottom:4px}
+  .office.full #worldModal .wcard{padding-block:6px;margin-block:6px;min-height:0}
+  .office.full #worldModal .wcard .mi{font-size:24px}
+  .office.full #worldModal .dailynote{font-size:11.5px;margin-top:6px}
   .fullhud span{font-size:11.5px;font-weight:700;color:#C9F7DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fullhud button{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:#1A1446;font-size:18px;font-weight:900}
   .office.full .fullhint.show{display:flex;flex-direction:column;align-items:center;gap:8px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,16,70,.8);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;z-index:3;pointer-events:none}
@@ -1233,7 +1257,8 @@ if (WEB_CLOSED && /(^|\.)github\.io$/.test(location.hostname)) location.replace(
     <button class="surbar" id="surBar" hidden><span id="surBarT"></span><i></i></button>
     <button class="surx2" id="surX2" hidden></button>
     <button class="fullbtn" id="fullBtn" data-i18n-aria="fullOpen"><svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="fhw wchip" id="fhWorld"></span>
+    <span class="fhw wchip" id="fhWorld" role="button" tabindex="0"></span>
+    <div class="fhstage" id="fhStage" hidden><span class="si" id="fhStageI"></span><span class="sm"><span class="st"><b id="fhStageN"></b><small id="fhStageK"></small></span><span class="gb"><i id="fhStageF"></i></span></span></div>
     <div class="fullhud"><span class="fhm"><b id="fhCash"></b><span id="fhInc"></span><span id="fhVal" class="fhval"></span></span><button class="fhsell" id="fhSell" hidden></button><button id="fullClose" data-i18n-aria="fullClose">✕</button></div>
     <button class="fhgoal" id="fhGoal" hidden><span class="gi">🎯</span><span class="gm"><b id="fhGoalT"></b><span class="gb"><i id="fhGoalF"></i></span></span></button>
     <div class="fullside" id="fullSide" hidden></div>
@@ -2155,7 +2180,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v4.0.4', setHaptic:'Vibration', hapOn:'Vibration: on', hapOff:'Vibration: off', suiteSign:'C-Suite', suiteNew:'New: the glass executive suite! Your managers moved upstairs', worldBorn:'New world: {w}! Your new company: {name}', goalMeanwhile:'Meanwhile: hire {name} ({v})', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v4.5.0', setHaptic:'Vibration', hapOn:'Vibration: on', hapOff:'Vibration: off', suiteSign:'C-Suite', suiteNew:'New: the glass executive suite! Your managers moved upstairs', worldBorn:'New world: {w}! Your new company: {name}', goalMeanwhile:'Meanwhile: hire {name} ({v})', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2371,7 +2396,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'{name} מוכן שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 4.0.4', setHaptic:'רטט', hapOn:'רטט: פועל', hapOff:'רטט: כבוי', suiteSign:'הנהלה', suiteNew:'חדש: סוויטת המנהלים מזכוכית! המנהלים עלו לקומה השנייה', worldBorn:'עולם חדש: {w}! החברה החדשה שלך: {name}', goalMeanwhile:'בינתיים: גייס {name} ({v})', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 4.5.0', setHaptic:'רטט', hapOn:'רטט: פועל', hapOff:'רטט: כבוי', suiteSign:'הנהלה', suiteNew:'חדש: סוויטת המנהלים מזכוכית! המנהלים עלו לקומה השנייה', worldBorn:'עולם חדש: {w}! החברה החדשה שלך: {name}', goalMeanwhile:'בינתיים: גייס {name} ({v})', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -2958,6 +2983,8 @@ function seasonInfo(ms = Date.now()) {
 }
 const tapValue = () => (1 + 0.15 * income()) * (1 + up('tap'));   // 1.8.12: 15% of a second of income (5% made taps worthless later on)
 const stageIndex = v => { let k = 0; STAGES.forEach((s, i) => { if (v >= s.v) k = i; }); return k; };
+function stageFill(val, k) { const nx = STAGES[k + 1]; if (!nx) return 100;   // the bar to the next stage, log scale from $1,000 (1.8.13)
+  const a = Math.log10(Math.max(STAGES[k].v, 1000) + 1), b = Math.log10(nx.v), c = Math.log10(val + 1); return Math.min(100, Math.max(0, (c - a) / (b - a) * 100)); }
 
 function unitCost(i) { return GENS[i].cost * Math.pow(R, S.owned[i]) * (mgrOn('cfo') ? 1 - cfoCut() : 1) * (1 - .03 * up('recruit')); }   // 2.1.1: the recruiter   // CFO: hiring sale
 function costN(i, n) { return unitCost(i) * (Math.pow(R, n) - 1) / (R - 1); }
@@ -3224,8 +3251,7 @@ function render(force) {
   $('stageName').textContent = stageName(k); $('stageName').classList.toggle('long', stageName(k).length > 16);   // 3.1.4: long names (German 'Erste Finanzierungsrunde') a bit smaller
   worldBadge();
   if (nx) {
-    const a = Math.log10(Math.max(STAGES[k].v, 1000) + 1), b = Math.log10(nx.v), c = Math.log10(val + 1);   // 1.8.13: from $1,000
-    $('stageBar').style.width = Math.min(100, Math.max(0, (c - a) / (b - a) * 100)) + '%';
+    $('stageBar').style.width = stageFill(val, k) + '%';
     $('nextStage').textContent = t('nextStage', { name: stageName(k + 1), v: money(nx.v) });
   } else { $('stageBar').style.width = '100%'; $('nextStage').textContent = t('topStage'); }
   // How long the current company has been running (the weekly competition gives a speed bonus under an hour)
@@ -4064,11 +4090,12 @@ const fsClock = ms => {
 function renderFullSide() {
   const box = $('fullSide'), now = Date.now(), mg = MGRS.filter(m => mgrSt(m.id).c > 0);
   const gv = gearVisible(), can = gv.filter(x => !S.gear[x.id] && x.cost <= S.cash).length, gear = !$('gearBtn').hidden;
-  const bon = !$('launchBtn').hidden, pig = !$('piggyBtn').hidden, x2 = !$('boostBtn').hidden;
-  const key = mg.map(m => m.id).join() + (gear ? '+g' : '') + (bon ? '+b' : '') + (pig ? '+p' : '') + (x2 ? '+x' : '') + S.world + S.lang;
+  const bon = !$('launchBtn').hidden, pig = !$('piggyBtn').hidden, x2 = !$('boostBtn').hidden, mis = !$('misBtn').hidden;   // 4.0.5 (Sagi): the missions in the wide view too
+  const key = mg.map(m => m.id).join() + (gear ? '+g' : '') + (mis ? '+m' : '') + (bon ? '+b' : '') + (pig ? '+p' : '') + (x2 ? '+x' : '') + S.world + S.lang;
   if (key !== fsKey) { fsKey = key;
     box.innerHTML = mg.map(m => `<button class="fsb" data-fs="${m.id}" aria-label="${esc(mgrName(m.id))}"><span class="c">${mgrIcon(m.id)}</span><small></small></button>`).join('')
       + (gear ? `<button class="fsb" data-fs="gear" aria-label="${esc(t('gearTitle'))}"><span class="c">🛋️</span><small></small><i class="n"></i></button>` : '')   /* 2.0.1: the icon and the count say it */
+      + (mis ? `<button class="fsb" data-fs="mis" aria-label="${esc(t('misTitle'))}"><span class="c">🎯</span><small></small></button>` : '')
       + (bon ? `<button class="fsb" data-fs="bonus" aria-label="${esc(t(BONUS[S.world].title))}"><span class="c">${S.world === 'soft' ? '🤝' : BONUS[S.world].ic}</span><small></small></button>` : '')
       + (pig ? `<button class="fsb" data-fs="piggy" aria-label="${esc(t('piggyTitle'))}"><span class="c">🐷</span><small></small></button>` : '')
       + (x2 ? `<button class="fsb" data-fs="x2" aria-label="${esc(t('boostTitle'))}"><span class="c"><b dir="ltr">×2</b></span><small></small></button>` : ''); }
@@ -4079,6 +4106,8 @@ function renderFullSide() {
     setTxt(b.querySelector('small'), on ? fsClock(st.until - now) : wait ? fsClock(st.ready - now) : t('fsReady')); });
   const g = box.querySelector('[data-fs="gear"]');
   if (g) { setTxt(g.querySelector('.n'), can ? String(can) : ''); g.classList.toggle('ready', can > 0 && !S.hold); }
+  const mb = box.querySelector('[data-fs="mis"]');
+  if (mb) { const ml = missionsToday().list, md = ml.filter(m => m.done).length; mb.classList.toggle('ready', $('misBtn').classList.contains('has')); setTxt(mb.querySelector('small'), iso(md + '/' + ml.length)); }
   const bb = box.querySelector('[data-fs="bonus"]');
   if (bb) { const r = launchReady(); bb.classList.toggle('ready', r); bb.classList.toggle('wait', !r);
     setTxt(bb.querySelector('small'), r ? t('fsReady') : iso(Math.floor(Math.min(1, (S.fuel || 0) / LAUNCH_FILL_SEC) * 100) + '%')); }
@@ -4092,9 +4121,21 @@ function renderFullSide() {
   const eg = exitGain(), sb = $('fhSell');
   sb.hidden = eg < 1 || document.body.classList.contains('early') || S.hold;
   if (!sb.hidden) { setTxt(sb, '🏁 ' + t('fhSell', { n: iso('+' + fmt(eg)) })); sb.classList.toggle('hot', $('exitBtn').classList.contains('hot')); }
-  const gb = $('goalBar'), fg = $('fhGoal');
-  fg.hidden = gb.hidden || S.hold || (!sb.hidden && gb.classList.contains('sell'));   // 2.0.1: no second 'sell' when the button is there
+  // 4.0.5 (Sagi): the company stage, as in the header: icon, name, N/16 and the bar to the next stage
+  $('fhWorld').classList.toggle('one', !S.worldOpen); $('fhWorld').tabIndex = S.worldOpen ? 0 : -1;
+  const fs = $('fhStage'), fv = valuation(), k = stageIndex(fv), si = $('fhStageI');
+  fs.hidden = document.body.classList.contains('nozero');
+  if (!fs.hidden) { if (si.dataset.k !== String(k)) { si.innerHTML = svgIcon('s-' + STAGES[k].id); si.dataset.k = k; }
+    setTxt($('fhStageN'), stageName(k)); setTxt($('fhStageK'), iso((k + 1) + '/' + STAGES.length)); $('fhStageF').style.width = stageFill(fv, k) + '%'; }   // QA: its own value (render() updates the header bar after this)
+  const gb = $('goalBar'), fg = $('fhGoal'), G = goalNow();
+  fg.hidden = gb.hidden || S.hold || (!sb.hidden && gb.classList.contains('sell')) || (!fs.hidden && !!G && G.key === 'goalStage');   // 2.0.1: no second 'sell' when the button is there; 4.0.5: the stage box already shows the next stage
   if (!fg.hidden) { setTxt($('fhGoalT'), $('goalT').textContent); $('fhGoalF').style.width = $('goalFill').style.width; fg.classList.toggle('sell', gb.classList.contains('sell')); }
+  // 4.0.5 (design review): the stage box sits in the panel column under the money (at the office's edge it hid a team's bubble);
+  // the boost chips go under it, never over the team card; the surprise banner goes under the world and goal boxes
+  const of = $('office'), tb = $('teamBar'), bT = fs.hidden || !fs.offsetHeight ? 0 : fs.offsetTop + fs.offsetHeight + 6;
+  const bH = bT ? Math.max(0, Math.min(52, tb.offsetTop - bT - 6)) : 52, low = [$('fhWorld'), fg].filter(e => !e.hidden && e.offsetHeight).reduce((m, e) => Math.max(m, e.offsetTop + e.offsetHeight), 0);
+  const fk = bT + ':' + bH + ':' + low;
+  if (of._fk !== fk) { of._fk = fk; of.style.setProperty('--fhbT', bT ? bT + 'px' : ''); of.style.setProperty('--fhbH', bH + 'px'); of.style.setProperty('--fhTop', (low + 8) + 'px'); }
 }
 $('fullSide').addEventListener('click', e => {
   const b = e.target.closest('[data-fs]'); if (!b) return;
@@ -4102,6 +4143,7 @@ $('fullSide').addEventListener('click', e => {
   if (id === 'gear') { renderGear(); $('gearModal').classList.add('show'); track('gear_opened', { full: 1 }); return; }
   if (id === 'bonus') { if (!launchReady()) toast($('launchText').textContent, null, 2200, null, true); else launch(); return; }
   if (id === 'piggy') return $('piggyBtn').click();
+  if (id === 'mis') return $('misBtn').click();
   if (id === 'x2') return $('boostBtn').click();
   const st = S.mgr[id], now = Date.now();
   if (now < st.until) return;
@@ -4111,11 +4153,15 @@ $('fullSide').addEventListener('click', e => {
 $('fhSell').addEventListener('click', () => $('exitBtn').click());
 $('fhGoal').addEventListener('click', () => { if ($('goalBar').classList.contains('sell')) $('exitBtn').click(); });
 // Windows that open inside the full view (turned with it): they move into the office while it is full, and back after.
-const FULL_WINS = ['gearModal', 'exitModal', 'piggyModal', 'pitchModal', 'huntModal', 'trainModal', 'renameModal', 'rocketFx'];
+const FULL_WINS = ['gearModal', 'misModal', 'worldModal', 'exitModal', 'piggyModal', 'pitchModal', 'huntModal', 'trainModal', 'renameModal', 'rocketFx'];
 function fullWins(on) {
-  FULL_WINS.forEach(id => { const el = $(id);
-    if (on) { if (!el._home) el._home = [el.parentNode, el.nextSibling]; $('office').appendChild(el); }
-    else if (el._home && el.parentNode === $('office')) el._home[0].insertBefore(el, el._home[1]); });
+  if (on) { FULL_WINS.forEach(id => { const el = $(id); if (!el._home) el._home = [el.parentNode, el.nextSibling]; $('office').appendChild(el); }); return; }
+  // 4.0.5: a window's next sibling may be another of these windows, still in the office (insertBefore threw and every window
+  // stayed there): put back first the ones whose place is free, so each lands in its own spot
+  let left = FULL_WINS.map(id => $(id)).filter(el => el._home && el.parentNode === $('office'));
+  for (let k = 0; k < FULL_WINS.length && left.length; k++)
+    left = left.filter(el => { const [p, n] = el._home; if (n && n.parentNode !== p) return true; p.insertBefore(el, n); return false; });
+  left.forEach(el => el._home[0].appendChild(el));
 }
 
 // Managers
@@ -4666,6 +4712,9 @@ function renderWorlds() {
 }
 $('worldBar').addEventListener('click', () => { renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened'); });
 $('wChip').addEventListener('click', () => { renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened', { from: 'chip' }); });
+$('fhWorld').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fhWorld').click(); } });
+$('fhWorld').addEventListener('click', () => { if (!S.worldOpen) return;   // QA: one world only: a label, as in portrait (no ⇄)
+  renderWorlds(); $('worldModal').classList.add('show'); track('worlds_opened', { from: 'full' }); });   // 4.0.5 (Sagi): switch worlds from the wide view (the window opens inside it)
 $('worldClose').addEventListener('click', () => $('worldModal').classList.remove('show'));
 $('worldList').addEventListener('click', e => { const b = e.target.closest('button[data-world]'); if (!b) return; $('worldModal').classList.remove('show'); switchWorld(b.dataset.world); });
 // 1.8.0 balance: players who were already past the point where the bonus changes get a manager card of each kind, once.
@@ -4884,7 +4933,7 @@ function fitTrain() {
   const m = $('trainModal'); if (!m.classList.contains('show')) return;
   const sh = m.querySelector('.sheet'), g = $('trainGrid'), go = $('trainGo');
   g.style.width = '';
-  if (go.hidden) return;
+  if (go.hidden || $('office').contains(m) || matchMedia('(orientation:landscape) and (max-height:540px)').matches) return;   // 4.0.5: wide and low, or inside the full view: the CSS places the button
   const pb = parseFloat(getComputedStyle(sh).paddingBottom) || 0, bottom = go.offsetTop + go.offsetHeight + 8;
   const extra = bottom - (sh.clientHeight - Math.max(pb, 56));
   if (extra > 0) g.style.width = Math.max(120, g.offsetWidth - extra) + 'px';   // 120: four pads of about 55px still take a finger
@@ -7793,6 +7842,8 @@ const Scene = (() => {
     const x = surBox(), r = cv.getBoundingClientRect(), T = turned();
     const map = (cx, cy) => T ? [cy - r.top, r.right - cx] : [cx - r.left, cy - r.top];   // screen -> office drawing, as 'at' does
     const f = boxes.find(k => k.i === FOUNDER), keep = [x].concat(f ? [[f.x0, f.y0, f.x1, f.y1]] : []);   // the banner is a button: never over the founder either
+    if (document.body.classList.contains('fullmode')) ['fhWorld', 'fhStage', 'fhGoal'].forEach(id => { const e = $(id); if (e.hidden || !e.offsetWidth) return;   // 4.0.5 (QA): nor over the world, stage and goal boxes
+      const a = e.getBoundingClientRect(), p = map(a.left, a.top), q = map(a.right, a.bottom); keep.push([Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])]); });
     const cross = (el, y) => { const a = el.getBoundingClientRect(); if (!a.width) return false; const p = map(a.left, a.top), q = map(a.right, a.bottom);
       return Math.min(p[0], q[0]) < y[2] + 6 && y[0] - 6 < Math.max(p[0], q[0]) && Math.min(p[1], q[1]) < y[3] + 6 && y[1] - 6 < Math.max(p[1], q[1]); };
     const over = el => cross(el, x), hits = () => keep.some(y => cross(b, y));
@@ -8394,15 +8445,21 @@ $('verLbl').addEventListener('click', () => {
 });
 
 /* ================= Android app hooks (called from native.js) ================= */
-const MODAL_ORDER = ['vidModal', 'cloudModal', 'renameModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'acctModal', 'acctMgrModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
+const MODAL_ORDER = ['vidModal', 'cloudModal', 'renameModal', 'tmModal', 'incModal', 'x2Modal', 'noAdsModal', 'shopModal', 'langModal', 'setModal', 'worldModal', 'confirmModal', 'gearModal', 'evModal', 'misModal', 'albumModal', 'upModal', 'piggyModal', 'weekModal', 'dailyModal', 'soldModal', 'nickModal', 'acctModal', 'acctMgrModal', 'lbModal', 'offlineModal', 'exitModal', 'devModal', 'stagesModal', 'helpModal', 'introModal'];
 window.__g2eHooks = {
   // Android back button: close the top window. Returns true when something was closed.
   onBack() {
     if ($('adLoading').classList.contains('show') || $('ad').classList.contains('show')) return true;
     if ($('cele').classList.contains('show')) { celeClose(true); return true; }
-    if (typeof Scene !== 'undefined' && Scene.isFull()) { Scene.full(false); return true; }
+    // 4.0.5 (QA): the win screen and the world bonus games: Back closes them while that is allowed (before the start), and never leaves the app mid-game
+    if ($('bonusWin').classList.contains('show')) { bonusWinHide(); return true; }
+    for (const [m, x] of [['rocketFx', 'rkX'], ['trainModal', 'trainX'], ['huntModal', 'huntX'], ['pitchModal', 'pitchX']])
+      if ($(m).classList.contains('show')) { if (!$(x).hidden) $(x).click(); return true; }
+    const full = typeof Scene !== 'undefined' && Scene.isFull();
+    // 4.0.5 (QA): in the full view a window open inside it closes first (the full view stays); Back again leaves the full view
+    if (full && !MODAL_ORDER.some(id => $(id).classList.contains('show') && $('office').contains($(id)))) { Scene.full(false); return true; }
     for (const id of MODAL_ORDER) {
-      if (!$(id).classList.contains('show')) continue;
+      if (!$(id).classList.contains('show') || (full && !$('office').contains($(id)))) continue;
       if (id === 'dailyModal') claimDaily(1);
       else if (id === 'weekModal') claimWeek();
       else if (id === 'soldModal') closeSold();
