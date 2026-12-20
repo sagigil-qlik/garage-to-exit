@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0E1C">
 <title>דשבורד · The Crazy Exit</title>
-<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=4">
 <style>
   /* 7.12.2026: dark analytics look (KPI cards, activity chart, funnel, donut, sortable player table) */
   :root{--bg:#070B17;--panel:#0F1528;--panel2:#131B33;--line:#1F2A4A;--text:#E8ECFF;--muted:#8A93B8;--dim:#5B6488;
@@ -154,7 +154,7 @@
 <body>
 <div class="wrap">
   <header>
-    <img src="icon-192.png?v=2" alt="">
+    <img src="icon-192.png?v=4" alt="">
     <h1>Analytics<b>האקזיט המטורף</b></h1>
     <span class="note" id="who"></span>
     <button id="refresh" hidden>⟳ רענון</button>
@@ -220,7 +220,7 @@
     </div>
     <div class="g-2">
       <div class="panel"><h2>הטבלה השבועית <small>10 הראשונים</small></h2><div class="lb" id="lb"></div></div>
-      <div class="panel"><h2>דגמי מכשירים</h2><div class="bars" id="byModel"></div></div>
+      <div class="panel"><h2>מדינות <small>לפי הגדרות השפה בטלפון</small></h2><div class="bars" id="byCountry"></div></div>
     </div>
 
     <div class="panel">
@@ -291,6 +291,9 @@
   const dt = ms => ms ? new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)) : '—';
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const count = (list, f) => list.reduce((m, r) => { const k = f(r); if (k != null && k !== '') m[k] = (m[k] || 0) + 1; return m; }, {});
+  // 20.12.2026 (Sagi): countries instead of device models. The country is the region of the phone's language setting (navigator.language), not GPS.
+  const countryHe = (() => { let dn = null; try { dn = new Intl.DisplayNames(['he'], { type: 'region' }); } catch (_) {}
+    return k => { const c = String(k || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(c)) return 'לא ידוע'; try { return (dn && dn.of(c)) || c; } catch (_) { return c; } }; })();
   // 2.2.3: every language of the game
   const LANG_HE = { he: 'עברית', en: 'אנגלית', ar: 'ערבית', es: 'ספרדית', pt: 'פורטוגזית', de: 'גרמנית', fr: 'צרפתית', it: 'איטלקית', ru: 'רוסית', id: 'אינדונזית' };
   const langName = l => LANG_HE[l] || l || '?';
@@ -410,7 +413,7 @@
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
     [...$('byVersion').children].forEach((el, i) => { const k = vkeys[i]; if (!k) return; el.classList.add('pick'); el.classList.toggle('sel', k === verSel); el.title = 'הצג רק את מי שמשחק ב' + (/^\d/.test(k) ? 'גרסה ' + k : k);
       el.onclick = () => { verSel = verSel === k ? '' : k; render(); if (verSel) $('players').closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
-    hbars($('byModel'), count(rows, r => r.model || '?'), k => k, 'v');
+    hbars($('byCountry'), count(rows, r => countryHe(r.region)), k => k, 'v');
     hbars($('byLang'), count(rows, r => langName(r.lang) + (r.region ? ' · ' + r.region : '')), k => k, 'v');
     const F = { all: () => true, today: isToday, week, new: fresh, paid: r => r.noAds || r.x2, cloud: r => r.cloud }[filter];
     const list = rows.filter(F);
