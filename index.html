@@ -2216,7 +2216,7 @@ const STR = {
     weekPrizeToast:'Weekly prize: {v}',
     notifMgr:'{name} is ready again. Open the game for a boost!', notifEvent:'The weekend event has started: one team earns ×{m}, and goals give prizes!',
     notifWeekEnd:'The weekly competition ends in 4 hours. You have {p} points: one more sale?',
-    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v4.7.0', setHaptic:'Vibration', hapOn:'Vibration: on', hapOff:'Vibration: off', suiteSign:'C-Suite', suiteNew:'New: the glass executive suite! Your managers moved upstairs', worldBorn:'New world: {w}! Your new company: {name}', goalMeanwhile:'Meanwhile: hire {name} ({v})', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
+    xpLbl:'Experience points:', xpBonus:'(income bonus {p})', xpNextLine:'Next point: {v} more earnings', xpNextSale:'Selling now: +{n} · next point: {v} more', xpFirstLine:'First sale: +{n} points in {v} more earnings', kvNextXp:'Next point after that', version:'v4.7.1', setHaptic:'Vibration', hapOn:'Vibration: on', hapOff:'Vibration: off', suiteSign:'C-Suite', suiteNew:'New: the glass executive suite! Your managers moved upstairs', worldBorn:'New world: {w}! Your new company: {name}', goalMeanwhile:'Meanwhile: hire {name} ({v})', langBtn:'עברית', shareBeat:'Can you beat me? 🚀', unitS:' s', unitMin:' min', langPickT:'Language',
     adLoading:'Loading the ad…', adCancelled:'The ad was closed before the end, so there is no reward this time.',
     adFailed:'No ad is available right now. Try again in a minute.', adNotReady:'Ads are still loading. Try again in a few seconds.',
     surInvestor:'An investor brought {m}!', surPizza:'Pizza for the team! ×3 all income for {s} seconds. Multiplies with your other boosts', surBug:'Bug fixed! {m}',
@@ -2433,7 +2433,7 @@ const STR = {
     weekPrizeToast:'פרס שבועי: {v}',
     notifMgr:'היכולת של {name} מוכנה שוב. היכנס למשחק לקבלת בוסט!', notifEvent:'אירוע סוף השבוע התחיל: צוות אחד מרוויח פי {m}, ויעדים נותנים פרסים!',
     notifWeekEnd:'התחרות השבועית נגמרת בעוד 4 שעות. יש לך {p} נקודות: עוד מכירה?',
-    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 4.7.0', setHaptic:'רטט', hapOn:'רטט: פועל', hapOff:'רטט: כבוי', suiteSign:'הנהלה', suiteNew:'חדש: סוויטת המנהלים מזכוכית! המנהלים עלו לקומה השנייה', worldBorn:'עולם חדש: {w}! החברה החדשה שלך: {name}', goalMeanwhile:'בינתיים: גייס {name} ({v})', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
+    xpLbl:'נקודות ניסיון:', xpBonus:'(בונוס הכנסה {p})', xpNextLine:'הנקודה הבאה: עוד {v} של הכנסה', xpNextSale:'במכירה עכשיו: +{n} · הנקודה הבאה: עוד {v}', xpFirstLine:'מכירה ראשונה: +{n} נקודות בעוד {v} של הכנסה', kvNextXp:'הנקודה שאחריה', version:'גרסה 4.7.1', setHaptic:'רטט', hapOn:'רטט: פועל', hapOff:'רטט: כבוי', suiteSign:'הנהלה', suiteNew:'חדש: סוויטת המנהלים מזכוכית! המנהלים עלו לקומה השנייה', worldBorn:'עולם חדש: {w}! החברה החדשה שלך: {name}', goalMeanwhile:'בינתיים: גייס {name} ({v})', langBtn:'English', shareBeat:'תעקוף אותי? 🚀', unitS:' שנ\'', unitMin:' דק\'', langPickT:'שפה',
     adLoading:'טוען פרסומת…', adCancelled:'הפרסומת נסגרה לפני הסוף, ולכן הפעם אין פרס.',
     adFailed:'אין כרגע פרסומת זמינה. נסה שוב בעוד דקה.', adNotReady:'הפרסומות עוד נטענות. נסה שוב בעוד כמה שניות.',
     surInvestor:'משקיע הביא {m}!', surPizza:'פיצה לצוות! פי 3 לכל ההכנסה ל-{s} שניות. מוכפל עם שאר הבונוסים', surBug:'תיקנת את הבאג! {m}',
@@ -8437,7 +8437,7 @@ const Scene = (() => {
     track('visitor', { kind });
   }
   function visTick() {
-    const stop = reduce || sparkOn() || !S.seenIntro || quiet() || W < 120;
+    const stop = sparkOn() || !S.seenIntro || quiet() || W < 120;
     if (stop || (vis && (now - vis.t0 > vis.ttl || now < vis.t0))) { vis = null; visNext = now + visGap(); return; }
     if (vis || window.G2E_PLAIN) return;                                  // older tests tap the office at fixed points
     if (visNext < 0 || now - visNext > 120) visNext = now + 10 + Math.random() * 5;   // the first one soon after the start
@@ -8724,7 +8724,7 @@ const Scene = (() => {
     raf = null;
     if (!onScreen || document.hidden || held) return;
     raf = requestAnimationFrame(loop);
-    if (ts - lastDraw < (reduce ? 500 : 33)) return;                     // about 30 frames a second
+    if (ts - lastDraw < (reduce && !vis ? 500 : 33)) return;             // about 30 frames a second; 4.7.1: a passer-by moves smoothly with reduced motion too (Sagi)
     lastDraw = ts; draw(ts / 1000);
   }
   const kick = () => { if (!raf && onScreen && !document.hidden && !held) raf = requestAnimationFrame(loop); };
