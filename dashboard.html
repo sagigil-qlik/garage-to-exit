@@ -48,6 +48,7 @@
 
   /* KPI cards */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpis .ads{box-shadow:0 0 0 1px rgba(251,191,36,.4),0 0 18px rgba(251,191,36,.12)}
   .kpi{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px;background:linear-gradient(160deg,rgba(22,32,60,.95),rgba(12,18,36,.95));box-shadow:0 0 0 1px var(--line)}
   .kpi.hl{box-shadow:var(--glow)}
   .kpi.money{box-shadow:0 0 0 1px rgba(52,211,153,.4),0 0 18px rgba(52,211,153,.15)}
@@ -67,6 +68,8 @@
   .g-2{display:grid;grid-template-columns:3fr 2fr;gap:14px}
   .side{display:flex;flex-direction:column;gap:14px;min-width:0}
   @media (max-width:1000px){.g-main,.g-2{grid-template-columns:1fr}.g-3{grid-template-columns:1fr 1fr}}
+  @media (min-width:1001px){#kpis{grid-template-columns:repeat(5,1fr)}}
+  @media (max-width:1000px){.kpis .ads{grid-column:1/-1}}
   @media (max-width:640px){.kpis,.mini{grid-template-columns:1fr 1fr}.g-3{grid-template-columns:1fr}.kpi b{font-size:28px}.bar select{flex:1;min-width:0}}
 
   /* activity chart */
@@ -423,12 +426,16 @@
     const avgOf = l => hmin(l.length ? Math.round(sum('playMin')(l) / l.length) : 0), bought = r => r.noAds || r.x2;
     const isOld = d => r => r.firstSeen && now - r.firstSeen >= d * DAY, back = (d, f) => l => { const o = l.filter(isOld(d)); return o.length ? pct(o.filter(f).length, o.length) + '%' : '—'; };
     const back1 = r => (r.days || 1) >= 2, back7 = r => r.lastSeen && r.lastSeen - r.firstSeen >= 6 * DAY;
+    // 24.12.2026 (Sagi): ads watched by players only. Testers never count here, whatever the player/tester filter shows; the other filters apply.
+    const real = shown.filter(r => r.kind === 'player' && (!nickSel || (nickOf(r) === nickSel) === (nickMode === 'only')) && (!verSel || verOf(r) === verSel));
+    const realAds = sum('ads')(real), watched = real.filter(r => r.ads > 0).length;
     $('kpis').innerHTML = [
       [kindSel === 'player' ? 'שחקנים' : kindSel === 'tester' ? 'בודקים' : 'שחקנים ובודקים', n, '👥', newToday ? `+${newToday} היום` : (newY ? `+${newY} אתמול` : ''), 'hl', num(() => true)],
       ['פעילים היום', rows.filter(isToday).length, '⚡', `${pct(rows.filter(isToday).length, n)}% מהם`, '', num(isToday)],
       ['זמן משחק ממוצע', hmin(avgMin), '⏱️', '', '', avgOf],
       ['קנו משהו', paid, '💎', `${pct(paid, n)}% מהם`, 'money', num(bought)],
-    ].map(([t, v, ic, sub, c, f]) => `<div class="kpi ${c}"><i>${ic}</i><span>${esc(t)}</span><b>${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}${split(f)}</div>`).join('');
+      ['פרסומות משחקנים', realAds.toLocaleString('en-US'), '📺', real.length ? `${watched} מתוך ${real.length} שחקנים צפו · ממוצע ${(realAds / real.length).toFixed(1)}` : 'עוד אין שחקנים', 'ads'],
+    ].map(([t, v, ic, sub, c, f]) => `<div class="kpi ${c}"><i>${ic}</i><span>${esc(t)}</span><b>${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}${c === 'ads' ? '' : split(f)}</div>`).join('');
     const tut = rows.filter(r => r.tut).length, sold = rows.filter(r => r.sales > 0).length;
     // Retention: of the players installed at least 1 / 7 days ago, how many came back on another day / are still playing this week
     const old1 = rows.filter(r => r.firstSeen && now - r.firstSeen >= DAY), d1 = old1.filter(r => (r.days || 1) >= 2).length;
