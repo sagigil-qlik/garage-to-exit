@@ -66,6 +66,8 @@
   .g-main{display:grid;grid-template-columns:2fr 1fr;gap:14px}
   .g-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .g-2{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+  .g-pay{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:1000px){.g-pay{grid-template-columns:1fr}}
   .side{display:flex;flex-direction:column;gap:14px;min-width:0}
   @media (max-width:1000px){.g-main,.g-2{grid-template-columns:1fr}.g-3{grid-template-columns:1fr 1fr}}
   @media (min-width:1001px){#kpis{grid-template-columns:repeat(5,1fr)}}
@@ -124,6 +126,10 @@
   tr:hover td{background:rgba(34,211,238,.04)}
   td.num{font-variant-numeric:tabular-nums}
   .who b{font-weight:800;unicode-bidi:plaintext}
+  /* 25.12.2026 (Sagi): the players list scrolls inside its own box, so its header row always stays in view */
+  .twrap.tall{overflow:auto;max-height:min(75vh,760px)}
+  .tall thead th{position:sticky;top:0;z-index:2;background:#131B33;border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+  .adst{min-width:520px} .adst th{cursor:default} .adst tr.sum td{font-weight:900;border-bottom:0;color:var(--cyan)}
   .who small{display:block;font-size:11px;color:var(--muted);direction:ltr;text-align:end;unicode-bidi:isolate}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-inline-end:6px}
   .tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;margin-inline-start:4px}
@@ -216,7 +222,6 @@
       </div>
       <div class="side">
         <div class="panel"><h2>משפך שחקנים</h2><div class="funnel" id="funnel"></div></div>
-        <div class="panel"><h2>רכישות</h2><div class="donut" id="buys"></div></div>
       </div>
     </div>
 
@@ -230,14 +235,33 @@
       <div class="panel"><h2>מדינות <small>לפי הגדרות השפה בטלפון</small></h2><div class="bars" id="byCountry"></div></div>
     </div>
 
+    <div class="g-pay">
+      <div class="panel" id="adsPanel">
+        <h2>📺 פרסומות שמכניסות כסף (<span id="nAds">0</span>)</h2>
+        <div class="twrap"><table class="adst">
+          <thead><tr><th>שם</th><th>מדינה</th><th>פרסומות</th><th>ממוצע לשעת משחק</th><th>נראה לאחרונה</th></tr></thead>
+          <tbody id="adsRows"></tbody>
+        </table></div>
+        <p class="note" id="adsNote" style="margin-top:10px"></p>
+      </div>
+      <div class="panel" id="buyPanel">
+        <h2>💎 רכישות בתשלום (<span id="nBuys">0</span>)</h2>
+        <div class="twrap"><table class="adst">
+          <thead><tr><th>שם</th><th>מדינה</th><th>מה קנה</th><th>הותקן</th><th>נראה לאחרונה</th></tr></thead>
+          <tbody id="buyRows"></tbody>
+        </table></div>
+        <p class="note" id="buyNote" style="margin-top:10px"></p>
+      </div>
+    </div>
+
     <div class="panel">
         <h2>שחקנים (<span id="nPlayers">0</span>) <small>לחיצה על כותרת ממיינת · לחיצה על שחקן פותחת את כל הפרטים</small></h2>
         <div class="tfil seg" id="filters" style="width:max-content;max-width:100%">
           <button class="on" data-f="all">כולם</button><button data-f="today">היום</button><button data-f="week">7 ימים</button><button data-f="new">חדשים השבוע</button><button data-f="paid">קנו</button><button data-f="cloud">☁️ בענן</button>
         </div>
-        <div class="twrap"><table>
+        <div class="twrap tall"><table>
           <thead><tr id="thead">
-            <th data-k="nick">שחקן</th><th data-k="kind">סוג</th><th data-k="stage">שלב</th><th data-k="sales">מכירות</th><th data-k="playMin">דק׳ משחק</th>
+            <th data-k="nick">שחקן</th><th data-k="kind">סוג</th><th data-k="region" title="לפי הגדרות השפה בטלפון">מדינה</th><th data-k="stage">שלב</th><th data-k="sales">מכירות</th><th data-k="playMin">דק׳ משחק</th>
             <th data-k="days">ימים</th><th data-k="ads">פרסומות</th><th data-k="firstSeen">הותקן</th><th data-k="lastSeen" class="on">נראה לאחרונה</th><th data-k="version">גרסה</th><th data-k="source">מקור</th><th data-k="model">מכשיר</th>
           </tr></thead>
           <tbody id="players"></tbody>
@@ -337,7 +361,7 @@
       ['גרסה', r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?'], ['מכשיר', (r.model || '?') + (r.android ? ' · Android ' + r.android : '')],
       ['שפה ומדינה', langName(r.lang) + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
     const h = hiddenIds.has(r.id);
-    return `<tr class="det"><td colspan="12"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
+    return `<tr class="det"><td colspan="13"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
       <p style="margin-top:10px"><button data-kind="${esc(r.id)}">${r.kind === 'tester' ? '🎮 סמן כשחקן' : '🧪 סמן כבודק'}</button> <button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'}</small></p></td></tr>`;
   }
   const hmin = m => m >= 60 ? `${Math.floor(m / 60)} שע׳ ${m % 60} דק׳` : `${m} דק׳`;
@@ -373,28 +397,43 @@
     $('funnel').innerHTML = steps.map(([t, v], i) => `<div class="fstep"><div class="fbar" style="width:${Math.max(18, n ? v / n * 100 : 0) * (1 - i * .06)}%;opacity:${1 - i * .1}">${v}</div><div class="flab">${esc(t)} <b>${pct(v, n)}%</b></div></div>`).join('');
   }
 
-  function donut(list) {
-    const both = list.filter(r => r.noAds && r.x2).length, na = list.filter(r => r.noAds && !r.x2).length, x2 = list.filter(r => r.x2 && !r.noAds).length;
-    const none = list.length - both - na - x2, parts = [['בלי פרסומות', na, '#22D3EE'], ['הכנסה כפולה', x2, '#A78BFA'], ['שתיהן', both, '#FBBF24'], ['לא קנו', none, '#1F2A4A']];
-    const tot = Math.max(1, list.length), C = 2 * Math.PI * 52; let off = 0, arcs = '';
-    parts.forEach(([, v, c]) => { if (!v) return; const L = v / tot * C; arcs += `<circle cx="75" cy="75" r="52" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${L} ${C - L}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"/>`; off += L; });
-    const paid = both + na + x2;
-    $('buys').innerHTML = `<svg viewBox="0 0 150 150">${arcs}<text x="75" y="72" text-anchor="middle" fill="#E8ECFF" font-size="26" font-weight="900">${paid}</text><text x="75" y="92" text-anchor="middle" fill="#8A93B8" font-size="11" font-weight="700">קנו (${pct(paid, list.length)}%)</text></svg>
-      <div class="dleg">${parts.map(([t, v, c]) => `<span style="--c:${c}">${esc(t)} <small>${v}</small></span>`).join('')}</div>`;
-  }
 
   function table(list, isToday) {
-    const val = (r, k) => k === 'stage' ? (stage20(r) ?? -1) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
+    const val = (r, k) => k === 'stage' ? (stage20(r) ?? -1) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'region' ? countryHe(r.region) : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
       <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
-      <td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td>
+      <td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td><td>${esc(countryHe(r.region))}</td>
       <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
       <td><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source || '?')}</span></td><td>${esc(r.model || '')}${r.android ? ' · ' + esc(r.android) : ''}</td></tr>${openId === r.id ? detail(r) : ''}`).join('')
-      : '<tr><td colspan="12" class="note" style="padding:20px">אין שחקנים בסינון הזה</td></tr>';
+      : '<tr><td colspan="13" class="note" style="padding:20px">אין שחקנים בסינון הזה</td></tr>';
+  }
+
+  // 25.12.2026 (Sagi): only what brings money.
+  // Ads: real AdMob ads run since 4.7.2 (the launch); before it the app showed Google's test ads, which pay nothing. The counter is one
+  // number per device, so only a device that joined after the launch has a count that is all real ads. Videos only, never prizes without a video.
+  const joined = r => Math.min(...[r.firstSeen, r.firstInstall].filter(x => x > 0));
+  const paidAds = r => !r.web && !!r.version && since(r, LAUNCH_VER) && joined(r) >= LAUNCH && joined(r) < Infinity ? r.adsSeen || 0 : 0;
+  // Purchases: every order up to the launch was a Google Play test order (checked in Play Console, 25.12.2026), so testers never count.
+  // A test order comes back by itself on a fresh install: a 'player' with the same phone model and the same items as a tester is that case.
+  const owns = r => r.noAds || r.x2, items = r => [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean);
+  const restored = r => r.kind === 'player' && owns(r) && all.some(t => t.kind === 'tester' && t.model && t.model === r.model && !!t.noAds === !!r.noAds && !!t.x2 === !!r.x2);
+  const paidBuy = r => r.kind === 'player' && owns(r) && !restored(r);
+  const N = v => v.toLocaleString('en-US');
+  function moneyTables(list) {
+    const A = list.filter(r => paidAds(r) > 0).sort((a, b) => paidAds(b) - paidAds(a)), B = list.filter(paidBuy).sort((a, b) => joined(b) - joined(a));
+    const who = r => `<td class="who"><b>${esc(nickOf(r))}</b></td><td>${esc(countryHe(r.region))}</td>`, seen = r => `<td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td>`;
+    const none = t => `<tr><td colspan="5" class="note" style="padding:20px">${t}</td></tr>`;
+    $('nAds').textContent = N(A.reduce((a, r) => a + paidAds(r), 0));
+    $('adsRows').innerHTML = A.map(r => `<tr>${who(r)}<td class="num"><b>${N(paidAds(r))}</b></td><td class="num">${r.playMin >= 10 ? (paidAds(r) / r.playMin * 60).toFixed(1) : '—'}</td>${seen(r)}</tr>`).join('') || none('עוד אין פרסומות שמכניסות כסף');
+    $('adsNote').textContent = 'רק מי שהצטרף אחרי ההשקה. פרסומות של בודקים ותיקים לא נספרות, כי אי אפשר להפריד אותן מפרסומות הבדיקה. הסכום בכסף מופיע ב-AdMob.';
+    $('nBuys').textContent = N(B.reduce((a, r) => a + items(r).length, 0));
+    $('buyRows').innerHTML = B.map(r => `<tr>${who(r)}<td>${esc(items(r).join(' + '))}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>${seen(r)}</tr>`).join('') || none('עוד אין רכישות בתשלום');
+    const back = list.filter(restored);
+    $('buyNote').textContent = 'קניות של בודקים הן קניות ניסיון ולא נספרות.' + (back.length ? ` לא נספר גם: ${back.map(nickOf).join(', ')} (נראה כמו טלפון של בודק שהותקן מחדש).` : '') + ' הסכום הסופי מופיע ב-Play Console, במסך Order management.';
   }
 
   function render() {
@@ -419,37 +458,37 @@
     const isToday = r => r.lastSeen && ilDate(r.lastSeen) === today;
     const week = r => r.lastSeen && now - r.lastSeen < 7 * DAY;
     const fresh = r => r.firstSeen && now - r.firstSeen < 7 * DAY;
-    const n = rows.length, paid = rows.filter(r => r.noAds || r.x2).length;
+    const n = rows.length;
     const avgMin = n ? Math.round(rows.reduce((a, r) => a + (r.playMin || 0), 0) / n) : 0;
     const newToday = rows.filter(r => r.firstSeen && ilDate(r.firstSeen) === today).length, newY = rows.filter(r => r.firstSeen && ilDate(r.firstSeen) === yday).length;
     // Every metric also shows its value for players and for testers apart (only when both are on screen)
     const G = ['player', 'tester'].map(k => rows.filter(r => r.kind === k)), both = !kindSel && G[0].length > 0 && G[1].length > 0;
     const split = f => both ? `<div class="split"><span>🎮 ${esc(f(G[0]))}</span><span>🧪 ${esc(f(G[1]))}</span></div>` : '';
     const num = f => l => l.filter(f).length, share = f => l => pct(l.filter(f).length, l.length) + '%', sum = k => l => l.reduce((a, r) => a + (r[k] || 0), 0);
-    const avgOf = l => hmin(l.length ? Math.round(sum('playMin')(l) / l.length) : 0), bought = r => r.noAds || r.x2;
+    const avgOf = l => hmin(l.length ? Math.round(sum('playMin')(l) / l.length) : 0);
     const isOld = d => r => r.firstSeen && now - r.firstSeen >= d * DAY, back = (d, f) => l => { const o = l.filter(isOld(d)); return o.length ? pct(o.filter(f).length, o.length) + '%' : '—'; };
     const back1 = r => (r.days || 1) >= 2, back7 = r => r.lastSeen && r.lastSeen - r.firstSeen >= 6 * DAY;
-    // 24.12.2026 (Sagi): ads watched by players only. Testers never count here, whatever the player/tester filter shows; the other filters apply.
-    const real = shown.filter(r => r.kind === 'player' && (!nickSel || (nickOf(r) === nickSel) === (nickMode === 'only')) && (!verSel || verOf(r) === verSel));
-    const realAds = sum('ads')(real), watched = real.filter(r => r.ads > 0).length;
+    // Money metrics ignore the player/tester filter; the nickname and version filters apply.
+    const real = shown.filter(r => (!nickSel || (nickOf(r) === nickSel) === (nickMode === 'only')) && (!verSel || verOf(r) === verSel));
+    const adSum = real.reduce((a, r) => a + paidAds(r), 0), watched = real.filter(r => paidAds(r) > 0).length, buyers = real.filter(paidBuy), buyN = buyers.reduce((a, r) => a + items(r).length, 0);
     $('kpis').innerHTML = [
       [kindSel === 'player' ? 'שחקנים' : kindSel === 'tester' ? 'בודקים' : 'שחקנים ובודקים', n, '👥', newToday ? `+${newToday} היום` : (newY ? `+${newY} אתמול` : ''), 'hl', num(() => true)],
       ['פעילים היום', rows.filter(isToday).length, '⚡', `${pct(rows.filter(isToday).length, n)}% מהם`, '', num(isToday)],
       ['זמן משחק ממוצע', hmin(avgMin), '⏱️', '', '', avgOf],
-      ['קנו משהו', paid, '💎', `${pct(paid, n)}% מהם`, 'money', num(bought)],
-      ['פרסומות משחקנים', realAds.toLocaleString('en-US'), '📺', real.length ? `${watched} מתוך ${real.length} שחקנים צפו · ממוצע ${(realAds / real.length).toFixed(1)}` : 'עוד אין שחקנים', 'ads'],
-    ].map(([t, v, ic, sub, c, f]) => `<div class="kpi ${c}"><i>${ic}</i><span>${esc(t)}</span><b>${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}${c === 'ads' ? '' : split(f)}</div>`).join('');
+      ['רכישות בתשלום', N(buyN), '💎', buyN ? buyers.length === 1 ? 'של שחקן אחד' : `של ${buyers.length} שחקנים` : 'עוד אין', 'money', null],
+      ['פרסומות שמכניסות כסף', N(adSum), '📺', adSum ? watched === 1 ? 'שחקן אחד צפה' : `${watched} שחקנים צפו` : 'עוד אין', 'ads', null],
+    ].map(([t, v, ic, sub, c, f]) => `<div class="kpi ${c}"><i>${ic}</i><span>${esc(t)}</span><b>${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}${f ? split(f) : ''}</div>`).join('');
     const tut = rows.filter(r => r.tut).length, sold = rows.filter(r => r.sales > 0).length;
     // Retention: of the players installed at least 1 / 7 days ago, how many came back on another day / are still playing this week
     const old1 = rows.filter(r => r.firstSeen && now - r.firstSeen >= DAY), d1 = old1.filter(r => (r.days || 1) >= 2).length;
     const old7 = rows.filter(r => r.firstSeen && now - r.firstSeen >= 7 * DAY), d7 = old7.filter(r => r.lastSeen && r.lastSeen - r.firstSeen >= 6 * DAY).length;
-    const ads = rows.reduce((a, r) => a + (r.ads || 0), 0), sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email || r.signed).length, clouds = rows.filter(r => r.cloud).length;
+    const sales = rows.reduce((a, r) => a + (r.sales || 0), 0), mails = rows.filter(r => r.email || r.signed).length, clouds = rows.filter(r => r.cloud).length;
     $('mini').innerHTML = [['פעילים 7 ימים', rows.filter(week).length, pct(rows.filter(week).length, n), num(week)], ['חדשים השבוע', rows.filter(fresh).length, pct(rows.filter(fresh).length, n), num(fresh)],
       ['סיימו הדרכה', pct(tut, n) + '%', pct(tut, n), share(r => r.tut)], ['מכרו חברה', pct(sold, n) + '%', pct(sold, n), share(r => r.sales > 0)],
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length), back(1, back1)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length), back(7, back7)],
-      ['פרסומות (כולל בודקים ללא פרסומות)', ads, n ? Math.min(100, Math.round(ads / n * 10)) : 0, sum('ads')], ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
+      ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
       .map(([t, v, p, f]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b>${split(f)}<div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
-    activity(rows); funnel(rows); donut(rows);
+    activity(rows); funnel(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
     hbars($('byStage'), count(rows, stageName), k => k, 'v', (a, b) => STAGE_ORDER(a[0]) - STAGE_ORDER(b[0]));
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
@@ -457,10 +496,10 @@
       el.onclick = () => { verSel = verSel === k ? '' : k; render(); if (verSel) $('players').closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     hbars($('byCountry'), count(rows, r => countryHe(r.region)), k => k, 'v');
     hbars($('byLang'), count(rows, r => langName(r.lang) + (r.region ? ' · ' + r.region : '')), k => k, 'v');
-    const F = { all: () => true, today: isToday, week, new: fresh, paid: r => r.noAds || r.x2, cloud: r => r.cloud }[filter];
+    const F = { all: () => true, today: isToday, week, new: fresh, paid: paidBuy, cloud: r => r.cloud }[filter];
     const list = rows.filter(F);
     $('nPlayers').textContent = list.length;
-    table(list, isToday);
+    table(list, isToday); moneyTables(real);
     $('updated').textContent = 'עודכן: ' + dt(now);
   }
 
