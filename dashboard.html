@@ -425,7 +425,8 @@
   // A test order comes back by itself on a fresh install: a 'player' with the same phone model and the same items as a tester is that case.
   const owns = r => r.noAds || r.x2, items = r => [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean);
   // A purchase also comes back by itself on the buyer's other device (26.12.2026: one order, two devices with one name): count it once
-  const nm = r => (r.nick || '').trim().toLowerCase(), sameBuy = (t, r) => !!t.noAds === !!r.noAds && !!t.x2 === !!r.x2;
+  const nm = r => (r.nick || '').trim().toLowerCase().replace(/\s+\d+$/, ''), // "Asad jee 804" = "Asad jee"; automatic names have no space, so they stay apart
+    sameBuy = (t, r) => !!t.noAds === !!r.noAds && !!t.x2 === !!r.x2;
   const restored = r => r.kind === 'player' && owns(r) && all.some(t => t !== r && sameBuy(t, r) && (t.kind === 'tester' ? t.model && t.model === r.model
     : nm(r) && nm(t) === nm(r) && (joined(t) < joined(r) || (joined(t) === joined(r) && t.id < r.id))));
   const paidBuy = r => r.kind === 'player' && owns(r) && !restored(r);
