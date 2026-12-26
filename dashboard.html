@@ -71,8 +71,9 @@
   @media (max-width:1000px){.g-pay{grid-template-columns:1fr}}
   .side{display:flex;flex-direction:column;gap:14px;min-width:0}
   @media (max-width:1000px){.g-main,.g-2{grid-template-columns:1fr}.g-3{grid-template-columns:1fr 1fr}}
-  @media (min-width:1001px){#kpis{grid-template-columns:repeat(5,1fr)}}
-  @media (max-width:1000px){.kpis .ads{grid-column:1/-1}}
+  @media (min-width:641px){#kpis{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:1250px){#kpis{grid-template-columns:repeat(6,1fr)}#kpis .kpi b{font-size:28px}}
+  #kpis .kpi>span{padding-inline-end:26px}
   @media (max-width:640px){.kpis,.mini{grid-template-columns:1fr 1fr}.g-3{grid-template-columns:1fr}.kpi b{font-size:28px}.bar select{flex:1;min-width:0}}
 
   /* activity chart */
@@ -229,18 +230,18 @@
     <div class="g-3">
       <div class="panel"><h2>מאיפה הותקן</h2><div class="bars" id="bySource"></div></div>
       <div class="panel"><h2>עד איזה שלב הגיעו</h2><div class="bars" id="byStage"></div></div>
-      <div class="panel"><h2>גרסה · שפה ומדינה</h2><div class="bars" id="byVersion"></div><div class="bars" id="byLang" style="margin-top:14px"></div></div>
+      <div class="panel"><h2>גרסה · שפת המשחק ושפת הטלפון</h2><div class="bars" id="byVersion"></div><div class="bars" id="byLang" style="margin-top:14px"></div></div>
     </div>
     <div class="g-2">
       <div class="panel"><h2>הטבלה השבועית <small>10 הראשונים</small></h2><div class="lb" id="lb"></div></div>
-      <div class="panel"><h2>מדינות <small>לפי הגדרות השפה בטלפון</small></h2><div class="bars" id="byCountry"></div></div>
+      <div class="panel"><h2>שפת הטלפון <small>לא המיקום של השחקן</small></h2><div class="bars" id="byCountry"></div></div>
     </div>
 
     <div class="g-pay">
       <div class="panel" id="adsPanel">
         <h2>📺 פרסומות שמכניסות כסף (<span id="nAds">0</span>)</h2>
         <div class="twrap"><table class="adst">
-          <thead><tr><th>שם</th><th>סוג</th><th>מדינה</th><th>פרסומות</th><th>נראה לאחרונה</th></tr></thead>
+          <thead><tr><th>שם</th><th>סוג</th><th title="לפי הגדרת השפה בטלפון, לא לפי המיקום של השחקן">שפת הטלפון</th><th>פרסומות</th><th>נראה לאחרונה</th></tr></thead>
           <tbody id="adsRows"></tbody>
         </table></div>
         <p class="note" id="adsNote" style="margin-top:10px"></p>
@@ -248,7 +249,7 @@
       <div class="panel" id="buyPanel">
         <h2>💎 רכישות בתשלום (<span id="nBuys">0</span>)</h2>
         <div class="twrap"><table class="adst">
-          <thead><tr><th>שם</th><th>מדינה</th><th>מה קנה</th><th>הותקן</th><th>נראה לאחרונה</th></tr></thead>
+          <thead><tr><th>שם</th><th title="לפי הגדרת השפה בטלפון, לא לפי המיקום של השחקן">שפת הטלפון</th><th>מה קנה</th><th>הותקן</th><th>נראה לאחרונה</th></tr></thead>
           <tbody id="buyRows"></tbody>
         </table></div>
         <p class="note" id="buyNote" style="margin-top:10px"></p>
@@ -262,7 +263,7 @@
         </div>
         <div class="twrap tall"><table>
           <thead><tr id="thead">
-            <th data-k="nick">שחקן</th><th data-k="kind">סוג</th><th data-k="region" title="לפי הגדרות השפה בטלפון">מדינה</th><th data-k="stage">שלב</th><th data-k="sales">מכירות</th><th data-k="playMin">דק׳ משחק</th>
+            <th data-k="nick">שחקן</th><th data-k="kind">סוג</th><th data-k="region" title="לפי הגדרת השפה בטלפון, לא לפי המיקום של השחקן">שפת הטלפון</th><th data-k="stage">שלב</th><th data-k="sales">מכירות</th><th data-k="playMin">דק׳ משחק</th>
             <th data-k="days">ימים</th><th data-k="ads">פרסומות</th><th data-k="firstSeen">הותקן</th><th data-k="lastSeen" class="on">נראה לאחרונה</th><th data-k="version">גרסה</th><th data-k="source">מקור</th><th data-k="model">מכשיר</th>
           </tr></thead>
           <tbody id="players"></tbody>
@@ -360,7 +361,7 @@
       ['תקופה מההתקנה', life + ' ימים'], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
       ['הותקן לראשונה', dt(r.firstInstall || r.firstSeen)], ['נראה לאחרונה', dt(r.lastSeen)], ['מקור', SRC[r.source] || r.source || '?'],
       ['גרסה', r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?'], ['מכשיר', (r.model || '?') + (r.android ? ' · Android ' + r.android : '')],
-      ['שפה ומדינה', langName(r.lang) + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
+      ['שפת המשחק · שפת הטלפון', langName(r.lang) + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
     const h = hiddenIds.has(r.id);
     return `<tr class="det"><td colspan="13"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
       <p style="margin-top:10px"><button data-kind="${esc(r.id)}">${r.kind === 'tester' ? '🎮 סמן כשחקן' : '🧪 סמן כבודק'}</button> <button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'}</small></p></td></tr>`;
@@ -474,7 +475,13 @@
     // Money metrics ignore the player/tester filter; the nickname and version filters apply.
     const real = shown.filter(r => (!nickSel || (nickOf(r) === nickSel) === (nickMode === 'only')) && (!verSel || verOf(r) === verSel));
     const adSum = real.reduce((a, r) => a + paidAds(r), 0), watched = real.filter(r => paidAds(r) > 0).length, buyers = real.filter(paidBuy), buyN = buyers.reduce((a, r) => a + items(r).length, 0);
+    // 26.12.2026 (Sagi): all downloads. Google Play's daily report runs a few days late, so whoever installed after its last day is added
+    // from the game's own records. A download that was never opened has no record until the report catches up. No filter applies.
+    const rep = P && P.days && P.days.length ? P : null, repN = rep ? rep.days.reduce((a, d) => a + (d.ins || 0), 0) : 0;
+    const lateN = all.filter(r => r.source === 'play' && !isLab(r) && (r.firstInstall || r.firstSeen) && (!rep || ilDate(r.firstInstall || r.firstSeen) > rep.last)).length;
+    const dl = ['הורדות סה״כ', N(repN + lateN), '⬇️', rep ? `${N(repN)} לפי Google עד ${dShort(Date.parse(rep.last + 'T12:00:00Z')).replace(/,.*/, '')} · ועוד ${N(lateN)} שפתחו את המשחק מאז` : 'לפי מי שפתח את המשחק', 'hl', null];
     $('kpis').innerHTML = [
+      dl,
       [kindSel === 'player' ? 'שחקנים' : kindSel === 'tester' ? 'בודקים' : 'שחקנים ובודקים', n, '👥', newToday ? `+${newToday} היום` : (newY ? `+${newY} אתמול` : ''), 'hl', num(() => true)],
       ['פעילים היום', rows.filter(isToday).length, '⚡', `${pct(rows.filter(isToday).length, n)}% מהם`, '', num(isToday)],
       ['זמן משחק ממוצע', hmin(avgMin), '⏱️', '', '', avgOf],
@@ -509,7 +516,8 @@
   async function load() {
     $('refresh').disabled = true;
     try {
-      const [ins, week] = await Promise.all([D.installs(), D.weekTop(seasonId(), 300).catch(() => [])]);
+      const [ins, week, pl] = await Promise.all([D.installs(), D.weekTop(seasonId(), 300).catch(() => []), D.play().catch(() => undefined)]);
+      P = pl;
       // website players have no install record: their nickname comes from this week's leaderboard row (same id)
       const byId = {}; week.forEach(w => { byId[w.id] = w; });
       ins.forEach(r => { const w = byId[r.id]; if (w && !r.nick && w.name) r.nick = w.name; if (r.web && w) { r.lang = r.lang || w.lang; } });
