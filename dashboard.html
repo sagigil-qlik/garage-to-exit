@@ -104,6 +104,7 @@
   .hb.v .t i{background:linear-gradient(90deg,var(--violet2),var(--violet));box-shadow:0 0 10px rgba(167,139,250,.45)}
   .hb .n{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
   .hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #openP{margin-block:14px}#whyP{margin-bottom:14px}#whyP .hb,#openSteps .hb{grid-template-columns:minmax(110px,165px) 1fr 34px}#openSteps .hb{grid-template-columns:minmax(110px,165px) 1fr 34px 62px}#byFrom .hb span:first-child{white-space:normal}#openSteps .m{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
   .hb.pick{cursor:pointer;border-radius:8px;padding:2px 4px;margin:0 -4px}.hb.pick:hover{background:rgba(255,255,255,.05)}
   .hb.sel{background:rgba(34,211,238,.14);box-shadow:0 0 0 1px var(--cyan) inset}
   .bar select.on{box-shadow:0 0 0 2px var(--cyan)}
@@ -225,6 +226,13 @@
       <div class="side">
         <div class="panel"><h2>משפך שחקנים</h2><div class="funnel" id="funnel"></div></div>
       </div>
+    </div>
+
+    <div class="panel" id="openP"><h2>הדקות הראשונות: לאן הגיעו בפתיחה</h2><div class="bars" id="openSteps"></div><p class="note" id="openNote"></p></div>
+    <div class="g-3" id="whyP">
+      <div class="panel"><h2>המסך האחרון <small>של מי ששיחק פחות מ-30 דק׳</small></h2><div class="bars" id="byScreen"></div></div>
+      <div class="panel"><h2>מאיפה הגיעו</h2><div class="bars" id="byFrom"></div></div>
+      <div class="panel"><h2>תקלות</h2><div class="bars" id="byErr"></div><p class="note" id="errNote"></p></div>
     </div>
 
     <div class="g-3">
@@ -355,8 +363,8 @@
   // Everything we know about one player (the row opens when tapped)
   function detail(r) {
     const life = r.firstSeen && r.lastSeen ? Math.max(1, Math.round((r.lastSeen - r.firstSeen) / DAY) + 1) : 1;
-    const F = [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (KIND[kindBy[r.id]] ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['שמירה בענן', r.cloud ? 'פעילה ☁️' + (r.cloudAt ? ' · נשמר ' + dt(r.cloudAt) : '') : (r.version && r.version >= '2.0.1' ? 'כבויה' : 'אין בגרסה')], ['הדרכה', r.tut ? 'הושלמה ✓' : 'לא הושלמה'],
-      ['השלב הכי גבוה', stageName(r)], ['חברות שמכר', r.sales || 0], ['זמן משחק', hmin(r.playMin || 0)],
+    const F = [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (KIND[kindBy[r.id]] ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['שמירה בענן', r.cloud ? 'פעילה ☁️' + (r.cloudAt ? ' · נשמר ' + dt(r.cloudAt) : '') : (r.version && r.version >= '2.0.1' ? 'כבויה' : 'אין בגרסה')], ['הדרכה', r.tut ? (hasStep(r) && r.step < 6 ? 'דילג' : 'הושלמה ✓') : 'לא הושלמה'], ['לאן הגיע בפתיחה', lastStep(r)], ...whyRows(r),
+      ['השלב הכי גבוה', stageName(r)], ['חברות שמכר', r.sales || 0], ['זמן משחק', playTxt(r) + (playTip(r) ? ' (אולי חסרות עד 10 דק׳)' : '')],
       ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / Math.max(1, r.days || 1)))], ['ימים שבהם שיחק', r.days || 1],
       ['תקופה מההתקנה', life + ' ימים'], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
       ['הותקן לראשונה', dt(r.firstInstall || r.firstSeen)], ['נראה לאחרונה', dt(r.lastSeen)], ['מקור', SRC[r.source] || r.source || '?'],
@@ -365,6 +373,52 @@
     const h = hiddenIds.has(r.id);
     return `<tr class="det"><td colspan="13"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
       <p style="margin-top:10px"><button data-kind="${esc(r.id)}">${r.kind === 'tester' ? '🎮 סמן כשחקן' : '🧪 סמן כבודק'}</button> <button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'}</small></p></td></tr>`;
+  }
+  // 27.12.2026 (Sagi): newer versions send the play time in seconds and how far the player got in the opening. Older versions wrote nothing in the
+  // 10 minutes after a record, so their time may be about 10 minutes short.
+  const STEPS = ['פתחו את המשחק', 'הגיעו למוסך החשוך', 'הגיעו לבחירת השם', 'התחילו את ההדרכה', 'גייסו עובד ראשון', 'כתבו קוד', 'סיימו את ההדרכה', 'גייסו מצוות נוסף'];
+  const LASTSTEP = ['סרטון הפתיחה', 'המוסך החשוך', 'בחירת השם', 'ההדרכה, לפני הגיוס הראשון', 'אחרי הגיוס הראשון', 'כתיבת קוד, לפני סוף ההדרכה', 'סיים את ההדרכה', 'עבר את הפתיחה'];
+  const hasStep = r => Number.isInteger(r.step) && r.step >= 0 && r.step < STEPS.length;
+  const lastStep = r => !hasStep(r) ? 'לא ידוע' : LASTSTEP[r.step] + (r.tut && r.step < 6 ? ' (דילג על ההדרכה)' : '');
+  const playTxt = r => r.playSec == null ? hmin(r.playMin || 0) : r.playSec < 600 ? `${Math.floor(r.playSec / 60)}:${String(r.playSec % 60).padStart(2, '0')} דק׳` : hmin(Math.round(r.playSec / 60));
+  const playTip = r => r.playSec == null && !r.web ? 'בגרסה הזו יכולות להיות חסרות עד כ-10 דקות' : '';
+  const dxOf = r => r.dx || {};
+  const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+  const secTxt = s => s == null ? '' : s < 60 ? s + ' שנ׳' : s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} דק׳` : hmin(Math.round(s / 60));
+  const SCREENS = { dream: 'סרטון הפתיחה', garage: 'המוסך החשוך', name: 'בחירת השם', coach0: 'הדרכה: גיוס ראשון', coach1: 'הדרכה: כתיבת קוד', coach2: 'הדרכה: המטרה', main: 'המסך הראשי', office: 'משרד במסך מלא',
+    cele: 'חגיגה', bonusWin: 'ניצחון בבונוס', rocketFx: 'שיגור הטיל', adLoading: 'טעינת פרסומת', offlineModal: 'כסף מהזמן שלא היה', dailyModal: 'בונוס יומי', weekModal: 'פרס שבועי', worldModal: 'עולמות', exitModal: 'למכור?', soldModal: 'נמכרה!',
+    piggyModal: 'קופת חיסכון', gearModal: 'ציוד', upModal: 'שדרוגים', misModal: 'משימות', albumModal: 'מדבקות', lbModal: 'טבלאות', evModal: 'אירוע סוף שבוע', helpModal: 'הסבר', vidModal: 'סרטון הסבר', setModal: 'הגדרות', langModal: 'בחירת שפה',
+    shopModal: 'חנות', x2Modal: 'קניית הכנסה כפולה', noAdsModal: 'קניית בלי פרסומות', stagesModal: 'שלבי החברה', holdModal: 'השהיה', nickModal: 'בחירת כינוי', renameModal: 'שינוי שם', acctModal: 'הזמנה להתחבר', acctMgrModal: 'חשבון Google',
+    cloudModal: 'שמירה בענן', confirmModal: 'בטוח?', tmModal: 'הסבר מכפיל', incModal: 'פירוט הכנסה', pitchModal: 'משחק: תפוס את הכסף', huntModal: 'משחק: האקרים', trainModal: 'משחק: אימון' };
+  const screenHe = k => SCREENS[k] || k || 'לא ידוע';
+  const TEAMS = ['מתמחה', 'מפתח מתחיל', 'מפתח בכיר', 'שרתי ענן', 'צוות מכירות', 'קמפיין שיווק', 'מעבדת בינה מלאכותית', 'משרדים בעולם'];
+  const FROM = { 'google-ads': 'פרסומת ב-Google Ads', organic: 'Google Play (חיפוש או קישור)', unknown: 'Play לא מסר' };
+  const fromTxt = r => { const x = dxOf(r); return x.from ? (FROM[x.from] || x.from) + (x.camp ? ' · ' + x.camp : '') : 'לא ידוע'; };
+  const money = v => '$' + new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(v || 0);
+  const needTxt = x => x.next == null ? '' : x.need > 0 ? `חסרו ${money(x.need)} ל${TEAMS[x.next] || 'צוות הבא'}` + (x.wait > 0 ? ` (${secTxt(x.wait)} המתנה)` : x.wait < 0 ? ' (בלי הכנסה)' : '') : `הספיק ל${TEAMS[x.next] || 'צוות הבא'}`;
+  const adErrs = x => (x.adFail || 0) + (x.adQuit || 0);
+  const whyRows = r => { const x = r.dx; if (!x) return []; return [
+    ['המסך האחרון', screenHe(x.screen)], ['כסף ביציאה', `${money(x.cash)}${needTxt(x) ? ' · ' + needTxt(x) : ''}`],
+    ['קצב הפתיחה', (x.at || []).map((s, i) => i && s >= 0 ? `${STEPS[i]}: ${secTxt(s)}` : '').filter(Boolean).join(' · ') || 'לא ידוע'],
+    ['כניסות למשחק (מהגרסה שסופרת)', x.visits], ['אורך הביקור האחרון', secTxt(x.visitSec)], ['הגיע דרך', fromTxt(r)],
+    ['שגיאות במשחק', x.errs ? `${x.errs} · אחרונה: ${x.err}` : 'אין'],
+    ['פרסומות עם בעיה', adErrs(x) ? `לא נטענו: ${x.adFail || 0}${x.adErr ? ' (' + x.adErr + ')' : ''} · נסגרו באמצע: ${x.adQuit || 0}` : 'אין']]; };
+  function why(list) {
+    const l = list.filter(r => r.dx), one = (a, f) => { const m = {}; a.forEach(r => { const k = f(r); m[k] = (m[k] || 0) + 1; }); return m; };
+    hbars($('byScreen'), one(l.filter(r => (r.playSec || 0) < 1800), r => screenHe(dxOf(r).screen)));
+    hbars($('byFrom'), one(l, fromTxt));
+    const e = l.filter(r => dxOf(r).errs), f = l.filter(r => dxOf(r).adFail), q = l.filter(r => dxOf(r).adQuit), m = {};
+    if (e.length) m['שגיאה במשחק'] = e.length; if (f.length) m['פרסומת לא נטענה'] = f.length; if (q.length) m['סגרו פרסומת באמצע'] = q.length;
+    if (l.length && !Object.keys(m).length) $('byErr').innerHTML = '<p class="note">אין תקלות</p>'; else hbars($('byErr'), m);
+    const last = [...new Set(e.map(r => dxOf(r).err).filter(Boolean))].slice(0, 3);
+    $('errNote').textContent = (Object.keys(m).length ? 'מספר השחקנים. ' : '') + (last.length ? 'שגיאות אחרונות: ' + last.join(' | ') : '');
+  }
+  function opening(list) {
+    const l = list.filter(hasStep), n = l.length;
+    $('openSteps').innerHTML = n ? STEPS.map((s, i) => { const v = l.filter(r => r.step >= i).length;
+      return `<div class="hb"><span title="${esc(s)}">${esc(s)}</span><span class="t"><i style="width:${(v / n * 100).toFixed(1)}%"></i></span><span class="n">${v}</span><span class="m" title="הזמן החציוני מפתיחת המשחק">${i ? secTxt(median(l.map(r => dxOf(r).at && dxOf(r).at[i]).filter(x => x >= 0))) : ''}</span></div>`; }).join('') : '<p class="note">עוד אין נתונים. הם יגיעו משחקנים חדשים בגרסה הבאה.</p>';
+    const short = l.filter(r => r.playSec != null && r.playSec < 60).length;
+    $('openNote').textContent = n ? `לפי ${n} שחקנים מגרסה שמודדת את הפתיחה. משמאל: אחרי כמה זמן הגיעו לכל צעד (חציון). שיחקו פחות מדקה: ${short}.` : '';
   }
   const hmin = m => m >= 60 ? `${Math.floor(m / 60)} שע׳ ${m % 60} דק׳` : `${m} דק׳`;
 
@@ -401,13 +455,13 @@
 
 
   function table(list, isToday) {
-    const val = (r, k) => k === 'stage' ? (stage20(r) ?? -1) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'region' ? countryHe(r.region) : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
+    const val = (r, k) => k === 'stage' ? (stage20(r) ?? -1) : k === 'playMin' ? (r.playSec == null ? (r.playMin || 0) : r.playSec / 60) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'region' ? countryHe(r.region) : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
       <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
       <td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td><td>${esc(countryHe(r.region))}</td>
-      <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num">${hmin(r.playMin || 0)}</td><td class="num">${r.days || 1}</td>
+      <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num" title="${playTip(r)}">${playTxt(r)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
       <td><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source || '?')}</span></td><td>${esc(r.model || '')}${r.android ? ' · ' + esc(r.android) : ''}</td></tr>${openId === r.id ? detail(r) : ''}`).join('')
@@ -502,7 +556,7 @@
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length), back(1, back1)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length), back(7, back7)],
       ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
       .map(([t, v, p, f]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b>${split(f)}<div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
-    activity(rows); funnel(rows);
+    activity(rows); funnel(rows); opening(rows); why(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
     hbars($('byStage'), count(rows, stageName), k => k, 'v', (a, b) => STAGE_ORDER(a[0]) - STAGE_ORDER(b[0]));
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
