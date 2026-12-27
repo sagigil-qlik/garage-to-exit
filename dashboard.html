@@ -145,9 +145,17 @@
   .kpi .split span{display:inline;font-size:12px;font-weight:800;color:var(--cyan)} .kpi .split span+span{color:var(--gold)}
   tbody tr.row{cursor:pointer}
   tr.det td{white-space:normal;background:rgba(34,211,238,.035);padding:12px 14px}
-  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 16px}
-  .dgrid div{font-size:12px;color:var(--muted);font-weight:700}
-  .dgrid b{display:block;font-size:14px;color:var(--text);font-weight:800;unicode-bidi:plaintext}
+  /* the open card is as wide as the visible box, also when the table itself is wider and scrolls sideways */
+  .twrap.tall{container-type:inline-size}
+  .detin{position:sticky;inset-inline-start:14px;width:calc(100cqw - 28px)}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+  .dgrid section{background:var(--panel2);border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);min-width:0}
+  .dgrid h3{font-size:14px;font-weight:800;color:var(--cyan);margin-bottom:6px}
+  .dgrid dl{display:grid;grid-template-columns:auto 1fr;font-size:13px}
+  .dgrid dt,.dgrid dd{padding:5px 0;border-top:1px solid rgba(31,42,74,.7)}
+  .dgrid dt{color:var(--muted);font-weight:600;padding-inline-end:14px;white-space:nowrap}
+  .dgrid dd{font-weight:800;text-align:right;overflow-wrap:anywhere}
+  .dgrid section>p{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5}
   .warn{color:var(--gold)}
 
   /* Google Play tab */
@@ -360,19 +368,31 @@
   const LANG_HE = { he: 'עברית', en: 'אנגלית', ar: 'ערבית', es: 'ספרדית', pt: 'פורטוגזית', de: 'גרמנית', fr: 'צרפתית', it: 'איטלקית', ru: 'רוסית', id: 'אינדונזית' };
   const langName = l => LANG_HE[l] || l || '?';
   const dShort = ms => ms ? new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric' }).format(new Date(ms)) : '—';
-  // Everything we know about one player (the row opens when tapped)
+  const LTR = v => '\u2066' + v + '\u2069';   // numbers, dates and English names keep their order inside a Hebrew line
+  // The day the player joined. 27.12.2026 (Sagi): after a reinstall the phone reports the new install date, so the earlier of the two dates counts.
+  const joinedAt = r => { const a = [r.firstSeen, r.firstInstall].filter(x => x > 0); return a.length ? Math.min(...a) : 0; };
+  const reinstalled = r => r.firstInstall > 0 && r.firstSeen > 0 && r.firstInstall - r.firstSeen > 36e5;
+  // Everything we know about one player (the row opens when tapped), in groups. 27.12.2026 (Sagi: 'not clear at all')
   function detail(r) {
-    const life = r.firstSeen && r.lastSeen ? Math.max(1, Math.round((r.lastSeen - r.firstSeen) / DAY) + 1) : 1;
-    const F = [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (KIND[kindBy[r.id]] ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')], ['חשבון מחובר', r.email || (r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר')], ['שמירה בענן', r.cloud ? 'פעילה ☁️' + (r.cloudAt ? ' · נשמר ' + dt(r.cloudAt) : '') : (r.version && r.version >= '2.0.1' ? 'כבויה' : 'אין בגרסה')], ['הדרכה', r.tut ? (hasStep(r) && r.step < 6 ? 'דילג' : 'הושלמה ✓') : 'לא הושלמה'], ['לאן הגיע בפתיחה', lastStep(r)], ...whyRows(r),
-      ['השלב הכי גבוה', stageName(r)], ['חברות שמכר', r.sales || 0], ['זמן משחק', playTxt(r) + (playTip(r) ? ' (אולי חסרות עד 10 דק׳)' : '')],
-      ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / Math.max(1, r.days || 1)))], ['ימים שבהם שיחק', r.days || 1],
-      ['תקופה מההתקנה', life + ' ימים'], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0], ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
-      ['הותקן לראשונה', dt(r.firstInstall || r.firstSeen)], ['נראה לאחרונה', dt(r.lastSeen)], ['מקור', SRC[r.source] || r.source || '?'],
-      ['גרסה', r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?'], ['מכשיר', (r.model || '?') + (r.android ? ' · Android ' + r.android : '')],
-      ['שפת המשחק · שפת הטלפון', langName(r.lang) + (r.region ? ' · ' + r.region : '')], ['מזהה', r.id]];
+    const x = r.dx, d = v => LTR(dt(v)), life = Math.max(1, Math.round(((r.lastSeen || 0) - (joinedAt(r) || r.lastSeen || 0)) / DAY) + 1), days = r.days || 1;
+    const groups = [
+      ['👤 מי השחקן', [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (KIND[kindBy[r.id]] ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')],
+        ['חשבון', r.email ? LTR(r.email) : r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר'], ['הצטרף', d(joinedAt(r))], reinstalled(r) && ['התקין מחדש', d(r.firstInstall)],
+        ['הותקן מ', SRC[r.source] || r.source || '?'], x && ['הגיע דרך', fromTxt(r)], ['גרסה', LTR(r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?')],
+        ['טלפון', LTR((r.model || '?') + (r.android ? ' · Android ' + r.android : ''))], ['שפת המשחק', langName(r.lang)], ['שפת הטלפון', countryHe(r.region)]]],
+      ['🎮 כמה שיחק, מאז שהצטרף', [['זמן משחק', playTxt(r) + (playTip(r) ? ' (אולי חסרות עד 10 דק׳)' : '')], ['שיחק ב', `${days} מתוך ${Math.max(life, days)} ימים`], ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / days))],
+        ['חברות שמכר', r.sales || 0], ['השלב הכי גבוה', stageName(r)], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0],
+        ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
+        ['שמירה בענן', r.cloud ? 'פעילה' + (r.cloudAt ? ' · ' + d(r.cloudAt) : '') : since(r, '2.0.1') ? 'כבויה' : 'אין בגרסה']]],
+      ['📍 מצב בעדכון האחרון', [['התקבל', d(r.lastSeen)], ...(x ? [['כמה זמן אחרי שנכנס', secTxt(x.visitSec)], ['המסך שהיה פתוח', screenHe(x.screen)], ['כסף בקופה', LTR(money(x.cash))],
+        x.need > 0 && ['חסר לגיוס הבא', needTxt(x)], ['כניסות מאז 5.1.0', x.visits],
+        ['שגיאות', x.errs ? `${x.errs} · אחרונה: ${x.err}` : 'אין'], ['תקלות בפרסומות', adErrs(x) ? `לא נטענו: ${x.adFail || 0}${x.adErr ? ' (' + x.adErr + ')' : ''} · נסגרו באמצע: ${x.adQuit || 0}` : 'אין']] : [])],
+        !x ? 'הגרסה הזו לא שולחת פרטים נוספים.' : (r.playSec || 0) >= 1500 ? 'אחרי 25 דקות משחק העדכון נשלח לכל היותר פעם בכ-10 דקות. מה שקרה אחרי השעה הזו עוד לא מופיע.' : ''],
+      hasStep(r) ? ['🚀 הדקות הראשונות', [['הגיע עד', lastStep(r)], ['ההדרכה', tutTxt(r)], ...STEPS1.map((t, i) => i && x && x.at && x.at[i] >= 0 && [t, 'אחרי ' + secTxt(x.at[i])])]]
+        : ['🚀 הדקות הראשונות', [['ההדרכה', tutTxt(r)]], 'נמדד רק אצל מי שהתחיל לשחק בגרסה 5.1.0 ומעלה.']];
     const h = hiddenIds.has(r.id);
-    return `<tr class="det"><td colspan="13"><div class="dgrid">${F.map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>
-      <p style="margin-top:10px"><button data-kind="${esc(r.id)}">${r.kind === 'tester' ? '🎮 סמן כשחקן' : '🧪 סמן כבודק'}</button> <button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'}</small></p></td></tr>`;
+    return `<tr class="det"><td colspan="13"><div class="detin"><div class="dgrid">${groups.map(([t, F, note]) => `<section><h3>${esc(t)}</h3><dl>${F.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${note ? `<p>${esc(note)}</p>` : ''}</section>`).join('')}</div>
+      <p style="margin-top:10px"><button data-kind="${esc(r.id)}">${r.kind === 'tester' ? '🎮 סמן כשחקן' : '🧪 סמן כבודק'}</button> <button data-hide="${esc(r.id)}">${h ? '↩️ החזר לנתונים' : '🚫 הסתר את השחקן הזה (לא שחקן אמיתי)'}</button> <small class="note">${h ? 'מוסתר ידנית' : 'נשמר רק במכשיר הזה'} · מזהה: ${esc(LTR(r.id))}</small></p></div></td></tr>`;
   }
   // 27.12.2026 (Sagi): newer versions send the play time in seconds and how far the player got in the opening. Older versions wrote nothing in the
   // 10 minutes after a record, so their time may be about 10 minutes short.
@@ -380,6 +400,10 @@
   const LASTSTEP = ['סרטון הפתיחה', 'המוסך החשוך', 'בחירת השם', 'ההדרכה, לפני הגיוס הראשון', 'אחרי הגיוס הראשון', 'כתיבת קוד, לפני סוף ההדרכה', 'סיים את ההדרכה', 'עבר את הפתיחה'];
   const hasStep = r => Number.isInteger(r.step) && r.step >= 0 && r.step < STEPS.length;
   const lastStep = r => !hasStep(r) ? 'לא ידוע' : LASTSTEP[r.step] + (r.tut && r.step < 6 ? ' (דילג על ההדרכה)' : '');
+  const STEPS1 = ['פתח את המשחק', 'המוסך החשוך', 'בחירת השם', 'תחילת ההדרכה', 'גיוס ראשון', 'כתיבת קוד', 'סוף ההדרכה', 'גיוס מצוות נוסף'];
+  // Steps 5 and 6 (wrote code, finished the tutorial) have no time when the player tapped 'Skip', even if they later reached step 7
+  const reached = (r, i) => r.step >= i && !((i === 5 || i === 6) && r.dx && Array.isArray(r.dx.at) && !(r.dx.at[i] >= 0));
+  const tutTxt = r => !r.tut ? 'לא הושלמה' : hasStep(r) && !reached(r, 6) ? 'דילג' : 'הושלמה ✓';
   const playTxt = r => r.playSec == null ? hmin(r.playMin || 0) : r.playSec < 600 ? `${Math.floor(r.playSec / 60)}:${String(r.playSec % 60).padStart(2, '0')} דק׳` : hmin(Math.round(r.playSec / 60));
   const playTip = r => r.playSec == null && !r.web ? 'בגרסה הזו יכולות להיות חסרות עד כ-10 דקות' : '';
   const dxOf = r => r.dx || {};
@@ -394,15 +418,10 @@
   const TEAMS = ['מתמחה', 'מפתח מתחיל', 'מפתח בכיר', 'שרתי ענן', 'צוות מכירות', 'קמפיין שיווק', 'מעבדת בינה מלאכותית', 'משרדים בעולם'];
   const FROM = { 'google-ads': 'פרסומת ב-Google Ads', organic: 'Google Play (חיפוש או קישור)', unknown: 'Play לא מסר' };
   const fromTxt = r => { const x = dxOf(r); return x.from ? (FROM[x.from] || x.from) + (x.camp ? ' · ' + x.camp : '') : 'לא ידוע'; };
-  const money = v => '$' + new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(v || 0);
-  const needTxt = x => x.next == null ? '' : x.need > 0 ? `חסרו ${money(x.need)} ל${TEAMS[x.next] || 'צוות הבא'}` + (x.wait > 0 ? ` (${secTxt(x.wait)} המתנה)` : x.wait < 0 ? ' (בלי הכנסה)' : '') : `הספיק ל${TEAMS[x.next] || 'צוות הבא'}`;
+  const money = v => { v = Number(v) || 0; const U = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc']; let i = 0;   // the game's own units
+    while (v >= 999.95 && i < U.length - 1) { v /= 1000; i++; } return '$' + (i ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v)) + U[i]; };
+  const needTxt = x => x.next == null ? '' : x.need > 0 ? `${LTR(money(x.need))} ל${TEAMS[x.next] || 'צוות הבא'}` + (x.wait > 0 ? ` (${secTxt(x.wait)} המתנה)` : x.wait < 0 ? ' (בלי הכנסה)' : '') : `הספיק ל${TEAMS[x.next] || 'צוות הבא'}`;
   const adErrs = x => (x.adFail || 0) + (x.adQuit || 0);
-  const whyRows = r => { const x = r.dx; if (!x) return []; return [
-    ['המסך האחרון', screenHe(x.screen)], ['כסף ביציאה', `${money(x.cash)}${needTxt(x) ? ' · ' + needTxt(x) : ''}`],
-    ['קצב הפתיחה', (x.at || []).map((s, i) => i && s >= 0 ? `${STEPS[i]}: ${secTxt(s)}` : '').filter(Boolean).join(' · ') || 'לא ידוע'],
-    ['כניסות למשחק (מהגרסה שסופרת)', x.visits], ['אורך הביקור האחרון', secTxt(x.visitSec)], ['הגיע דרך', fromTxt(r)],
-    ['שגיאות במשחק', x.errs ? `${x.errs} · אחרונה: ${x.err}` : 'אין'],
-    ['פרסומות עם בעיה', adErrs(x) ? `לא נטענו: ${x.adFail || 0}${x.adErr ? ' (' + x.adErr + ')' : ''} · נסגרו באמצע: ${x.adQuit || 0}` : 'אין']]; };
   function why(list) {
     const l = list.filter(r => r.dx), one = (a, f) => { const m = {}; a.forEach(r => { const k = f(r); m[k] = (m[k] || 0) + 1; }); return m; };
     hbars($('byScreen'), one(l.filter(r => (r.playSec || 0) < 1800), r => screenHe(dxOf(r).screen)));
@@ -415,7 +434,7 @@
   }
   function opening(list) {
     const l = list.filter(hasStep), n = l.length;
-    $('openSteps').innerHTML = n ? STEPS.map((s, i) => { const v = l.filter(r => r.step >= i).length;
+    $('openSteps').innerHTML = n ? STEPS.map((s, i) => { const v = l.filter(r => reached(r, i)).length;
       return `<div class="hb"><span title="${esc(s)}">${esc(s)}</span><span class="t"><i style="width:${(v / n * 100).toFixed(1)}%"></i></span><span class="n">${v}</span><span class="m" title="הזמן החציוני מפתיחת המשחק">${i ? secTxt(median(l.map(r => dxOf(r).at && dxOf(r).at[i]).filter(x => x >= 0))) : ''}</span></div>`; }).join('') : '<p class="note">עוד אין נתונים. הם יגיעו משחקנים חדשים בגרסה הבאה.</p>';
     const short = l.filter(r => r.playSec != null && r.playSec < 60).length;
     $('openNote').textContent = n ? `לפי ${n} שחקנים מגרסה שמודדת את הפתיחה. משמאל: אחרי כמה זמן הגיעו לכל צעד (חציון). שיחקו פחות מדקה: ${short}.` : '';
@@ -462,7 +481,7 @@
       <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
       <td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td><td>${esc(countryHe(r.region))}</td>
       <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num" title="${playTip(r)}">${playTxt(r)}</td><td class="num">${r.days || 1}</td>
-      <td class="num">${r.ads || 0}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>
+      <td class="num">${r.ads || 0}</td><td>${esc(dShort(joinedAt(r)))}</td>
       <td title="${esc(dt(r.lastSeen))}">${esc(ago(r.lastSeen))}</td><td class="num">${esc(r.version || '?')}</td>
       <td><span class="tag t-${esc(r.source)}">${esc(SRC[r.source] || r.source || '?')}</span></td><td>${esc(r.model || '')}${r.android ? ' · ' + esc(r.android) : ''}</td></tr>${openId === r.id ? detail(r) : ''}`).join('')
       : '<tr><td colspan="13" class="note" style="padding:20px">אין שחקנים בסינון הזה</td></tr>';
@@ -493,7 +512,7 @@
     $('adsRows').innerHTML = A.map(r => `<tr>${who(r).replace('</td>', `</td><td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td>`)}<td class="num"><b>${N(paidAds(r))}</b></td>${seen(r)}</tr>`).join('') || none('עוד אין פרסומות שמכניסות כסף');
     $('adsNote').textContent = 'רק פרסומות מאז ההשקה (גרסה 4.7.2). אצל בודקים ותיקים נספר רק מה שנוסף מעל פרסומות הבדיקה שראו לפניה. הסכום בכסף מופיע ב-AdMob.';
     $('nBuys').textContent = N(B.reduce((a, r) => a + items(r).length, 0));
-    $('buyRows').innerHTML = B.map(r => `<tr>${who(r)}<td>${esc(items(r).join(' + '))}</td><td>${esc(dShort(r.firstInstall || r.firstSeen))}</td>${seen(r)}</tr>`).join('') || none('עוד אין רכישות בתשלום');
+    $('buyRows').innerHTML = B.map(r => `<tr>${who(r)}<td>${esc(items(r).join(' + '))}</td><td>${esc(dShort(joinedAt(r)))}</td>${seen(r)}</tr>`).join('') || none('עוד אין רכישות בתשלום');
     const back = list.filter(restored);
     $('buyNote').textContent = 'קניות של בודקים הן קניות ניסיון ולא נספרות.' + (back.length ? ` לא נספר גם: ${back.map(nickOf).join(', ')} (נראה כמו קנייה שחזרה לבד במכשיר נוסף או אחרי התקנה מחדש).` : '') + ' הסכום הסופי מופיע ב-Play Console, במסך Order management.';
   }
@@ -536,7 +555,7 @@
     // 26.12.2026 (Sagi): all downloads. Google Play's daily report runs a few days late, so whoever installed after its last day is added
     // from the game's own records. A download that was never opened has no record until the report catches up. No filter applies.
     const rep = P && P.days && P.days.length ? P : null, repN = rep ? rep.days.reduce((a, d) => a + (d.ins || 0), 0) : 0;
-    const lateN = all.filter(r => r.source === 'play' && !isLab(r) && (r.firstInstall || r.firstSeen) && (!rep || ilDate(r.firstInstall || r.firstSeen) > rep.last)).length;
+    const lateN = all.filter(r => r.source === 'play' && !isLab(r) && joinedAt(r) && (!rep || ilDate(joinedAt(r)) > rep.last)).length;
     const dl = ['הורדות סה״כ', N(repN + lateN), '⬇️', rep ? `${N(repN)} לפי Google עד ${dShort(Date.parse(rep.last + 'T12:00:00Z')).replace(/,.*/, '')} · ועוד ${N(lateN)} שפתחו את המשחק מאז` : 'לפי מי שפתח את המשחק', 'hl', null];
     $('kpis').innerHTML = [
       dl,
