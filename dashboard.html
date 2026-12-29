@@ -506,7 +506,9 @@
 
 
   function table(list, isToday) {
-    const val = (r, k) => k === 'stage' ? (stage20(r) ?? -1) : k === 'playMin' ? (r.playSec == null ? (r.playMin || 0) : r.playSec / 60) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'region' ? countryHe(r.region) : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
+    // 29.12.2026 (Sagi): 'installed' sorts by the date the column shows (the earlier of the two dates); empty numbers count as 0, so they never compare as text
+    const NUM = { sales: 0, days: 1, ads: 0, lastSeen: 0 };
+    const val = (r, k) => k === 'firstSeen' ? joinedAt(r) : k in NUM ? Number(r[k]) || NUM[k] : k === 'stage' ? (stage20(r) ?? -1) : k === 'playMin' ? (r.playSec == null ? (r.playMin || 0) : r.playSec / 60) : k === 'nick' ? nickOf(r).toLowerCase() : k === 'region' ? countryHe(r.region) : k === 'version' ? (r.version || '').split('.').map(x => x.padStart(3, '0')).join('.') : (r[k] == null ? '' : r[k]);
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
@@ -542,7 +544,7 @@
     const none = t => `<tr><td colspan="5" class="note" style="padding:20px">${t}</td></tr>`;
     $('nAds').textContent = N(A.reduce((a, r) => a + paidAds(r), 0));
     $('adsRows').innerHTML = A.map(r => `<tr>${who(r).replace('</td>', `</td><td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td>`)}<td class="num"><b>${N(paidAds(r))}</b></td>${seen(r)}</tr>`).join('') || none('עוד אין פרסומות שמכניסות כסף');
-    $('adsNote').textContent = 'רק פרסומות מאז ההשקה (גרסה 4.7.2). אצל בודקים ותיקים נספר רק מה שנוסף מעל פרסומות הבדיקה שראו לפניה. הסכום בכסף מופיע ב-AdMob.';
+    $('adsNote').textContent = 'רק פרסומות מאז ההשקה (גרסה 4.7.2). אצל בודקים ותיקים נספר רק מה שנוסף מעל פרסומות הבדיקה שראו לפניה. מי שקנה "בלי פרסומות" נספר רק על סרטונים שראה לפני הקנייה. פרסים שקיבל בלי סרטון לא נספרים כאן. הסכום בכסף מופיע ב-AdMob.';
     $('nBuys').textContent = N(B.reduce((a, r) => a + items(r).length, 0));
     $('buyRows').innerHTML = B.map(r => `<tr>${who(r)}<td>${esc(items(r).join(' + '))}</td><td>${esc(dShort(joinedAt(r)))}</td>${seen(r)}</tr>`).join('') || none('עוד אין רכישות בתשלום');
     const back = list.filter(restored);
