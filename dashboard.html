@@ -338,6 +338,9 @@
   const LAUNCH = Date.parse('2026-12-21T12:04:00+02:00'), LAUNCH_VER = '4.7.2';
   const KIND = { player: 'שחקן', tester: 'בודק' };
   let kindBy = JSON.parse(localStorage.getItem('g2eDashKind') || '{}'), kindSel = '';
+  // 29.12.2026 (Sagi): left the testers' list, so a player on every device; by the start of the record id (Telem). The button still overrides it.
+  const KIND_FIX = { FsY0hP: 'player' };
+  const markOf = r => KIND[kindBy[r.id]] ? kindBy[r.id] : KIND_FIX[String(r.id).slice(0, 6)];
   function autoKind(r) {
     if (r.web || r.source !== 'play') return 'tester';
     if (r.version && !since(r, LAUNCH_VER)) return 'tester';
@@ -345,9 +348,9 @@
     return first < LAUNCH ? 'tester' : 'player';
   }
   function setKinds(list) {
-    const own = r => KIND[kindBy[r.id]] ? kindBy[r.id] : autoKind(r);
+    const own = r => markOf(r) || autoKind(r);
     const mails = new Set(list.filter(r => r.email && own(r) === 'tester').map(r => r.email.toLowerCase()));
-    list.forEach(r => { r.kind = KIND[kindBy[r.id]] ? kindBy[r.id] : (r.email && mails.has(r.email.toLowerCase()) ? 'tester' : autoKind(r));
+    list.forEach(r => { r.kind = markOf(r) || (r.email && mails.has(r.email.toLowerCase()) ? 'tester' : autoKind(r));
       // 24.12.2026 (Sagi): a tester with free 'no ads' gets the prize without a video; that counts as an ad too (sent by the game from 4.8.0)
       if (r.adsSeen == null) r.adsSeen = r.ads || 0;
       r.adsPlus = r.kind === 'tester' ? (r.adsFree || 0) : 0; r.ads = r.adsSeen + r.adsPlus; });
@@ -384,7 +387,7 @@
   function detail(r) {
     const x = r.dx, d = v => LTR(dt(v)), life = Math.max(1, Math.round(((r.lastSeen || 0) - (joinedAt(r) || r.lastSeen || 0)) / DAY) + 1), days = r.days || 1;
     const groups = [
-      ['👤 מי השחקן', [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (KIND[kindBy[r.id]] ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')],
+      ['👤 מי השחקן', [['כינוי', nickOf(r)], ['סוג', KIND[r.kind] + (markOf(r) ? ' (סומן ידנית)' : ' (זיהוי אוטומטי)')],
         ['חשבון', r.email ? LTR(r.email) : r.signed ? 'Play Games (בלי מייל)' : 'לא התחבר'], ['הצטרף', d(joinedAt(r))], reinstalled(r) && ['התקין מחדש', d(r.firstInstall)],
         ['הותקן מ', SRC[r.source] || r.source || '?'], x && ['הגיע דרך', fromTxt(r)], ['גרסה', LTR(r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?')],
         ['טלפון', LTR((r.model || '?') + (r.android ? ' · Android ' + r.android : ''))], ['שפת המשחק', langName(r.lang)], ['שפת הטלפון', countryHe(r.region)]]],
