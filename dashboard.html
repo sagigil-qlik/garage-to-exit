@@ -339,7 +339,7 @@
   const KIND = { player: 'שחקן', tester: 'בודק' };
   let kindBy = JSON.parse(localStorage.getItem('g2eDashKind') || '{}'), kindSel = '';
   // 29.12.2026 (Sagi): left the testers' list, so a player on every device; by the start of the record id. Their purchases were test orders, so they still bring no money. The button still overrides it.
-  const KIND_FIX = { FsY0hP: 'player', NMeRyq: 'player', dtjnRz: 'player', WWKitr: 'player', k81olw: 'player' };
+  const KIND_FIX = { FsY0hP: 'player', NMeRyq: 'player', dtjnRz: 'player', WWKitr: 'player', k81olw: 'player', aezuZc: 'player' };
   const wasTester = r => r.kind === 'tester' || String(r.id).slice(0, 6) in KIND_FIX;
   const markOf = r => KIND[kindBy[r.id]] ? kindBy[r.id] : KIND_FIX[String(r.id).slice(0, 6)];
   function autoKind(r) {
