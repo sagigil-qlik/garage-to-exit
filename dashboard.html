@@ -338,8 +338,9 @@
   const LAUNCH = Date.parse('2026-12-21T12:04:00+02:00'), LAUNCH_VER = '4.7.2';
   const KIND = { player: 'שחקן', tester: 'בודק' };
   let kindBy = JSON.parse(localStorage.getItem('g2eDashKind') || '{}'), kindSel = '';
-  // 29.12.2026 (Sagi): left the testers' list, so a player on every device; by the start of the record id (Telem). The button still overrides it.
-  const KIND_FIX = { FsY0hP: 'player' };
+  // 29.12.2026 (Sagi): left the testers' list, so a player on every device; by the start of the record id. Their purchases were test orders, so they still bring no money. The button still overrides it.
+  const KIND_FIX = { FsY0hP: 'player', NMeRyq: 'player', dtjnRz: 'player', WWKitr: 'player', k81olw: 'player' };
+  const wasTester = r => r.kind === 'tester' || String(r.id).slice(0, 6) in KIND_FIX;
   const markOf = r => KIND[kindBy[r.id]] ? kindBy[r.id] : KIND_FIX[String(r.id).slice(0, 6)];
   function autoKind(r) {
     if (r.web || r.source !== 'play') return 'tester';
@@ -537,9 +538,9 @@
   // A purchase also comes back by itself on the buyer's other device (26.12.2026: one order, two devices with one name): count it once
   const nm = r => (r.nick || '').trim().toLowerCase().replace(/\s+\d+$/, ''), // "Asad jee 804" = "Asad jee"; automatic names have no space, so they stay apart
     sameBuy = (t, r) => !!t.noAds === !!r.noAds && !!t.x2 === !!r.x2;
-  const restored = r => r.kind === 'player' && owns(r) && all.some(t => t !== r && sameBuy(t, r) && (t.kind === 'tester' ? t.model && t.model === r.model
+  const restored = r => r.kind === 'player' && !wasTester(r) && owns(r) && all.some(t => t !== r && sameBuy(t, r) && (wasTester(t) ? t.model && t.model === r.model
     : nm(r) && nm(t) === nm(r) && (joined(t) < joined(r) || (joined(t) === joined(r) && t.id < r.id))));
-  const paidBuy = r => r.kind === 'player' && owns(r) && !restored(r);
+  const paidBuy = r => r.kind === 'player' && !wasTester(r) && owns(r) && !restored(r);
   const N = v => v.toLocaleString('en-US');
   function moneyTables(list) {
     const A = list.filter(r => paidAds(r) > 0).sort((a, b) => paidAds(b) - paidAds(a)), B = list.filter(paidBuy).sort((a, b) => joined(b) - joined(a));
