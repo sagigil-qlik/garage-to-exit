@@ -132,6 +132,7 @@
   /* 25.12.2026 (Sagi): the players list scrolls inside its own box, so its header row always stays in view */
   .twrap.tall{overflow:auto;max-height:min(75vh,760px)}
   .tall thead th{position:sticky;top:0;z-index:2;background:#131B33;border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+  .g-off{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}@media (max-width:1000px){.g-off{grid-template-columns:1fr}}.g-off .adst{min-width:0}.g-off td,.g-off th{white-space:normal}.g-off tr.xh td{color:var(--cyan);font-weight:900}
   .adst{min-width:520px} .adst th{cursor:default} .adst tr.sum td{font-weight:900;border-bottom:0;color:var(--cyan)}
   .who small{display:block;font-size:11px;color:var(--muted);direction:ltr;text-align:end;unicode-bidi:isolate}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-inline-end:6px}
@@ -241,6 +242,13 @@
       <div class="panel"><h2>המסך האחרון <small>של מי ששיחק פחות מ-30 דק׳</small></h2><div class="bars" id="byScreen"></div></div>
       <div class="panel"><h2>מאיפה הגיעו</h2><div class="bars" id="byFrom"></div></div>
       <div class="panel"><h2>תקלות</h2><div class="bars" id="byErr"></div><p class="note" id="errNote"></p></div>
+    </div>
+
+    <div class="g-off" id="offP">
+      <div class="panel"><h2>הצעות הפרסומת: מה מושך <small>לחצו וצפו</small></h2><div class="twrap"><table class="adst">
+        <thead><tr><th>הצעה</th><th title="כמה פעמים נפתח חלון עם ההצעה. כפתורים שתמיד על המסך לא נספרים">הוצגה</th><th>לחצו</th><th>צפו עד הסוף</th><th>שחקנים</th></tr></thead><tbody id="offRows"></tbody></table></div><p class="note" id="offNote" style="margin-top:10px"></p></div>
+      <div class="panel"><h2>ניסויים <small>שחקנים חדשים בלבד</small></h2><div class="twrap"><table class="adst">
+        <thead><tr><th>גרסה</th><th>שחקנים</th><th>מה רוצים שיעלה</th><th>מה אסור שיירד</th></tr></thead><tbody id="expRows"></tbody></table></div><p class="note" id="expNote" style="margin-top:10px"></p></div>
     </div>
 
     <div class="g-3">
@@ -381,7 +389,7 @@
         ['הותקן מ', SRC[r.source] || r.source || '?'], x && ['הגיע דרך', fromTxt(r)], ['גרסה', LTR(r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?')],
         ['טלפון', LTR((r.model || '?') + (r.android ? ' · Android ' + r.android : ''))], ['שפת המשחק', langName(r.lang)], ['שפת הטלפון', countryHe(r.region)]]],
       ['🎮 כמה שיחק, מאז שהצטרף', [['זמן משחק', playTxt(r) + (playTip(r) ? ' (אולי חסרות עד 10 דק׳)' : '')], ['שיחק ב', `${days} מתוך ${Math.max(life, days)} ימים`], ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / days))],
-        ['חברות שמכר', r.sales || 0], ['השלב הכי גבוה', stageName(r)], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0],
+        ['חברות שמכר', r.sales || 0], ['השלב הכי גבוה', stageName(r)], r.adp && ['הצעות פרסומת', Object.entries(adpOf(r)).filter(([, v]) => v[1]).map(([k, v]) => `${OFFERS[k] || k}: ${v[2]} מתוך ${v[1]}`).join(' · ') || 'לא לחץ'], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0],
         ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
         ['שמירה בענן', r.cloud ? 'פעילה' + (r.cloudAt ? ' · ' + d(r.cloudAt) : '') : since(r, '2.0.1') ? 'כבויה' : 'אין בגרסה']]],
       ['📍 מצב בעדכון האחרון', [['התקבל', d(r.lastSeen)], ...(x ? [['כמה זמן אחרי שנכנס', secTxt(x.visitSec)], ['המסך שהיה פתוח', screenHe(x.screen)], ['כסף בקופה', LTR(money(x.cash))],
@@ -422,6 +430,30 @@
     while (v >= 999.95 && i < U.length - 1) { v /= 1000; i++; } return '$' + (i ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v)) + U[i]; };
   const needTxt = x => x.next == null ? '' : x.need > 0 ? `${LTR(money(x.need))} ל${TEAMS[x.next] || 'צוות הבא'}` + (x.wait > 0 ? ` (${secTxt(x.wait)} המתנה)` : x.wait < 0 ? ' (בלי הכנסה)' : '') : `הספיק ל${TEAMS[x.next] || 'צוות הבא'}`;
   const adErrs = x => (x.adFail || 0) + (x.adQuit || 0);
+  // 29.12.2026: each ad offer ('boost_x2:0/5/4;...' = windows that showed it / taps / videos finished), and the experiments ('boost_early:1;...')
+  const OFFERS = { boost_x2: 'הכנסה כפולה', offline_x2: 'פרס החזרה למשחק', daily_x2: 'הפרס היומי', piggy_x2: 'קופת החיסכון', time_warp: 'קפיצה בזמן', surprise_x2: 'הפתעה כפולה', mgr_skip: 'דילוג על המתנה של מנהל', mission_reroll: 'החלפת משימה', chest_x2: 'תיבת המשימות', sale_bonus: 'נקודות אחרי מכירה' };
+  const adpOf = r => Object.fromEntries(String(r.adp || '').split(';').map(x => x.split(':')).filter(x => x[1]).map(([k, v]) => [k, v.split('/').map(Number)]));
+  const expOf = r => Object.fromEntries(String(r.exp || '').split(';').map(x => x.split(':')).filter(x => x[1] === '0' || x[1] === '1'));
+  function offers(list) {
+    const m = {}; list.forEach(r => Object.entries(adpOf(r)).forEach(([k, v]) => { const o = m[k] = m[k] || [0, 0, 0, 0]; v.forEach((x, i) => { if (i < 3) o[i] += x || 0; }); if (v[1]) o[3]++; }));
+    const L = Object.entries(m).sort((a, b) => b[1][2] - a[1][2] || b[1][1] - a[1][1]);
+    $('offRows').innerHTML = L.map(([k, o]) => `<tr><td><b>${esc(OFFERS[k] || k)}</b></td><td class="num">${o[0] || '—'}</td><td class="num">${o[1]}${o[0] ? ` (${pct(o[1], o[0])}%)` : ''}</td><td class="num"><b>${o[2]}</b></td><td class="num">${o[3]}</td></tr>`).join('') || '<tr><td colspan="5" class="note" style="padding:20px">עוד אין נתונים. הם יגיעו מהגרסה הבאה.</td></tr>';
+    $('offNote').textContent = L.length ? 'מי שקנה "בלי פרסומות" לא נספר. קו = כפתור שתמיד על המסך, ולכן נספרות רק הלחיצות.' : '';
+  }
+  const EXP_MIN = 200;   // players on each side before a difference is worth reading
+  function experiments(list) {
+    const P0 = list.filter(r => r.kind === 'player' && !isLab(r)), avg = (l, f) => l.length ? (l.reduce((a, r) => a + f(r), 0) / l.length).toFixed(1) : '—';
+    const sumOf = (l, k, i) => l.reduce((a, r) => a + ((adpOf(r)[k] || [])[i] || 0), 0);
+    const back = l => { const o = l.filter(r => r.firstSeen && Date.now() - r.firstSeen >= DAY); return o.length ? pct(o.filter(r => (r.days || 1) >= 2).length, o.length) + '% חזרו ביום אחר' : 'עוד מוקדם'; };
+    const E = [
+      ['boost_early', '1. "הכנסה כפולה" לפני המכירה הראשונה', l => avg(l, r => (adpOf(r).boost_x2 || [])[2] || 0) + ' צפיות בה לשחקן', back],
+      ['offline_plus', '2. פרס חזרה גדול יותר (פי 3)', l => { const s = sumOf(l, 'offline_x2', 0); return s ? pct(sumOf(l, 'offline_x2', 2), s) + '% מההצעות נצפו' : 'עוד לא הוצג'; }, l => (l.length ? secTxt(median(l.map(r => r.playSec || 0))) : '—') + ' משחק (חציון)'],
+      ['noads_early', '3. "בלי פרסומות" אחרי 3 צפיות', l => pct(l.filter(r => r.noAds).length, l.length) + '% קנו', l => avg(l, r => r.adsSeen || 0) + ' צפיות לשחקן']];
+    let least = Infinity, any = false;
+    $('expRows').innerHTML = E.map(([k, name, up, keep]) => { const S = ['0', '1'].map(v => P0.filter(r => expOf(r)[k] === v)); if (!S[0].length && !S[1].length) return ''; any = true; least = Math.min(least, S[0].length, S[1].length);
+      return `<tr class="xh"><td colspan="4">${esc(name)}</td></tr>` + S.map((l, i) => `<tr><td>${i ? 'חדש' : 'כמו קודם'}</td><td class="num">${l.length}</td><td>${l.length ? esc(up(l)) : '—'}</td><td>${l.length ? esc(keep(l)) : '—'}</td></tr>`).join(''); }).join('') || '<tr><td colspan="4" class="note" style="padding:20px">עוד אין שחקנים בניסויים. הם מתחילים בגרסה הבאה.</td></tr>';
+    $('expNote').textContent = !any ? '' : least < EXP_MIN ? `עוד מוקדם להחליט: צריך לפחות ${EXP_MIN} שחקנים בכל צד, ויש ${least}. עד אז ההבדלים מקריים.` : 'יש מספיק שחקנים כדי להתחיל להשוות. הבדל קטן עדיין יכול להיות מקרי.';
+  }
   function why(list) {
     const l = list.filter(r => r.dx), one = (a, f) => { const m = {}; a.forEach(r => { const k = f(r); m[k] = (m[k] || 0) + 1; }); return m; };
     hbars($('byScreen'), one(l.filter(r => (r.playSec || 0) < 1800), r => screenHe(dxOf(r).screen)));
@@ -575,7 +607,7 @@
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length), back(1, back1)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length), back(7, back7)],
       ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
       .map(([t, v, p, f]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b>${split(f)}<div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
-    activity(rows); funnel(rows); opening(rows); why(rows);
+    activity(rows); funnel(rows); opening(rows); why(rows); offers(rows); experiments(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
     hbars($('byStage'), count(rows, stageName), k => k, 'v', (a, b) => STAGE_ORDER(a[0]) - STAGE_ORDER(b[0]));
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
