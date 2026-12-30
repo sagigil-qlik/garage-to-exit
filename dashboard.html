@@ -478,7 +478,11 @@
   }
 
   // Installs that Google Play's report does not cover yet: from the game's own records (same rule as the downloads card)
-  const lateInstalls = () => { const last = P && P.days && P.days.length ? P.last : ''; return all.filter(r => r.source === 'play' && !isLab(r) && joinedAt(r) && ilDate(joinedAt(r)) > last); };
+  // Google's rating report can be a day ahead of its installs report: only a day with an installs number counts as reported.
+  const lastIns = p => { if (p && p.days) { const d = p.days.filter(x => x.ins != null).pop(); if (d) p.last = d.d; } return p; };
+  // Google's report days are California days, so "after the report" is checked on that clock (nobody is counted twice).
+  const playDate = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  const lateInstalls = () => { const last = P && P.days && P.days.length ? P.last : ''; return all.filter(r => r.source === 'play' && !isLab(r) && joinedAt(r) && playDate(joinedAt(r)) > last); };
   // 30.12.2026 (Sagi): installs by date, in place of the weekly leaderboard. All downloads, so the page filters do not apply and "all" adds up to the downloads card.
   let insRange = 30;
   function installs() {
@@ -658,7 +662,7 @@
     $('refresh').disabled = true;
     try {
       const [ins, week, pl] = await Promise.all([D.installs(), D.weekTop(seasonId(), 300).catch(() => []), D.play().catch(() => undefined)]);
-      P = pl;
+      P = lastIns(pl);
       // website players have no install record: their nickname comes from this week's leaderboard row (same id)
       const byId = {}; week.forEach(w => { byId[w.id] = w; });
       ins.forEach(r => { const w = byId[r.id]; if (w && !r.nick && w.name) r.nick = w.name; if (r.web && w) { r.lang = r.lang || w.lang; } });
@@ -757,7 +761,7 @@
 
   async function loadPlay() {
     $('pMsg').hidden = false; $('pBody').hidden = true; $('pMsg').textContent = 'טוען…';
-    try { P = await D.play(); } catch (e) { P = undefined; }
+    try { P = lastIns(await D.play()); } catch (e) { P = undefined; }
     pLoaded = true; renderPlay();
   }
   function showTab(t) {
