@@ -278,7 +278,7 @@
     <div class="panel">
         <h2>שחקנים (<span id="nPlayers">0</span>) <small>לחיצה על כותרת ממיינת · לחיצה על שחקן פותחת את כל הפרטים</small></h2>
         <div class="tfil seg" id="filters" style="width:max-content;max-width:100%">
-          <button class="on" data-f="all">כולם</button><button data-f="today">היום</button><button data-f="week">7 ימים</button><button data-f="new">חדשים השבוע</button><button data-f="paid">קנו</button><button data-f="cloud">☁️ בענן</button>
+          <button class="on" data-f="all">כולם</button><button data-f="today">היום</button><button data-f="week">7 ימים</button><button data-f="new">חדשים השבוע</button><button data-f="paid">קנו</button><button data-f="cloud">☁️ בענן</button><button data-f="crew">👥 עם חברים</button>
         </div>
         <div class="twrap tall"><table>
           <thead><tr id="thead">
@@ -388,6 +388,7 @@
         ['הותקן מ', SRC[r.source] || r.source || '?'], x && ['הגיע דרך', fromTxt(r)], ['גרסה', LTR(r.version ? r.version + (r.build ? ' (' + r.build + ')' : '') : '?')],
         ['טלפון', LTR((r.model || '?') + (r.android ? ' · Android ' + r.android : ''))], ['שפת המשחק', langName(r.lang)], ['שפת הטלפון', countryHe(r.region)]]],
       ['🎮 כמה שיחק, מאז שהצטרף', [['זמן משחק', playTxt(r) + (playTip(r) ? ' (אולי חסרות עד 10 דק׳)' : '')], ['שיחק ב', `${days} מתוך ${Math.max(life, days)} ימים`], ['ממוצע ליום משחק', hmin(Math.round((r.playMin || 0) / days))],
+        ['לבד או עם חברים', r.crew ? `עם חברים: ${r.crew === 1 ? 'סיבוב אחד' : r.crew + ' סיבובים'}, עד ${r.crewMax} חברים` : since(r, '6.0.0') ? 'לבד' : 'אין בגרסה'],
         ['חברות שמכר', r.sales || 0], ['השלב הכי גבוה', stageName(r)], r.adp && ['הצעות פרסומת', Object.entries(adpOf(r)).filter(([, v]) => v[1]).map(([k, v]) => `${OFFERS[k] || k}: ${v[2]} מתוך ${v[1]}`).join(' · ') || 'לא לחץ'], ['פרסומות', r.adsPlus ? `${r.ads} (מהן ${r.adsPlus} בלי סרטון)` : r.ads || 0],
         ['רכישות', [r.noAds && 'בלי פרסומות', r.x2 && 'הכנסה כפולה'].filter(Boolean).join(' + ') || 'אין'],
         ['שמירה בענן', r.cloud ? 'פעילה' + (r.cloudAt ? ' · ' + d(r.cloudAt) : '') : since(r, '2.0.1') ? 'כבויה' : 'אין בגרסה']]],
@@ -546,7 +547,7 @@
     list.sort((a, b) => { const A = val(a, sortK), B = val(b, sortK); const c = typeof A === 'number' && typeof B === 'number' ? A - B : String(A).localeCompare(String(B), 'he'); return sortUp ? c : -c; });
     document.querySelectorAll('#thead th').forEach(th => { th.classList.toggle('on', th.dataset.k === sortK); th.classList.toggle('up', th.dataset.k === sortK && sortUp); });
     $('players').innerHTML = list.length ? list.map(r => `<tr class="row" data-id="${esc(r.id)}">
-      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
+      <td class="who">${isToday(r) ? '<span class="dot"></span>' : ''}<b>${esc(nickOf(r))}</b>${r.noAds ? ' <span class="gem" title="בלי פרסומות">💎</span>' : ''}${r.x2 ? ' <span class="gem" dir="ltr" title="הכנסה כפולה">x2</span>' : ''}${r.cloud ? ' <span class="gem" title="שומר התקדמות בענן">☁️</span>' : ''}${r.crew ? ` <span class="gem" title="שיחק עם חברים, עד ${r.crewMax}">👥</span>` : ''}${isLab(r) ? '<span class="tag t-lab">בדיקה</span>' : ''}${r.email ? `<small>${esc(r.email)}</small>` : r.signed ? '<small>🎮 מחובר עם Play Games</small>' : ''}</td>
       <td><span class="tag t-${r.kind}">${KIND[r.kind]}</span></td><td>${esc(countryHe(r.region))}</td>
       <td>${esc(stageName(r))}</td><td class="num">${r.sales || 0}</td><td class="num" title="${playTip(r)}">${playTxt(r)}</td><td class="num">${r.days || 1}</td>
       <td class="num">${r.ads || 0}</td><td>${esc(dShort(joinedAt(r)))}</td>
@@ -641,7 +642,8 @@
     $('mini').innerHTML = [['פעילים 7 ימים', rows.filter(week).length, pct(rows.filter(week).length, n), num(week)], ['חדשים השבוע', rows.filter(fresh).length, pct(rows.filter(fresh).length, n), num(fresh)],
       ['סיימו הדרכה', pct(tut, n) + '%', pct(tut, n), share(r => r.tut)], ['מכרו חברה', pct(sold, n) + '%', pct(sold, n), share(r => r.sales > 0)],
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length), back(1, back1)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length), back(7, back7)],
-      ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
+      ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)],
+      ['שיחקו עם חברים 👥', rows.filter(r => r.crew).length, pct(rows.filter(r => r.crew).length, n), num(r => r.crew)]]
       .map(([t, v, p, f]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b>${split(f)}<div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
     activity(rows); installs(); funnel(rows); opening(rows); why(rows); offers(rows); experiments(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
@@ -651,7 +653,7 @@
       el.onclick = () => { verSel = verSel === k ? '' : k; render(); if (verSel) $('players').closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     hbars($('byCountry'), count(rows, r => countryHe(r.region)), k => k, 'v');
     hbars($('byLang'), count(rows, r => langName(r.lang) + (r.region ? ' · ' + r.region : '')), k => k, 'v');
-    const F = { all: () => true, today: isToday, week, new: fresh, paid: paidBuy, cloud: r => r.cloud }[filter];
+    const F = { all: () => true, today: isToday, week, new: fresh, paid: paidBuy, cloud: r => r.cloud, crew: r => r.crew }[filter];
     const list = rows.filter(F);
     $('nPlayers').textContent = list.length;
     table(list, isToday); moneyTables(real);
