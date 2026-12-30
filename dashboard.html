@@ -492,8 +492,8 @@
     const total = days.reduce((a, d) => a + d.g + d.l, 0), wk = days.length > 90;
     if (wk) days = days.reduce((o, d, i) => { if (i % 7 === 0) o.push({ ...d }); else { const w = o[o.length - 1]; w.g += d.g; w.l += d.l; } return o; }, []);
     $('insSum').textContent = `${N(total)} סה״כ${wk ? ' · כל עמודה היא שבוע' : ''}`;
-    const phone = innerWidth <= 640, W = phone ? 340 : 620, H = phone ? 220 : 260, L = 30, R = 8, T = 20, B = 30, step = Math.max(1, Math.ceil(Math.max(...days.map(d => d.g + d.l)) / 4)), top = step * 4;
-    const slot = (W - L - R) / days.length, x = i => L + slot * (i + .5), y = v => T + (H - T - B) * (1 - v / top), bw = Math.min(34, slot * .66), every = Math.ceil(days.length / (phone ? 6 : 10));
+    const phone = innerWidth <= 640, W = phone ? 340 : 620, H = phone ? 220 : 260, L = 30, R = 8, T = 20, tilt = (W - L - R) / days.length < 30, B = tilt ? 42 : 30, step = Math.max(1, Math.ceil(Math.max(...days.map(d => d.g + d.l)) / 4)), top = step * 4;
+    const slot = (W - L - R) / days.length, x = i => L + slot * (i + .5), y = v => T + (H - T - B) * (1 - v / top), bw = Math.min(34, slot * .66), every = tilt ? Math.ceil(9 / slot) : 1; // every date is written; upright when the bars are close
     let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="התקנות לפי תאריכים">`;
     for (let k = 0; k <= 4; k++) s += `<line x1="${L}" x2="${W - R}" y1="${y(step * k)}" y2="${y(step * k)}" stroke="#1F2A4A" stroke-dasharray="${k ? '3 5' : ''}"/><text x="${L - 8}" y="${y(step * k) + 4}" fill="#8A93B8" font-size="11" text-anchor="end">${step * k}</text>`;
     days.forEach((d, i) => {
@@ -501,7 +501,7 @@
       if (d.g) s += `<rect x="${x(i) - bw / 2}" y="${y(d.g)}" width="${bw}" height="${y(0) - y(d.g)}" rx="3" fill="#22D3EE"/>`;
       if (d.l) s += `<rect x="${x(i) - bw / 2}" y="${y(n)}" width="${bw}" height="${y(d.g) - y(n)}" rx="3" fill="#A78BFA"/>`;
       if (n) s += `<text x="${x(i)}" y="${y(n) - 5}" fill="#E6EAFB" font-size="11" font-weight="800" text-anchor="middle">${n}</text>`;
-      if ((days.length - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 9}" fill="#8A93B8" font-size="11" text-anchor="middle">${lab}</text>`;
+      if ((days.length - 1 - i) % every === 0) s += tilt ? `<text transform="translate(${x(i) + 3.5} ${y(0) + 8}) rotate(-90)" fill="#8A93B8" font-size="${phone ? 9 : 11}" text-anchor="end" direction="ltr">${lab}</text>` : `<text x="${x(i)}" y="${H - 9}" fill="#8A93B8" font-size="11" text-anchor="middle">${lab}</text>`;
       s += `<rect x="${x(i) - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent"><title>${wk ? 'השבוע של ' : ''}${lab}: ${n === 1 ? 'התקנה אחת' : n + ' התקנות'}</title></rect>`;
     });
     $('insChart').innerHTML = s + '</svg>';
