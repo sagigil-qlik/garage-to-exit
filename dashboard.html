@@ -110,13 +110,6 @@
   .bar select.on{box-shadow:0 0 0 2px var(--cyan)}
 
   /* weekly top */
-  .lb{display:flex;flex-direction:column}
-  .lb div{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-  .lb div:first-child{border-top:0}
-  .lb .r{font-weight:900;color:var(--dim);text-align:center}
-  .lb div:nth-child(1) .r{color:var(--gold)} .lb div:nth-child(2) .r{color:#CBD5E1} .lb div:nth-child(3) .r{color:#F59E0B}
-  .lb b{font-weight:800;unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lb .s{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:900}
 
   /* players table */
   .tfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -257,7 +250,9 @@
       <div class="panel"><h2>גרסה · שפת המשחק ושפת הטלפון</h2><div class="bars" id="byVersion"></div><div class="bars" id="byLang" style="margin-top:14px"></div></div>
     </div>
     <div class="g-2">
-      <div class="panel"><h2>הטבלה השבועית <small>10 הראשונים</small></h2><div class="lb" id="lb"></div></div>
+      <div class="panel"><h2 style="flex-wrap:wrap">התקנות לפי תאריכים <small id="insSum"></small><span style="flex:1"></span><span class="seg" id="insRange" style="white-space:nowrap"><button data-r="14">14 יום</button><button data-r="30" class="on">30 יום</button><button data-r="0">הכול</button></span></h2>
+        <div class="legend" style="flex-wrap:wrap;gap:2px 14px"><span style="--c:var(--cyan)">לפי Google Play</span><span style="--c:var(--violet)">מאז הדוח האחרון, לפי מי שפתח את המשחק</span></div>
+        <div id="insChart"></div></div>
       <div class="panel"><h2>שפת הטלפון <small>לא המיקום של השחקן</small></h2><div class="bars" id="byCountry"></div></div>
     </div>
 
@@ -482,6 +477,37 @@
     el.innerHTML = list.length ? list.map(([k, n]) => `<div class="hb ${cls}"><span title="${esc(label(k))}">${esc(label(k))}</span><span class="t"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="n">${n}</span></div>`).join('') : '<p class="note">אין נתונים</p>';
   }
 
+  // Installs that Google Play's report does not cover yet: from the game's own records (same rule as the downloads card)
+  const lateInstalls = () => { const last = P && P.days && P.days.length ? P.last : ''; return all.filter(r => r.source === 'play' && !isLab(r) && joinedAt(r) && ilDate(joinedAt(r)) > last); };
+  // 30.12.2026 (Sagi): installs by date, in place of the weekly leaderboard. All downloads, so the page filters do not apply and "all" adds up to the downloads card.
+  let insRange = 30;
+  function installs() {
+    const by = {}, put = (d, k, n) => { if (n) (by[d] = by[d] || { g: 0, l: 0 })[k] += n; };
+    ((P && P.days) || []).forEach(d => put(d.d, 'g', d.ins || 0));
+    lateInstalls().forEach(r => put(ilDate(joinedAt(r)), 'l', 1));
+    const today = ilDate(Date.now()), noon = d => Date.parse(d + 'T12:00:00Z'), iso = t => new Date(t).toISOString().slice(0, 10), known = Object.keys(by).sort();
+    const from = insRange ? iso(noon(today) - (insRange - 1) * DAY) : known[0] || today;
+    let days = [];
+    for (let t = noon(from); t <= noon(today); t += DAY) { const d = iso(t); days.push({ d, ...(by[d] || { g: 0, l: 0 }) }); }
+    const total = days.reduce((a, d) => a + d.g + d.l, 0), wk = days.length > 90;
+    if (wk) days = days.reduce((o, d, i) => { if (i % 7 === 0) o.push({ ...d }); else { const w = o[o.length - 1]; w.g += d.g; w.l += d.l; } return o; }, []);
+    $('insSum').textContent = `${N(total)} סה״כ${wk ? ' · כל עמודה היא שבוע' : ''}`;
+    const phone = innerWidth <= 640, W = phone ? 340 : 620, H = phone ? 220 : 260, L = 30, R = 8, T = 20, B = 30, step = Math.max(1, Math.ceil(Math.max(...days.map(d => d.g + d.l)) / 4)), top = step * 4;
+    const slot = (W - L - R) / days.length, x = i => L + slot * (i + .5), y = v => T + (H - T - B) * (1 - v / top), bw = Math.min(34, slot * .66), every = Math.ceil(days.length / (phone ? 6 : 10));
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="התקנות לפי תאריכים">`;
+    for (let k = 0; k <= 4; k++) s += `<line x1="${L}" x2="${W - R}" y1="${y(step * k)}" y2="${y(step * k)}" stroke="#1F2A4A" stroke-dasharray="${k ? '3 5' : ''}"/><text x="${L - 8}" y="${y(step * k) + 4}" fill="#8A93B8" font-size="11" text-anchor="end">${step * k}</text>`;
+    days.forEach((d, i) => {
+      const n = d.g + d.l, lab = `${+d.d.slice(8)}.${+d.d.slice(5, 7)}`;
+      if (d.g) s += `<rect x="${x(i) - bw / 2}" y="${y(d.g)}" width="${bw}" height="${y(0) - y(d.g)}" rx="3" fill="#22D3EE"/>`;
+      if (d.l) s += `<rect x="${x(i) - bw / 2}" y="${y(n)}" width="${bw}" height="${y(d.g) - y(n)}" rx="3" fill="#A78BFA"/>`;
+      if (n) s += `<text x="${x(i)}" y="${y(n) - 5}" fill="#E6EAFB" font-size="11" font-weight="800" text-anchor="middle">${n}</text>`;
+      if ((days.length - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 9}" fill="#8A93B8" font-size="11" text-anchor="middle">${lab}</text>`;
+      s += `<rect x="${x(i) - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent"><title>${wk ? 'השבוע של ' : ''}${lab}: ${n === 1 ? 'התקנה אחת' : n + ' התקנות'}</title></rect>`;
+    });
+    $('insChart').innerHTML = s + '</svg>';
+  }
+  $('insRange').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b) return; insRange = +b.dataset.r; $('insRange').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); installs(); });
+
   // 14-day activity: bars = players first seen that day, line = players whose last visit was that day
   function activity(list) {
     const days = [], now = Date.now();
@@ -593,7 +619,7 @@
     // 26.12.2026 (Sagi): all downloads. Google Play's daily report runs a few days late, so whoever installed after its last day is added
     // from the game's own records. A download that was never opened has no record until the report catches up. No filter applies.
     const rep = P && P.days && P.days.length ? P : null, repN = rep ? rep.days.reduce((a, d) => a + (d.ins || 0), 0) : 0;
-    const lateN = all.filter(r => r.source === 'play' && !isLab(r) && joinedAt(r) && (!rep || ilDate(joinedAt(r)) > rep.last)).length;
+    const lateN = lateInstalls().length;
     const dl = ['הורדות סה״כ', N(repN + lateN), '⬇️', rep ? `${N(repN)} לפי Google עד ${dShort(Date.parse(rep.last + 'T12:00:00Z')).replace(/,.*/, '')} · ועוד ${N(lateN)} שפתחו את המשחק מאז` : 'לפי מי שפתח את המשחק', 'hl', null];
     $('kpis').innerHTML = [
       dl,
@@ -613,7 +639,7 @@
       ['חזרו ביום אחר', old1.length ? pct(d1, old1.length) + '%' : '—', pct(d1, old1.length), back(1, back1)], ['ממשיכים אחרי שבוע', old7.length ? pct(d7, old7.length) + '%' : '—', pct(d7, old7.length), back(7, back7)],
       ['התחברו עם חשבון Google', mails, pct(mails, n), num(r => r.email || r.signed)], ['שומרים בענן ☁️', clouds, pct(clouds, n), num(r => r.cloud)]]
       .map(([t, v, p, f]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b>${split(f)}<div class="meter"><i style="width:${p}%"></i></div></div>`).join('');
-    activity(rows); funnel(rows); opening(rows); why(rows); offers(rows); experiments(rows);
+    activity(rows); installs(); funnel(rows); opening(rows); why(rows); offers(rows); experiments(rows);
     hbars($('bySource'), count(rows, r => r.source), k => SRC[k] || k);
     hbars($('byStage'), count(rows, stageName), k => k, 'v', (a, b) => STAGE_ORDER(a[0]) - STAGE_ORDER(b[0]));
     hbars($('byVersion'), vcnt, k => /^\d/.test(k) ? 'גרסה ' + k : k, '', (a, b) => verCmp(a[0], b[0]));
@@ -638,8 +664,6 @@
       ins.forEach(r => { const w = byId[r.id]; if (w && !r.nick && w.name) r.nick = w.name; if (r.web && w) { r.lang = r.lang || w.lang; } });
       all = ins; setKinds(all);
       render();
-      const top = week.filter(r => !r.hidden && r.name).slice(0, 10);   // hidden: Google's test devices
-      $('lb').innerHTML = top.length ? top.map((r, i) => `<div><span class="r">${i + 1}</span><b>${esc(r.name)}</b><span class="s">${Number(r.score || 0).toLocaleString('en-US')}</span></div>`).join('') : '<p class="note">עוד אין מכירות השבוע</p>';
     } catch (e) {
       $('dash').hidden = true; $('login').hidden = false;
       $('loginErr').textContent = /permission/i.test(String(e && (e.code || e.message))) ? 'לחשבון הזה אין הרשאה לראות את הנתונים. צא והיכנס עם חשבון בעל המשחק.' : 'שגיאה בטעינה: ' + (e && (e.code || e.message));
