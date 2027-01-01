@@ -325,7 +325,9 @@
   const nickOf = r => (r.nick || '').trim() || 'בלי כינוי';
   // Google's test devices (Play pre-launch report): marked lab: true from 1.8.18; they also answer lab: false, so the model decides too
   // 10.12.2026: also Google's emulators (sdk_gphone, on the day each version was in review) and a Huawei HRY-LX1T (EG/IE, one short session)
-  const isLab = r => r.lab === true || /OnePlus\s*OnePlus8Pro|sdk_gphone|HRY-LX1T/i.test(r.model || '') || hiddenIds.has(r.id);   // 7.12.2026: plus players the owner hid by hand
+  // 1.1.2027: also the made-up phone of our own app test (one page had no block and wrote here): known by its exact version, model and install time
+  const isOurTest = r => r.version === '1.8.11' && r.model === 'Samsung SM-S918B' && +r.firstInstall === 1764800000000;
+  const isLab = r => isOurTest(r) || r.lab === true || /OnePlus\s*OnePlus8Pro|sdk_gphone|HRY-LX1T/i.test(r.model || '') || hiddenIds.has(r.id);   // 7.12.2026: plus players the owner hid by hand
 
   // 24.12.2026 (Sagi): tester or player. The game went public on 21.12.2026 with 4.7.2 (sent to review 12:04, live by 12:57 Israel time),
   // so whoever was here before that, runs an older version, or did not install from Google Play is a tester.
